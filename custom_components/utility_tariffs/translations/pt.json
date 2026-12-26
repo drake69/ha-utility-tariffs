@@ -104,7 +104,7 @@
           "country": "O país do fornecimento.",
           "base_rate_name": "O nome mostrado para o preço que se aplica quando nenhum preço por horário se aplica.",
           "base_rate": "O preço de um kWh ao preço principal, tal como consta da sua fatura. Por exemplo, 0,30.",
-          "export_rate": "O que recebe por cada kWh exportado. Deixe 0 se não receber nada.",
+          "export_rate": "O que lhe pagam por um kWh exportado, igual a qualquer hora. Deixe 0 se não lhe pagam nada.",
           "standing_charge": "O encargo fixo por dia, sem IVA, a menos que indique que os preços o incluem.",
           "levy": "Um encargo fixo por mês, como uma taxa de serviço público. Deixe 0 se não houver.",
           "discount_rate": "Uma percentagem deduzida ao custo da energia, como um desconto por pagamento pontual.",
@@ -117,9 +117,10 @@
       },
       "manual_more": {
         "title": "Preços por horário",
-        "description": "Adicione um preço que se aplica a certas horas, como um preço de noite. Quando os preços se sobrepõem, aplica-se o mais barato.",
+        "description": "Adicione um preço aplicado a certas horas, como um noturno. Quando se sobrepõem, aplica-se o mais barato.\n\nPreços por horário até agora:\n{timed}",
         "menu_options": {
           "manual_period": "Adicionar um preço por horário",
+          "manual_pick": "Alterar ou remover um preço por horário",
           "manual_done": "Concluir"
         }
       },
@@ -372,6 +373,44 @@
           "days": "Dias",
           "holidays": "Feriados"
         }
+      },
+      "manual_pick": {
+        "title": "Alterar um preço por horário",
+        "data": {
+          "timed_rate": "Preço por horário"
+        }
+      },
+      "manual_change": {
+        "title": "Preço por horário",
+        "data": {
+          "name": "Nome",
+          "rate": "Preço",
+          "start": "Das",
+          "end": "Às",
+          "days": "Dias",
+          "holidays": "Feriados",
+          "remove": "Remover este preço por horário"
+        },
+        "data_description": {
+          "name": "Um nome para este preço por horário, como Noite.",
+          "rate": "O preço de um kWh enquanto este preço se aplica.",
+          "start": "A hora a que este preço começa todos os dias.",
+          "end": "A hora a que este preço termina. Pode ser anterior ao início, para um preço que se prolonga pela noite.",
+          "days": "Os dias em que esta tarifa se aplica. Deixe vazio para todos os dias.",
+          "holidays": "Como um feriado é cobrado: como um dia de fim de semana ou como um domingo. Os feriados vêm do calendário do repositório para o seu país."
+        }
+      },
+      "rates_day": {
+        "title": "A partir de quando valem os novos preços?",
+        "description": "Os dias anteriores mantêm os preços antigos.",
+        "data": {
+          "switch_day": "Primeiro dia dos novos preços",
+          "correction": "Isto corrige um erro"
+        },
+        "data_description": {
+          "switch_day": "Hoje ou antes.",
+          "correction": "Ative para usar os novos preços em todos os dias, incluindo os anteriores. A data é então ignorada."
+        }
       }
     },
     "abort": {
@@ -391,7 +430,8 @@
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Já começa uma alteração de preço neste dia. Edite essa ou escolha outro dia.",
-      "too_many": "Atingiu o limite de 100 alterações de preço. Remova primeiro as antigas."
+      "too_many": "Atingiu o limite de 100 alterações de preço. Remova primeiro as antigas.",
+      "day_in_future": "Escolha hoje ou um dia anterior."
     }
   },
   "entity": {
@@ -884,6 +924,7 @@
         "title": "Tarifário",
         "description": "Seguido agora: {tariff_summary}. Faturas: {bills_summary}. Janelas: {windows_summary}. Escolher outro plano mantém os seus sensores, os seus nomes e o seu histórico.",
         "menu_options": {
+          "manual_edit": "Editar os meus preços",
           "country": "Escolher outro plano",
           "bills": "Faturas",
           "windows": "Janelas baratas e caras",
@@ -1101,7 +1142,7 @@
           "country": "O país do fornecimento.",
           "base_rate_name": "O nome mostrado para o preço que se aplica quando nenhum preço por horário se aplica.",
           "base_rate": "O preço de um kWh ao preço principal, tal como consta da sua fatura. Por exemplo, 0,30.",
-          "export_rate": "O que recebe por cada kWh exportado. Deixe 0 se não receber nada.",
+          "export_rate": "O que lhe pagam por um kWh exportado, igual a qualquer hora. Deixe 0 se não lhe pagam nada.",
           "standing_charge": "O encargo fixo por dia, sem IVA, a menos que indique que os preços o incluem.",
           "levy": "Um encargo fixo por mês, como uma taxa de serviço público. Deixe 0 se não houver.",
           "discount_rate": "Uma percentagem deduzida ao custo da energia, como um desconto por pagamento pontual.",
@@ -1114,9 +1155,10 @@
       },
       "manual_more": {
         "title": "Preços por horário",
-        "description": "Adicione um preço que se aplica a certas horas, como um preço de noite. Quando os preços se sobrepõem, aplica-se o mais barato.",
+        "description": "Adicione um preço aplicado a certas horas, como um noturno. Quando se sobrepõem, aplica-se o mais barato.\n\nPreços por horário até agora:\n{timed}",
         "menu_options": {
           "manual_period": "Adicionar um preço por horário",
+          "manual_pick": "Alterar ou remover um preço por horário",
           "manual_done": "Concluir"
         }
       },
@@ -1253,6 +1295,44 @@
         "data_description": {
           "export_started_on": "Só é preciso quando o preço muda com a idade do contrato. Sem data, usa-se o primeiro preço."
         }
+      },
+      "manual_pick": {
+        "title": "Alterar um preço por horário",
+        "data": {
+          "timed_rate": "Preço por horário"
+        }
+      },
+      "manual_change": {
+        "title": "Preço por horário",
+        "data": {
+          "name": "Nome",
+          "rate": "Preço",
+          "start": "Das",
+          "end": "Às",
+          "days": "Dias",
+          "holidays": "Feriados",
+          "remove": "Remover este preço por horário"
+        },
+        "data_description": {
+          "name": "Um nome para este preço por horário, como Noite.",
+          "rate": "O preço de um kWh enquanto este preço se aplica.",
+          "start": "A hora a que este preço começa todos os dias.",
+          "end": "A hora a que este preço termina. Pode ser anterior ao início, para um preço que se prolonga pela noite.",
+          "days": "Os dias em que esta tarifa se aplica. Deixe vazio para todos os dias.",
+          "holidays": "Como um feriado é cobrado: como um dia de fim de semana ou como um domingo. Os feriados vêm do calendário do repositório para o seu país."
+        }
+      },
+      "rates_day": {
+        "title": "A partir de quando valem os novos preços?",
+        "description": "Os dias anteriores mantêm os preços antigos.",
+        "data": {
+          "switch_day": "Primeiro dia dos novos preços",
+          "correction": "Isto corrige um erro"
+        },
+        "data_description": {
+          "switch_day": "Hoje ou antes.",
+          "correction": "Ative para usar os novos preços em todos os dias, incluindo os anteriores. A data é então ignorada."
+        }
       }
     },
     "error": {
@@ -1261,7 +1341,8 @@
       "empty_period": "A tarifa deve começar e terminar a horas diferentes.",
       "unknown_plan": "Escolha um plano da lista.",
       "backfill_needs_meter": "Escolha primeiro o contador de importação. O preenchimento lê as suas estatísticas.",
-      "meter_reused": "{entity} está escolhido para mais de um contador. Dê a cada contador o seu próprio sensor. O contador de toda a casa deve contar toda a energia que a casa usou, incluindo solar e bateria, não só a da rede."
+      "meter_reused": "{entity} está escolhido para mais de um contador. Dê a cada contador o seu próprio sensor. O contador de toda a casa deve contar toda a energia que a casa usou, incluindo solar e bateria, não só a da rede.",
+      "day_in_future": "Escolha hoje ou um dia anterior."
     },
     "abort": {
       "cannot_connect": "Não foi possível ler o repositório de tarifários. Verifique a ligação e tente novamente.",

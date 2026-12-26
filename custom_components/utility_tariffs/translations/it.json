@@ -104,7 +104,7 @@
           "country": "Il paese della fornitura.",
           "base_rate_name": "Il nome mostrato per il prezzo che si applica quando non vale nessuna fascia oraria.",
           "base_rate": "Il prezzo di un kWh al prezzo principale, come appare in bolletta. Ad esempio 0.30.",
-          "export_rate": "Quanto ti viene pagato per ogni kWh immesso. Lascia 0 se non ricevi nulla.",
+          "export_rate": "Quanto ti pagano per un kWh immesso, uguale a tutte le ore. Lascia 0 se non ti pagano nulla.",
           "standing_charge": "L'importo fisso giornaliero, IVA esclusa a meno che tu non indichi che i prezzi la includono.",
           "levy": "Un importo fisso mensile, come un onere di servizio pubblico. Lascia 0 se non ce n'è.",
           "discount_rate": "Una percentuale sottratta al costo dell'energia, come uno sconto per pagamento puntuale.",
@@ -117,9 +117,10 @@
       },
       "manual_more": {
         "title": "Prezzi a fasce orarie",
-        "description": "Aggiungi un prezzo che si applica in certe ore, come un prezzo notturno. Dove i prezzi si sovrappongono, vale il più basso.",
+        "description": "Aggiungi una tariffa valida in certe ore, ad esempio notturna. Se si sovrappongono, vale la più bassa.\n\nTariffe orarie inserite:\n{timed}",
         "menu_options": {
           "manual_period": "Aggiungi un prezzo a fascia oraria",
+          "manual_pick": "Modifica o rimuovi una tariffa oraria",
           "manual_done": "Fine"
         }
       },
@@ -372,6 +373,44 @@
           "days": "Giorni",
           "holidays": "Festivi"
         }
+      },
+      "manual_pick": {
+        "title": "Modifica una tariffa oraria",
+        "data": {
+          "timed_rate": "Tariffa oraria"
+        }
+      },
+      "manual_change": {
+        "title": "Tariffa oraria",
+        "data": {
+          "name": "Nome",
+          "rate": "Prezzo",
+          "start": "Dalle",
+          "end": "Alle",
+          "days": "Giorni",
+          "holidays": "Festivi",
+          "remove": "Rimuovi questa tariffa oraria"
+        },
+        "data_description": {
+          "name": "Un nome per questo prezzo a fascia oraria, ad esempio Notte.",
+          "rate": "Il prezzo di un kWh finché vale questo prezzo.",
+          "start": "L'ora in cui inizia questo prezzo ogni giorno.",
+          "end": "L'ora in cui finisce questo prezzo. Può essere precedente all'inizio, per un prezzo che vale durante la notte.",
+          "days": "I giorni in cui vale questo prezzo. Lascia vuoto per tutti i giorni.",
+          "holidays": "Come viene tariffato un giorno festivo. Può contare come un giorno del fine settimana o come una domenica. I festivi provengono dal calendario dell'archivio per il tuo paese."
+        }
+      },
+      "rates_day": {
+        "title": "Da quando valgono le nuove tariffe?",
+        "description": "I giorni precedenti mantengono le vecchie tariffe.",
+        "data": {
+          "switch_day": "Primo giorno delle nuove tariffe",
+          "correction": "Sto correggendo un errore"
+        },
+        "data_description": {
+          "switch_day": "Oggi o prima.",
+          "correction": "Attiva per usare le nuove tariffe per tutti i giorni, anche precedenti. La data viene ignorata."
+        }
       }
     },
     "abort": {
@@ -391,7 +430,8 @@
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Una variazione di prezzo inizia già in questo giorno. Modifica quella oppure scegli un altro giorno.",
-      "too_many": "Hai raggiunto il limite di 100 variazioni di prezzo. Rimuovi prima quelle vecchie."
+      "too_many": "Hai raggiunto il limite di 100 variazioni di prezzo. Rimuovi prima quelle vecchie.",
+      "day_in_future": "Scegli oggi o un giorno precedente."
     }
   },
   "entity": {
@@ -884,6 +924,7 @@
         "title": "Tariffa",
         "description": "Seguita ora: {tariff_summary}. Bollette: {bills_summary}. Finestre: {windows_summary}. Scegliendo un'altra offerta mantieni i tuoi sensori, i loro nomi e il loro storico.",
         "menu_options": {
+          "manual_edit": "Modifica le mie tariffe",
           "country": "Scegli un'altra offerta",
           "bills": "Bollette",
           "windows": "Finestre economiche e care",
@@ -1101,7 +1142,7 @@
           "country": "Il paese della fornitura.",
           "base_rate_name": "Il nome mostrato per il prezzo che si applica quando non vale nessuna fascia oraria.",
           "base_rate": "Il prezzo di un kWh al prezzo principale, come appare in bolletta. Ad esempio 0.30.",
-          "export_rate": "Quanto ti viene pagato per ogni kWh immesso. Lascia 0 se non ricevi nulla.",
+          "export_rate": "Quanto ti pagano per un kWh immesso, uguale a tutte le ore. Lascia 0 se non ti pagano nulla.",
           "standing_charge": "L'importo fisso giornaliero, IVA esclusa a meno che tu non indichi che i prezzi la includono.",
           "levy": "Un importo fisso mensile, come un onere di servizio pubblico. Lascia 0 se non ce n'è.",
           "discount_rate": "Una percentuale sottratta al costo dell'energia, come uno sconto per pagamento puntuale.",
@@ -1114,9 +1155,10 @@
       },
       "manual_more": {
         "title": "Prezzi a fasce orarie",
-        "description": "Aggiungi un prezzo che si applica in certe ore, come un prezzo notturno. Dove i prezzi si sovrappongono, vale il più basso.",
+        "description": "Aggiungi una tariffa valida in certe ore, ad esempio notturna. Se si sovrappongono, vale la più bassa.\n\nTariffe orarie inserite:\n{timed}",
         "menu_options": {
           "manual_period": "Aggiungi un prezzo a fascia oraria",
+          "manual_pick": "Modifica o rimuovi una tariffa oraria",
           "manual_done": "Fine"
         }
       },
@@ -1253,6 +1295,44 @@
         "data_description": {
           "export_started_on": "Serve solo se il prezzo cambia con l'età del contratto. Senza data si usa il primo prezzo."
         }
+      },
+      "manual_pick": {
+        "title": "Modifica una tariffa oraria",
+        "data": {
+          "timed_rate": "Tariffa oraria"
+        }
+      },
+      "manual_change": {
+        "title": "Tariffa oraria",
+        "data": {
+          "name": "Nome",
+          "rate": "Prezzo",
+          "start": "Dalle",
+          "end": "Alle",
+          "days": "Giorni",
+          "holidays": "Festivi",
+          "remove": "Rimuovi questa tariffa oraria"
+        },
+        "data_description": {
+          "name": "Un nome per questo prezzo a fascia oraria, ad esempio Notte.",
+          "rate": "Il prezzo di un kWh finché vale questo prezzo.",
+          "start": "L'ora in cui inizia questo prezzo ogni giorno.",
+          "end": "L'ora in cui finisce questo prezzo. Può essere precedente all'inizio, per un prezzo che vale durante la notte.",
+          "days": "I giorni in cui vale questo prezzo. Lascia vuoto per tutti i giorni.",
+          "holidays": "Come viene tariffato un giorno festivo. Può contare come un giorno del fine settimana o come una domenica. I festivi provengono dal calendario dell'archivio per il tuo paese."
+        }
+      },
+      "rates_day": {
+        "title": "Da quando valgono le nuove tariffe?",
+        "description": "I giorni precedenti mantengono le vecchie tariffe.",
+        "data": {
+          "switch_day": "Primo giorno delle nuove tariffe",
+          "correction": "Sto correggendo un errore"
+        },
+        "data_description": {
+          "switch_day": "Oggi o prima.",
+          "correction": "Attiva per usare le nuove tariffe per tutti i giorni, anche precedenti. La data viene ignorata."
+        }
       }
     },
     "error": {
@@ -1261,7 +1341,8 @@
       "empty_period": "Il prezzo deve iniziare e finire in orari diversi.",
       "unknown_plan": "Scegli un'offerta dall'elenco.",
       "backfill_needs_meter": "Scegli prima il contatore di prelievo. Il riempimento ne legge le statistiche.",
-      "meter_reused": "{entity} è scelto per più di un contatore. Dai a ogni contatore il suo sensore. Il contatore di tutta la casa deve contare tutta l'energia usata, compresi solare e batteria, non solo quella dalla rete."
+      "meter_reused": "{entity} è scelto per più di un contatore. Dai a ogni contatore il suo sensore. Il contatore di tutta la casa deve contare tutta l'energia usata, compresi solare e batteria, non solo quella dalla rete.",
+      "day_in_future": "Scegli oggi o un giorno precedente."
     },
     "abort": {
       "cannot_connect": "Impossibile leggere l'archivio delle tariffe. Controlla la connessione e riprova.",

@@ -104,7 +104,7 @@
           "country": "The country of the supply.",
           "base_rate_name": "The name shown for the rate that applies when no timed rate does.",
           "base_rate": "The price of one kWh at the main rate, as it appears on your bill. For example 0.30.",
-          "export_rate": "What you are paid for one kWh exported. Leave at 0 if you are paid nothing.",
+          "export_rate": "What you are paid for one kWh exported, the same at all times of day. Leave at 0 if you are paid nothing.",
           "standing_charge": "The fixed charge for each day, before VAT unless you say prices include it.",
           "levy": "A fixed charge for each month, such as a public service levy. Leave at 0 if there is none.",
           "discount_rate": "A percentage taken off the energy charge, such as a prompt payment discount.",
@@ -117,9 +117,10 @@
       },
       "manual_more": {
         "title": "Timed rates",
-        "description": "Add a rate that applies at certain hours, such as a night rate. Where rates overlap, the cheapest applies.",
+        "description": "Add a rate that applies at certain hours, such as a night rate. Where rates overlap, the cheapest applies.\n\nTimed rates so far:\n{timed}",
         "menu_options": {
           "manual_period": "Add a timed rate",
+          "manual_pick": "Change or remove a timed rate",
           "manual_done": "Finish"
         }
       },
@@ -372,6 +373,44 @@
           "days": "Days",
           "holidays": "Public holidays"
         }
+      },
+      "manual_pick": {
+        "title": "Change a timed rate",
+        "data": {
+          "timed_rate": "Timed rate"
+        }
+      },
+      "manual_change": {
+        "title": "Timed rate",
+        "data": {
+          "name": "Name",
+          "rate": "Rate",
+          "start": "From",
+          "end": "To",
+          "days": "Days",
+          "holidays": "Public holidays",
+          "remove": "Remove this timed rate"
+        },
+        "data_description": {
+          "name": "A name for this timed rate, such as Night.",
+          "rate": "The price of one kWh while this rate applies.",
+          "start": "The time this rate starts each day.",
+          "end": "The time this rate ends. It may be earlier than the start, for a rate that runs overnight.",
+          "days": "The days this rate applies on. Leave empty for every day.",
+          "holidays": "How a public holiday is priced. It can count as a weekend day or as a Sunday. The holidays come from the store's calendar for your country."
+        }
+      },
+      "rates_day": {
+        "title": "When do the new rates start?",
+        "description": "Earlier days keep the old rates.",
+        "data": {
+          "switch_day": "First day of the new rates",
+          "correction": "These correct a mistake"
+        },
+        "data_description": {
+          "switch_day": "Today or earlier.",
+          "correction": "Turn on to use the new rates for every day, earlier ones too. The date is then ignored."
+        }
       }
     },
     "abort": {
@@ -391,7 +430,8 @@
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
-      "too_many": "You have reached the limit of 100 price changes. Remove old ones first."
+      "too_many": "You have reached the limit of 100 price changes. Remove old ones first.",
+      "day_in_future": "Choose today or an earlier day."
     }
   },
   "entity": {
@@ -884,6 +924,7 @@
         "title": "Tariff",
         "description": "Followed now: {tariff_summary}. Bills: {bills_summary}. Windows: {windows_summary}. Choosing a different plan keeps your sensors, their names and their history.",
         "menu_options": {
+          "manual_edit": "Edit my rates",
           "country": "Choose a different plan",
           "bills": "Bills",
           "windows": "Cheap and dear windows",
@@ -1101,7 +1142,7 @@
           "country": "The country of the supply.",
           "base_rate_name": "The name shown for the rate that applies when no timed rate does.",
           "base_rate": "The price of one kWh at the main rate, as it appears on your bill. For example 0.30.",
-          "export_rate": "What you are paid for one kWh exported. Leave at 0 if you are paid nothing.",
+          "export_rate": "What you are paid for one kWh exported, the same at all times of day. Leave at 0 if you are paid nothing.",
           "standing_charge": "The fixed charge for each day, before VAT unless you say prices include it.",
           "levy": "A fixed charge for each month, such as a public service levy. Leave at 0 if there is none.",
           "discount_rate": "A percentage taken off the energy charge, such as a prompt payment discount.",
@@ -1114,9 +1155,10 @@
       },
       "manual_more": {
         "title": "Timed rates",
-        "description": "Add a rate that applies at certain hours, such as a night rate. Where rates overlap, the cheapest applies.",
+        "description": "Add a rate that applies at certain hours, such as a night rate. Where rates overlap, the cheapest applies.\n\nTimed rates so far:\n{timed}",
         "menu_options": {
           "manual_period": "Add a timed rate",
+          "manual_pick": "Change or remove a timed rate",
           "manual_done": "Finish"
         }
       },
@@ -1253,6 +1295,44 @@
         "data_description": {
           "export_started_on": "Only needed where the price changes with the age of the contract. Without it, the first price is used."
         }
+      },
+      "manual_pick": {
+        "title": "Change a timed rate",
+        "data": {
+          "timed_rate": "Timed rate"
+        }
+      },
+      "manual_change": {
+        "title": "Timed rate",
+        "data": {
+          "name": "Name",
+          "rate": "Rate",
+          "start": "From",
+          "end": "To",
+          "days": "Days",
+          "holidays": "Public holidays",
+          "remove": "Remove this timed rate"
+        },
+        "data_description": {
+          "name": "A name for this timed rate, such as Night.",
+          "rate": "The price of one kWh while this rate applies.",
+          "start": "The time this rate starts each day.",
+          "end": "The time this rate ends. It may be earlier than the start, for a rate that runs overnight.",
+          "days": "The days this rate applies on. Leave empty for every day.",
+          "holidays": "How a public holiday is priced. It can count as a weekend day or as a Sunday. The holidays come from the store's calendar for your country."
+        }
+      },
+      "rates_day": {
+        "title": "When do the new rates start?",
+        "description": "Earlier days keep the old rates.",
+        "data": {
+          "switch_day": "First day of the new rates",
+          "correction": "These correct a mistake"
+        },
+        "data_description": {
+          "switch_day": "Today or earlier.",
+          "correction": "Turn on to use the new rates for every day, earlier ones too. The date is then ignored."
+        }
       }
     },
     "error": {
@@ -1261,7 +1341,8 @@
       "empty_period": "The rate must start and end at different times.",
       "unknown_plan": "Choose a plan from the list.",
       "backfill_needs_meter": "Choose the import meter first. The fill reads its statistics.",
-      "meter_reused": "{entity} is chosen for more than one meter. Give each meter its own sensor. The whole home meter must count all the energy the home used, including solar and battery, not only what came from the grid."
+      "meter_reused": "{entity} is chosen for more than one meter. Give each meter its own sensor. The whole home meter must count all the energy the home used, including solar and battery, not only what came from the grid.",
+      "day_in_future": "Choose today or an earlier day."
     },
     "abort": {
       "cannot_connect": "The tariff store could not be read. Check the connection and try again.",

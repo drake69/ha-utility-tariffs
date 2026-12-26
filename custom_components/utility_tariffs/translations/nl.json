@@ -104,7 +104,7 @@
           "country": "Het land van de levering.",
           "base_rate_name": "De naam die wordt getoond voor het tarief dat geldt als er geen tijdgebonden tarief geldt.",
           "base_rate": "De prijs van één kWh tegen het hoofdtarief, zoals die op je rekening staat. Bijvoorbeeld 0.30.",
-          "export_rate": "Wat je krijgt voor elke teruggeleverde kWh. Laat op 0 staan als je niets krijgt.",
+          "export_rate": "Wat u krijgt voor één teruggeleverde kWh, op elk uur hetzelfde. Laat op 0 staan als u niets krijgt.",
           "standing_charge": "Het vaste bedrag per dag, exclusief btw tenzij je aangeeft dat de prijzen btw bevatten.",
           "levy": "Een vast bedrag per maand, zoals een heffing voor openbare diensten. Laat op 0 staan als die er niet is.",
           "discount_rate": "Een percentage dat van de energiekosten wordt afgehaald, zoals een korting voor tijdig betalen.",
@@ -117,9 +117,10 @@
       },
       "manual_more": {
         "title": "Tijdgebonden tarieven",
-        "description": "Voeg een tarief toe dat op bepaalde uren geldt, zoals een nachttarief. Waar tarieven overlappen, geldt het goedkoopste.",
+        "description": "Voeg een tarief toe dat op bepaalde uren geldt, zoals een nachttarief. Bij overlap geldt het goedkoopste.\n\nTijdtarieven tot nu toe:\n{timed}",
         "menu_options": {
           "manual_period": "Tijdgebonden tarief toevoegen",
+          "manual_pick": "Een tijdtarief wijzigen of verwijderen",
           "manual_done": "Voltooien"
         }
       },
@@ -372,6 +373,44 @@
           "days": "Dagen",
           "holidays": "Feestdagen"
         }
+      },
+      "manual_pick": {
+        "title": "Een tijdtarief wijzigen",
+        "data": {
+          "timed_rate": "Tijdtarief"
+        }
+      },
+      "manual_change": {
+        "title": "Tijdtarief",
+        "data": {
+          "name": "Naam",
+          "rate": "Tarief",
+          "start": "Van",
+          "end": "Tot",
+          "days": "Dagen",
+          "holidays": "Feestdagen",
+          "remove": "Dit tijdtarief verwijderen"
+        },
+        "data_description": {
+          "name": "Een naam voor dit tijdgebonden tarief, bijvoorbeeld Nacht.",
+          "rate": "De prijs van één kWh zolang dit tarief geldt.",
+          "start": "Het tijdstip waarop dit tarief elke dag begint.",
+          "end": "Het tijdstip waarop dit tarief eindigt. Het mag vroeger zijn dan het begin, voor een tarief dat over de nacht loopt.",
+          "days": "De dagen waarop dit tarief geldt. Laat leeg voor elke dag.",
+          "holidays": "Hoe een feestdag wordt berekend. Hij kan tellen als weekenddag of als zondag. De feestdagen komen uit de kalender van het archief voor jouw land."
+        }
+      },
+      "rates_day": {
+        "title": "Wanneer gaan de nieuwe tarieven in?",
+        "description": "Eerdere dagen houden de oude tarieven.",
+        "data": {
+          "switch_day": "Eerste dag van de nieuwe tarieven",
+          "correction": "Dit herstelt een fout"
+        },
+        "data_description": {
+          "switch_day": "Vandaag of eerder.",
+          "correction": "Zet aan om de nieuwe tarieven voor alle dagen te gebruiken, ook eerdere. De datum wordt dan genegeerd."
+        }
       }
     },
     "abort": {
@@ -391,7 +430,8 @@
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Er begint al een prijswijziging op deze dag. Bewerk die of kies een andere dag.",
-      "too_many": "Je hebt de limiet van 100 prijswijzigingen bereikt. Verwijder eerst oude."
+      "too_many": "Je hebt de limiet van 100 prijswijzigingen bereikt. Verwijder eerst oude.",
+      "day_in_future": "Kies vandaag of een eerdere dag."
     }
   },
   "entity": {
@@ -884,6 +924,7 @@
         "title": "Tarief",
         "description": "Nu gevolgd: {tariff_summary}. Rekeningen: {bills_summary}. Vensters: {windows_summary}. Als je een ander contract kiest, blijven je sensoren, hun namen en hun geschiedenis behouden.",
         "menu_options": {
+          "manual_edit": "Mijn tarieven bewerken",
           "country": "Kies een ander contract",
           "bills": "Rekeningen",
           "windows": "Goedkope en dure vensters",
@@ -1101,7 +1142,7 @@
           "country": "Het land van de levering.",
           "base_rate_name": "De naam die wordt getoond voor het tarief dat geldt als er geen tijdgebonden tarief geldt.",
           "base_rate": "De prijs van één kWh tegen het hoofdtarief, zoals die op je rekening staat. Bijvoorbeeld 0.30.",
-          "export_rate": "Wat je krijgt voor elke teruggeleverde kWh. Laat op 0 staan als je niets krijgt.",
+          "export_rate": "Wat u krijgt voor één teruggeleverde kWh, op elk uur hetzelfde. Laat op 0 staan als u niets krijgt.",
           "standing_charge": "Het vaste bedrag per dag, exclusief btw tenzij je aangeeft dat de prijzen btw bevatten.",
           "levy": "Een vast bedrag per maand, zoals een heffing voor openbare diensten. Laat op 0 staan als die er niet is.",
           "discount_rate": "Een percentage dat van de energiekosten wordt afgehaald, zoals een korting voor tijdig betalen.",
@@ -1114,9 +1155,10 @@
       },
       "manual_more": {
         "title": "Tijdgebonden tarieven",
-        "description": "Voeg een tarief toe dat op bepaalde uren geldt, zoals een nachttarief. Waar tarieven overlappen, geldt het goedkoopste.",
+        "description": "Voeg een tarief toe dat op bepaalde uren geldt, zoals een nachttarief. Bij overlap geldt het goedkoopste.\n\nTijdtarieven tot nu toe:\n{timed}",
         "menu_options": {
           "manual_period": "Tijdgebonden tarief toevoegen",
+          "manual_pick": "Een tijdtarief wijzigen of verwijderen",
           "manual_done": "Voltooien"
         }
       },
@@ -1253,6 +1295,44 @@
         "data_description": {
           "export_started_on": "Alleen nodig als de prijs verandert met de ouderdom van het contract. Zonder datum geldt de eerste prijs."
         }
+      },
+      "manual_pick": {
+        "title": "Een tijdtarief wijzigen",
+        "data": {
+          "timed_rate": "Tijdtarief"
+        }
+      },
+      "manual_change": {
+        "title": "Tijdtarief",
+        "data": {
+          "name": "Naam",
+          "rate": "Tarief",
+          "start": "Van",
+          "end": "Tot",
+          "days": "Dagen",
+          "holidays": "Feestdagen",
+          "remove": "Dit tijdtarief verwijderen"
+        },
+        "data_description": {
+          "name": "Een naam voor dit tijdgebonden tarief, bijvoorbeeld Nacht.",
+          "rate": "De prijs van één kWh zolang dit tarief geldt.",
+          "start": "Het tijdstip waarop dit tarief elke dag begint.",
+          "end": "Het tijdstip waarop dit tarief eindigt. Het mag vroeger zijn dan het begin, voor een tarief dat over de nacht loopt.",
+          "days": "De dagen waarop dit tarief geldt. Laat leeg voor elke dag.",
+          "holidays": "Hoe een feestdag wordt berekend. Hij kan tellen als weekenddag of als zondag. De feestdagen komen uit de kalender van het archief voor jouw land."
+        }
+      },
+      "rates_day": {
+        "title": "Wanneer gaan de nieuwe tarieven in?",
+        "description": "Eerdere dagen houden de oude tarieven.",
+        "data": {
+          "switch_day": "Eerste dag van de nieuwe tarieven",
+          "correction": "Dit herstelt een fout"
+        },
+        "data_description": {
+          "switch_day": "Vandaag of eerder.",
+          "correction": "Zet aan om de nieuwe tarieven voor alle dagen te gebruiken, ook eerdere. De datum wordt dan genegeerd."
+        }
       }
     },
     "error": {
@@ -1261,7 +1341,8 @@
       "empty_period": "Het tarief moet op een ander tijdstip beginnen dan eindigen.",
       "unknown_plan": "Kies een contract uit de lijst.",
       "backfill_needs_meter": "Kies eerst de afnamemeter. Het vullen leest de statistieken ervan.",
-      "meter_reused": "{entity} is voor meer dan één meter gekozen. Geef elke meter zijn eigen sensor. De meter voor het hele huis moet alle energie tellen die het huis gebruikte, ook van zon en batterij, niet alleen wat van het net kwam."
+      "meter_reused": "{entity} is voor meer dan één meter gekozen. Geef elke meter zijn eigen sensor. De meter voor het hele huis moet alle energie tellen die het huis gebruikte, ook van zon en batterij, niet alleen wat van het net kwam.",
+      "day_in_future": "Kies vandaag of een eerdere dag."
     },
     "abort": {
       "cannot_connect": "Het tarievenarchief kon niet worden gelezen. Controleer de verbinding en probeer het opnieuw.",

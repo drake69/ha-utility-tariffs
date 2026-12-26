@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping
 from dataclasses import dataclass, replace
+from datetime import date
 from typing import Any
 
 import voluptuous as vol
@@ -13,6 +15,7 @@ from homeassistant.data_entry_flow import FlowHandler
 from homeassistant.helpers.selector import (
     CountrySelector,
     CountrySelectorConfig,
+    DateSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -32,12 +35,14 @@ from .const import (
     CONF_ENTITY_KEY,
     CONF_MANUAL,
     CONF_NAME,
+    CONF_PAST_PLANS,
     CONF_PROVIDER,
     CONF_REGION,
     CONF_SERVICE,
     CONF_SUPPLY_AREA,
     CONF_SUPPLY_PROVIDER,
     CONF_SUPPLY_TARIFF,
+    CONF_SWITCH_DAY,
     CONF_TARIFF,
     DOMAIN,
     SERVICE_ELECTRICITY,
@@ -134,6 +139,9 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         self._chosen: dict[str, str] = {}
         self._names: dict[str, str] = {}
         self._manual: dict[str, Any] = {}
+        self._prefill: dict[str, Any] = {}  # the saved own rates, while they are being edited
+        self._switch_day: date | None = None  # the first day of a new plan or new own rates
+        self._picked_rate = 0
         self._template: Template = TEMPLATES[BLANK]
         self._defaults = CountryDefaults("GB", "GBP")
         self._slot = ""  # "supply_" while the supply plan of a pair is being chosen
@@ -141,6 +149,10 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
 
     def _current_country(self) -> str | None:
         """The country the list starts at, or None to start at the home's own."""
+        return None
+
+    def _saved_rates(self) -> dict[str, Any] | None:
+        """The own rates the fuel in `_service` is priced by now, or None."""
         return None
 
     async def _plan_ready(self, unique: str, title: str, plan: dict[str, Any]) -> ConfigFlowResult:
@@ -286,6 +298,8 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
     async def _take(self, plan: _Plan | None) -> ConfigFlowResult:
         """Go on with the chosen plan, or to the own-rates form when none was chosen."""
         if plan is None:
+            if self._saved_rates() is not None:
+                return await self.async_step_manual_edit()
             return await self.async_step_manual_template()
         self._chosen[CONF_PROVIDER], self._chosen[CONF_TARIFF] = plan.provider, plan.tariff
         self._names["provider"], self._names["tariff"] = plan.provider_name, plan.tariff_name
@@ -411,6 +425,20 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
             pass  # the form still works from the home's settings
         return CountryDefaults(country, self.hass.config.currency, float(vat) if vat else 0.0)
 
+    async def async_step_manual_edit(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The own-rates form, starting from the saved rates."""
+        self._prefill = dict(self._saved_rates() or {})
+        if country := self._chosen.get(CONF_COUNTRY):
+            self._prefill["country"] = country
+        self._template = TEMPLATES[BLANK]
+        self._defaults = CountryDefaults(
+            self._prefill["country"], self.hass.config.currency,
+            float(self._prefill.get("vat_rate", 0)),
+        )
+        return await self.async_step_manual()
+
     async def async_step_manual(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
@@ -419,7 +447,9 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         if user_input is not None:
             typed = dict(user_input)
             timed = typed.pop("timed_rate", None)
-            periods = timed_periods(self._template, timed)
+            periods = [
+                *self._prefill.get("periods", ()), *timed_periods(self._template, timed)
+            ]
             rates = {**typed, "timezone": self.hass.config.time_zone, "periods": periods}
             reason = problem_with(rates, user_input[CONF_NAME], self.hass.config.currency)
             if reason is None:
@@ -428,7 +458,9 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
             errors["base"] = "invalid_tariff"
         return self.async_show_form(
             step_id="manual",
-            data_schema=_manual_schema(user_input, self._template, self._defaults),
+            data_schema=_manual_schema(
+                user_input or self._prefill, self._template, self._defaults
+            ),
             errors=errors,
             last_step=False,
         )
@@ -436,10 +468,70 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
     async def async_step_manual_more(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Add a timed rate such as a night rate, or finish."""
+        """The timed rates so far: add one such as a night rate, change one, or finish."""
+        periods = self._manual["periods"]
+        change = ["manual_pick"] if periods else []
         return self.async_show_menu(
-            step_id="manual_more", menu_options=["manual_period", "manual_done"]
+            step_id="manual_more",
+            menu_options=["manual_period", *change, "manual_done"],
+            description_placeholders={"timed": _timed_text(periods)},
         )
+
+    async def async_step_manual_pick(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Which timed rate to change or remove."""
+        if user_input is not None:
+            self._picked_rate = int(user_input["timed_rate"])
+            return await self.async_step_manual_change()
+        options = [
+            SelectOptionDict(value=str(index), label=_timed_line(period))
+            for index, period in enumerate(self._manual["periods"])
+        ]
+        selector = SelectSelector(
+            SelectSelectorConfig(options=options, mode=SelectSelectorMode.LIST)
+        )
+        return self.async_show_form(
+            step_id="manual_pick",
+            data_schema=_schema({vol.Required("timed_rate", default="0"): selector}),
+            last_step=False,
+        )
+
+    async def async_step_manual_change(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Change one timed rate, or remove it."""
+        periods = list(self._manual["periods"])
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            period = {
+                k: v for k, v in user_input.items() if k != "remove" and v not in ("", [], None)
+            }
+            if user_input["remove"]:
+                del periods[self._picked_rate]
+            else:
+                periods[self._picked_rate] = period
+                errors = self._period_problem(period, periods)
+            if not errors:
+                self._manual = {**self._manual, "periods": periods}
+                return await self.async_step_manual_more()
+        given = user_input or self._manual["periods"][self._picked_rate]
+        fields = {**_period_schema(given).schema, vol.Required("remove", default=False): bool}
+        return self.async_show_form(
+            step_id="manual_change", data_schema=_schema(fields), errors=errors,
+            last_step=False,
+        )
+
+    def _period_problem(
+        self, period: dict[str, Any], periods: list[dict[str, Any]]
+    ) -> dict[str, str]:
+        """Why a timed rate cannot be kept, as an error key for the form."""
+        if period["start"] == period["end"]:
+            return {"base": "empty_period"}
+        trial = {**self._manual, "periods": periods}
+        if problem_with(trial, self._manual[CONF_NAME], self.hass.config.currency):
+            return {"base": "invalid_tariff"}
+        return {}
 
     async def async_step_manual_period(
         self, user_input: dict[str, Any] | None = None
@@ -447,13 +539,10 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         errors: dict[str, str] = {}
         if user_input is not None:
             period = {k: v for k, v in user_input.items() if v not in ("", [], None)}
-            trial = {**self._manual, "periods": [*self._manual["periods"], period]}
-            if user_input["start"] == user_input["end"]:
-                errors["base"] = "empty_period"
-            elif problem_with(trial, self._manual[CONF_NAME], self.hass.config.currency):
-                errors["base"] = "invalid_tariff"
-            else:
-                self._manual = trial
+            periods = [*self._manual["periods"], period]
+            errors = self._period_problem(period, periods)
+            if not errors:
+                self._manual = {**self._manual, "periods": periods}
                 return await self.async_step_manual_more()
         return self.async_show_form(
             step_id="manual_period",
@@ -465,9 +554,69 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
     async def async_step_manual_done(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
+        saved = self._saved_rates()
+        if saved is not None and _priced(saved) != _priced(self._manual):
+            return await self.async_step_rates_day()
+        return await self._own_rates_ready()
+
+    async def async_step_rates_day(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The first day of changed own rates, so that earlier days keep the old ones."""
+        today = dt_util.now().date()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            day = date.fromisoformat(user_input[CONF_SWITCH_DAY])
+            if user_input["correction"]:
+                return await self._own_rates_ready()
+            if day <= today:
+                self._switch_day = day
+                return await self._own_rates_ready()
+            errors[CONF_SWITCH_DAY] = "day_in_future"
+        given = user_input or {}
+        fields = {
+            vol.Required(CONF_SWITCH_DAY, default=given.get(CONF_SWITCH_DAY, today.isoformat())):
+                DateSelector(),
+            vol.Required("correction", default=given.get("correction", False)): bool,
+        }
+        return self.async_show_form(step_id="rates_day", data_schema=_schema(fields), errors=errors)
+
+    async def _own_rates_ready(self) -> ConfigFlowResult:
         title = self._manual[CONF_NAME]
         unique = "manual" if self._service == SERVICE_ELECTRICITY else f"{self._service}/manual"
         return await self._plan_ready(unique, title, {CONF_MANUAL: self._manual})
+
+
+def _priced(rates: dict[str, Any]) -> dict[str, Any]:
+    """The saved rates without what changes no price: the name and where a bill starts."""
+    return {k: v for k, v in rates.items() if k not in (CONF_NAME, "bill_start_day")}
+
+
+def _timed_line(period: dict[str, Any]) -> str:
+    start, end = period["start"][:5], period["end"][:5]
+    days = f" ({', '.join(period['days'])})" if period.get("days") else ""
+    return f"{period['name']}: {period['rate']:g}, {start}\u2013{end}{days}"
+
+
+def _timed_text(periods: list[dict[str, Any]]) -> str:
+    return "\n".join(f"- {_timed_line(p)}" for p in periods) or "-"
+
+
+def plans_to_remember(data: Mapping[str, Any], switch_day: date) -> list[dict[str, Any]]:
+    """The past plans once the plan in *data* is replaced from *switch_day*.
+
+    The one in force on the day before is kept up to *switch_day*. That is an earlier one when
+    the same day, or an earlier one, is changed again.
+    """
+    rows = [dict(row) for row in data.get(CONF_PAST_PLANS, ())]
+    kept = [row for row in rows if row[CONF_SWITCH_DAY] < switch_day.isoformat()]
+    before = next(
+        (row for row in rows if row[CONF_SWITCH_DAY] >= switch_day.isoformat()),
+        {k: data[k] for k in PLAN_KEYS if k in data},
+    )
+    if CONF_NAME not in before:
+        return rows
+    return [*kept, {**before, CONF_SWITCH_DAY: switch_day.isoformat()}]
 
 
 def _template_choice() -> Any:

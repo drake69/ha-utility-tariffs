@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
+from datetime import date
 from types import MappingProxyType
 from typing import Any
 
@@ -60,6 +61,7 @@ from .const import (
     CONF_IMPORT_ENERGY,
     CONF_MANUAL,
     CONF_MAX_METER_KW,
+    CONF_PAST_PLANS,
     CONF_REFRESH_NOW,
     CONF_SIGNED_UP_ON,
     CONF_SUPPLY_TARIFF,
@@ -93,7 +95,7 @@ from .options_summary import (
     tariff_line,
     windows_line,
 )
-from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data
+from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data, plans_to_remember
 
 _LOGGER = logging.getLogger(__name__)
 _INTS = (CONF_WINDOW_MINUTES, CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH)
@@ -125,6 +127,7 @@ class _StagedPlan:
     unique: str
     title: str
     data: dict[str, Any]
+    switch_day: date | None = None  # changed own rates: the first day of the new ones
 
 
 @dataclass
@@ -338,6 +341,8 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
     ) -> ConfigFlowResult:
         """Choose a different plan, or go back. The sensors keep their names and history."""
         pages = ["country", "bills", "windows"]
+        if self._saved_rates() is not None:
+            pages.insert(0, "manual_edit")
         if await self._export_choices():
             pages.append("export")
         return self.async_show_menu(
@@ -349,6 +354,10 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
                 "windows_summary": windows_line(self._options_of(self._service)),
             },
         )
+
+    def _saved_rates(self) -> dict[str, Any] | None:
+        sub = self._sub(self._service)
+        return sub.data.get(CONF_MANUAL) if sub else None
 
     async def _export_choices(self) -> dict[str, str]:
         """The export tariffs the followed electricity plan can be paired with, as
@@ -392,6 +401,9 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
             return await self._new_options_page(None)
         if unique == target.unique_id:
             self._new_plans.pop(self._service, None)
+            if CONF_MANUAL in plan and plan[CONF_MANUAL] != target.data.get(CONF_MANUAL):
+                staged.switch_day = self._switch_day
+                self._new_plans[self._service] = staged
             return await self.async_step_init()
         self._new_plans[self._service] = staged
         return await self.async_step_plan_bills()
@@ -650,6 +662,8 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
         if plan is not None:
             key = Fuel(self.config_entry, sub.subentry_id).key
             kept = {k: v for k, v in settings.items() if k not in PLAN_KEYS}
+            if plan.switch_day is not None:
+                kept[CONF_PAST_PLANS] = plans_to_remember(sub.data, plan.switch_day)
             settings = {**kept, **entry_data(plan.data, service, plan.title, key)}
             unique = plan.unique
         self.hass.config_entries.async_update_subentry(

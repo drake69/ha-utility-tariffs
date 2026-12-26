@@ -31,6 +31,7 @@ from .const import (
     ALL_SERVICES,
     CONF_COUNTRY,
     CONF_ENTITY_KEY,
+    CONF_MANUAL,
     CONF_NAME,
     CONF_PAST_PLANS,
     CONF_SERVICE,
@@ -47,14 +48,16 @@ from .energy_suggest import energy_dashboard_meters, one_meter_dashboard_meter
 from .migrate import ENTRY_VERSION
 from .option_fields import _bill_fields, _meter_fields, _one_meter_fields, _saved_setup
 from .options_flow import TariffOptionsFlow
-from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data, service_data
+from .plan_steps import (
+    PLAN_KEYS,
+    PlanSteps,
+    _schema,
+    entry_data,
+    plans_to_remember,
+    service_data,
+)
 from .utility_flow import CustomUtilityFlow
 from .utility_steps import UtilitySteps
-
-
-def _plans_before(rows: Any, switch_day: date) -> list[dict[str, Any]]:
-    """The remembered plans that ended before *switch_day*. A later one is a change made again."""
-    return [dict(row) for row in rows if row[CONF_SWITCH_DAY] < switch_day.isoformat()]
 
 
 class UtilityTariffsConfigFlow(PlanSteps, UtilitySteps, ConfigFlow, domain=DOMAIN):
@@ -93,7 +96,10 @@ class UtilityTariffsConfigFlow(PlanSteps, UtilitySteps, ConfigFlow, domain=DOMAI
         super().__init__()
         self._pending: tuple[str, str, dict[str, Any]] = ("", "", {})
         self._reconfigured: ConfigSubentry | None = None
-        self._switch_day: date | None = None
+
+    def _saved_rates(self) -> dict[str, Any] | None:
+        subentry = self._reconfigured
+        return subentry.data.get(CONF_MANUAL) if subentry else None
 
     def _current_country(self) -> str | None:
         """On reconfigure the list starts at the followed plan's country."""
@@ -262,12 +268,8 @@ class UtilityTariffsConfigFlow(PlanSteps, UtilitySteps, ConfigFlow, domain=DOMAI
         entry = self._get_reconfigure_entry()
         key = subentry.data.get(CONF_ENTITY_KEY) or subentry.unique_id or subentry.subentry_id
         kept = {k: v for k, v in subentry.data.items() if k not in PLAN_KEYS}
-        before = {k: subentry.data[k] for k in PLAN_KEYS if k in subentry.data}
-        if self._switch_day is not None and CONF_NAME in before:
-            kept[CONF_PAST_PLANS] = [
-                *_plans_before(subentry.data.get(CONF_PAST_PLANS, ()), self._switch_day),
-                {**before, CONF_SWITCH_DAY: self._switch_day.isoformat()},
-            ]
+        if self._switch_day is not None:
+            kept[CONF_PAST_PLANS] = plans_to_remember(subentry.data, self._switch_day)
         self.hass.config_entries.async_update_subentry(
             entry,
             subentry,

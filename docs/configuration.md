@@ -73,7 +73,13 @@ VAT, whether your prices already include VAT, and the day of the month a bill st
 add any timed rates, such as a night rate, with their hours. Where timed rates overlap, the
 cheapest applies. Rates are entered as they appear on your bill, before VAT unless you say the
 prices include it. They are kept in your own Home Assistant and are never sent to the store.
-Public holidays are not applied. Changing the rates means reconfiguring again.
+The export rate is one price for all times of day. Public holidays are not applied.
+
+To change the rates, open **Configure**, choose the tariff, then **Edit my rates**, or use
+Reconfigure. The form starts from the rates you have. The timed rates are listed, and each can be
+changed or removed. When a price changes you are asked for the first day of the new rates, today or
+earlier: days before it keep the old ones. Turn on **These correct a mistake** to use the new rates
+for every day instead.
 
 ## Your own utility
 
