@@ -117,9 +117,10 @@
       },
       "manual_more": {
         "title": "Preços por horário",
-        "description": "Adicione um preço que se aplica a certas horas, como um preço de noite. Quando os preços se sobrepõem, aplica-se o mais barato.",
+        "description": "Adicione um preço aplicado a certas horas, como um noturno. Quando se sobrepõem, aplica-se o mais barato.\n\nPreços por horário até agora:\n{timed}",
         "menu_options": {
           "manual_period": "Adicionar um preço por horário",
+          "manual_pick": "Alterar ou remover um preço por horário",
           "manual_done": "Concluir"
         }
       },
@@ -371,6 +372,32 @@
           "end": "Termina",
           "days": "Dias",
           "holidays": "Feriados"
+        }
+      },
+      "manual_pick": {
+        "title": "Alterar um preço por horário",
+        "data": {
+          "timed_rate": "Preço por horário"
+        }
+      },
+      "manual_change": {
+        "title": "Preço por horário",
+        "data": {
+          "name": "Nome",
+          "rate": "Preço",
+          "start": "Das",
+          "end": "Às",
+          "days": "Dias",
+          "holidays": "Feriados",
+          "remove": "Remover este preço por horário"
+        },
+        "data_description": {
+          "name": "Um nome para este preço por horário, como Noite.",
+          "rate": "O preço de um kWh enquanto este preço se aplica.",
+          "start": "A hora a que este preço começa todos os dias.",
+          "end": "A hora a que este preço termina. Pode ser anterior ao início, para um preço que se prolonga pela noite.",
+          "days": "Os dias em que esta tarifa se aplica. Deixe vazio para todos os dias.",
+          "holidays": "Como um feriado é cobrado: como um dia de fim de semana ou como um domingo. Os feriados vêm do calendário do repositório para o seu país."
         }
       },
       "rates_day": {
@@ -897,6 +924,7 @@
         "title": "Tarifário",
         "description": "Seguido agora: {tariff_summary}. Faturas: {bills_summary}. Janelas: {windows_summary}. Escolher outro plano mantém os seus sensores, os seus nomes e o seu histórico.",
         "menu_options": {
+          "manual_edit": "Editar os meus preços",
           "country": "Escolher outro plano",
           "bills": "Faturas",
           "windows": "Janelas baratas e caras",
@@ -1127,9 +1155,10 @@
       },
       "manual_more": {
         "title": "Preços por horário",
-        "description": "Adicione um preço que se aplica a certas horas, como um preço de noite. Quando os preços se sobrepõem, aplica-se o mais barato.",
+        "description": "Adicione um preço aplicado a certas horas, como um noturno. Quando se sobrepõem, aplica-se o mais barato.\n\nPreços por horário até agora:\n{timed}",
         "menu_options": {
           "manual_period": "Adicionar um preço por horário",
+          "manual_pick": "Alterar ou remover um preço por horário",
           "manual_done": "Concluir"
         }
       },
@@ -1265,6 +1294,32 @@
         },
         "data_description": {
           "export_started_on": "Só é preciso quando o preço muda com a idade do contrato. Sem data, usa-se o primeiro preço."
+        }
+      },
+      "manual_pick": {
+        "title": "Alterar um preço por horário",
+        "data": {
+          "timed_rate": "Preço por horário"
+        }
+      },
+      "manual_change": {
+        "title": "Preço por horário",
+        "data": {
+          "name": "Nome",
+          "rate": "Preço",
+          "start": "Das",
+          "end": "Às",
+          "days": "Dias",
+          "holidays": "Feriados",
+          "remove": "Remover este preço por horário"
+        },
+        "data_description": {
+          "name": "Um nome para este preço por horário, como Noite.",
+          "rate": "O preço de um kWh enquanto este preço se aplica.",
+          "start": "A hora a que este preço começa todos os dias.",
+          "end": "A hora a que este preço termina. Pode ser anterior ao início, para um preço que se prolonga pela noite.",
+          "days": "Os dias em que esta tarifa se aplica. Deixe vazio para todos os dias.",
+          "holidays": "Como um feriado é cobrado: como um dia de fim de semana ou como um domingo. Os feriados vêm do calendário do repositório para o seu país."
         }
       },
       "rates_day": {

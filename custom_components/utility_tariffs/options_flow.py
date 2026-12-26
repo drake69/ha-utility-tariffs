@@ -344,6 +344,8 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
     ) -> ConfigFlowResult:
         """Choose a different plan, or go back. The sensors keep their names and history."""
         pages = ["country", "bills", "windows"]
+        if self._saved_rates() is not None:
+            pages.insert(0, "manual_edit")
         if await self._export_choices():
             pages.append("export")
         return self.async_show_menu(
@@ -355,6 +357,10 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
                 "windows_summary": windows_line(self._options_of(self._service)),
             },
         )
+
+    def _saved_rates(self) -> dict[str, Any] | None:
+        sub = self._sub(self._service)
+        return sub.data.get(CONF_MANUAL) if sub else None
 
     async def _export_choices(self) -> dict[str, str]:
         """The export tariffs the followed electricity plan can be paired with, as
