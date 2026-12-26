@@ -15,7 +15,7 @@ UNREACHED_DAYS = 3  # this long without a read from the store is raised
 def plan_ending(data: TariffData, today: date) -> date | None:
     """The day the plan's prices end, when that is near and the store holds nothing after it."""
     end = data.definition.effective_to
-    if end is None or len(data.revisions) > 1:
+    if end is None or len(data.revisions) > 1 or data.priced_on is not None:
         return None
     return end if end <= today + timedelta(days=ENDING_DAYS) else None
 

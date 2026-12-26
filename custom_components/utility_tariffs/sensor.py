@@ -34,6 +34,7 @@ from .const import (
     DOMAIN,
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
+    SERVICE_WATER,
 )
 from .coordinator import TariffConfigEntry, TariffCoordinator, TariffData
 from .day_class_sensor import day_class_sensors
@@ -318,7 +319,7 @@ SENSORS = (
 
 
 def _is_export(key: str) -> bool:
-    """Whether a sensor prices what is sold to the grid, which gas never is."""
+    """Whether a sensor prices what is sold to the grid, which gas and water never are."""
     return key.startswith("export") or "_export_" in key
 
 
@@ -353,7 +354,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
     if coordinator.accountant is not None:
         add(BillSensor(coordinator, description) for description in BILL_SENSORS)
         add([LastBillSensor(coordinator)])
-        if coordinator.service == SERVICE_CUSTOM:
+        if coordinator.service in (SERVICE_CUSTOM, SERVICE_WATER):
             return  # the rest compares store plans, or reads the meter as power
         add([PlanRankSensor(coordinator), CheapestPlanSavingSensor(coordinator)])
         add([CostRateSensor(coordinator)])
@@ -425,6 +426,9 @@ class TariffSensor(TariffEntity, SensorEntity):
         flow: Literal["import", "export"] = "import" if key == "import_price" else "export"
         now = dt_util.now()
         attributes = price_attributes(self.coordinator.data, now, flow)
+        if (last := self.coordinator.data.priced_on) is not None:  # not today's price
+            attributes["out_of_date"] = True
+            attributes["last_priced_day"] = last.isoformat()
         discount = self.coordinator.discount_end(now.date()) if flow == "import" else None
         if discount is not None:  # nothing extra for a tariff with no discount running
             attributes["discount_ends"] = discount.day.isoformat()

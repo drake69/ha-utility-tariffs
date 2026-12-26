@@ -62,7 +62,8 @@ class TariffStatusSensor(_Diagnostic, SensorEntity):
     Worked out from the store's own end date and index, never typed. "Ending" is a plan with an
     end date close and nothing after it. "Ended" is a plan the store lists but no longer prices.
     "Withdrawn" is a plan the store no longer lists. The prices held stay in use until the plan
-    is changed, so a gone plan still has a price.
+    is changed, so a gone plan still has a price. A plan that ran out recently has one after a
+    restart too, and `last_priced_day` says how old it is.
     """
 
     _attr_device_class = SensorDeviceClass.ENUM
@@ -82,10 +83,13 @@ class TariffStatusSensor(_Diagnostic, SensorEntity):
     @property
     def extra_state_attributes(self) -> Mapping[str, Any]:
         end = self.coordinator.data.definition.effective_to
-        return {
+        attributes = {
             "needs_attention": self.native_value in (STATUS_ENDED, STATUS_WITHDRAWN),
             "valid_to": None if end is None else end.isoformat(),
         }
+        if (last := self.coordinator.data.priced_on) is not None:
+            attributes["last_priced_day"] = last.isoformat()
+        return attributes
 
 
 class PricesLastReadSensor(_Diagnostic, SensorEntity):

@@ -5,6 +5,12 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Water tariffs.** Pick water as a service, then your country, supplier and plan from the tariff store. It has its own device, one meter in m³ or litres, and a tab on the bundled dashboard. Stepped prices and bills of two months or longer are followed. Set the month a two-month bill starts in on the Bills page. Water plans are not ranked against each other, and the Assist tools answer for electricity and gas only.
+- **Pick your selling tariff.** Where the store holds export tariffs for your country, the Electricity tariff page has a **Selling price** page: choose what you are paid for exported power, and the day that contract started. It is not offered for your own rates or for a plan made of a network and a supply part. Prices that change with the age of a contract are followed once the tariff library that holds them is installed; until then the first price is used.
+- **A price when a plan has just run out.** When the store holds no price for today and no plan took over, the last price is shown for up to 31 days, after a restart and on a new setup too. It is marked: Tariff status says the plan is no longer offered, a repair is raised, and the price sensors carry `out_of_date` and `last_priced_day`.
+
 ## 1.11.0b4
 
 This beta updates the tariff library. Nothing you see should change. Tell us if a price or a bill does.

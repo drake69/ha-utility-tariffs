@@ -35,7 +35,8 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
 
     from .fuel import Fuel
-    from .helper.store_access import PriceStoreAccess, TariffStoreAccess
+from .export_plan import export_of
+from .helper.store_access import PriceStoreAccess, TariffStoreAccess
 
 _LOGGER = logging.getLogger(__name__)
 FEED_PAST_DAYS = 28  # what a high and a low price look like is read from this many past days
@@ -94,7 +95,9 @@ class PlanReader:
             )]
             for day in dict.fromkeys(starts):
                 found.append(
-                    Revision(day, await self._access.async_definition(*where, day, area=area))
+                    Revision(day, await self._access.async_definition(
+                        *where, day, area=area, export=export_of(self._fuel.data)
+                    ))
                 )
         except STORE_ERRORS as err:
             _LOGGER.warning("The tariff's earlier prices could not be read: %s", err)
@@ -127,6 +130,26 @@ class PlanReader:
             entry.get(CONF_SUPPLY_AREA, "all"),
         )
 
+    async def definition_on(
+        self, plan: tuple[str, str, str, str], today: date, export: str | None = None
+    ) -> tuple[TariffDefinition, date | None]:
+        """The plan's definition today. When its prices have just run out, the last ones held,
+        with the day they were last in force. A StoreError when the store has neither."""
+        country, provider, tariff, area = plan
+        try:
+            definition = await self._access.async_definition(
+                country, provider, tariff, today, area=area, export=export
+            )
+        except StoreError:
+            last = await self._access.async_last_priced_day(country, provider, tariff, today)
+            if last is None:
+                raise
+            definition = await self._access.async_definition(
+                country, provider, tariff, last, area=area, export=export
+            )
+            return definition, last
+        return definition, None
+
     async def later_revisions(
         self, today: date, plan: tuple[str, str, str, str] | None = None
     ) -> list[Revision]:
@@ -145,6 +168,7 @@ class PlanReader:
             for first_day, _number in starts:
                 later = await self._access.async_definition(
                     country, provider, tariff, first_day, area=area,
+                    export=None if plan else export_of(entry),
                 )
                 found.append(Revision(first_day, later))
         except STORE_ERRORS as err:
