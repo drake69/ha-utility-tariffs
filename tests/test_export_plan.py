@@ -17,7 +17,7 @@ from utility_tariffs_lib.tariffstore import AsyncMemoryCache, AsyncStore, folder
 from utility_tariffs_lib.tariffstore.compile import compile_area
 
 from custom_components.utility_tariffs import coordinator, plan_steps
-from custom_components.utility_tariffs.discounts import discount_end
+from custom_components.utility_tariffs.discounts import discount_end, with_discounts
 from custom_components.utility_tariffs.export_plan import export_of, with_export_terms
 from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
 from tests.helpers import async_reader
@@ -36,17 +36,23 @@ def test_the_picked_tariff_is_used_only_in_its_own_country() -> None:
     assert export_of({**SELLING, "supply_tariff": "s"}) is None
 
 
-def _definition(export_price: str) -> Any:
+_PLAN = {"schema": 1, "name": "Flat", "provider": "P", "effective_from": "2026-01-01",
+         "source": {"id": "s", "url": "https://example.test/"}, "bands": [{"name": "All day"}],
+         "areas": {"all": {"standing": "0.5", "rates": {"All day": "0.25"}}}}
+_EXPORT = {**_PLAN, "direction": "export", "areas": {"all": {"rates": {"All day": "0.20"}}}}
+
+
+def _compiled(sells: dict[str, Any]) -> Any:
     block = {"country": "IE", "currency": "EUR", "timezone": "Europe/Dublin", "vat_percent": "0",
              "bill": {"period": {"rule": "monthly", "start_day": 1},
                       "total": {"kind": "sum", "of": {"energy": {"kind": "energy_by_band"}}}}}
-    plan = {"schema": 1, "name": "Flat", "provider": "P", "effective_from": "2026-01-01",
-            "source": {"id": "s", "url": "https://example.test/"}, "bands": [{"name": "All day"}],
-            "areas": {"all": {"standing": "0.5", "rates": {"All day": "0.25"}}}}
-    sells = {**plan, "direction": "export", "areas": {"all": {"rates": {"All day": export_price}}}}
     meta = {"country": "IE", "provider": "p", "tariff": "t", "revision": 1, "id": "t"}
-    return parse_definition(compile_area(plan, "all", block=block, meta=meta, on="2026-06-01",
+    return parse_definition(compile_area(_PLAN, "all", block=block, meta=meta, on="2026-06-01",
                                          export_file=sells))
+
+
+def _definition(export_price: str) -> Any:
+    return _compiled({**_EXPORT, "areas": {"all": {"rates": {"All day": export_price}}}})
 
 
 def test_the_export_price_follows_its_own_days_and_the_import_side_keeps_its_own() -> None:
@@ -58,6 +64,19 @@ def test_the_export_price_follows_its_own_days_and_the_import_side_keeps_its_own
         (2026, Decimal("0.20")), (2027, Decimal("0.20")), (2028, Decimal("0.07")),
     ]
     assert out[2].definition.total == first.total
+
+
+def test_a_stored_step_starts_on_its_month_of_the_sell_contract() -> None:
+    sells = {**_EXPORT, "schema": 2, "steps": [{"after_months": 48, "rates": {"All day": "0.07"}}]}
+    definition = _compiled(sells)
+    options = {**SELLING, "export_started_on": "2026-03-01", "signed_up_on": "2020-01-01"}
+
+    out = with_discounts([Revision(date(2026, 6, 1), definition)], options)
+
+    assert [(r.first_day, r.definition.export_prices.base.price) for r in out] == [
+        (date(2026, 6, 1), Decimal("0.20")), (date(2030, 3, 1), Decimal("0.07")),
+    ]
+    assert discount_end(out, options, date(2026, 6, 2)) is None
 
 
 def test_a_change_of_the_export_price_alone_is_not_the_end_of_a_discount() -> None:
