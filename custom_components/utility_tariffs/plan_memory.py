@@ -7,11 +7,14 @@ the bill period holding the change is priced in two parts.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
+from typing import Any
 
 from utility_tariffs_lib.tariff import Revision, TariffDefinition
+
+from .const import CONF_NAME, CONF_PAST_PLANS, CONF_SWITCH_DAY
 
 
 @dataclass(frozen=True)
@@ -21,6 +24,26 @@ class PastPlan:
     until: date  # the first day on the plan that followed
     name: str
     definition: TariffDefinition
+
+
+def plans_to_remember(
+    data: Mapping[str, Any], switch_day: date, keys: Sequence[str]
+) -> list[dict[str, Any]]:
+    """The past plans once the plan in *data*, held in *keys*, is replaced from *switch_day*.
+
+    The one in force on the day before is kept up to *switch_day*. That is an earlier one when
+    the same day, or an earlier one, is changed again.
+    """
+    day = switch_day.isoformat()
+    rows = [dict(row) for row in data.get(CONF_PAST_PLANS, ())]
+    kept = [row for row in rows if row[CONF_SWITCH_DAY] < day]
+    before = next(
+        (row for row in rows if row[CONF_SWITCH_DAY] >= day),
+        {k: data[k] for k in keys if k in data},
+    )
+    if CONF_NAME not in before:
+        return rows
+    return [*kept, {**before, CONF_SWITCH_DAY: day}]
 
 
 def definition_on(

@@ -117,10 +117,9 @@
       },
       "manual_more": {
         "title": "Tarifs horaires",
-        "description": "Ajoutez un tarif appliqué à certaines heures, comme un tarif de nuit. Quand des tarifs se chevauchent, le moins cher s'applique.\n\nTarifs horaires saisis :\n{timed}",
+        "description": "Ajoutez un tarif qui s'applique à certaines heures, comme un tarif de nuit. Quand des tarifs se chevauchent, le moins cher s'applique.",
         "menu_options": {
           "manual_period": "Ajouter un tarif horaire",
-          "manual_pick": "Modifier ou retirer un tarif horaire",
           "manual_done": "Terminer"
         }
       },
@@ -372,32 +371,6 @@
           "end": "Fin",
           "days": "Jours",
           "holidays": "Jours fériés"
-        }
-      },
-      "manual_pick": {
-        "title": "Modifier un tarif horaire",
-        "data": {
-          "timed_rate": "Tarif horaire"
-        }
-      },
-      "manual_change": {
-        "title": "Tarif horaire",
-        "data": {
-          "name": "Nom",
-          "rate": "Tarif",
-          "start": "De",
-          "end": "À",
-          "days": "Jours",
-          "holidays": "Jours fériés",
-          "remove": "Retirer ce tarif horaire"
-        },
-        "data_description": {
-          "name": "Un nom pour ce tarif horaire, comme Nuit.",
-          "rate": "Le prix d'un kWh tant que ce tarif s'applique.",
-          "start": "L'heure à laquelle ce tarif commence chaque jour.",
-          "end": "L'heure à laquelle ce tarif se termine. Elle peut précéder le début, pour un tarif qui court pendant la nuit.",
-          "days": "Les jours où ce tarif s'applique. Laissez vide pour tous les jours.",
-          "holidays": "Comment un jour férié est facturé : comme un jour de week-end ou comme un dimanche. Les jours fériés viennent du calendrier du dépôt pour votre pays."
         }
       },
       "rates_day": {
@@ -924,7 +897,6 @@
         "title": "Tarif",
         "description": "Suivi actuellement : {tariff_summary}. Factures : {bills_summary}. Périodes : {windows_summary}. Choisir une autre offre conserve vos capteurs, leurs noms et leur historique.",
         "menu_options": {
-          "manual_edit": "Modifier mes tarifs",
           "country": "Choisir une autre offre",
           "bills": "Factures",
           "windows": "Périodes bon marché et chères",
@@ -1155,10 +1127,9 @@
       },
       "manual_more": {
         "title": "Tarifs horaires",
-        "description": "Ajoutez un tarif appliqué à certaines heures, comme un tarif de nuit. Quand des tarifs se chevauchent, le moins cher s'applique.\n\nTarifs horaires saisis :\n{timed}",
+        "description": "Ajoutez un tarif qui s'applique à certaines heures, comme un tarif de nuit. Quand des tarifs se chevauchent, le moins cher s'applique.",
         "menu_options": {
           "manual_period": "Ajouter un tarif horaire",
-          "manual_pick": "Modifier ou retirer un tarif horaire",
           "manual_done": "Terminer"
         }
       },
@@ -1294,32 +1265,6 @@
         },
         "data_description": {
           "export_started_on": "Utile seulement si le prix change avec l'ancienneté du contrat. Sans date, le premier prix est utilisé."
-        }
-      },
-      "manual_pick": {
-        "title": "Modifier un tarif horaire",
-        "data": {
-          "timed_rate": "Tarif horaire"
-        }
-      },
-      "manual_change": {
-        "title": "Tarif horaire",
-        "data": {
-          "name": "Nom",
-          "rate": "Tarif",
-          "start": "De",
-          "end": "À",
-          "days": "Jours",
-          "holidays": "Jours fériés",
-          "remove": "Retirer ce tarif horaire"
-        },
-        "data_description": {
-          "name": "Un nom pour ce tarif horaire, comme Nuit.",
-          "rate": "Le prix d'un kWh tant que ce tarif s'applique.",
-          "start": "L'heure à laquelle ce tarif commence chaque jour.",
-          "end": "L'heure à laquelle ce tarif se termine. Elle peut précéder le début, pour un tarif qui court pendant la nuit.",
-          "days": "Les jours où ce tarif s'applique. Laissez vide pour tous les jours.",
-          "holidays": "Comment un jour férié est facturé : comme un jour de week-end ou comme un dimanche. Les jours fériés viennent du calendrier du dépôt pour votre pays."
         }
       },
       "rates_day": {

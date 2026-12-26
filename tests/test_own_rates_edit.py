@@ -1,4 +1,4 @@
-"""Changing typed-in rates: the form starts from the saved ones, and a change has a first day."""
+"""Changing typed-in rates: the change is saved, and it has a first day."""
 
 from __future__ import annotations
 
@@ -12,13 +12,13 @@ from homeassistant.config_entries import SOURCE_RECONFIGURE
 from homeassistant.core import HomeAssistant
 
 from custom_components.utility_tariffs.const import CONF_PAST_PLANS, CONF_SWITCH_DAY, DOMAIN
-from custom_components.utility_tariffs.plan_steps import plans_to_remember
+from custom_components.utility_tariffs.plan_memory import plans_to_remember
+from custom_components.utility_tariffs.plan_steps import PLAN_KEYS
 from tests.options_support import open_menu
 from tests.support.fuel import NOON, setup_fuel, subentry_of
 from tests.support.manual import BASE
 
-NIGHT = {"name": "Night", "rate": 0.15, "start": "23:00:00", "end": "08:00:00"}
-RATES = {**BASE, "discount_months": 0, "timezone": "Europe/Dublin", "periods": [NIGHT]}
+RATES = {**BASE, "discount_months": 0, "timezone": "Europe/Dublin", "periods": []}
 OWN = {"manual": RATES, "name": "My plan", "entity_key": "manual"}
 FORM = dict(BASE)
 
@@ -32,34 +32,25 @@ async def _setup(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> Any:
     return await setup_fuel(hass, OWN)
 
 
+async def _choose_own_rates(flow: Any, result: Any) -> Any:
+    assert result["step_id"] == "manual_template"
+    return await flow.async_configure(result["flow_id"], {"template": "blank"})
+
+
 async def _reconfigure_form(hass: HomeAssistant, entry: Any) -> Any:
     flow = hass.config_entries.flow
     result = await flow.async_init(
         DOMAIN, context={"source": SOURCE_RECONFIGURE, "entry_id": entry.entry_id}
     )
     result = await flow.async_configure(result["flow_id"], {"country": "IE"})
-    return await flow.async_configure(result["flow_id"], {"tariff": "Type in my own rates"})
+    result = await flow.async_configure(result["flow_id"], {"tariff": "Type in my own rates"})
+    return await _choose_own_rates(flow, result)
 
 
 async def _finish(flow: Any, result: Any, **changes: Any) -> Any:
     """Send the base form with *changes*, then Finish on the timed rates menu."""
     result = await flow.async_configure(result["flow_id"], {**FORM, **changes})
     return await flow.async_configure(result["flow_id"], {"next_step_id": "manual_done"})
-
-
-async def test_the_form_starts_from_the_saved_rates_and_keeps_the_timed_ones(
-    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
-) -> None:
-    entry = await _setup(hass, freezer)
-    result = await _reconfigure_form(hass, entry)
-
-    assert result["step_id"] == "manual"
-    shown = _defaults(result)
-    assert (shown["base_rate"], shown["export_rate"], shown["name"]) == (0.30, 0.19, "My plan")
-
-    result = await hass.config_entries.flow.async_configure(result["flow_id"], FORM)
-    assert result["menu_options"] == ["manual_period", "manual_pick", "manual_done"]
-    assert "Night: 0.15, 23:00" in result["description_placeholders"]["timed"]
 
 
 async def test_new_rates_from_a_day_keep_the_old_ones_for_earlier_days(
@@ -83,7 +74,6 @@ async def test_new_rates_from_a_day_keep_the_old_ones_for_earlier_days(
     [before] = data[CONF_PAST_PLANS]
     assert (before["manual"]["base_rate"], before[CONF_SWITCH_DAY]) == (0.30, "2026-11-10")
     assert data["manual"]["base_rate"] == 0.4
-    assert data["manual"]["periods"] == [NIGHT]
 
 
 async def test_a_correction_applies_to_every_day(
@@ -113,25 +103,18 @@ async def test_a_new_name_alone_asks_for_no_day(
     assert subentry_of(entry).data["name"] == "Renamed"
 
 
-async def test_configure_edits_the_saved_rates_and_one_timed_rate(
+async def test_configure_saves_changed_rates_from_a_day(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     entry = await _setup(hass, freezer)
     menu = await open_menu(hass, entry.entry_id)
     flow, flow_id = hass.config_entries.options, menu["flow_id"]
-    result = await flow.async_configure(flow_id, {"next_step_id": "tariff_electricity"})
-    assert result["menu_options"][0] == "manual_edit"
-    result = await flow.async_configure(flow_id, {"next_step_id": "manual_edit"})
-    assert result["step_id"] == "manual"
-
-    await flow.async_configure(flow_id, {**FORM, "export_rate": 0.08})
-    await flow.async_configure(flow_id, {"next_step_id": "manual_pick"})
-    result = await flow.async_configure(flow_id, {"timed_rate": "0"})
-    assert _defaults(result)["rate"] == 0.15
-    result = await flow.async_configure(
-        flow_id, {**NIGHT, "rate": 0.12, "days": [], "holidays": "normal", "remove": False}
-    )
-    result = await flow.async_configure(flow_id, {"next_step_id": "manual_done"})
+    await flow.async_configure(flow_id, {"next_step_id": "tariff_electricity"})
+    await flow.async_configure(flow_id, {"next_step_id": "country"})
+    await flow.async_configure(flow_id, {"country": "IE"})
+    result = await flow.async_configure(flow_id, {"tariff": "Type in my own rates"})
+    result = await _choose_own_rates(flow, result)
+    result = await _finish(flow, result, export_rate=0.08)
     assert result["step_id"] == "rates_day"
     result = await flow.async_configure(
         flow_id, {CONF_SWITCH_DAY: "2026-11-01", "correction": False}
@@ -141,35 +124,17 @@ async def test_configure_edits_the_saved_rates_and_one_timed_rate(
     assert result["step_id"] == "init"
     data = subentry_of(entry).data
     assert data["manual"]["export_rate"] == 0.08
-    assert [p["rate"] for p in data["manual"]["periods"]] == [0.12]
     assert data[CONF_PAST_PLANS][0]["manual"]["export_rate"] == 0.19
     flow.async_abort(flow_id)
     await hass.config_entries.async_unload(entry.entry_id)
 
 
-async def test_a_timed_rate_can_be_removed(
-    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
-) -> None:
-    entry = await _setup(hass, freezer)
-    result = await _reconfigure_form(hass, entry)
-    flow, flow_id = hass.config_entries.flow, result["flow_id"]
-    await flow.async_configure(flow_id, FORM)
-    await flow.async_configure(flow_id, {"next_step_id": "manual_pick"})
-    await flow.async_configure(flow_id, {"timed_rate": "0"})
-    result = await flow.async_configure(
-        flow_id, {**NIGHT, "days": [], "holidays": "normal", "remove": True}
-    )
-
-    assert result["menu_options"] == ["manual_period", "manual_done"]
-    flow.async_abort(flow_id)
-
-
 def test_changing_the_same_day_again_keeps_the_plan_from_before_it() -> None:
     first = {**OWN, CONF_PAST_PLANS: []}
-    rows = plans_to_remember(first, _day(10))
+    rows = plans_to_remember(first, _day(10), PLAN_KEYS)
     second = {**OWN, "manual": {**RATES, "base_rate": 0.4}, CONF_PAST_PLANS: rows}
 
-    [row] = plans_to_remember(second, _day(10))
+    [row] = plans_to_remember(second, _day(10), PLAN_KEYS)
 
     assert (row["manual"]["base_rate"], row[CONF_SWITCH_DAY]) == (0.30, "2026-11-10")
 

@@ -117,10 +117,9 @@
       },
       "manual_more": {
         "title": "Tijdgebonden tarieven",
-        "description": "Voeg een tarief toe dat op bepaalde uren geldt, zoals een nachttarief. Bij overlap geldt het goedkoopste.\n\nTijdtarieven tot nu toe:\n{timed}",
+        "description": "Voeg een tarief toe dat op bepaalde uren geldt, zoals een nachttarief. Waar tarieven overlappen, geldt het goedkoopste.",
         "menu_options": {
           "manual_period": "Tijdgebonden tarief toevoegen",
-          "manual_pick": "Een tijdtarief wijzigen of verwijderen",
           "manual_done": "Voltooien"
         }
       },
@@ -372,32 +371,6 @@
           "end": "Eindigt",
           "days": "Dagen",
           "holidays": "Feestdagen"
-        }
-      },
-      "manual_pick": {
-        "title": "Een tijdtarief wijzigen",
-        "data": {
-          "timed_rate": "Tijdtarief"
-        }
-      },
-      "manual_change": {
-        "title": "Tijdtarief",
-        "data": {
-          "name": "Naam",
-          "rate": "Tarief",
-          "start": "Van",
-          "end": "Tot",
-          "days": "Dagen",
-          "holidays": "Feestdagen",
-          "remove": "Dit tijdtarief verwijderen"
-        },
-        "data_description": {
-          "name": "Een naam voor dit tijdgebonden tarief, bijvoorbeeld Nacht.",
-          "rate": "De prijs van één kWh zolang dit tarief geldt.",
-          "start": "Het tijdstip waarop dit tarief elke dag begint.",
-          "end": "Het tijdstip waarop dit tarief eindigt. Het mag vroeger zijn dan het begin, voor een tarief dat over de nacht loopt.",
-          "days": "De dagen waarop dit tarief geldt. Laat leeg voor elke dag.",
-          "holidays": "Hoe een feestdag wordt berekend. Hij kan tellen als weekenddag of als zondag. De feestdagen komen uit de kalender van het archief voor jouw land."
         }
       },
       "rates_day": {
@@ -924,7 +897,6 @@
         "title": "Tarief",
         "description": "Nu gevolgd: {tariff_summary}. Rekeningen: {bills_summary}. Vensters: {windows_summary}. Als je een ander contract kiest, blijven je sensoren, hun namen en hun geschiedenis behouden.",
         "menu_options": {
-          "manual_edit": "Mijn tarieven bewerken",
           "country": "Kies een ander contract",
           "bills": "Rekeningen",
           "windows": "Goedkope en dure vensters",
@@ -1155,10 +1127,9 @@
       },
       "manual_more": {
         "title": "Tijdgebonden tarieven",
-        "description": "Voeg een tarief toe dat op bepaalde uren geldt, zoals een nachttarief. Bij overlap geldt het goedkoopste.\n\nTijdtarieven tot nu toe:\n{timed}",
+        "description": "Voeg een tarief toe dat op bepaalde uren geldt, zoals een nachttarief. Waar tarieven overlappen, geldt het goedkoopste.",
         "menu_options": {
           "manual_period": "Tijdgebonden tarief toevoegen",
-          "manual_pick": "Een tijdtarief wijzigen of verwijderen",
           "manual_done": "Voltooien"
         }
       },
@@ -1294,32 +1265,6 @@
         },
         "data_description": {
           "export_started_on": "Alleen nodig als de prijs verandert met de ouderdom van het contract. Zonder datum geldt de eerste prijs."
-        }
-      },
-      "manual_pick": {
-        "title": "Een tijdtarief wijzigen",
-        "data": {
-          "timed_rate": "Tijdtarief"
-        }
-      },
-      "manual_change": {
-        "title": "Tijdtarief",
-        "data": {
-          "name": "Naam",
-          "rate": "Tarief",
-          "start": "Van",
-          "end": "Tot",
-          "days": "Dagen",
-          "holidays": "Feestdagen",
-          "remove": "Dit tijdtarief verwijderen"
-        },
-        "data_description": {
-          "name": "Een naam voor dit tijdgebonden tarief, bijvoorbeeld Nacht.",
-          "rate": "De prijs van één kWh zolang dit tarief geldt.",
-          "start": "Het tijdstip waarop dit tarief elke dag begint.",
-          "end": "Het tijdstip waarop dit tarief eindigt. Het mag vroeger zijn dan het begin, voor een tarief dat over de nacht loopt.",
-          "days": "De dagen waarop dit tarief geldt. Laat leeg voor elke dag.",
-          "holidays": "Hoe een feestdag wordt berekend. Hij kan tellen als weekenddag of als zondag. De feestdagen komen uit de kalender van het archief voor jouw land."
         }
       },
       "rates_day": {

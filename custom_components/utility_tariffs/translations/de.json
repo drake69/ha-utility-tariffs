@@ -117,10 +117,9 @@
       },
       "manual_more": {
         "title": "Zeitabhängige Preise",
-        "description": "Fügen Sie einen Preis hinzu, der zu bestimmten Zeiten gilt, etwa einen Nachttarif. Bei Überschneidungen gilt der günstigste.\n\nBisherige Zeittarife:\n{timed}",
+        "description": "Füge einen Preis hinzu, der zu bestimmten Zeiten gilt, etwa einen Nachtpreis. Wo sich Preise überschneiden, gilt der günstigste.",
         "menu_options": {
           "manual_period": "Zeitabhängigen Preis hinzufügen",
-          "manual_pick": "Zeittarif ändern oder entfernen",
           "manual_done": "Abschließen"
         }
       },
@@ -372,32 +371,6 @@
           "end": "Endet",
           "days": "Tage",
           "holidays": "Feiertage"
-        }
-      },
-      "manual_pick": {
-        "title": "Zeittarif ändern",
-        "data": {
-          "timed_rate": "Zeittarif"
-        }
-      },
-      "manual_change": {
-        "title": "Zeittarif",
-        "data": {
-          "name": "Name",
-          "rate": "Preis",
-          "start": "Von",
-          "end": "Bis",
-          "days": "Tage",
-          "holidays": "Feiertage",
-          "remove": "Diesen Zeittarif entfernen"
-        },
-        "data_description": {
-          "name": "Ein Name für diesen zeitabhängigen Preis, zum Beispiel Nacht.",
-          "rate": "Der Preis einer kWh, solange dieser Preis gilt.",
-          "start": "Die Uhrzeit, zu der dieser Preis jeden Tag beginnt.",
-          "end": "Die Uhrzeit, zu der dieser Preis endet. Sie darf vor dem Beginn liegen, wenn der Preis über Nacht gilt.",
-          "days": "Die Tage, an denen dieser Preis gilt. Leer lassen für jeden Tag.",
-          "holidays": "Wie ein Feiertag abgerechnet wird. Er kann wie ein Wochenendtag oder wie ein Sonntag zählen. Die Feiertage stammen aus dem Kalender des Tarifspeichers für dein Land."
         }
       },
       "rates_day": {
@@ -924,7 +897,6 @@
         "title": "Tarif",
         "description": "Aktuell verfolgt: {tariff_summary}. Abrechnungen: {bills_summary}. Zeitfenster: {windows_summary}. Wenn du einen anderen Tarif wählst, bleiben deine Sensoren samt Namen und Verlauf erhalten.",
         "menu_options": {
-          "manual_edit": "Meine Preise bearbeiten",
           "country": "Anderen Tarif wählen",
           "bills": "Abrechnungen",
           "windows": "Günstige und teure Zeitfenster",
@@ -1155,10 +1127,9 @@
       },
       "manual_more": {
         "title": "Zeitabhängige Preise",
-        "description": "Fügen Sie einen Preis hinzu, der zu bestimmten Zeiten gilt, etwa einen Nachttarif. Bei Überschneidungen gilt der günstigste.\n\nBisherige Zeittarife:\n{timed}",
+        "description": "Füge einen Preis hinzu, der zu bestimmten Zeiten gilt, etwa einen Nachtpreis. Wo sich Preise überschneiden, gilt der günstigste.",
         "menu_options": {
           "manual_period": "Zeitabhängigen Preis hinzufügen",
-          "manual_pick": "Zeittarif ändern oder entfernen",
           "manual_done": "Abschließen"
         }
       },
@@ -1294,32 +1265,6 @@
         },
         "data_description": {
           "export_started_on": "Nur nötig, wenn sich der Preis mit dem Alter des Vertrags ändert. Ohne Datum gilt der erste Preis."
-        }
-      },
-      "manual_pick": {
-        "title": "Zeittarif ändern",
-        "data": {
-          "timed_rate": "Zeittarif"
-        }
-      },
-      "manual_change": {
-        "title": "Zeittarif",
-        "data": {
-          "name": "Name",
-          "rate": "Preis",
-          "start": "Von",
-          "end": "Bis",
-          "days": "Tage",
-          "holidays": "Feiertage",
-          "remove": "Diesen Zeittarif entfernen"
-        },
-        "data_description": {
-          "name": "Ein Name für diesen zeitabhängigen Preis, zum Beispiel Nacht.",
-          "rate": "Der Preis einer kWh, solange dieser Preis gilt.",
-          "start": "Die Uhrzeit, zu der dieser Preis jeden Tag beginnt.",
-          "end": "Die Uhrzeit, zu der dieser Preis endet. Sie darf vor dem Beginn liegen, wenn der Preis über Nacht gilt.",
-          "days": "Die Tage, an denen dieser Preis gilt. Leer lassen für jeden Tag.",
-          "holidays": "Wie ein Feiertag abgerechnet wird. Er kann wie ein Wochenendtag oder wie ein Sonntag zählen. Die Feiertage stammen aus dem Kalender des Tarifspeichers für dein Land."
         }
       },
       "rates_day": {

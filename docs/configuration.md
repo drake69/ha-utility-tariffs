@@ -75,11 +75,10 @@ cheapest applies. Rates are entered as they appear on your bill, before VAT unle
 prices include it. They are kept in your own Home Assistant and are never sent to the store.
 The export rate is one price for all times of day. Public holidays are not applied.
 
-To change the rates, open **Configure**, choose the tariff, then **Edit my rates**, or use
-Reconfigure. The form starts from the rates you have. The timed rates are listed, and each can be
-changed or removed. When a price changes you are asked for the first day of the new rates, today or
-earlier: days before it keep the old ones. Turn on **These correct a mistake** to use the new rates
-for every day instead.
+To change the rates, open **Configure**, choose the tariff, **Choose a different plan**, then
+**Type in my own rates**, or use Reconfigure, and type the rates again. When a price changes you are
+asked for the first day of the new rates, today or earlier: days before it keep the old ones. Turn on
+**These correct a mistake** to use the new rates for every day instead.
 
 ## Your own utility
 
