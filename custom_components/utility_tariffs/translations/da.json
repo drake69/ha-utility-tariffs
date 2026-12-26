@@ -402,6 +402,9 @@
       "valid_to": {
         "name": "Priser gælder til"
       },
+      "last_priced_day": {
+        "name": "Sidste prissatte dag"
+      },
       "prices_last_read": {
         "name": "Priser sidst læst"
       },

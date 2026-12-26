@@ -402,6 +402,9 @@
       "valid_to": {
         "name": "Prices valid to"
       },
+      "last_priced_day": {
+        "name": "Last priced day"
+      },
       "prices_last_read": {
         "name": "Prices last read"
       },

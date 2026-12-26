@@ -402,6 +402,9 @@
       "valid_to": {
         "name": "Praghsanna bailí go dtí"
       },
+      "last_priced_day": {
+        "name": "An lá deireanach le praghas"
+      },
       "prices_last_read": {
         "name": "Praghsanna léite go deireanach"
       },

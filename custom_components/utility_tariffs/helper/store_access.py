@@ -278,6 +278,15 @@ class TariffStoreAccess:
             lambda: self._store.revision_starts(country, provider, tariff, on, until)
         )
 
+    async def async_last_priced_day(  # noqa: PLR0913
+        self, country: str, provider: str, tariff: str, on: date
+    ) -> date | None:
+        """When no price is in force on *on*, the last day that had one, if it was recent. The
+        library says how recent, and gives nothing for a plan another one replaced."""
+        return await self._run(
+            lambda: self._store.last_priced_day(country, provider, tariff, on)
+        )
+
     async def async_definition(  # noqa: PLR0913
         self,
         country: str,

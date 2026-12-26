@@ -402,6 +402,9 @@
       "valid_to": {
         "name": "Ceny obowiązują do"
       },
+      "last_priced_day": {
+        "name": "Ostatni dzień z ceną"
+      },
       "prices_last_read": {
         "name": "Ceny ostatnio odczytano"
       },

@@ -149,7 +149,7 @@ async def test_a_plan_that_has_ended_at_start_leaves_the_entry_loaded_and_says_w
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path],
     tmp_path: Path,
 ) -> None:
-    ended = _store(tmp_path, "ended", {"p/plan/1.json": tariff(effective_to="2026-11-10")})
+    ended = _store(tmp_path, "ended", {"p/plan/1.json": tariff(effective_from="2026-08-01", effective_to="2026-09-01")})
     use_store(folder_reader(ended))
     freezer.move_to(NOON)
     await hass.config.async_set_time_zone("Europe/Dublin")
@@ -163,12 +163,33 @@ async def test_a_plan_that_has_ended_at_start_leaves_the_entry_loaded_and_says_w
     await hass.config_entries.async_unload(entry.entry_id)
 
 
+async def test_a_plan_that_ran_out_recently_is_priced_at_its_last_price_and_marked(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path],
+    tmp_path: Path,
+) -> None:
+    ran_out = _store(tmp_path, "ran_out", {"p/plan/1.json": tariff(effective_to="2026-11-10")})
+    use_store(folder_reader(ran_out))
+    freezer.move_to(NOON)
+    entry = await setup_fuel(hass)
+
+    state = hass.states.get(STATUS)
+    assert state is not None and state.state == "ended"
+    assert state.attributes["last_priced_day"] == "2026-11-09"
+    price = hass.states.get("sensor.electricity_tariff_import_price")
+    assert price is not None and price.state == "0.3"
+    assert price.attributes["out_of_date"] is True
+    assert price.attributes["last_priced_day"] == "2026-11-09"
+    assert _issue(hass, "plan_ended", entry) is not None
+    assert _issue(hass, "plan_ending", entry) is None
+    await hass.config_entries.async_unload(entry.entry_id)
+
+
 async def test_a_fuel_whose_plan_has_ended_does_not_stop_the_other_fuel_loading(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
     accesses = {}
-    for service, effective_to in (("electricity", "2026-11-10"), ("gas", None)):
+    for service, effective_to in (("electricity", "2026-09-01"), ("gas", None)):
         extra = {"service": "gas"} if service == "gas" else {}
         files = {"p/flat/1.json": flat("0.07", effective_to=effective_to, **extra)}
         folder = _store(tmp_path, service, files)

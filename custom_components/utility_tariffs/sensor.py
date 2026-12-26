@@ -426,6 +426,9 @@ class TariffSensor(TariffEntity, SensorEntity):
         flow: Literal["import", "export"] = "import" if key == "import_price" else "export"
         now = dt_util.now()
         attributes = price_attributes(self.coordinator.data, now, flow)
+        if (last := self.coordinator.data.priced_on) is not None:  # not today's price
+            attributes["out_of_date"] = True
+            attributes["last_priced_day"] = last.isoformat()
         discount = self.coordinator.discount_end(now.date()) if flow == "import" else None
         if discount is not None:  # nothing extra for a tariff with no discount running
             attributes["discount_ends"] = discount.day.isoformat()

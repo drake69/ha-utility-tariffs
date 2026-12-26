@@ -402,6 +402,9 @@
       "valid_to": {
         "name": "Prix valables jusqu'au"
       },
+      "last_priced_day": {
+        "name": "Dernier jour tarifé"
+      },
       "prices_last_read": {
         "name": "Dernière lecture des prix"
       },

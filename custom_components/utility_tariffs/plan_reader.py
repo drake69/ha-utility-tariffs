@@ -130,6 +130,26 @@ class PlanReader:
             entry.get(CONF_SUPPLY_AREA, "all"),
         )
 
+    async def definition_on(
+        self, plan: tuple[str, str, str, str], today: date, export: str | None = None
+    ) -> tuple[TariffDefinition, date | None]:
+        """The plan's definition today. When its prices have just run out, the last ones held,
+        with the day they were last in force. A StoreError when the store has neither."""
+        country, provider, tariff, area = plan
+        try:
+            definition = await self._access.async_definition(
+                country, provider, tariff, today, area=area, export=export
+            )
+        except StoreError:
+            last = await self._access.async_last_priced_day(country, provider, tariff, today)
+            if last is None:
+                raise
+            definition = await self._access.async_definition(
+                country, provider, tariff, last, area=area, export=export
+            )
+            return definition, last
+        return definition, None
+
     async def later_revisions(
         self, today: date, plan: tuple[str, str, str, str] | None = None
     ) -> list[Revision]:
