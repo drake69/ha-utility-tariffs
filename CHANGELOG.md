@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Fixes**
+
+- **The region list only offers regions with a plan.** In a country sold by region, such as Japan, choosing a region with no plan used to end the setup. Those regions are no longer listed, for water, gas and electricity. A country with no plan at all is not listed either. A plan you already follow is not changed.
+
 ## 1.11.0b5
 
 This beta adds water tariffs and a selling price you can pick, and shows the last price when a plan has just run out. Tell us if a price or a bill looks wrong.

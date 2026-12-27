@@ -53,7 +53,7 @@
       },
       "region": {
         "title": "Wybierz swój region",
-        "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim.",
+        "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim. Na liście są tylko regiony, w których jest dostępny plan.",
         "data": {
           "region": "Region"
         },
@@ -1050,7 +1050,7 @@
       },
       "region": {
         "title": "Wybierz swój region",
-        "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim.",
+        "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim. Na liście są tylko regiony, w których jest dostępny plan.",
         "data": {
           "region": "Region"
         },

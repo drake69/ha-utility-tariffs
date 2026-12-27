@@ -53,7 +53,7 @@
       },
       "region": {
         "title": "Escolher a sua região",
-        "description": "Os planos em {country} são vendidos por região. Escolha a região onde vive e só serão listados os planos vendidos aí.",
+        "description": "Os planos em {country} são vendidos por região. Escolha a região onde vive e só serão listados os planos vendidos aí. Só são listadas as regiões com algum plano.",
         "data": {
           "region": "Região"
         },
@@ -1050,7 +1050,7 @@
       },
       "region": {
         "title": "Escolher a sua região",
-        "description": "Os planos em {country} são vendidos por região. Escolha a região onde vive e só serão listados os planos vendidos aí.",
+        "description": "Os planos em {country} são vendidos por região. Escolha a região onde vive e só serão listados os planos vendidos aí. Só são listadas as regiões com algum plano.",
         "data": {
           "region": "Região"
         },

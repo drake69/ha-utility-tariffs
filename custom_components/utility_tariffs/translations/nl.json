@@ -53,7 +53,7 @@
       },
       "region": {
         "title": "Kies je regio",
-        "description": "Contracten in {country} worden per regio verkocht. Kies de regio waarin je woont, dan staan alleen de contracten die daar worden verkocht in de lijst.",
+        "description": "Contracten in {country} worden per regio verkocht. Kies de regio waarin je woont, dan staan alleen de contracten die daar worden verkocht in de lijst. Alleen regio's met een contract staan in de lijst.",
         "data": {
           "region": "Regio"
         },
@@ -1050,7 +1050,7 @@
       },
       "region": {
         "title": "Kies je regio",
-        "description": "Contracten in {country} worden per regio verkocht. Kies de regio waarin je woont, dan staan alleen de contracten die daar worden verkocht in de lijst.",
+        "description": "Contracten in {country} worden per regio verkocht. Kies de regio waarin je woont, dan staan alleen de contracten die daar worden verkocht in de lijst. Alleen regio's met een contract staan in de lijst.",
         "data": {
           "region": "Regio"
         },

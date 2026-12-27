@@ -168,7 +168,10 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         """Step 2: the country. Own rates are the first choice on the next page."""
         access = store_access(self.hass, self._service)
         try:
-            held = [code for code, row in (await access.async_countries()).items() if "path" in row]
+            held = [
+                code for code, row in (await access.async_countries()).items()
+                if "path" in row and row.get("tariffs") != 0
+            ]
         except STORE_ERRORS as err:
             return self._store_unreadable(err)
         if user_input is not None:
@@ -188,7 +191,9 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         """Where the household lives, only in a country whose plans are sold by region."""
         access = store_access(self.hass, self._service)
         try:
-            regions = await access.async_regions(self._chosen[CONF_COUNTRY])
+            regions = await access.async_regions(
+                self._chosen[CONF_COUNTRY], dt_util.now().date()
+            )
         except STORE_ERRORS as err:
             return self._store_unreadable(err)
         if user_input is not None:

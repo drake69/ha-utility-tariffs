@@ -53,7 +53,7 @@
       },
       "region": {
         "title": "Choose your region",
-        "description": "Plans in {country} are sold by region. Pick the region you live in, and only the plans sold there are listed.",
+        "description": "Plans in {country} are sold by region. Pick the region you live in, and only the plans sold there are listed. Only regions with a plan are listed.",
         "data": {
           "region": "Region"
         },
@@ -1050,7 +1050,7 @@
       },
       "region": {
         "title": "Choose your region",
-        "description": "Plans in {country} are sold by region. Pick the region you live in, and only the plans sold there are listed.",
+        "description": "Plans in {country} are sold by region. Pick the region you live in, and only the plans sold there are listed. Only regions with a plan are listed.",
         "data": {
           "region": "Region"
         },

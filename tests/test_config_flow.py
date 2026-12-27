@@ -499,6 +499,42 @@ async def test_a_country_with_regions_asks_for_one_and_lists_only_plans_sold_the
     assert subentry_of(result["result"]).data["region"] == "IE-D"
 
 
+async def test_a_region_with_no_plan_in_force_is_not_offered(
+    hass: HomeAssistant, use_store: Callable[..., Path], tmp_path: Path
+) -> None:
+    files = {
+        "p/plan/1.json": tariff(regions=["IE-D"]),
+        "p/flat/1.json": flat(regions=["IE-C"], effective_to="2026-02-01"),
+    }
+    names = {"IE-D": {"name": "Dublin"}, "IE-L": {"name": "Leinster"}, "IE-C": {"name": "Connacht"}}
+    folder = write_store(tmp_path / "gaps", files, block={**country(), "regions": names})
+    build_store(folder)
+    use_store(folder_reader(folder))
+
+    result = await _start(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"country": "IE"})
+
+    assert result["step_id"] == "region"
+    options = result["data_schema"].schema["region"].config["options"]
+    assert [option["value"] for option in options] == ["IE-D"]
+
+
+async def test_a_country_with_no_plan_is_not_offered(
+    hass: HomeAssistant, use_store: Callable[..., Path]
+) -> None:
+    folder = use_store()
+    root = json.loads((folder / "index.json").read_text(encoding="utf-8"))
+    root["countries"]["GB"] = {**root["countries"]["IE"], "tariffs": 0}
+    (folder / "index.json").write_text(json.dumps(root), encoding="utf-8")
+    await hass.config.async_update(country="GB")
+
+    result = await _start(hass)
+
+    assert result["data_schema"].schema["country"].config["countries"] == ["IE"]
+    key = next(k for k in result["data_schema"].schema if k == "country")
+    assert key.description == {"suggested_value": None}
+
+
 async def test_a_country_without_regions_does_not_ask_for_one(
     hass: HomeAssistant, use_store: Callable[..., Path]
 ) -> None:

@@ -53,7 +53,7 @@
       },
       "region": {
         "title": "Vælg din region",
-        "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der.",
+        "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der. Kun regioner med en plan vises.",
         "data": {
           "region": "Region"
         },
@@ -1050,7 +1050,7 @@
       },
       "region": {
         "title": "Vælg din region",
-        "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der.",
+        "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der. Kun regioner med en plan vises.",
         "data": {
           "region": "Region"
         },
