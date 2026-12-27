@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Price steps for a utility of your own.** A price can now change with how much is used in a bill, such as one price for the first 8 m³ and a lower one after that. Add the steps from the **Timed rates** menu, or on a price change with **Change the price steps of this price change**. The amounts are in the unit of the utility. `set_rates` takes them as `tiers` and `get_rates` gives them back. A utility has timed rates or price steps, not both. Utilities already set up are not changed.
+
 **Fixes**
 
 - **The region list only offers regions with a plan.** In a country sold by region, such as Japan, choosing a region with no plan used to end the setup. Those regions are no longer listed, for water, gas and electricity. A country with no plan at all is not listed either. A plan you already follow is not changed.

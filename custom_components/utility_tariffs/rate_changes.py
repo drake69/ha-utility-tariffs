@@ -21,6 +21,7 @@ from .manual import (
     problem_with,
     rates_in_force,
     with_change,
+    with_changes,
     without_change,
 )
 from .plan_reader import HISTORY_DAYS
@@ -53,7 +54,7 @@ def rates_for(
     coordinator: TariffCoordinator, day: date, changes: dict[str, Any]
 ) -> dict[str, Any]:
     """The rates in force on *day* with *changes* put over them, checked before they are kept."""
-    rates = {**rates_in_force(coordinator.fuel.data, day), **changes}
+    rates = with_changes(rates_in_force(coordinator.fuel.data, day), changes)
     if any(p["start"] == p["end"] for p in rates.get("periods", ())):
         raise RateChangeError("invalid_tariff")
     why = problem_with(rates, coordinator.fuel.title, coordinator.hass.config.currency)
@@ -92,7 +93,7 @@ async def async_remove(coordinator: TariffCoordinator, day: date) -> Applied:
 async def async_edit_first(coordinator: TariffCoordinator, changes: dict[str, Any]) -> Applied:
     """Change the first set of rates, which have applied since the beginning."""
     check_custom(coordinator)
-    rates = {**first_rates(coordinator), **changes}
+    rates = with_changes(first_rates(coordinator), changes)
     if problem_with(rates, coordinator.fuel.title, coordinator.hass.config.currency):
         raise RateChangeError("invalid_tariff")
     data = {**coordinator.fuel.data, CONF_MANUAL: rates}

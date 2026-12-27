@@ -8,6 +8,8 @@
   rate_timed_add one timed rate, with the same fields as the timed rate page of a utility
   rate_check     what the change rebuilds, before it is saved
 
+The price steps of a change have their own pages, in `tier_steps.py`.
+
 At first setup the changes are kept in the flow until the utility is made. When a utility is
 changed they are saved at once by `rate_changes`, which rebuilds the history, with no reload.
 """
@@ -39,10 +41,13 @@ from .manual import (
     changes_of,
     problem_with,
     rates_in_force,
+    steps_of,
     with_change,
+    with_changes,
     without_change,
 )
 from .plan_steps import _period_schema, _schema
+from .tier_steps import RateTierSteps
 from .units import shown_unit
 
 if TYPE_CHECKING:
@@ -50,12 +55,12 @@ if TYPE_CHECKING:
 
 CHANGE_FIELDS = (
     "base_rate_name", "base_rate", "standing_charge", "levy", "vat_rate", "vat_included",
-    "periods",
+    "periods", "tiers",
 )
 SHOWN = 5  # how many earlier changes the summary lists
 
 
-class RateChangeSteps(FlowHandler[Any, Any, Any]):
+class RateChangeSteps(RateTierSteps, FlowHandler[Any, Any, Any]):
     """Pages for the dated rates. A flow with `_editing` set changes a utility that exists."""
 
     hass: Any
@@ -130,6 +135,7 @@ class RateChangeSteps(FlowHandler[Any, Any, Any]):
             field("vat_included", False): BooleanSelector(),
         }
         fields[vol.Required("edit_timed", default=False)] = BooleanSelector()
+        fields[vol.Required("edit_tiers", default=False)] = BooleanSelector()
         if remove:
             fields[vol.Required("remove", default=False)] = BooleanSelector()
         return _schema(fields)
@@ -140,8 +146,7 @@ class RateChangeSteps(FlowHandler[Any, Any, Any]):
             errors = self._problem(date.fromisoformat(user_input["start"]), user_input, None)
             if not errors:
                 return await self._after_form(
-                    date.fromisoformat(user_input["start"]), user_input, None,
-                    list(self._latest().get("periods", [])),
+                    date.fromisoformat(user_input["start"]), user_input, None, self._latest(),
                 )
         return self.async_show_form(
             step_id="rate_add",
@@ -178,8 +183,7 @@ class RateChangeSteps(FlowHandler[Any, Any, Any]):
             errors = self._problem(start, user_input, picked)
             if not errors:
                 return await self._after_form(
-                    start, user_input, picked,
-                    list(dict(changes_of(self._data_so_far()))[picked].get("periods", [])),
+                    start, user_input, picked, dict(changes_of(self._data_so_far()))[picked],
                 )
         held = dict(dict(changes_of(self._data_so_far()))[picked])
         given = user_input or {**held, "start": picked.isoformat()}
@@ -188,13 +192,20 @@ class RateChangeSteps(FlowHandler[Any, Any, Any]):
         )
 
     async def _after_form(
-        self, day: date, given: dict[str, Any], old: date | None, held: list[dict[str, Any]]
+        self, day: date, given: dict[str, Any], old: date | None, held: dict[str, Any]
     ) -> Any:
-        """The check page, or the timed rates first when the form asked to change them."""
+        """The check page, or the timed rates or price steps first when the form asked for them."""
         if given.get("edit_timed"):
             self._timed_ask = {"day": day, "given": given, "old": old}
-            self._timed = held
+            self._timed = list(held.get("periods", []))
             return await self.async_step_rate_timed()
+        if given.get("edit_tiers"):
+            self._tier_ask = {"day": day, "given": given, "old": old}
+            self._steps = steps_of(held)
+            return await self.async_step_rate_tiers()
+        return await self._checked(day, given, old, remove=False)
+
+    async def _tiers_ready(self, day: date, given: dict[str, Any], old: date | None) -> Any:
         return await self._checked(day, given, old, remove=False)
 
     def _timed_text(self) -> str:
@@ -220,12 +231,14 @@ class RateChangeSteps(FlowHandler[Any, Any, Any]):
         if user_input is not None:
             period = {k: v for k, v in user_input.items() if v not in ("", [], None)}
             ask = self._timed_ask
-            rates = {
-                **rates_in_force(self._data_so_far(), ask["day"]), **self._changed(ask["given"]),
-                "periods": [*self._timed, period],
-            }
+            rates = with_changes(
+                rates_in_force(self._data_so_far(), ask["day"]),
+                {**self._changed(ask["given"]), "periods": [*self._timed, period]},
+            )
             if user_input["start"] == user_input["end"]:
                 errors["base"] = "empty_period"
+            elif rates.get("tiers"):
+                errors["base"] = "timed_or_tiers"
             elif problem_with(rates, "check", self.hass.config.currency):
                 errors["base"] = "invalid_tariff"
             else:
@@ -250,7 +263,9 @@ class RateChangeSteps(FlowHandler[Any, Any, Any]):
             return {"start": "day_used"}
         if moved_from is None and len(held) >= MAX_RATE_CHANGES:
             return {"base": "too_many"}
-        rates = {**rates_in_force(self._data_so_far(), day), **self._changed(given)}
+        if given.get("edit_timed") and given.get("edit_tiers"):
+            return {"base": "timed_or_tiers"}
+        rates = with_changes(rates_in_force(self._data_so_far(), day), self._changed(given))
         if problem_with(rates, "check", self.hass.config.currency):
             return {"base": "invalid_tariff"}
         return {}
@@ -299,7 +314,7 @@ class RateChangeSteps(FlowHandler[Any, Any, Any]):
                 )
             return
         data = self._data_so_far()
-        rates = {**rates_in_force(data, day), **self._changed(change["given"])}
+        rates = with_changes(rates_in_force(data, day), self._changed(change["given"]))
         self._changes = (
             without_change(data, day) if remove else with_change(data, day, rates)
         )

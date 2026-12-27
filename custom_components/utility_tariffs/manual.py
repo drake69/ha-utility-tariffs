@@ -15,6 +15,7 @@ from typing import Any
 from utility_tariffs_lib.tariff import (
     DefinitionError,
     Locale,
+    PriceTier,
     RatePeriod,
     Revision,
     TariffConfig,
@@ -43,6 +44,54 @@ def _time(text: str) -> time:
     return time.fromisoformat(text).replace(second=0, microsecond=0)
 
 
+def tiers_of(rates: Mapping[str, Any]) -> tuple[PriceTier, ...]:
+    """The consumption tier table of saved rates, lowest first. Empty for a price with no steps.
+
+    A row holds `rate`, the price of one unit, and `upto`, the units used in the bill period where
+    the tier ends. Both are in the unit of the utility. The last row has no `upto`.
+    """
+    return tuple(
+        PriceTier(float(row["rate"]), None if row.get("upto") is None else float(row["upto"]))
+        for row in rates.get("tiers", ())
+    )
+
+
+def with_changes(rates: Mapping[str, Any], changes: Mapping[str, Any]) -> dict[str, Any]:
+    """*rates* with *changes* put over them, the base price kept at the first tier's.
+
+    A new table sets the base price. A new base price alone moves the first tier. An empty table
+    takes the tiers out.
+    """
+    merged = {**rates, **changes}
+    tiers = [dict(row) for row in merged.pop("tiers", ())]
+    if not tiers:
+        return merged
+    if "tiers" in changes:
+        merged["base_rate"] = tiers[0]["rate"]
+    else:
+        tiers[0]["rate"] = merged["base_rate"]
+    return {**merged, "tiers": tiers}
+
+
+def steps_of(rates: Mapping[str, Any]) -> list[dict[str, float]]:
+    """The tiers after the first as a form shows them: the units a step starts after, its price."""
+    tiers = list(rates.get("tiers", ()))
+    return [
+        {"after": float(below["upto"]), "rate": float(row["rate"])}
+        for below, row in zip(tiers, tiers[1:], strict=False)
+    ]
+
+
+def tiers_from(base_rate: float, steps: Sequence[Mapping[str, float]]) -> list[dict[str, float]]:
+    """The tier table for a base price and the steps after it. No steps means no table."""
+    ordered = sorted(steps, key=lambda step: step["after"])
+    if not ordered:
+        return []
+    prices = [base_rate, *(step["rate"] for step in ordered)]
+    closed = zip(prices, ordered, strict=False)
+    return [*({"rate": p, "upto": step["after"]} for p, step in closed), {"rate": prices[-1]}]
+
+
 def config_from(rates: dict[str, Any]) -> TariffConfig:
     """The saved rates as the tariff configuration the bill maths reads."""
     return TariffConfig(
@@ -63,6 +112,7 @@ def config_from(rates: dict[str, Any]) -> TariffConfig:
         discount_months=int(rates.get("discount_months", 0)),
         bill_start_day=int(rates.get("bill_start_day", 1)),
         vat_included=bool(rates.get("vat_included", False)),
+        tiers=tiers_of(rates),
     )
 
 

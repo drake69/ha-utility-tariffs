@@ -275,10 +275,12 @@
       },
       "utility_more": {
         "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
+          "utility_tier": "Add a price step",
+          "utility_tier_clear": "Remove the price steps",
           "utility_usage": "Continue",
           "rate_add": "Ajouter un changement de prix ultérieur"
         }
@@ -290,6 +292,14 @@
           "rate": "Price for one unit",
           "start": "Starts",
           "end": "Ends"
+        }
+      },
+      "utility_tier": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
         }
       },
       "utility_usage": {
@@ -325,7 +335,8 @@
           "levy": "Frais mensuels",
           "vat_rate": "TVA ou taxe de vente, en pourcentage",
           "vat_included": "Les prix incluent déjà la taxe",
-          "edit_timed": "Modifier les tarifs horaires de ce changement de prix"
+          "edit_timed": "Modifier les tarifs horaires de ce changement de prix",
+          "edit_tiers": "Modifier les tranches de prix de ce changement de prix"
         }
       },
       "rate_pick": {
@@ -346,7 +357,8 @@
           "vat_rate": "TVA ou taxe de vente, en pourcentage",
           "vat_included": "Les prix incluent déjà la taxe",
           "remove": "Supprimer ce changement de prix",
-          "edit_timed": "Modifier les tarifs horaires de ce changement de prix"
+          "edit_timed": "Modifier les tarifs horaires de ce changement de prix",
+          "edit_tiers": "Modifier les tranches de prix de ce changement de prix"
         }
       },
       "rate_check": {
@@ -372,6 +384,23 @@
           "days": "Jours",
           "holidays": "Jours fériés"
         }
+      },
+      "rate_tiers": {
+        "title": "Tranches de prix de ce changement de prix",
+        "description": "{tiers}\n\nUne tranche de prix remplace le prix de base une fois cette quantité consommée sur la facture.",
+        "menu_options": {
+          "rate_tier_add": "Ajouter une tranche de prix",
+          "rate_tier_clear": "Retirer les tranches de prix",
+          "rate_tier_done": "Continuer"
+        }
+      },
+      "rate_tier_add": {
+        "title": "Tranche de prix",
+        "description": "Le prix de base couvre la consommation avant la première tranche. Une tranche donne le prix ensuite.",
+        "data": {
+          "after": "Commence après cette consommation sur la facture",
+          "rate": "Prix par unité"
+        }
       }
     },
     "abort": {
@@ -386,6 +415,7 @@
     "error": {
       "invalid_tariff": "Ces tarifs ne peuvent pas être utilisés. Vérifiez les valeurs.",
       "empty_period": "Le tarif doit commencer et se terminer à des heures différentes.",
+      "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Choisissez une offre dans la liste.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
@@ -1577,6 +1607,10 @@
         "periods": {
           "name": "Tarifs horaires",
           "description": "Une liste de tarifs horaires qui remplace ceux de ce changement de prix. Chacun a un nom, un prix, une heure de début et de fin, et en option des jours et une règle pour les jours fériés. Omettre pour garder ceux en vigueur, donner une liste vide pour les effacer."
+        },
+        "tiers": {
+          "name": "Tranches de prix",
+          "description": "Une liste de tranches de prix qui remplace celles de ce changement de prix, la plus basse d'abord. Chacune a un prix (rate) et, sauf la dernière, upto : la consommation sur la facture avant que la suivante commence. Le premier prix devient le prix de base. Omettre pour garder celles en vigueur, donner une liste vide pour les effacer."
         }
       }
     },
@@ -1875,10 +1909,12 @@
         },
         "utility_more": {
           "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
+            "utility_tier": "Add a price step",
+            "utility_tier_clear": "Remove the price steps",
             "utility_usage": "Continue",
             "rate_add": "Ajouter un changement de prix ultérieur"
           }
@@ -1890,6 +1926,14 @@
             "rate": "Price for one unit",
             "start": "Starts",
             "end": "Ends"
+          }
+        },
+        "utility_tier": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
           }
         },
         "utility_usage": {
@@ -1925,7 +1969,8 @@
             "levy": "Frais mensuels",
             "vat_rate": "TVA ou taxe de vente, en pourcentage",
             "vat_included": "Les prix incluent déjà la taxe",
-            "edit_timed": "Modifier les tarifs horaires de ce changement de prix"
+            "edit_timed": "Modifier les tarifs horaires de ce changement de prix",
+            "edit_tiers": "Modifier les tranches de prix de ce changement de prix"
           }
         },
         "rate_pick": {
@@ -1946,7 +1991,8 @@
             "vat_rate": "TVA ou taxe de vente, en pourcentage",
             "vat_included": "Les prix incluent déjà la taxe",
             "remove": "Supprimer ce changement de prix",
-            "edit_timed": "Modifier les tarifs horaires de ce changement de prix"
+            "edit_timed": "Modifier les tarifs horaires de ce changement de prix",
+            "edit_tiers": "Modifier les tranches de prix de ce changement de prix"
           }
         },
         "rate_check": {
@@ -1979,11 +2025,29 @@
             "days": "Jours",
             "holidays": "Jours fériés"
           }
+        },
+        "rate_tiers": {
+          "title": "Tranches de prix de ce changement de prix",
+          "description": "{tiers}\n\nUne tranche de prix remplace le prix de base une fois cette quantité consommée sur la facture.",
+          "menu_options": {
+            "rate_tier_add": "Ajouter une tranche de prix",
+            "rate_tier_clear": "Retirer les tranches de prix",
+            "rate_tier_done": "Continuer"
+          }
+        },
+        "rate_tier_add": {
+          "title": "Tranche de prix",
+          "description": "Le prix de base couvre la consommation avant la première tranche. Une tranche donne le prix ensuite.",
+          "data": {
+            "after": "Commence après cette consommation sur la facture",
+            "rate": "Prix par unité"
+          }
         }
       },
       "error": {
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
+        "timed_or_tiers": "A price has timed rates or price steps, not both.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",
