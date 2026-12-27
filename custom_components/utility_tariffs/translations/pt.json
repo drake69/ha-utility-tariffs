@@ -97,14 +97,16 @@
           "vat_rate": "IVA",
           "vat_included": "Preços com IVA incluído",
           "bill_start_day": "Dia do mês em que começa uma fatura",
-          "timed_rate": "Preço da tarifa horária"
+          "timed_rate": "Preço da tarifa horária",
+          "timed_start": "Preço por horário das",
+          "timed_end": "Preço por horário às"
         },
         "data_description": {
           "name": "Um nome para o tarifário, mostrado como título da integração.",
           "country": "O país do fornecimento.",
           "base_rate_name": "O nome mostrado para o preço que se aplica quando nenhum preço por horário se aplica.",
           "base_rate": "O preço de um kWh ao preço principal, tal como consta da sua fatura. Por exemplo, 0,30.",
-          "export_rate": "O que lhe pagam por um kWh exportado, igual a qualquer hora. Deixe 0 se não lhe pagam nada.",
+          "export_rate": "O que lhe pagam por um kWh exportado. Se mudar com a hora, escreva aqui o preço do resto do dia e adicione os outros em Preços de exportação por horário. Deixe 0 se não lhe pagam nada.",
           "standing_charge": "O encargo fixo por dia, sem IVA, a menos que indique que os preços o incluem.",
           "levy": "Um encargo fixo por mês, como uma taxa de serviço público. Deixe 0 se não houver.",
           "discount_rate": "Uma percentagem deduzida ao custo da energia, como um desconto por pagamento pontual.",
@@ -112,7 +114,9 @@
           "vat_rate": "A taxa de IVA em percentagem. Começa na taxa em vigor hoje no país, a partir do repositório de tarifas, e pode alterá-la. Ative \"Preços com IVA incluído\" se os preços acima já o contiverem.",
           "vat_included": "Ative quando os preços acima são os que paga, com IVA incluído.",
           "bill_start_day": "O dia do mês em que começa o período de faturação do seu fornecedor, de 1 a 28.",
-          "timed_rate": "O preço de um kWh na tarifa horária do modelo escolhido, como aparece na sua fatura. Por exemplo 0,15."
+          "timed_rate": "O preço de um kWh na tarifa horária do modelo escolhido, como aparece na sua fatura. Por exemplo 0,15.",
+          "timed_start": "A hora a que o preço por horário começa. Altere-a se o seu tarifário tiver outras horas.",
+          "timed_end": "A hora a que o preço por horário termina. Pode ser anterior ao início, para um preço que passa a meia-noite."
         }
       },
       "manual_more": {
@@ -121,7 +125,62 @@
         "menu_options": {
           "manual_period": "Adicionar um preço por horário",
           "manual_pick": "Alterar ou remover um preço por horário",
+          "manual_export": "Preços de exportação por horário",
           "manual_done": "Concluir"
+        }
+      },
+      "manual_export": {
+        "title": "Preços de exportação por horário",
+        "description": "Adicione um preço que lhe pagam pela exportação a certas horas, como um de fim de tarde. Quando se sobrepõem, aplica-se o mais alto.\n\nPreços por horário até agora:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Adicionar um preço de exportação por horário",
+          "manual_export_pick": "Alterar ou remover um preço de exportação por horário",
+          "manual_more": "Voltar aos preços por horário"
+        }
+      },
+      "manual_export_period": {
+        "title": "Adicionar um preço de exportação por horário",
+        "data": {
+          "name": "Nome",
+          "rate": "Preço",
+          "start": "Das",
+          "end": "Às",
+          "days": "Dias",
+          "holidays": "Feriados"
+        },
+        "data_description": {
+          "name": "Um nome para este preço de exportação, como Fim de tarde.",
+          "rate": "O que lhe pagam por um kWh exportado enquanto este preço se aplica.",
+          "start": "A hora a que este preço começa todos os dias.",
+          "end": "A hora a que este preço termina. Pode ser anterior ao início, para um preço que se prolonga pela noite.",
+          "days": "Os dias em que esta tarifa se aplica. Deixe vazio para todos os dias.",
+          "holidays": "Como um feriado é cobrado: como um dia de fim de semana ou como um domingo. Os feriados vêm do calendário do repositório para o seu país."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Alterar ou remover um preço de exportação por horário",
+        "data": {
+          "timed_rate": "Preços de exportação por horário"
+        }
+      },
+      "manual_export_change": {
+        "title": "Alterar ou remover um preço de exportação por horário",
+        "data": {
+          "name": "Nome",
+          "rate": "Preço",
+          "start": "Das",
+          "end": "Às",
+          "days": "Dias",
+          "holidays": "Feriados",
+          "remove": "Remover este preço de exportação por horário"
+        },
+        "data_description": {
+          "name": "Um nome para este preço de exportação, como Fim de tarde.",
+          "rate": "O que lhe pagam por um kWh exportado enquanto este preço se aplica.",
+          "start": "A hora a que este preço começa todos os dias.",
+          "end": "A hora a que este preço termina. Pode ser anterior ao início, para um preço que se prolonga pela noite.",
+          "days": "Os dias em que esta tarifa se aplica. Deixe vazio para todos os dias.",
+          "holidays": "Como um feriado é cobrado: como um dia de fim de semana ou como um domingo. Os feriados vêm do calendário do repositório para o seu país."
         }
       },
       "manual_period": {
@@ -425,6 +484,7 @@
     "error": {
       "invalid_tariff": "Estes preços não podem ser usados. Verifique os valores.",
       "empty_period": "O preço tem de começar e terminar a horas diferentes.",
+      "rate_name_used": "Outro destes preços tem este nome. Dê a este um nome próprio ou altere o outro.",
       "unknown_plan": "Escolha um plano da lista.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
@@ -1135,14 +1195,16 @@
           "vat_rate": "IVA",
           "vat_included": "Preços com IVA incluído",
           "bill_start_day": "Dia do mês em que começa uma fatura",
-          "timed_rate": "Preço da tarifa horária"
+          "timed_rate": "Preço da tarifa horária",
+          "timed_start": "Preço por horário das",
+          "timed_end": "Preço por horário às"
         },
         "data_description": {
           "name": "Um nome para o tarifário, mostrado como título da integração.",
           "country": "O país do fornecimento.",
           "base_rate_name": "O nome mostrado para o preço que se aplica quando nenhum preço por horário se aplica.",
           "base_rate": "O preço de um kWh ao preço principal, tal como consta da sua fatura. Por exemplo, 0,30.",
-          "export_rate": "O que lhe pagam por um kWh exportado, igual a qualquer hora. Deixe 0 se não lhe pagam nada.",
+          "export_rate": "O que lhe pagam por um kWh exportado. Se mudar com a hora, escreva aqui o preço do resto do dia e adicione os outros em Preços de exportação por horário. Deixe 0 se não lhe pagam nada.",
           "standing_charge": "O encargo fixo por dia, sem IVA, a menos que indique que os preços o incluem.",
           "levy": "Um encargo fixo por mês, como uma taxa de serviço público. Deixe 0 se não houver.",
           "discount_rate": "Uma percentagem deduzida ao custo da energia, como um desconto por pagamento pontual.",
@@ -1150,7 +1212,9 @@
           "vat_rate": "A taxa de IVA em percentagem. Começa na taxa em vigor hoje no país, a partir do repositório de tarifas, e pode alterá-la. Ative \"Preços com IVA incluído\" se os preços acima já o contiverem.",
           "vat_included": "Ative quando os preços acima são os que paga, com IVA incluído.",
           "bill_start_day": "O dia do mês em que começa o período de faturação do seu fornecedor, de 1 a 28.",
-          "timed_rate": "O preço de um kWh na tarifa horária do modelo escolhido, como aparece na sua fatura. Por exemplo 0,15."
+          "timed_rate": "O preço de um kWh na tarifa horária do modelo escolhido, como aparece na sua fatura. Por exemplo 0,15.",
+          "timed_start": "A hora a que o preço por horário começa. Altere-a se o seu tarifário tiver outras horas.",
+          "timed_end": "A hora a que o preço por horário termina. Pode ser anterior ao início, para um preço que passa a meia-noite."
         }
       },
       "manual_more": {
@@ -1159,7 +1223,62 @@
         "menu_options": {
           "manual_period": "Adicionar um preço por horário",
           "manual_pick": "Alterar ou remover um preço por horário",
+          "manual_export": "Preços de exportação por horário",
           "manual_done": "Concluir"
+        }
+      },
+      "manual_export": {
+        "title": "Preços de exportação por horário",
+        "description": "Adicione um preço que lhe pagam pela exportação a certas horas, como um de fim de tarde. Quando se sobrepõem, aplica-se o mais alto.\n\nPreços por horário até agora:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Adicionar um preço de exportação por horário",
+          "manual_export_pick": "Alterar ou remover um preço de exportação por horário",
+          "manual_more": "Voltar aos preços por horário"
+        }
+      },
+      "manual_export_period": {
+        "title": "Adicionar um preço de exportação por horário",
+        "data": {
+          "name": "Nome",
+          "rate": "Preço",
+          "start": "Das",
+          "end": "Às",
+          "days": "Dias",
+          "holidays": "Feriados"
+        },
+        "data_description": {
+          "name": "Um nome para este preço de exportação, como Fim de tarde.",
+          "rate": "O que lhe pagam por um kWh exportado enquanto este preço se aplica.",
+          "start": "A hora a que este preço começa todos os dias.",
+          "end": "A hora a que este preço termina. Pode ser anterior ao início, para um preço que se prolonga pela noite.",
+          "days": "Os dias em que esta tarifa se aplica. Deixe vazio para todos os dias.",
+          "holidays": "Como um feriado é cobrado: como um dia de fim de semana ou como um domingo. Os feriados vêm do calendário do repositório para o seu país."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Alterar ou remover um preço de exportação por horário",
+        "data": {
+          "timed_rate": "Preços de exportação por horário"
+        }
+      },
+      "manual_export_change": {
+        "title": "Alterar ou remover um preço de exportação por horário",
+        "data": {
+          "name": "Nome",
+          "rate": "Preço",
+          "start": "Das",
+          "end": "Às",
+          "days": "Dias",
+          "holidays": "Feriados",
+          "remove": "Remover este preço de exportação por horário"
+        },
+        "data_description": {
+          "name": "Um nome para este preço de exportação, como Fim de tarde.",
+          "rate": "O que lhe pagam por um kWh exportado enquanto este preço se aplica.",
+          "start": "A hora a que este preço começa todos os dias.",
+          "end": "A hora a que este preço termina. Pode ser anterior ao início, para um preço que se prolonga pela noite.",
+          "days": "Os dias em que esta tarifa se aplica. Deixe vazio para todos os dias.",
+          "holidays": "Como um feriado é cobrado: como um dia de fim de semana ou como um domingo. Os feriados vêm do calendário do repositório para o seu país."
         }
       },
       "manual_period": {
@@ -1339,6 +1458,7 @@
       "clear_while_offline": "Não é possível aceder ao repositório de tarifários, pelo que apagar os ficheiros guardados não deixaria preços. Tente novamente quando estiver acessível.",
       "invalid_tariff": "Estes preços não podem ser usados. Verifique os valores.",
       "empty_period": "A tarifa deve começar e terminar a horas diferentes.",
+      "rate_name_used": "Outro destes preços tem este nome. Dê a este um nome próprio ou altere o outro.",
       "unknown_plan": "Escolha um plano da lista.",
       "backfill_needs_meter": "Escolha primeiro o contador de importação. O preenchimento lê as suas estatísticas.",
       "meter_reused": "{entity} está escolhido para mais de um contador. Dê a cada contador o seu próprio sensor. O contador de toda a casa deve contar toda a energia que a casa usou, incluindo solar e bateria, não só a da rede.",

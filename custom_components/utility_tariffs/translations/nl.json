@@ -97,14 +97,16 @@
           "vat_rate": "Btw",
           "vat_included": "Prijzen zijn inclusief btw",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
-          "timed_rate": "Prijs van het tijdgebonden tarief"
+          "timed_rate": "Prijs van het tijdgebonden tarief",
+          "timed_start": "Tijdgebonden tarief van",
+          "timed_end": "Tijdgebonden tarief tot"
         },
         "data_description": {
           "name": "Een naam voor het tarief, getoond als titel van de integratie.",
           "country": "Het land van de levering.",
           "base_rate_name": "De naam die wordt getoond voor het tarief dat geldt als er geen tijdgebonden tarief geldt.",
           "base_rate": "De prijs van één kWh tegen het hoofdtarief, zoals die op je rekening staat. Bijvoorbeeld 0.30.",
-          "export_rate": "Wat u krijgt voor één teruggeleverde kWh, op elk uur hetzelfde. Laat op 0 staan als u niets krijgt.",
+          "export_rate": "Wat u krijgt voor één teruggeleverde kWh. Verandert dat met het tijdstip, vul hier dan de prijs voor de rest van de dag in en voeg de andere toe onder Tijdgebonden terugleverprijzen. Laat op 0 staan als u niets krijgt.",
           "standing_charge": "Het vaste bedrag per dag, exclusief btw tenzij je aangeeft dat de prijzen btw bevatten.",
           "levy": "Een vast bedrag per maand, zoals een heffing voor openbare diensten. Laat op 0 staan als die er niet is.",
           "discount_rate": "Een percentage dat van de energiekosten wordt afgehaald, zoals een korting voor tijdig betalen.",
@@ -112,7 +114,9 @@
           "vat_rate": "Het btw-percentage. Het begint bij het tarief dat nu in het land geldt, uit het tarievenarchief, en je kunt het wijzigen. Zet «Prijzen zijn inclusief btw» aan als de prijzen hierboven btw al bevatten.",
           "vat_included": "Zet aan als de tarieven hierboven de prijzen zijn die je betaalt, inclusief btw.",
           "bill_start_day": "De dag van de maand waarop de factuurperiode van je leverancier begint, van 1 tot 28.",
-          "timed_rate": "De prijs van één kWh in het tijdgebonden tarief van het gekozen sjabloon, zoals die op je rekening staat. Bijvoorbeeld 0.15."
+          "timed_rate": "De prijs van één kWh in het tijdgebonden tarief van het gekozen sjabloon, zoals die op je rekening staat. Bijvoorbeeld 0.15.",
+          "timed_start": "Het tijdstip waarop het tijdgebonden tarief begint. Pas het aan als uw contract andere uren heeft.",
+          "timed_end": "Het tijdstip waarop het tijdgebonden tarief eindigt. Het mag vóór het begin liggen, voor een tarief dat 's nachts doorloopt."
         }
       },
       "manual_more": {
@@ -121,7 +125,62 @@
         "menu_options": {
           "manual_period": "Tijdgebonden tarief toevoegen",
           "manual_pick": "Een tijdtarief wijzigen of verwijderen",
+          "manual_export": "Tijdgebonden terugleverprijzen",
           "manual_done": "Voltooien"
+        }
+      },
+      "manual_export": {
+        "title": "Tijdgebonden terugleverprijzen",
+        "description": "Voeg een prijs toe die u op bepaalde uren voor teruglevering krijgt, zoals een avondprijs. Bij overlap geldt de hoogste.\n\nTijdtarieven tot nu toe:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Tijdgebonden terugleverprijs toevoegen",
+          "manual_export_pick": "Een tijdgebonden terugleverprijs wijzigen of verwijderen",
+          "manual_more": "Terug naar tijdgebonden tarieven"
+        }
+      },
+      "manual_export_period": {
+        "title": "Tijdgebonden terugleverprijs toevoegen",
+        "data": {
+          "name": "Naam",
+          "rate": "Tarief",
+          "start": "Van",
+          "end": "Tot",
+          "days": "Dagen",
+          "holidays": "Feestdagen"
+        },
+        "data_description": {
+          "name": "Een naam voor deze terugleverprijs, zoals Avond.",
+          "rate": "Wat u krijgt voor één teruggeleverde kWh zolang deze prijs geldt.",
+          "start": "Het tijdstip waarop dit tarief elke dag begint.",
+          "end": "Het tijdstip waarop dit tarief eindigt. Het mag vroeger zijn dan het begin, voor een tarief dat over de nacht loopt.",
+          "days": "De dagen waarop dit tarief geldt. Laat leeg voor elke dag.",
+          "holidays": "Hoe een feestdag wordt berekend. Hij kan tellen als weekenddag of als zondag. De feestdagen komen uit de kalender van het archief voor jouw land."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Een tijdgebonden terugleverprijs wijzigen of verwijderen",
+        "data": {
+          "timed_rate": "Tijdgebonden terugleverprijzen"
+        }
+      },
+      "manual_export_change": {
+        "title": "Een tijdgebonden terugleverprijs wijzigen of verwijderen",
+        "data": {
+          "name": "Naam",
+          "rate": "Tarief",
+          "start": "Van",
+          "end": "Tot",
+          "days": "Dagen",
+          "holidays": "Feestdagen",
+          "remove": "Deze tijdgebonden terugleverprijs verwijderen"
+        },
+        "data_description": {
+          "name": "Een naam voor deze terugleverprijs, zoals Avond.",
+          "rate": "Wat u krijgt voor één teruggeleverde kWh zolang deze prijs geldt.",
+          "start": "Het tijdstip waarop dit tarief elke dag begint.",
+          "end": "Het tijdstip waarop dit tarief eindigt. Het mag vroeger zijn dan het begin, voor een tarief dat over de nacht loopt.",
+          "days": "De dagen waarop dit tarief geldt. Laat leeg voor elke dag.",
+          "holidays": "Hoe een feestdag wordt berekend. Hij kan tellen als weekenddag of als zondag. De feestdagen komen uit de kalender van het archief voor jouw land."
         }
       },
       "manual_period": {
@@ -425,6 +484,7 @@
     "error": {
       "invalid_tariff": "Deze tarieven kunnen niet worden gebruikt. Controleer de waarden.",
       "empty_period": "Het tarief moet op een ander tijdstip beginnen dan eindigen.",
+      "rate_name_used": "Een ander tarief in deze lijst heeft deze naam. Geef dit tarief een eigen naam of wijzig het andere.",
       "unknown_plan": "Kies een contract uit de lijst.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
@@ -1135,14 +1195,16 @@
           "vat_rate": "Btw",
           "vat_included": "Prijzen zijn inclusief btw",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
-          "timed_rate": "Prijs van het tijdgebonden tarief"
+          "timed_rate": "Prijs van het tijdgebonden tarief",
+          "timed_start": "Tijdgebonden tarief van",
+          "timed_end": "Tijdgebonden tarief tot"
         },
         "data_description": {
           "name": "Een naam voor het tarief, getoond als titel van de integratie.",
           "country": "Het land van de levering.",
           "base_rate_name": "De naam die wordt getoond voor het tarief dat geldt als er geen tijdgebonden tarief geldt.",
           "base_rate": "De prijs van één kWh tegen het hoofdtarief, zoals die op je rekening staat. Bijvoorbeeld 0.30.",
-          "export_rate": "Wat u krijgt voor één teruggeleverde kWh, op elk uur hetzelfde. Laat op 0 staan als u niets krijgt.",
+          "export_rate": "Wat u krijgt voor één teruggeleverde kWh. Verandert dat met het tijdstip, vul hier dan de prijs voor de rest van de dag in en voeg de andere toe onder Tijdgebonden terugleverprijzen. Laat op 0 staan als u niets krijgt.",
           "standing_charge": "Het vaste bedrag per dag, exclusief btw tenzij je aangeeft dat de prijzen btw bevatten.",
           "levy": "Een vast bedrag per maand, zoals een heffing voor openbare diensten. Laat op 0 staan als die er niet is.",
           "discount_rate": "Een percentage dat van de energiekosten wordt afgehaald, zoals een korting voor tijdig betalen.",
@@ -1150,7 +1212,9 @@
           "vat_rate": "Het btw-percentage. Het begint bij het tarief dat nu in het land geldt, uit het tarievenarchief, en je kunt het wijzigen. Zet «Prijzen zijn inclusief btw» aan als de prijzen hierboven btw al bevatten.",
           "vat_included": "Zet aan als de tarieven hierboven de prijzen zijn die je betaalt, inclusief btw.",
           "bill_start_day": "De dag van de maand waarop de factuurperiode van je leverancier begint, van 1 tot 28.",
-          "timed_rate": "De prijs van één kWh in het tijdgebonden tarief van het gekozen sjabloon, zoals die op je rekening staat. Bijvoorbeeld 0.15."
+          "timed_rate": "De prijs van één kWh in het tijdgebonden tarief van het gekozen sjabloon, zoals die op je rekening staat. Bijvoorbeeld 0.15.",
+          "timed_start": "Het tijdstip waarop het tijdgebonden tarief begint. Pas het aan als uw contract andere uren heeft.",
+          "timed_end": "Het tijdstip waarop het tijdgebonden tarief eindigt. Het mag vóór het begin liggen, voor een tarief dat 's nachts doorloopt."
         }
       },
       "manual_more": {
@@ -1159,7 +1223,62 @@
         "menu_options": {
           "manual_period": "Tijdgebonden tarief toevoegen",
           "manual_pick": "Een tijdtarief wijzigen of verwijderen",
+          "manual_export": "Tijdgebonden terugleverprijzen",
           "manual_done": "Voltooien"
+        }
+      },
+      "manual_export": {
+        "title": "Tijdgebonden terugleverprijzen",
+        "description": "Voeg een prijs toe die u op bepaalde uren voor teruglevering krijgt, zoals een avondprijs. Bij overlap geldt de hoogste.\n\nTijdtarieven tot nu toe:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Tijdgebonden terugleverprijs toevoegen",
+          "manual_export_pick": "Een tijdgebonden terugleverprijs wijzigen of verwijderen",
+          "manual_more": "Terug naar tijdgebonden tarieven"
+        }
+      },
+      "manual_export_period": {
+        "title": "Tijdgebonden terugleverprijs toevoegen",
+        "data": {
+          "name": "Naam",
+          "rate": "Tarief",
+          "start": "Van",
+          "end": "Tot",
+          "days": "Dagen",
+          "holidays": "Feestdagen"
+        },
+        "data_description": {
+          "name": "Een naam voor deze terugleverprijs, zoals Avond.",
+          "rate": "Wat u krijgt voor één teruggeleverde kWh zolang deze prijs geldt.",
+          "start": "Het tijdstip waarop dit tarief elke dag begint.",
+          "end": "Het tijdstip waarop dit tarief eindigt. Het mag vroeger zijn dan het begin, voor een tarief dat over de nacht loopt.",
+          "days": "De dagen waarop dit tarief geldt. Laat leeg voor elke dag.",
+          "holidays": "Hoe een feestdag wordt berekend. Hij kan tellen als weekenddag of als zondag. De feestdagen komen uit de kalender van het archief voor jouw land."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Een tijdgebonden terugleverprijs wijzigen of verwijderen",
+        "data": {
+          "timed_rate": "Tijdgebonden terugleverprijzen"
+        }
+      },
+      "manual_export_change": {
+        "title": "Een tijdgebonden terugleverprijs wijzigen of verwijderen",
+        "data": {
+          "name": "Naam",
+          "rate": "Tarief",
+          "start": "Van",
+          "end": "Tot",
+          "days": "Dagen",
+          "holidays": "Feestdagen",
+          "remove": "Deze tijdgebonden terugleverprijs verwijderen"
+        },
+        "data_description": {
+          "name": "Een naam voor deze terugleverprijs, zoals Avond.",
+          "rate": "Wat u krijgt voor één teruggeleverde kWh zolang deze prijs geldt.",
+          "start": "Het tijdstip waarop dit tarief elke dag begint.",
+          "end": "Het tijdstip waarop dit tarief eindigt. Het mag vroeger zijn dan het begin, voor een tarief dat over de nacht loopt.",
+          "days": "De dagen waarop dit tarief geldt. Laat leeg voor elke dag.",
+          "holidays": "Hoe een feestdag wordt berekend. Hij kan tellen als weekenddag of als zondag. De feestdagen komen uit de kalender van het archief voor jouw land."
         }
       },
       "manual_period": {
@@ -1339,6 +1458,7 @@
       "clear_while_offline": "Het archief is niet bereikbaar, dus het verwijderen van de opgeslagen bestanden zou geen prijzen overlaten. Probeer het opnieuw als het bereikbaar is.",
       "invalid_tariff": "Deze tarieven kunnen niet worden gebruikt. Controleer de waarden.",
       "empty_period": "Het tarief moet op een ander tijdstip beginnen dan eindigen.",
+      "rate_name_used": "Een ander tarief in deze lijst heeft deze naam. Geef dit tarief een eigen naam of wijzig het andere.",
       "unknown_plan": "Kies een contract uit de lijst.",
       "backfill_needs_meter": "Kies eerst de afnamemeter. Het vullen leest de statistieken ervan.",
       "meter_reused": "{entity} is voor meer dan één meter gekozen. Geef elke meter zijn eigen sensor. De meter voor het hele huis moet alle energie tellen die het huis gebruikte, ook van zon en batterij, niet alleen wat van het net kwam.",

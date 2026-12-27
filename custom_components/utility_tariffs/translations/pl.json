@@ -97,14 +97,16 @@
           "vat_rate": "VAT",
           "vat_included": "Ceny zawierają już VAT",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
-          "timed_rate": "Cena stawki czasowej"
+          "timed_rate": "Cena stawki czasowej",
+          "timed_start": "Stawka czasowa od",
+          "timed_end": "Stawka czasowa do"
         },
         "data_description": {
           "name": "Nazwa taryfy, wyświetlana jako tytuł integracji.",
           "country": "Kraj, w którym jest zasilanie.",
           "base_rate_name": "Nazwa stawki, która obowiązuje, gdy nie obowiązuje żadna stawka czasowa.",
           "base_rate": "Cena jednej kWh w stawce głównej, tak jak jest podana na rachunku. Na przykład 0.30.",
-          "export_rate": "Ile otrzymujesz za jedną oddaną kWh, tyle samo o każdej porze. Zostaw 0, jeśli nic nie otrzymujesz.",
+          "export_rate": "Ile otrzymujesz za jedną oddaną kWh. Jeśli zależy to od pory dnia, wpisz tu stawkę na resztę doby, a pozostałe dodaj w sekcji Czasowe stawki za eksport. Zostaw 0, jeśli nic nie otrzymujesz.",
           "standing_charge": "Stała opłata za każdy dzień, bez VAT, chyba że zaznaczysz, że ceny go zawierają.",
           "levy": "Stała opłata za każdy miesiąc, na przykład opłata na cele publiczne. Zostaw 0, jeśli jej nie ma.",
           "discount_rate": "Procent odliczany od opłaty za energię, na przykład rabat za terminową płatność.",
@@ -112,7 +114,9 @@
           "vat_rate": "Stawka VAT w procentach. Domyślnie jest to stawka obowiązująca obecnie w kraju, pobrana z magazynu taryf, i możesz ją zmienić. Włącz opcję „Ceny zawierają już VAT”, gdy powyższe ceny już go zawierają.",
           "vat_included": "Włącz, gdy powyższe stawki są cenami, które płacisz, razem z VAT.",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się okres rozliczeniowy u dostawcy, od 1 do 28.",
-          "timed_rate": "Cena jednej kWh w stawce czasowej wybranego wzoru, tak jak jest podana na rachunku. Na przykład 0.15."
+          "timed_rate": "Cena jednej kWh w stawce czasowej wybranego wzoru, tak jak jest podana na rachunku. Na przykład 0.15.",
+          "timed_start": "Godzina, o której zaczyna się stawka czasowa. Zmień ją, jeśli Twoja taryfa ma inne godziny.",
+          "timed_end": "Godzina, o której kończy się stawka czasowa. Może być wcześniejsza niż początek, gdy stawka obowiązuje przez noc."
         }
       },
       "manual_more": {
@@ -121,7 +125,62 @@
         "menu_options": {
           "manual_period": "Dodaj stawkę czasową",
           "manual_pick": "Zmień lub usuń stawkę godzinową",
+          "manual_export": "Czasowe stawki za eksport",
           "manual_done": "Zakończ"
+        }
+      },
+      "manual_export": {
+        "title": "Czasowe stawki za eksport",
+        "description": "Dodaj stawkę, którą otrzymujesz za eksport w określonych godzinach, np. wieczorną. Gdy stawki się nakładają, obowiązuje najwyższa.\n\nDotychczasowe stawki godzinowe:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Dodaj czasową stawkę za eksport",
+          "manual_export_pick": "Zmień lub usuń czasową stawkę za eksport",
+          "manual_more": "Wróć do stawek czasowych"
+        }
+      },
+      "manual_export_period": {
+        "title": "Dodaj czasową stawkę za eksport",
+        "data": {
+          "name": "Nazwa",
+          "rate": "Stawka",
+          "start": "Od",
+          "end": "Do",
+          "days": "Dni",
+          "holidays": "Dni ustawowo wolne od pracy"
+        },
+        "data_description": {
+          "name": "Nazwa tej stawki za eksport, np. Wieczór.",
+          "rate": "Ile otrzymujesz za jedną oddaną kWh, gdy obowiązuje ta stawka.",
+          "start": "Godzina, o której ta stawka zaczyna obowiązywać każdego dnia.",
+          "end": "Godzina, o której ta stawka przestaje obowiązywać. Może być wcześniejsza niż początek, w przypadku stawki obejmującej noc.",
+          "days": "Dni, w których obowiązuje ta stawka. Zostaw puste dla wszystkich dni.",
+          "holidays": "Sposób rozliczania dnia ustawowo wolnego od pracy. Może być liczony jako dzień weekendu lub jako niedziela. Dni wolne pochodzą z kalendarza magazynu dla Twojego kraju."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Zmień lub usuń czasową stawkę za eksport",
+        "data": {
+          "timed_rate": "Czasowe stawki za eksport"
+        }
+      },
+      "manual_export_change": {
+        "title": "Zmień lub usuń czasową stawkę za eksport",
+        "data": {
+          "name": "Nazwa",
+          "rate": "Stawka",
+          "start": "Od",
+          "end": "Do",
+          "days": "Dni",
+          "holidays": "Dni ustawowo wolne od pracy",
+          "remove": "Usuń tę czasową stawkę za eksport"
+        },
+        "data_description": {
+          "name": "Nazwa tej stawki za eksport, np. Wieczór.",
+          "rate": "Ile otrzymujesz za jedną oddaną kWh, gdy obowiązuje ta stawka.",
+          "start": "Godzina, o której ta stawka zaczyna obowiązywać każdego dnia.",
+          "end": "Godzina, o której ta stawka przestaje obowiązywać. Może być wcześniejsza niż początek, w przypadku stawki obejmującej noc.",
+          "days": "Dni, w których obowiązuje ta stawka. Zostaw puste dla wszystkich dni.",
+          "holidays": "Sposób rozliczania dnia ustawowo wolnego od pracy. Może być liczony jako dzień weekendu lub jako niedziela. Dni wolne pochodzą z kalendarza magazynu dla Twojego kraju."
         }
       },
       "manual_period": {
@@ -425,6 +484,7 @@
     "error": {
       "invalid_tariff": "Tych stawek nie można użyć. Sprawdź wartości.",
       "empty_period": "Stawka musi zaczynać się i kończyć o różnych godzinach.",
+      "rate_name_used": "Inna z tych stawek ma już tę nazwę. Nadaj tej własną nazwę albo zmień tamtą.",
       "unknown_plan": "Wybierz plan z listy.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
@@ -1135,14 +1195,16 @@
           "vat_rate": "VAT",
           "vat_included": "Ceny zawierają już VAT",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
-          "timed_rate": "Cena stawki czasowej"
+          "timed_rate": "Cena stawki czasowej",
+          "timed_start": "Stawka czasowa od",
+          "timed_end": "Stawka czasowa do"
         },
         "data_description": {
           "name": "Nazwa taryfy, wyświetlana jako tytuł integracji.",
           "country": "Kraj, w którym jest zasilanie.",
           "base_rate_name": "Nazwa stawki, która obowiązuje, gdy nie obowiązuje żadna stawka czasowa.",
           "base_rate": "Cena jednej kWh w stawce głównej, tak jak jest podana na rachunku. Na przykład 0.30.",
-          "export_rate": "Ile otrzymujesz za jedną oddaną kWh, tyle samo o każdej porze. Zostaw 0, jeśli nic nie otrzymujesz.",
+          "export_rate": "Ile otrzymujesz za jedną oddaną kWh. Jeśli zależy to od pory dnia, wpisz tu stawkę na resztę doby, a pozostałe dodaj w sekcji Czasowe stawki za eksport. Zostaw 0, jeśli nic nie otrzymujesz.",
           "standing_charge": "Stała opłata za każdy dzień, bez VAT, chyba że zaznaczysz, że ceny go zawierają.",
           "levy": "Stała opłata za każdy miesiąc, na przykład opłata na cele publiczne. Zostaw 0, jeśli jej nie ma.",
           "discount_rate": "Procent odliczany od opłaty za energię, na przykład rabat za terminową płatność.",
@@ -1150,7 +1212,9 @@
           "vat_rate": "Stawka VAT w procentach. Domyślnie jest to stawka obowiązująca obecnie w kraju, pobrana z magazynu taryf, i możesz ją zmienić. Włącz opcję „Ceny zawierają już VAT”, gdy powyższe ceny już go zawierają.",
           "vat_included": "Włącz, gdy powyższe stawki są cenami, które płacisz, razem z VAT.",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się okres rozliczeniowy u dostawcy, od 1 do 28.",
-          "timed_rate": "Cena jednej kWh w stawce czasowej wybranego wzoru, tak jak jest podana na rachunku. Na przykład 0.15."
+          "timed_rate": "Cena jednej kWh w stawce czasowej wybranego wzoru, tak jak jest podana na rachunku. Na przykład 0.15.",
+          "timed_start": "Godzina, o której zaczyna się stawka czasowa. Zmień ją, jeśli Twoja taryfa ma inne godziny.",
+          "timed_end": "Godzina, o której kończy się stawka czasowa. Może być wcześniejsza niż początek, gdy stawka obowiązuje przez noc."
         }
       },
       "manual_more": {
@@ -1159,7 +1223,62 @@
         "menu_options": {
           "manual_period": "Dodaj stawkę czasową",
           "manual_pick": "Zmień lub usuń stawkę godzinową",
+          "manual_export": "Czasowe stawki za eksport",
           "manual_done": "Zakończ"
+        }
+      },
+      "manual_export": {
+        "title": "Czasowe stawki za eksport",
+        "description": "Dodaj stawkę, którą otrzymujesz za eksport w określonych godzinach, np. wieczorną. Gdy stawki się nakładają, obowiązuje najwyższa.\n\nDotychczasowe stawki godzinowe:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Dodaj czasową stawkę za eksport",
+          "manual_export_pick": "Zmień lub usuń czasową stawkę za eksport",
+          "manual_more": "Wróć do stawek czasowych"
+        }
+      },
+      "manual_export_period": {
+        "title": "Dodaj czasową stawkę za eksport",
+        "data": {
+          "name": "Nazwa",
+          "rate": "Stawka",
+          "start": "Od",
+          "end": "Do",
+          "days": "Dni",
+          "holidays": "Dni ustawowo wolne od pracy"
+        },
+        "data_description": {
+          "name": "Nazwa tej stawki za eksport, np. Wieczór.",
+          "rate": "Ile otrzymujesz za jedną oddaną kWh, gdy obowiązuje ta stawka.",
+          "start": "Godzina, o której ta stawka zaczyna obowiązywać każdego dnia.",
+          "end": "Godzina, o której ta stawka przestaje obowiązywać. Może być wcześniejsza niż początek, w przypadku stawki obejmującej noc.",
+          "days": "Dni, w których obowiązuje ta stawka. Zostaw puste dla wszystkich dni.",
+          "holidays": "Sposób rozliczania dnia ustawowo wolnego od pracy. Może być liczony jako dzień weekendu lub jako niedziela. Dni wolne pochodzą z kalendarza magazynu dla Twojego kraju."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Zmień lub usuń czasową stawkę za eksport",
+        "data": {
+          "timed_rate": "Czasowe stawki za eksport"
+        }
+      },
+      "manual_export_change": {
+        "title": "Zmień lub usuń czasową stawkę za eksport",
+        "data": {
+          "name": "Nazwa",
+          "rate": "Stawka",
+          "start": "Od",
+          "end": "Do",
+          "days": "Dni",
+          "holidays": "Dni ustawowo wolne od pracy",
+          "remove": "Usuń tę czasową stawkę za eksport"
+        },
+        "data_description": {
+          "name": "Nazwa tej stawki za eksport, np. Wieczór.",
+          "rate": "Ile otrzymujesz za jedną oddaną kWh, gdy obowiązuje ta stawka.",
+          "start": "Godzina, o której ta stawka zaczyna obowiązywać każdego dnia.",
+          "end": "Godzina, o której ta stawka przestaje obowiązywać. Może być wcześniejsza niż początek, w przypadku stawki obejmującej noc.",
+          "days": "Dni, w których obowiązuje ta stawka. Zostaw puste dla wszystkich dni.",
+          "holidays": "Sposób rozliczania dnia ustawowo wolnego od pracy. Może być liczony jako dzień weekendu lub jako niedziela. Dni wolne pochodzą z kalendarza magazynu dla Twojego kraju."
         }
       },
       "manual_period": {
@@ -1339,6 +1458,7 @@
       "clear_while_offline": "Nie można połączyć się z magazynem, więc usunięcie zapisanych plików pozostawiłoby bez cen. Spróbuj ponownie, gdy będzie dostępny.",
       "invalid_tariff": "Tych stawek nie można użyć. Sprawdź wartości.",
       "empty_period": "Stawka musi zaczynać się i kończyć o różnych godzinach.",
+      "rate_name_used": "Inna z tych stawek ma już tę nazwę. Nadaj tej własną nazwę albo zmień tamtą.",
       "unknown_plan": "Wybierz plan z listy.",
       "backfill_needs_meter": "Najpierw wybierz licznik poboru. Uzupełnianie odczytuje jego statystyki.",
       "meter_reused": "{entity} wybrano dla więcej niż jednego licznika. Daj każdemu licznikowi własny czujnik. Licznik całego domu musi liczyć całą energię zużytą w domu, także ze słońca i baterii, nie tylko z sieci.",

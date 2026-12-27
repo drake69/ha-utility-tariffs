@@ -5,22 +5,32 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
-## 1.11.0b5
-
-This beta adds water tariffs and a selling price you can pick, and shows the last price when a plan has just run out. Tell us if a price or a bill looks wrong.
-
 **Added**
 
+- **Export prices by time of day in your own rates.** After the main rates, the **Timed rates** menu has **Timed export prices**: add a price for certain hours, such as an evening price, and the export rate covers the rest of the day. Where two overlap, the highest applies.
 - **Edit your own rates without typing them again.** Configure, Tariff has **Edit my rates**, and the form starts from the rates you have, in Reconfigure too. The timed rates are listed, and each can be changed or removed.
-- **Water tariffs.** Pick water as a service, then your country, supplier and plan from the tariff store. It has its own device, one meter in m³ or litres, and a tab on the bundled dashboard. Stepped prices and bills of two months or longer are followed. Set the month a two-month bill starts in on the Bills page. Water plans are not ranked against each other, and the Assist tools answer for electricity and gas only.
-- **Pick your selling tariff.** Where the store holds export tariffs for your country, the Electricity tariff page has a **Selling price** page: choose what you are paid for exported power, and the day that contract started. It is not offered for your own rates or for a plan made of a network and a supply part. A price that changes with the age of the contract changes on its day.
-- **A price when a plan has just run out.** When the store holds no price for today and no plan took over, the last price is shown for up to 31 days, after a restart and on a new setup too. It is marked: Tariff status says the plan is no longer offered, a repair is raised, and the price sensors carry `out_of_date` and `last_priced_day`.
+
+**Changed**
+
+- **The hours of a shape can be changed as you type its price.** The peak and off-peak shape used to add a peak from 17:00 to 19:00 without asking, and a second rate named Peak was then refused.
+- **Needs the tariff library 0.19.0**, which Home Assistant installs on the next restart.
 
 **Fixes**
 
 - **Configure now saves changed own rates.** It used to drop them without a message.
 - **Changed own rates ask for their first day.** Days before it keep the old rates. If you are only correcting a mistake, say so and the new rates apply to every day.
 - **Changing plan twice from the same day keeps the plan from before that day.**
+- **A rate with a name already used says so**, instead of only that the rates cannot be used.
+
+## 1.11.0b5
+
+This beta adds water tariffs and a selling price you can pick, and shows the last price when a plan has just run out. Tell us if a price or a bill looks wrong.
+
+**Added**
+
+- **Water tariffs.** Pick water as a service, then your country, supplier and plan from the tariff store. It has its own device, one meter in m³ or litres, and a tab on the bundled dashboard. Stepped prices and bills of two months or longer are followed. Set the month a two-month bill starts in on the Bills page. Water plans are not ranked against each other, and the Assist tools answer for electricity and gas only.
+- **Pick your selling tariff.** Where the store holds export tariffs for your country, the Electricity tariff page has a **Selling price** page: choose what you are paid for exported power, and the day that contract started. It is not offered for your own rates or for a plan made of a network and a supply part. A price that changes with the age of the contract changes on its day.
+- **A price when a plan has just run out.** When the store holds no price for today and no plan took over, the last price is shown for up to 31 days, after a restart and on a new setup too. It is marked: Tariff status says the plan is no longer offered, a repair is raised, and the price sensors carry `out_of_date` and `last_priced_day`.
 
 ## 1.11.0b4
 

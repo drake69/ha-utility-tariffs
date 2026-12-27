@@ -42,7 +42,8 @@ from .manual import (
     with_change,
     without_change,
 )
-from .plan_steps import _period_schema, _schema
+from .plan_steps import _schema
+from .timed_rates import NIGHT, period_schema
 from .units import shown_unit
 
 if TYPE_CHECKING:
@@ -232,8 +233,8 @@ class RateChangeSteps(FlowHandler[Any, Any, Any]):
                 self._timed = [*self._timed, period]
                 return await self.async_step_rate_timed()
         return self.async_show_form(
-            step_id="rate_timed_add", data_schema=_period_schema(user_input), errors=errors,
-            last_step=False,
+            step_id="rate_timed_add", errors=errors, last_step=False,
+            data_schema=period_schema({**NIGHT, **(user_input or {})}),
         )
 
     async def async_step_rate_timed_done(self, user_input: dict[str, Any] | None = None) -> Any:

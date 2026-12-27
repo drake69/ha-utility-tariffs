@@ -59,7 +59,7 @@ async def test_the_form_starts_from_the_saved_rates_and_keeps_the_timed_ones(
     assert (shown["base_rate"], shown["export_rate"], shown["name"]) == (0.30, 0.19, "My plan")
 
     result = await hass.config_entries.flow.async_configure(result["flow_id"], FORM)
-    assert result["menu_options"] == ["manual_period", "manual_pick", "manual_done"]
+    assert result["menu_options"] == ["manual_period", "manual_pick", "manual_export", "manual_done"]
     assert "Night: 0.15, 23:00" in result["description_placeholders"]["timed"]
 
 
@@ -161,7 +161,7 @@ async def test_a_timed_rate_can_be_removed(
         flow_id, {**NIGHT, "days": [], "holidays": "normal", "remove": True}
     )
 
-    assert result["menu_options"] == ["manual_period", "manual_done"]
+    assert result["menu_options"] == ["manual_period", "manual_export", "manual_done"]
     flow.async_abort(flow_id)
 
 
