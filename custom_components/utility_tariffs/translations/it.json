@@ -53,7 +53,7 @@
       },
       "region": {
         "title": "Scegli la tua regione",
-        "description": "Le offerte in {country} sono vendute per regione. Scegli la regione in cui vivi e saranno elencate solo le offerte vendute lì.",
+        "description": "Le offerte in {country} sono vendute per regione. Scegli la regione in cui vivi e saranno elencate solo le offerte vendute lì. Sono elencate solo le regioni con almeno un'offerta.",
         "data": {
           "region": "Regione"
         },
@@ -1050,7 +1050,7 @@
       },
       "region": {
         "title": "Scegli la tua regione",
-        "description": "Le offerte in {country} sono vendute per regione. Scegli la regione in cui vivi e saranno elencate solo le offerte vendute lì.",
+        "description": "Le offerte in {country} sono vendute per regione. Scegli la regione in cui vivi e saranno elencate solo le offerte vendute lì. Sono elencate solo le regioni con almeno un'offerta.",
         "data": {
           "region": "Regione"
         },

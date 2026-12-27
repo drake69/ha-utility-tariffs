@@ -53,7 +53,7 @@
       },
       "region": {
         "title": "Region wählen",
-        "description": "Tarife in {country} werden nach Region verkauft. Wähle deine Region, dann werden nur die dort angebotenen Tarife aufgeführt.",
+        "description": "Tarife in {country} werden nach Region verkauft. Wähle deine Region, dann werden nur die dort angebotenen Tarife aufgeführt. Nur Regionen mit einem Tarif werden aufgeführt.",
         "data": {
           "region": "Region"
         },
@@ -1050,7 +1050,7 @@
       },
       "region": {
         "title": "Region wählen",
-        "description": "Tarife in {country} werden nach Region verkauft. Wähle deine Region, dann werden nur die dort angebotenen Tarife aufgeführt.",
+        "description": "Tarife in {country} werden nach Region verkauft. Wähle deine Region, dann werden nur die dort angebotenen Tarife aufgeführt. Nur Regionen mit einem Tarif werden aufgeführt.",
         "data": {
           "region": "Region"
         },

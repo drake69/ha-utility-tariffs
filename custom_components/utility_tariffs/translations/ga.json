@@ -53,7 +53,7 @@
       },
       "region": {
         "title": "Roghnaigh do réigiún",
-        "description": "Díoltar pleananna in {country} de réir réigiúin. Roghnaigh an réigiún ina gcónaíonn tú agus ní liostófar ach na pleananna a dhíoltar ann.",
+        "description": "Díoltar pleananna in {country} de réir réigiúin. Roghnaigh an réigiún ina gcónaíonn tú agus ní liostófar ach na pleananna a dhíoltar ann. Ní liostaítear ach réigiúin a bhfuil plean iontu.",
         "data": {
           "region": "Réigiún"
         },
@@ -1050,7 +1050,7 @@
       },
       "region": {
         "title": "Roghnaigh do réigiún",
-        "description": "Díoltar pleananna in {country} de réir réigiúin. Roghnaigh an réigiún ina gcónaíonn tú agus ní liostófar ach na pleananna a dhíoltar ann.",
+        "description": "Díoltar pleananna in {country} de réir réigiúin. Roghnaigh an réigiún ina gcónaíonn tú agus ní liostófar ach na pleananna a dhíoltar ann. Ní liostaítear ach réigiúin a bhfuil plean iontu.",
         "data": {
           "region": "Réigiún"
         },
