@@ -75,10 +75,12 @@
         "title": "Eigen tarieven: begin met een sjabloon",
         "description": "Kies het sjabloon dat het dichtst bij je tarief ligt. Het vult op de volgende pagina de tariefnamen en uren in, en jij typt de prijzen. Kies de laatste optie om vanaf nul te beginnen.",
         "data": {
-          "template": "Sjabloon van het tarief"
+          "template": "Sjabloon van het tarief",
+          "price_unit": "Je prijs geldt per"
         },
         "data_description": {
-          "template": "Alleen de namen en uren worden ingevuld. Je kunt daarna meer tijdgebonden tarieven toevoegen."
+          "template": "Alleen de namen en uren worden ingevuld. Je kunt daarna meer tijdgebonden tarieven toevoegen.",
+          "price_unit": "De eenheid waarop de prijs van je leverancier slaat. Kies kubieke meter als de rekening per m³ rekent."
         }
       },
       "manual": {
@@ -394,7 +396,8 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Er begint al een prijswijziging op deze dag. Bewerk die of kies een andere dag.",
       "too_many": "Je hebt de limiet van 100 prijswijzigingen bereikt. Verwijder eerst oude.",
-      "gas_needs_factor": "Deze meter telt gas in volume. Vul de energie in 1 m³ gas in, van je rekening."
+      "gas_needs_factor": "Deze meter telt gas in volume. Vul de energie in 1 m³ gas in, van je rekening.",
+      "gas_needs_volume": "Je prijs is per m³, kies dus een meter die gas in volume telt."
     }
   },
   "entity": {
@@ -1077,10 +1080,12 @@
         "title": "Eigen tarieven: begin met een sjabloon",
         "description": "Kies het sjabloon dat het dichtst bij je tarief ligt. Het vult op de volgende pagina de tariefnamen en uren in, en jij typt de prijzen. Kies de laatste optie om vanaf nul te beginnen.",
         "data": {
-          "template": "Sjabloon van het tarief"
+          "template": "Sjabloon van het tarief",
+          "price_unit": "Je prijs geldt per"
         },
         "data_description": {
-          "template": "Alleen de namen en uren worden ingevuld. Je kunt daarna meer tijdgebonden tarieven toevoegen."
+          "template": "Alleen de namen en uren worden ingevuld. Je kunt daarna meer tijdgebonden tarieven toevoegen.",
+          "price_unit": "De eenheid waarop de prijs van je leverancier slaat. Kies kubieke meter als de rekening per m³ rekent."
         }
       },
       "manual": {
@@ -1269,7 +1274,8 @@
       "unknown_plan": "Kies een contract uit de lijst.",
       "backfill_needs_meter": "Kies eerst de afnamemeter. Het vullen leest de statistieken ervan.",
       "meter_reused": "{entity} is voor meer dan één meter gekozen. Geef elke meter zijn eigen sensor. De meter voor het hele huis moet alle energie tellen die het huis gebruikte, ook van zon en batterij, niet alleen wat van het net kwam.",
-      "gas_needs_factor": "Deze meter telt gas in volume. Vul de energie in 1 m³ gas in, van je rekening."
+      "gas_needs_factor": "Deze meter telt gas in volume. Vul de energie in 1 m³ gas in, van je rekening.",
+      "gas_needs_volume": "Je prijs is per m³, kies dus een meter die gas in volume telt."
     },
     "abort": {
       "cannot_connect": "Het tarievenarchief kon niet worden gelezen. Controleer de verbinding en probeer het opnieuw.",
@@ -1737,6 +1743,12 @@
       "options": {
         "separate": "Losse tijdsloten",
         "continuous": "Eén blok"
+      }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "Eén kWh",
+        "m3": "Eén kubieke meter (m³)"
       }
     }
   },

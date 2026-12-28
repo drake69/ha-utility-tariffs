@@ -75,10 +75,12 @@
         "title": "Do phraghsanna féin: tosaigh ó phatrún",
         "description": "Roghnaigh an patrún is gaire do do tharaif. Líonann sé ainmneacha agus uaireanta na rátaí ar an gcéad leathanach eile, agus clóscríobhann tú na praghsanna. Roghnaigh an rogha dheireanach chun tosú ó rud ar bith.",
         "data": {
-          "template": "Patrún na taraife"
+          "template": "Patrún na taraife",
+          "price_unit": "Is in aghaidh an méid seo é do phraghas"
         },
         "data_description": {
-          "template": "Ní líontar ach ainmneacha agus uaireanta. Is féidir leat níos mó rátaí ama a chur leis ina dhiaidh."
+          "template": "Ní líontar ach ainmneacha agus uaireanta. Is féidir leat níos mó rátaí ama a chur leis ina dhiaidh.",
+          "price_unit": "An t-aonad lena mbaineann praghas do sholáthraí. Roghnaigh méadar ciúbach má ghearrann an bille in aghaidh an m³."
         }
       },
       "manual": {
@@ -394,7 +396,8 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Tosaíonn athrú praghais cheana féin ar an lá seo. Cuir an ceann sin in eagar, nó roghnaigh lá eile.",
       "too_many": "Tá teorainn 100 athrú praghais bainte amach agat. Bain cinn d'aois ar dtús.",
-      "gas_needs_factor": "Comhaireann an méadar seo gás de réir toirte. Líon isteach an fuinneamh in 1 m³ de ghás, ó do bhille."
+      "gas_needs_factor": "Comhaireann an méadar seo gás de réir toirte. Líon isteach an fuinneamh in 1 m³ de ghás, ó do bhille.",
+      "gas_needs_volume": "Is in aghaidh an m³ é do phraghas, mar sin roghnaigh méadar a chomhaireann gás de réir toirte."
     }
   },
   "entity": {
@@ -1077,10 +1080,12 @@
         "title": "Do phraghsanna féin: tosaigh ó phatrún",
         "description": "Roghnaigh an patrún is gaire do do tharaif. Líonann sé ainmneacha agus uaireanta na rátaí ar an gcéad leathanach eile, agus clóscríobhann tú na praghsanna. Roghnaigh an rogha dheireanach chun tosú ó rud ar bith.",
         "data": {
-          "template": "Patrún na taraife"
+          "template": "Patrún na taraife",
+          "price_unit": "Is in aghaidh an méid seo é do phraghas"
         },
         "data_description": {
-          "template": "Ní líontar ach ainmneacha agus uaireanta. Is féidir leat níos mó rátaí ama a chur leis ina dhiaidh."
+          "template": "Ní líontar ach ainmneacha agus uaireanta. Is féidir leat níos mó rátaí ama a chur leis ina dhiaidh.",
+          "price_unit": "An t-aonad lena mbaineann praghas do sholáthraí. Roghnaigh méadar ciúbach má ghearrann an bille in aghaidh an m³."
         }
       },
       "manual": {
@@ -1269,7 +1274,8 @@
       "unknown_plan": "Roghnaigh plean ón liosta.",
       "backfill_needs_meter": "Roghnaigh an méadar allmhairiúcháin ar dtús. Léann an líonadh a staitisticí.",
       "meter_reused": "Roghnaíodh {entity} do níos mó ná méadar amháin. Tabhair braiteoir ar leith do gach méadar. Caithfidh méadar an tí iomláin an fhuinneamh go léir a d'úsáid an teach a chomhaireamh, solas na gréine agus ceallra san áireamh, ní hamháin an méid a tháinig ón ngreille.",
-      "gas_needs_factor": "Comhaireann an méadar seo gás de réir toirte. Líon isteach an fuinneamh in 1 m³ de ghás, ó do bhille."
+      "gas_needs_factor": "Comhaireann an méadar seo gás de réir toirte. Líon isteach an fuinneamh in 1 m³ de ghás, ó do bhille.",
+      "gas_needs_volume": "Is in aghaidh an m³ é do phraghas, mar sin roghnaigh méadar a chomhaireann gás de réir toirte."
     },
     "abort": {
       "cannot_connect": "Níorbh fhéidir an stór taraifí a léamh. Seiceáil an nasc agus bain triail eile as.",
@@ -1737,6 +1743,12 @@
       "options": {
         "separate": "Sliotáin ar leith",
         "continuous": "Bloc amháin"
+      }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "kWh amháin",
+        "m3": "Méadar ciúbach amháin (m³)"
       }
     }
   },

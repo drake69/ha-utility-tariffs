@@ -75,10 +75,12 @@
         "title": "Vos propres tarifs : partir d'un modèle",
         "description": "Choisissez le modèle le plus proche de votre tarif. Il remplit les noms et les heures des tarifs sur la page suivante, et vous saisissez les prix. Choisissez la dernière option pour partir de zéro.",
         "data": {
-          "template": "Modèle de tarif"
+          "template": "Modèle de tarif",
+          "price_unit": "Votre prix est au"
         },
         "data_description": {
-          "template": "Seuls les noms et les heures sont remplis. Vous pourrez ajouter d'autres tarifs horaires ensuite."
+          "template": "Seuls les noms et les heures sont remplis. Vous pourrez ajouter d'autres tarifs horaires ensuite.",
+          "price_unit": "L'unité à laquelle se rapporte le prix de votre fournisseur. Choisissez le mètre cube si la facture compte au m³."
         }
       },
       "manual": {
@@ -394,7 +396,8 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Un changement de prix commence déjà ce jour-là. Modifiez celui-là ou choisissez un autre jour.",
       "too_many": "Vous avez atteint la limite de 100 changements de prix. Supprimez d'abord les anciens.",
-      "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz, d'après votre facture."
+      "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz, d'après votre facture.",
+      "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume."
     }
   },
   "entity": {
@@ -1077,10 +1080,12 @@
         "title": "Vos propres tarifs : partir d'un modèle",
         "description": "Choisissez le modèle le plus proche de votre tarif. Il remplit les noms et les heures des tarifs sur la page suivante, et vous saisissez les prix. Choisissez la dernière option pour partir de zéro.",
         "data": {
-          "template": "Modèle de tarif"
+          "template": "Modèle de tarif",
+          "price_unit": "Votre prix est au"
         },
         "data_description": {
-          "template": "Seuls les noms et les heures sont remplis. Vous pourrez ajouter d'autres tarifs horaires ensuite."
+          "template": "Seuls les noms et les heures sont remplis. Vous pourrez ajouter d'autres tarifs horaires ensuite.",
+          "price_unit": "L'unité à laquelle se rapporte le prix de votre fournisseur. Choisissez le mètre cube si la facture compte au m³."
         }
       },
       "manual": {
@@ -1269,7 +1274,8 @@
       "unknown_plan": "Choisissez une offre dans la liste.",
       "backfill_needs_meter": "Choisissez d'abord le compteur d'achat. Le remplissage lit ses statistiques.",
       "meter_reused": "{entity} est choisi pour plus d'un compteur. Donnez à chaque compteur son propre capteur. Le compteur de toute la maison doit compter toute l'énergie utilisée, solaire et batterie comprises, pas seulement celle venue du réseau.",
-      "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz, d'après votre facture."
+      "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz, d'après votre facture.",
+      "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume."
     },
     "abort": {
       "cannot_connect": "La base de tarifs n'a pas pu être lue. Vérifiez la connexion et réessayez.",
@@ -1737,6 +1743,12 @@
       "options": {
         "separate": "Créneaux séparés",
         "continuous": "Un seul bloc"
+      }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "kWh",
+        "m3": "Mètre cube (m³)"
       }
     }
   },

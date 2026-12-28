@@ -119,6 +119,10 @@ DEFAULT_HIGH_PERCENTILE = 90
 MAX_LOW_PERCENTILE = 49
 MIN_HIGH_PERCENTILE = 51
 
+# What one price of own gas or water rates is for, "kWh" or "m3".
+CONF_QUANTITY_UNIT = "quantity_unit"
+CONF_PRICE_UNIT = "price_unit"  # the form field that asks for it
+PRICE_UNITS = {"kwh": "kWh", "m3": "m3"}  # its choices, by translation key
 # The kWh in one cubic metre of gas, for a gas meter that counts volume.
 CONF_KWH_PER_M3 = "kwh_per_m3"
 CONF_IMPORT_ENERGY = "import_energy_entity"  # the user's meter: kWh imported, only ever rising

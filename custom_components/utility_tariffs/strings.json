@@ -75,10 +75,12 @@
         "title": "Your own rates: start from a shape",
         "description": "Pick the shape closest to your tariff. It fills in the rate names and hours on the next page, and you type the prices. Choose the last option to start from nothing.",
         "data": {
-          "template": "Shape of the tariff"
+          "template": "Shape of the tariff",
+          "price_unit": "Your price is for"
         },
         "data_description": {
-          "template": "Only the names and hours are filled in. You can add more timed rates afterwards."
+          "template": "Only the names and hours are filled in. You can add more timed rates afterwards.",
+          "price_unit": "What one unit of your supplier's price is. Choose cubic metres if the bill charges per m³."
         }
       },
       "manual": {
@@ -394,7 +396,8 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
       "too_many": "You have reached the limit of 100 price changes. Remove old ones first.",
-      "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, from your bill."
+      "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, from your bill.",
+      "gas_needs_volume": "Your price is per m³, so choose a meter that counts gas by volume."
     }
   },
   "entity": {
@@ -1077,10 +1080,12 @@
         "title": "Your own rates: start from a shape",
         "description": "Pick the shape closest to your tariff. It fills in the rate names and hours on the next page, and you type the prices. Choose the last option to start from nothing.",
         "data": {
-          "template": "Shape of the tariff"
+          "template": "Shape of the tariff",
+          "price_unit": "Your price is for"
         },
         "data_description": {
-          "template": "Only the names and hours are filled in. You can add more timed rates afterwards."
+          "template": "Only the names and hours are filled in. You can add more timed rates afterwards.",
+          "price_unit": "What one unit of your supplier's price is. Choose cubic metres if the bill charges per m³."
         }
       },
       "manual": {
@@ -1269,7 +1274,8 @@
       "unknown_plan": "Choose a plan from the list.",
       "backfill_needs_meter": "Choose the import meter first. The fill reads its statistics.",
       "meter_reused": "{entity} is chosen for more than one meter. Give each meter its own sensor. The whole home meter must count all the energy the home used, including solar and battery, not only what came from the grid.",
-      "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, from your bill."
+      "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, from your bill.",
+      "gas_needs_volume": "Your price is per m³, so choose a meter that counts gas by volume."
     },
     "abort": {
       "cannot_connect": "The tariff store could not be read. Check the connection and try again.",
@@ -1737,6 +1743,12 @@
       "options": {
         "separate": "Separate slots",
         "continuous": "One stretch"
+      }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "One kWh",
+        "m3": "One cubic metre (m³)"
       }
     }
   },

@@ -31,7 +31,7 @@ from .const import (
 )
 from .dashboard_text import read_phrases, translated
 from .meter_candidates import candidates
-from .units import UNIT_ICONS
+from .units import UNIT_ICONS, shown_unit
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -350,7 +350,10 @@ def _tab(
 ) -> list[dict[str, Any]]:
     ids = entity_ids(hass, coordinator.fuel.key, kind)
     details = _hint_details(hass, coordinator)
-    views: list[dict[str, Any]] = dashboard_from(texts[kind.template], ids, details)["views"]
+    template = texts[kind.template]
+    if kind.service == SERVICE_GAS and coordinator.data.definition.unit != "kWh":
+        template = template.replace("kWh", shown_unit(coordinator.data.definition.unit))
+    views: list[dict[str, Any]] = dashboard_from(template, ids, details)["views"]
     if kind.service == SERVICE_WATER:
         views[0].update(_water_front(kind, texts))
     currency = coordinator.data.definition.currency

@@ -75,10 +75,12 @@
         "title": "Tus propios precios: empezar desde una plantilla",
         "description": "Elige la plantilla más parecida a tu tarifa. Rellena los nombres de los precios y los horarios en la página siguiente, y tú escribes los precios. Elige la última opción para empezar desde cero.",
         "data": {
-          "template": "Plantilla de la tarifa"
+          "template": "Plantilla de la tarifa",
+          "price_unit": "Tu precio es por"
         },
         "data_description": {
-          "template": "Solo se rellenan los nombres y los horarios. Después puedes añadir más precios por franja horaria."
+          "template": "Solo se rellenan los nombres y los horarios. Después puedes añadir más precios por franja horaria.",
+          "price_unit": "A qué unidad se refiere el precio de tu suministrador. Elige metros cúbicos si la factura cobra por m³."
         }
       },
       "manual": {
@@ -394,7 +396,8 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Ya empieza un cambio de precio ese día. Edita ese o elige otro día.",
       "too_many": "Has llegado al límite de 100 cambios de precio. Quita primero los antiguos.",
-      "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura."
+      "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura.",
+      "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen."
     }
   },
   "entity": {
@@ -1077,10 +1080,12 @@
         "title": "Tus propios precios: empezar desde una plantilla",
         "description": "Elige la plantilla más parecida a tu tarifa. Rellena los nombres de los precios y los horarios en la página siguiente, y tú escribes los precios. Elige la última opción para empezar desde cero.",
         "data": {
-          "template": "Plantilla de la tarifa"
+          "template": "Plantilla de la tarifa",
+          "price_unit": "Tu precio es por"
         },
         "data_description": {
-          "template": "Solo se rellenan los nombres y los horarios. Después puedes añadir más precios por franja horaria."
+          "template": "Solo se rellenan los nombres y los horarios. Después puedes añadir más precios por franja horaria.",
+          "price_unit": "A qué unidad se refiere el precio de tu suministrador. Elige metros cúbicos si la factura cobra por m³."
         }
       },
       "manual": {
@@ -1269,7 +1274,8 @@
       "unknown_plan": "Elige un plan de la lista.",
       "backfill_needs_meter": "Elige primero el contador de importación. El relleno lee sus estadísticas.",
       "meter_reused": "{entity} está elegido para más de un contador. Da a cada contador su propio sensor. El contador de toda la casa debe contar toda la energía que usó la casa, incluidas la solar y la batería, no solo la que vino de la red.",
-      "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura."
+      "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura.",
+      "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen."
     },
     "abort": {
       "cannot_connect": "No se pudo leer el repositorio de tarifas. Comprueba la conexión e inténtalo de nuevo.",
@@ -1737,6 +1743,12 @@
       "options": {
         "separate": "Franjas separadas",
         "continuous": "Un solo bloque"
+      }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "Un kWh",
+        "m3": "Un metro cúbico (m³)"
       }
     }
   },

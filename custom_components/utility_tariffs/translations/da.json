@@ -75,10 +75,12 @@
         "title": "Dine egne priser: start fra en skabelon",
         "description": "Vælg den skabelon, der ligner din tarif mest. Den udfylder navne og tidspunkter på næste side, og du indtaster priserne. Vælg den sidste mulighed for at starte fra bunden.",
         "data": {
-          "template": "Tarifens form"
+          "template": "Tarifens form",
+          "price_unit": "Din pris gælder for"
         },
         "data_description": {
-          "template": "Kun navne og tidspunkter udfyldes. Du kan tilføje flere tidsstyrede takster bagefter."
+          "template": "Kun navne og tidspunkter udfyldes. Du kan tilføje flere tidsstyrede takster bagefter.",
+          "price_unit": "Hvad én enhed af din leverandørs pris er. Vælg kubikmeter, hvis regningen opkræver pr. m³."
         }
       },
       "manual": {
@@ -394,7 +396,8 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "En prisændring starter allerede denne dag. Rediger den, eller vælg en anden dag.",
       "too_many": "Du har nået grænsen på 100 prisændringer. Fjern gamle først.",
-      "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning."
+      "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
+      "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen."
     }
   },
   "entity": {
@@ -1077,10 +1080,12 @@
         "title": "Dine egne priser: start fra en skabelon",
         "description": "Vælg den skabelon, der ligner din tarif mest. Den udfylder navne og tidspunkter på næste side, og du indtaster priserne. Vælg den sidste mulighed for at starte fra bunden.",
         "data": {
-          "template": "Tarifens form"
+          "template": "Tarifens form",
+          "price_unit": "Din pris gælder for"
         },
         "data_description": {
-          "template": "Kun navne og tidspunkter udfyldes. Du kan tilføje flere tidsstyrede takster bagefter."
+          "template": "Kun navne og tidspunkter udfyldes. Du kan tilføje flere tidsstyrede takster bagefter.",
+          "price_unit": "Hvad én enhed af din leverandørs pris er. Vælg kubikmeter, hvis regningen opkræver pr. m³."
         }
       },
       "manual": {
@@ -1269,7 +1274,8 @@
       "unknown_plan": "Vælg en plan fra listen.",
       "backfill_needs_meter": "Vælg først importmåleren. Opfyldningen læser dens statistik.",
       "meter_reused": "{entity} er valgt til mere end én måler. Giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet brugte, også fra sol og batteri, ikke kun det fra nettet.",
-      "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning."
+      "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
+      "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen."
     },
     "abort": {
       "cannot_connect": "Tarifdatabasen kunne ikke læses. Tjek forbindelsen, og prøv igen.",
@@ -1737,6 +1743,12 @@
       "options": {
         "separate": "Adskilte tidsrum",
         "continuous": "Ét stykke"
+      }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "Én kWh",
+        "m3": "Én kubikmeter (m³)"
       }
     }
   },

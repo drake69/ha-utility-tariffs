@@ -75,10 +75,12 @@
         "title": "I tuoi prezzi: parti da un modello",
         "description": "Scegli il modello più vicino alla tua tariffa. Compila i nomi dei prezzi e gli orari nella pagina successiva, e tu inserisci i prezzi. Scegli l'ultima opzione per partire da zero.",
         "data": {
-          "template": "Modello della tariffa"
+          "template": "Modello della tariffa",
+          "price_unit": "Il tuo prezzo è per"
         },
         "data_description": {
-          "template": "Vengono compilati solo i nomi e gli orari. Puoi aggiungere altri prezzi a fasce orarie in seguito."
+          "template": "Vengono compilati solo i nomi e gli orari. Puoi aggiungere altri prezzi a fasce orarie in seguito.",
+          "price_unit": "A quale unità si riferisce il prezzo del fornitore. Scegli il metro cubo se la bolletta addebita al m³."
         }
       },
       "manual": {
@@ -394,7 +396,8 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Una variazione di prezzo inizia già in questo giorno. Modifica quella oppure scegli un altro giorno.",
       "too_many": "Hai raggiunto il limite di 100 variazioni di prezzo. Rimuovi prima quelle vecchie.",
-      "gas_needs_factor": "Questo contatore misura il gas a volume. Inserisci l'energia di 1 m³ di gas, dalla bolletta."
+      "gas_needs_factor": "Questo contatore misura il gas a volume. Inserisci l'energia di 1 m³ di gas, dalla bolletta.",
+      "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume."
     }
   },
   "entity": {
@@ -1077,10 +1080,12 @@
         "title": "I tuoi prezzi: parti da un modello",
         "description": "Scegli il modello più vicino alla tua tariffa. Compila i nomi dei prezzi e gli orari nella pagina successiva, e tu inserisci i prezzi. Scegli l'ultima opzione per partire da zero.",
         "data": {
-          "template": "Modello della tariffa"
+          "template": "Modello della tariffa",
+          "price_unit": "Il tuo prezzo è per"
         },
         "data_description": {
-          "template": "Vengono compilati solo i nomi e gli orari. Puoi aggiungere altri prezzi a fasce orarie in seguito."
+          "template": "Vengono compilati solo i nomi e gli orari. Puoi aggiungere altri prezzi a fasce orarie in seguito.",
+          "price_unit": "A quale unità si riferisce il prezzo del fornitore. Scegli il metro cubo se la bolletta addebita al m³."
         }
       },
       "manual": {
@@ -1269,7 +1274,8 @@
       "unknown_plan": "Scegli un'offerta dall'elenco.",
       "backfill_needs_meter": "Scegli prima il contatore di prelievo. Il riempimento ne legge le statistiche.",
       "meter_reused": "{entity} è scelto per più di un contatore. Dai a ogni contatore il suo sensore. Il contatore di tutta la casa deve contare tutta l'energia usata, compresi solare e batteria, non solo quella dalla rete.",
-      "gas_needs_factor": "Questo contatore misura il gas a volume. Inserisci l'energia di 1 m³ di gas, dalla bolletta."
+      "gas_needs_factor": "Questo contatore misura il gas a volume. Inserisci l'energia di 1 m³ di gas, dalla bolletta.",
+      "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume."
     },
     "abort": {
       "cannot_connect": "Impossibile leggere l'archivio delle tariffe. Controlla la connessione e riprova.",
@@ -1737,6 +1743,12 @@
       "options": {
         "separate": "Fasce separate",
         "continuous": "Un solo blocco"
+      }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "Un kWh",
+        "m3": "Un metro cubo (m³)"
       }
     }
   },

@@ -75,10 +75,12 @@
         "title": "Własne stawki: zacznij od wzoru",
         "description": "Wybierz wzór najbliższy Twojej taryfie. Uzupełni on nazwy stawek i godziny na następnej stronie, a Ty wpiszesz ceny. Wybierz ostatnią opcję, aby zacząć od zera.",
         "data": {
-          "template": "Wzór taryfy"
+          "template": "Wzór taryfy",
+          "price_unit": "Twoja cena dotyczy"
         },
         "data_description": {
-          "template": "Uzupełniane są tylko nazwy i godziny. Później możesz dodać kolejne stawki czasowe."
+          "template": "Uzupełniane są tylko nazwy i godziny. Później możesz dodać kolejne stawki czasowe.",
+          "price_unit": "Jednostka, której dotyczy cena sprzedawcy. Wybierz metry sześcienne, jeśli rachunek jest liczony za m³."
         }
       },
       "manual": {
@@ -394,7 +396,8 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "W tym dniu zaczyna się już zmiana ceny. Edytuj ją albo wybierz inny dzień.",
       "too_many": "Osiągnięto limit 100 zmian ceny. Najpierw usuń stare.",
-      "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku."
+      "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku.",
+      "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo."
     }
   },
   "entity": {
@@ -1077,10 +1080,12 @@
         "title": "Własne stawki: zacznij od wzoru",
         "description": "Wybierz wzór najbliższy Twojej taryfie. Uzupełni on nazwy stawek i godziny na następnej stronie, a Ty wpiszesz ceny. Wybierz ostatnią opcję, aby zacząć od zera.",
         "data": {
-          "template": "Wzór taryfy"
+          "template": "Wzór taryfy",
+          "price_unit": "Twoja cena dotyczy"
         },
         "data_description": {
-          "template": "Uzupełniane są tylko nazwy i godziny. Później możesz dodać kolejne stawki czasowe."
+          "template": "Uzupełniane są tylko nazwy i godziny. Później możesz dodać kolejne stawki czasowe.",
+          "price_unit": "Jednostka, której dotyczy cena sprzedawcy. Wybierz metry sześcienne, jeśli rachunek jest liczony za m³."
         }
       },
       "manual": {
@@ -1269,7 +1274,8 @@
       "unknown_plan": "Wybierz plan z listy.",
       "backfill_needs_meter": "Najpierw wybierz licznik poboru. Uzupełnianie odczytuje jego statystyki.",
       "meter_reused": "{entity} wybrano dla więcej niż jednego licznika. Daj każdemu licznikowi własny czujnik. Licznik całego domu musi liczyć całą energię zużytą w domu, także ze słońca i baterii, nie tylko z sieci.",
-      "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku."
+      "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku.",
+      "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo."
     },
     "abort": {
       "cannot_connect": "Nie udało się odczytać magazynu taryf. Sprawdź połączenie i spróbuj ponownie.",
@@ -1737,6 +1743,12 @@
       "options": {
         "separate": "Osobne przedziały",
         "continuous": "Jeden blok"
+      }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "Jednej kWh",
+        "m3": "Jednego metra sześciennego (m³)"
       }
     }
   },

@@ -36,7 +36,10 @@ async def energy_dashboard_meters(hass: HomeAssistant) -> dict[str, str]:
 
 
 # The units the bill can read of each one-meter service, as a sensor names them.
-_UNITS = {SERVICE_GAS: ("kWh", *GAS_VOLUME_UNITS), SERVICE_WATER: ("m\u00b3", "L")}
+_UNITS = {
+    SERVICE_GAS: ("kWh", "MJ", "GJ", *GAS_VOLUME_UNITS),
+    SERVICE_WATER: ("m\u00b3", "L", "ft\u00b3", "CCF", "gal"),
+}
 
 
 async def one_meter_dashboard_meter(hass: HomeAssistant, service: str) -> dict[str, str]:

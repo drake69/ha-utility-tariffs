@@ -46,7 +46,7 @@ from .const import (
     SERVICE_WATER,
     TYPICAL_PER,
 )
-from .units import GAS_VOLUME_UNITS
+from .units import GAS_VOLUME_UNITS, meter_factor
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -73,16 +73,14 @@ _ONE_METER: dict[str, tuple[str | list[str], str]] = {
 }
 
 
-# The form error when a gas meter counts volume and no factor is given.
-GAS_FACTOR_ERROR = {"base": "gas_needs_factor"}
-
-
-def _one_meter_fields(options: Any, service: str) -> dict[Any, Any]:
+def _one_meter_fields(options: Any, service: str, priced: str = "kWh") -> dict[Any, Any]:
     """Gas and water have one meter, what the home used, and no battery."""
     device_class, unit = _ONE_METER[service]
+    if service == SERVICE_GAS and priced == "m3":  # own rates per m3: the meter is read as it is
+        device_class, unit = "gas", "m\u00b3"
     meter = EntitySelector(EntitySelectorConfig(domain="sensor", device_class=device_class))
     conversion: dict[Any, Any] = {}
-    if service == SERVICE_GAS:
+    if service == SERVICE_GAS and priced == "kWh":
         conversion[
             vol.Optional(
                 CONF_KWH_PER_M3, description={"suggested_value": options.get(CONF_KWH_PER_M3)}
@@ -104,13 +102,20 @@ def _one_meter_fields(options: Any, service: str) -> dict[Any, Any]:
     }
 
 
-def gas_factor_missing(hass: HomeAssistant, user_input: dict[str, Any]) -> bool:
-    """Whether the gas meter chosen counts volume and nothing says what energy that is."""
+def gas_meter_errors(
+    hass: HomeAssistant, user_input: dict[str, Any], priced: str
+) -> dict[str, str]:
+    """Why the gas meter chosen cannot be read as what a price is for, or nothing."""
     entity = user_input.get(CONF_IMPORT_ENERGY)
     state = hass.states.get(entity) if entity else None
-    if state is None or user_input.get(CONF_KWH_PER_M3):
-        return False
-    return state.attributes.get("unit_of_measurement") in GAS_VOLUME_UNITS
+    if state is None:  # none chosen, or one with no state yet, which is trusted
+        return {}
+    measured = state.attributes.get("unit_of_measurement")
+    if priced == "m3":
+        return {} if meter_factor(priced, measured) else {"base": "gas_needs_volume"}
+    if measured in GAS_VOLUME_UNITS and not user_input.get(CONF_KWH_PER_M3):
+        return {"base": "gas_needs_factor"}
+    return {}
 
 
 def typical_fields(options: Any, unit: str) -> dict[Any, Any]:

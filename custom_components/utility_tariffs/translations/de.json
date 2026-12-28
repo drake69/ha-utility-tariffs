@@ -75,10 +75,12 @@
         "title": "Eigene Preise: mit einer Vorlage beginnen",
         "description": "Wähle die Vorlage, die deinem Tarif am nächsten kommt. Sie füllt auf der nächsten Seite die Preisnamen und Zeiten aus, und du gibst die Preise ein. Mit der letzten Option beginnst du bei null.",
         "data": {
-          "template": "Tarifvorlage"
+          "template": "Tarifvorlage",
+          "price_unit": "Dein Preis gilt für"
         },
         "data_description": {
-          "template": "Es werden nur Namen und Zeiten ausgefüllt. Weitere zeitabhängige Preise kannst du danach hinzufügen."
+          "template": "Es werden nur Namen und Zeiten ausgefüllt. Weitere zeitabhängige Preise kannst du danach hinzufügen.",
+          "price_unit": "Worauf sich der Preis deines Anbieters bezieht. Wähle Kubikmeter, wenn die Rechnung pro m³ abrechnet."
         }
       },
       "manual": {
@@ -394,7 +396,8 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Am selben Tag beginnt bereits eine Preisänderung. Bearbeite diese oder wähle einen anderen Tag.",
       "too_many": "Du hast die Grenze von 100 Preisänderungen erreicht. Entferne zuerst alte.",
-      "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein."
+      "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein.",
+      "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt."
     }
   },
   "entity": {
@@ -1077,10 +1080,12 @@
         "title": "Eigene Preise: mit einer Vorlage beginnen",
         "description": "Wähle die Vorlage, die deinem Tarif am nächsten kommt. Sie füllt auf der nächsten Seite die Preisnamen und Zeiten aus, und du gibst die Preise ein. Mit der letzten Option beginnst du bei null.",
         "data": {
-          "template": "Tarifvorlage"
+          "template": "Tarifvorlage",
+          "price_unit": "Dein Preis gilt für"
         },
         "data_description": {
-          "template": "Es werden nur Namen und Zeiten ausgefüllt. Weitere zeitabhängige Preise kannst du danach hinzufügen."
+          "template": "Es werden nur Namen und Zeiten ausgefüllt. Weitere zeitabhängige Preise kannst du danach hinzufügen.",
+          "price_unit": "Worauf sich der Preis deines Anbieters bezieht. Wähle Kubikmeter, wenn die Rechnung pro m³ abrechnet."
         }
       },
       "manual": {
@@ -1269,7 +1274,8 @@
       "unknown_plan": "Wähle einen Tarif aus der Liste.",
       "backfill_needs_meter": "Wähle zuerst den Bezugszähler. Das Auffüllen liest dessen Statistiken.",
       "meter_reused": "{entity} ist für mehr als einen Zähler gewählt. Gib jedem Zähler einen eigenen Sensor. Der Zähler für das ganze Haus muss die gesamte Energie zählen, die das Haus verbraucht hat, auch von Solar und Batterie, nicht nur den Bezug aus dem Netz.",
-      "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein."
+      "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein.",
+      "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt."
     },
     "abort": {
       "cannot_connect": "Der Tarifspeicher konnte nicht gelesen werden. Prüfe die Verbindung und versuche es erneut.",
@@ -1737,6 +1743,12 @@
       "options": {
         "separate": "Einzelne Zeitfenster",
         "continuous": "Ein Block"
+      }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "Eine kWh",
+        "m3": "Einen Kubikmeter (m³)"
       }
     }
   },
