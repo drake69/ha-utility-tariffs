@@ -191,7 +191,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh / m³ che può solo aumentare. Letto ogni minuto.",
-          "kwh_per_m3": "Solo per un contatore che misura il volume (m³, ft³ o CCF). Il gas si paga al kWh, quindi ogni lettura è moltiplicata per questo valore. Per trovarlo, dividi i kWh di una bolletta per i m³ addebitati. Spesso è circa 11.",
+          "kwh_per_m3": "Solo per un contatore che misura il volume (m³, ft³ o CCF). Il gas si paga al kWh, quindi ogni lettura è moltiplicata per questo valore. Per trovarlo, dividi i kWh di una bolletta per i m³ addebitati. Spesso è circa 11. Per il gas di città in Giappone, venduto al m³, usa 12,5.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche del contatore quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
@@ -927,7 +927,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh / m³ che può solo aumentare. Letto ogni minuto.",
-          "kwh_per_m3": "Solo per un contatore che misura il volume (m³, ft³ o CCF). Il gas si paga al kWh, quindi ogni lettura è moltiplicata per questo valore. Per trovarlo, dividi i kWh di una bolletta per i m³ addebitati. Spesso è circa 11.",
+          "kwh_per_m3": "Solo per un contatore che misura il volume (m³, ft³ o CCF). Il gas si paga al kWh, quindi ogni lettura è moltiplicata per questo valore. Per trovarlo, dividi i kWh di una bolletta per i m³ addebitati. Spesso è circa 11. Per il gas di città in Giappone, venduto al m³, usa 12,5.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
           "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore. In kWh, come sulla bolletta.",
@@ -1193,7 +1193,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh / m³ che può solo aumentare. Letto ogni minuto.",
-          "kwh_per_m3": "Solo per un contatore che misura il volume (m³, ft³ o CCF). Il gas si paga al kWh, quindi ogni lettura è moltiplicata per questo valore. Per trovarlo, dividi i kWh di una bolletta per i m³ addebitati. Spesso è circa 11.",
+          "kwh_per_m3": "Solo per un contatore che misura il volume (m³, ft³ o CCF). Il gas si paga al kWh, quindi ogni lettura è moltiplicata per questo valore. Per trovarlo, dividi i kWh di una bolletta per i m³ addebitati. Spesso è circa 11. Per il gas di città in Giappone, venduto al m³, usa 12,5.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche del contatore quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",

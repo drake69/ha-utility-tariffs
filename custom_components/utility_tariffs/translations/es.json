@@ -191,7 +191,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necesario para la factura. Un sensor en kWh / m³ que solo sube. Se lee cada minuto.",
-          "kwh_per_m3": "Solo para un contador que mide volumen (m³, ft³ o CCF). El gas se cobra por kWh, así que cada lectura se multiplica por este valor. Para hallarlo, divide los kWh de una factura entre los m³ cobrados. Suele rondar 11.",
+          "kwh_per_m3": "Solo para un contador que mide volumen (m³, ft³ o CCF). El gas se cobra por kWh, así que cada lectura se multiplica por este valor. Para hallarlo, divide los kWh de una factura entre los m³ cobrados. Suele rondar 11. Para el gas ciudad de Japón, que se vende por m³, usa 12,5.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
@@ -927,7 +927,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necesario para la factura. Un sensor en kWh / m³ que solo sube. Se lee cada minuto.",
-          "kwh_per_m3": "Solo para un contador que mide volumen (m³, ft³ o CCF). El gas se cobra por kWh, así que cada lectura se multiplica por este valor. Para hallarlo, divide los kWh de una factura entre los m³ cobrados. Suele rondar 11.",
+          "kwh_per_m3": "Solo para un contador que mide volumen (m³, ft³ o CCF). El gas se cobra por kWh, así que cada lectura se multiplica por este valor. Para hallarlo, divide los kWh de una factura entre los m³ cobrados. Suele rondar 11. Para el gas ciudad de Japón, que se vende por m³, usa 12,5.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas de tus contadores cuando empieza el plan. Déjalo vacío para el último año.",
           "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación.",
           "typical_amount": "Opcional. Se usa para una factura estimada cuando no hay contador. En kWh, como en tu factura.",
@@ -1193,7 +1193,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necesario para la factura. Un sensor en kWh / m³ que solo sube. Se lee cada minuto.",
-          "kwh_per_m3": "Solo para un contador que mide volumen (m³, ft³ o CCF). El gas se cobra por kWh, así que cada lectura se multiplica por este valor. Para hallarlo, divide los kWh de una factura entre los m³ cobrados. Suele rondar 11.",
+          "kwh_per_m3": "Solo para un contador que mide volumen (m³, ft³ o CCF). El gas se cobra por kWh, así que cada lectura se multiplica por este valor. Para hallarlo, divide los kWh de una factura entre los m³ cobrados. Suele rondar 11. Para el gas ciudad de Japón, que se vende por m³, usa 12,5.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",

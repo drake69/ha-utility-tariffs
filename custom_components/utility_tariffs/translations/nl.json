@@ -191,7 +191,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh / m³ die alleen maar oploopt. Wordt elke minuut gelezen.",
-          "kwh_per_m3": "Alleen voor een meter die volume telt (m³, ft³ of CCF). Gas wordt per kWh geprijsd, dus elke stand wordt hiermee vermenigvuldigd. Deel hiervoor de kWh op een rekening door de berekende m³. Vaak is het ongeveer 11.",
+          "kwh_per_m3": "Alleen voor een meter die volume telt (m³, ft³ of CCF). Gas wordt per kWh geprijsd, dus elke stand wordt hiermee vermenigvuldigd. Deel hiervoor de kWh op een rekening door de berekende m³. Vaak is het ongeveer 11. Gebruik 12,5 voor stadsgas in Japan, dat per m³ wordt verkocht.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
@@ -927,7 +927,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh / m³ die alleen maar oploopt. Wordt elke minuut gelezen.",
-          "kwh_per_m3": "Alleen voor een meter die volume telt (m³, ft³ of CCF). Gas wordt per kWh geprijsd, dus elke stand wordt hiermee vermenigvuldigd. Deel hiervoor de kWh op een rekening door de berekende m³. Vaak is het ongeveer 11.",
+          "kwh_per_m3": "Alleen voor een meter die volume telt (m³, ft³ of CCF). Gas wordt per kWh geprijsd, dus elke stand wordt hiermee vermenigvuldigd. Deel hiervoor de kWh op een rekening door de berekende m³. Vaak is het ongeveer 11. Gebruik 12,5 voor stadsgas in Japan, dat per m³ wordt verkocht.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
           "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig.",
           "typical_amount": "Optioneel. Wordt gebruikt voor een geschatte rekening als er geen meter is. In kWh, zoals op je rekening.",
@@ -1193,7 +1193,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh / m³ die alleen maar oploopt. Wordt elke minuut gelezen.",
-          "kwh_per_m3": "Alleen voor een meter die volume telt (m³, ft³ of CCF). Gas wordt per kWh geprijsd, dus elke stand wordt hiermee vermenigvuldigd. Deel hiervoor de kWh op een rekening door de berekende m³. Vaak is het ongeveer 11.",
+          "kwh_per_m3": "Alleen voor een meter die volume telt (m³, ft³ of CCF). Gas wordt per kWh geprijsd, dus elke stand wordt hiermee vermenigvuldigd. Deel hiervoor de kWh op een rekening door de berekende m³. Vaak is het ongeveer 11. Gebruik 12,5 voor stadsgas in Japan, dat per m³ wordt verkocht.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",

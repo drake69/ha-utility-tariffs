@@ -191,7 +191,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh / m³ qui ne fait qu'augmenter. Lu chaque minute.",
-          "kwh_per_m3": "Uniquement pour un compteur qui mesure un volume (m³, ft³ ou CCF). Le gaz est facturé au kWh, chaque relevé est donc multiplié par cette valeur. Pour la trouver, divisez les kWh d'une facture par les m³ facturés. Elle est souvent proche de 11.",
+          "kwh_per_m3": "Uniquement pour un compteur qui mesure un volume (m³, ft³ ou CCF). Le gaz est facturé au kWh, chaque relevé est donc multiplié par cette valeur. Pour la trouver, divisez les kWh d'une facture par les m³ facturés. Elle est souvent proche de 11. Pour le gaz de ville au Japon, vendu au m³, mettez 12,5.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques du compteur au démarrage de l'offre. Laissez vide pour la dernière année.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
@@ -927,7 +927,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh / m³ qui ne fait qu'augmenter. Lu chaque minute.",
-          "kwh_per_m3": "Uniquement pour un compteur qui mesure un volume (m³, ft³ ou CCF). Le gaz est facturé au kWh, chaque relevé est donc multiplié par cette valeur. Pour la trouver, divisez les kWh d'une facture par les m³ facturés. Elle est souvent proche de 11.",
+          "kwh_per_m3": "Uniquement pour un compteur qui mesure un volume (m³, ft³ ou CCF). Le gaz est facturé au kWh, chaque relevé est donc multiplié par cette valeur. Pour la trouver, divisez les kWh d'une facture par les m³ facturés. Elle est souvent proche de 11. Pour le gaz de ville au Japon, vendu au m³, mettez 12,5.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques de vos compteurs au démarrage de l'offre. Laissez vide pour la dernière année.",
           "backfill_now": "Lit les statistiques de vos compteurs et remplit les demi-heures pour lesquelles rien n'a été enregistré, depuis le début de l'historique ou sinon la dernière année. Cela se fait à l'enregistrement. Nécessite le compteur d'achat.",
           "typical_amount": "Facultatif. Sert à une facture estimée quand il n'y a pas de compteur. En kWh, comme sur votre facture.",
@@ -1193,7 +1193,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh / m³ qui ne fait qu'augmenter. Lu chaque minute.",
-          "kwh_per_m3": "Uniquement pour un compteur qui mesure un volume (m³, ft³ ou CCF). Le gaz est facturé au kWh, chaque relevé est donc multiplié par cette valeur. Pour la trouver, divisez les kWh d'une facture par les m³ facturés. Elle est souvent proche de 11.",
+          "kwh_per_m3": "Uniquement pour un compteur qui mesure un volume (m³, ft³ ou CCF). Le gaz est facturé au kWh, chaque relevé est donc multiplié par cette valeur. Pour la trouver, divisez les kWh d'une facture par les m³ facturés. Elle est souvent proche de 11. Pour le gaz de ville au Japon, vendu au m³, mettez 12,5.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques du compteur au démarrage de l'offre. Laissez vide pour la dernière année.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",

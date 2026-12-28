@@ -191,7 +191,7 @@
         },
         "data_description": {
           "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh / m³ nach dtéann ach i méid. Léitear gach nóiméad é.",
-          "kwh_per_m3": "Do mhéadar a chomhaireann toirt amháin (m³, ft³ nó CCF). Gearrtar gás in aghaidh an kWh, mar sin iolraítear gach léamh faoin bhfigiúr seo. Chun é a fháil, roinn an kWh ar bhille ar an m³ a gearradh ort. Is minic thart ar 11 é.",
+          "kwh_per_m3": "Do mhéadar a chomhaireann toirt amháin (m³, ft³ nó CCF). Gearrtar gás in aghaidh an kWh, mar sin iolraítear gach léamh faoin bhfigiúr seo. Chun é a fháil, roinn an kWh ar bhille ar an m³ a gearradh ort. Is minic thart ar 11 é. I gcás gás cathrach sa tSeapáin, a dhíoltar in aghaidh an m³, úsáid 12.5.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
@@ -927,7 +927,7 @@
         },
         "data_description": {
           "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh / m³ nach dtéann ach i méid. Léitear gach nóiméad é.",
-          "kwh_per_m3": "Do mhéadar a chomhaireann toirt amháin (m³, ft³ nó CCF). Gearrtar gás in aghaidh an kWh, mar sin iolraítear gach léamh faoin bhfigiúr seo. Chun é a fháil, roinn an kWh ar bhille ar an m³ a gearradh ort. Is minic thart ar 11 é.",
+          "kwh_per_m3": "Do mhéadar a chomhaireann toirt amháin (m³, ft³ nó CCF). Gearrtar gás in aghaidh an kWh, mar sin iolraítear gach léamh faoin bhfigiúr seo. Chun é a fháil, roinn an kWh ar bhille ar an m³ a gearradh ort. Is minic thart ar 11 é. I gcás gás cathrach sa tSeapáin, a dhíoltar in aghaidh an m³, úsáid 12.5.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin.",
           "typical_amount": "Roghnach. Úsáidtear é le haghaidh bille measta nuair nach bhfuil méadar ann. In kWh, mar atá ar do bhille.",
@@ -1193,7 +1193,7 @@
         },
         "data_description": {
           "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh / m³ nach dtéann ach i méid. Léitear gach nóiméad é.",
-          "kwh_per_m3": "Do mhéadar a chomhaireann toirt amháin (m³, ft³ nó CCF). Gearrtar gás in aghaidh an kWh, mar sin iolraítear gach léamh faoin bhfigiúr seo. Chun é a fháil, roinn an kWh ar bhille ar an m³ a gearradh ort. Is minic thart ar 11 é.",
+          "kwh_per_m3": "Do mhéadar a chomhaireann toirt amháin (m³, ft³ nó CCF). Gearrtar gás in aghaidh an kWh, mar sin iolraítear gach léamh faoin bhfigiúr seo. Chun é a fháil, roinn an kWh ar bhille ar an m³ a gearradh ort. Is minic thart ar 11 é. I gcás gás cathrach sa tSeapáin, a dhíoltar in aghaidh an m³, úsáid 12.5.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",

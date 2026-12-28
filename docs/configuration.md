@@ -155,9 +155,11 @@ A home cannot choose its water supplier, so water has no plan ranking or saving 
 
 ## A gas meter that counts volume
 
-Gas prices are per kWh. If your gas meter counts m³, ft³ or CCF, choose it on the Gas meter page
+Gas prices are shown per kWh, also where your supplier charges by volume. If your gas meter counts m³, ft³ or CCF, choose it on the Gas meter page
 and fill in **Energy in 1 m³ of gas**. Divide the kWh on a bill by the m³ it charged for, for
-example 1100 kWh for 100 m³ is 11. The figure changes a little from bill to bill, so update it now
+example 1100 kWh for 100 m³ is 11. Japanese city gas bills show only m³: the Japanese plans in the
+store are converted at 12.5, so use 12.5 and a price per m³ is the price shown per kWh times 12.5.
+A typical use is typed in kWh, so multiply the m³ by the same figure. The figure changes a little from bill to bill, so update it now
 and then. A change applies to use from then on.
 
 ## A typical use for gas or water

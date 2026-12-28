@@ -191,7 +191,7 @@
         },
         "data_description": {
           "import_energy_entity": "Needed for the bill. A sensor in kWh or m³ that only rises. Read every minute.",
-          "kwh_per_m3": "Only for a meter that counts volume (m³, ft³ or CCF). Gas is priced per kWh, so each reading is multiplied by this. To find it, divide the kWh on a bill by the m³ it charged for. It is often about 11.",
+          "kwh_per_m3": "Only for a meter that counts volume (m³, ft³ or CCF). Gas is priced per kWh, so each reading is multiplied by this. To find it, divide the kWh on a bill by the m³ it charged for. It is often about 11. For city gas in Japan, sold per m³, use 12.5.",
           "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
@@ -927,7 +927,7 @@
         },
         "data_description": {
           "import_energy_entity": "Needed for the bill. A sensor in kWh or m³ that only rises. Read every minute.",
-          "kwh_per_m3": "Only for a meter that counts volume (m³, ft³ or CCF). Gas is priced per kWh, so each reading is multiplied by this. To find it, divide the kWh on a bill by the m³ it charged for. It is often about 11.",
+          "kwh_per_m3": "Only for a meter that counts volume (m³, ft³ or CCF). Gas is priced per kWh, so each reading is multiplied by this. To find it, divide the kWh on a bill by the m³ it charged for. It is often about 11. For city gas in Japan, sold per m³, use 12.5.",
           "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
           "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter. In kWh, as your bill shows it.",
@@ -1193,7 +1193,7 @@
         },
         "data_description": {
           "import_energy_entity": "Needed for the bill. A sensor in kWh or m³ that only rises. Read every minute.",
-          "kwh_per_m3": "Only for a meter that counts volume (m³, ft³ or CCF). Gas is priced per kWh, so each reading is multiplied by this. To find it, divide the kWh on a bill by the m³ it charged for. It is often about 11.",
+          "kwh_per_m3": "Only for a meter that counts volume (m³, ft³ or CCF). Gas is priced per kWh, so each reading is multiplied by this. To find it, divide the kWh on a bill by the m³ it charged for. It is often about 11. For city gas in Japan, sold per m³, use 12.5.",
           "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",

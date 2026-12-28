@@ -191,7 +191,7 @@
         },
         "data_description": {
           "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh / m³, którego wartość tylko rośnie. Odczyt co minutę.",
-          "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11.",
+          "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11. Dla gazu miejskiego w Japonii, sprzedawanego za m³, wpisz 12,5.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
@@ -927,7 +927,7 @@
         },
         "data_description": {
           "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh / m³, którego wartość tylko rośnie. Odczyt co minutę.",
-          "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11.",
+          "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11. Dla gazu miejskiego w Japonii, sprzedawanego za m³, wpisz 12,5.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru.",
           "typical_amount": "Opcjonalnie. Służy do szacowanego rachunku, gdy nie ma licznika. W kWh, tak jak na rachunku.",
@@ -1193,7 +1193,7 @@
         },
         "data_description": {
           "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh / m³, którego wartość tylko rośnie. Odczyt co minutę.",
-          "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11.",
+          "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11. Dla gazu miejskiego w Japonii, sprzedawanego za m³, wpisz 12,5.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",

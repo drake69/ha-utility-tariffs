@@ -191,7 +191,7 @@
         },
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh / m³, der nur steigt. Wird jede Minute gelesen.",
-          "kwh_per_m3": "Nur für einen Zähler, der das Volumen zählt (m³, ft³ oder CCF). Gas wird pro kWh berechnet, daher wird jeder Zählerstand mit diesem Wert multipliziert. Teile dazu die kWh einer Rechnung durch die abgerechneten m³. Oft liegt der Wert bei etwa 11.",
+          "kwh_per_m3": "Nur für einen Zähler, der das Volumen zählt (m³, ft³ oder CCF). Gas wird pro kWh berechnet, daher wird jeder Zählerstand mit diesem Wert multipliziert. Teile dazu die kWh einer Rechnung durch die abgerechneten m³. Oft liegt der Wert bei etwa 11. Für Stadtgas in Japan, das pro m³ verkauft wird, nimm 12,5.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
@@ -927,7 +927,7 @@
         },
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh / m³, der nur steigt. Wird jede Minute gelesen.",
-          "kwh_per_m3": "Nur für einen Zähler, der das Volumen zählt (m³, ft³ oder CCF). Gas wird pro kWh berechnet, daher wird jeder Zählerstand mit diesem Wert multipliziert. Teile dazu die kWh einer Rechnung durch die abgerechneten m³. Oft liegt der Wert bei etwa 11.",
+          "kwh_per_m3": "Nur für einen Zähler, der das Volumen zählt (m³, ft³ oder CCF). Gas wird pro kWh berechnet, daher wird jeder Zählerstand mit diesem Wert multipliziert. Teile dazu die kWh einer Rechnung durch die abgerechneten m³. Oft liegt der Wert bei etwa 11. Für Stadtgas in Japan, das pro m³ verkauft wird, nimm 12,5.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler.",
           "typical_amount": "Optional. Wird für eine geschätzte Rechnung verwendet, wenn es keinen Zähler gibt. In kWh, wie auf deiner Rechnung.",
@@ -1193,7 +1193,7 @@
         },
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh / m³, der nur steigt. Wird jede Minute gelesen.",
-          "kwh_per_m3": "Nur für einen Zähler, der das Volumen zählt (m³, ft³ oder CCF). Gas wird pro kWh berechnet, daher wird jeder Zählerstand mit diesem Wert multipliziert. Teile dazu die kWh einer Rechnung durch die abgerechneten m³. Oft liegt der Wert bei etwa 11.",
+          "kwh_per_m3": "Nur für einen Zähler, der das Volumen zählt (m³, ft³ oder CCF). Gas wird pro kWh berechnet, daher wird jeder Zählerstand mit diesem Wert multipliziert. Teile dazu die kWh einer Rechnung durch die abgerechneten m³. Oft liegt der Wert bei etwa 11. Für Stadtgas in Japan, das pro m³ verkauft wird, nimm 12,5.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",

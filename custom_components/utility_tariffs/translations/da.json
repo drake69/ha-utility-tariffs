@@ -191,7 +191,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
-          "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11.",
+          "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11. For bygas i Japan, der sælges pr. m³, skal du bruge 12,5.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
@@ -927,7 +927,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
-          "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11.",
+          "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11. For bygas i Japan, der sælges pr. m³, skal du bruge 12,5.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
           "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
@@ -1193,7 +1193,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
-          "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11.",
+          "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11. For bygas i Japan, der sælges pr. m³, skal du bruge 12,5.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
