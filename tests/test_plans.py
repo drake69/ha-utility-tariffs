@@ -196,3 +196,47 @@ async def test_a_plan_not_sold_in_the_households_region_is_not_ranked(
 
     assert coordinator.ranker.ranking.compared == 1
     assert coordinator.ranker.ranking.saving == 0
+
+
+async def _rank_with(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path, files: dict[str, dict],
+):
+    folder = write_store(tmp_path, files)
+    build_store(folder)
+    access = TariffStoreAccess(
+        hass, AsyncStore(async_reader(folder_reader(folder)), AsyncMemoryCache())
+    )
+    monkeypatch.setattr(plan_steps, "store_access", lambda _hass, _service="electricity": access)
+    monkeypatch.setattr(coordinator_module, "store_access", lambda _hass, _service="electricity": access)
+    coordinator = coordinator_of(await _entry(hass, freezer))
+    fill_october(coordinator)
+    await coordinator.ranker.async_refresh(TODAY)
+    return coordinator.ranker.ranking
+
+
+async def test_a_plan_closed_to_new_customers_is_not_suggested(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    files = {"p/plan/1.json": tariff(), "p/flat/1.json": flat(closed_to_new=True)}
+
+    ranking = await _rank_with(hass, freezer, monkeypatch, tmp_path, files)
+
+    assert ranking.compared == 1
+    assert ranking.cheapest == ""
+    assert ir.async_get(hass).async_get_issue(DOMAIN, "cheaper_plan") is None
+
+
+async def test_a_followed_plan_that_closed_is_still_ranked(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    files = {"p/plan/1.json": tariff(closed_to_new=True), "p/flat/1.json": flat()}
+
+    ranking = await _rank_with(hass, freezer, monkeypatch, tmp_path, files)
+
+    assert ranking.compared == 2
+    assert ranking.current_rank == 2
+    assert ranking.cheapest == "P Energy Flat"
+    assert state_of(hass, "tariff_status") == "current"
