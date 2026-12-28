@@ -176,7 +176,8 @@ also says which plan is cheapest once the discounts end, and the attribute `pric
 With no discount that ends, nothing changes.
 
 This re-prices what you used. It is not a forecast, it never switches your plan, and it does not
-know exit fees, contract terms or whether a plan is open to you. A plan that lists no export price
+know exit fees, contract terms or whether you qualify for a plan. A plan the store marks as closed
+to new customers is not compared, unless it is the one you follow. A plan that lists no export price
 is priced with your plan's export rate. Plans that hold only other areas, or cannot be read, are
 left out and counted. To follow a plan, use Reconfigure.
 
