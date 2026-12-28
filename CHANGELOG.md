@@ -7,6 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Fixes**
 
+- **A gas meter in cubic metres can be used.** The gas meter pages only took a sensor in kWh, so a meter that counts m³ (or ft³ or CCF) could not be picked. Choose it now and fill in the energy in 1 m³ of gas, from your bill. Gas prices stay per kWh. A meter already in kWh needs no change.
 - **The region list only offers regions with a plan.** In a country sold by region, such as Japan, choosing a region with no plan used to end the setup. Those regions are no longer listed, for water, gas and electricity. A country with no plan at all is not listed either. A plan you already follow is not changed.
 
 ## 1.11.0b5

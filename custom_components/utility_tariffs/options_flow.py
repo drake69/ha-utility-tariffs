@@ -58,6 +58,7 @@ from .const import (
     CONF_HISTORY_START,
     CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
+    CONF_KWH_PER_M3,
     CONF_MANUAL,
     CONF_MAX_METER_KW,
     CONF_REFRESH_NOW,
@@ -81,10 +82,12 @@ from .energy_suggest import energy_dashboard_meters, one_meter_dashboard_meter
 from .fuel import Fuel
 from .meter_check import reused_meter
 from .option_fields import (
+    GAS_FACTOR_ERROR,
     _bill_fields,
     _meter_fields,
     _one_meter_fields,
     _saved_setup,
+    gas_factor_missing,
 )
 from .options_summary import (
     battery_line,
@@ -98,13 +101,17 @@ from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data
 _LOGGER = logging.getLogger(__name__)
 _INTS = (CONF_WINDOW_MINUTES, CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH)
 _FLOATS = (
-    CONF_BATTERY_CAPACITY, CONF_BATTERY_WEAR, CONF_CONNECTED_LOAD, CONF_MAX_METER_KW,
-    CONF_TYPICAL_AMOUNT,
+    CONF_KWH_PER_M3, CONF_BATTERY_CAPACITY, CONF_BATTERY_WEAR, CONF_CONNECTED_LOAD,
+    CONF_MAX_METER_KW, CONF_TYPICAL_AMOUNT,
 )
 
 _METER_KEYS = (CONF_IMPORT_ENERGY, CONF_EXPORT_ENERGY, CONF_HOUSE_ENERGY, CONF_HISTORY_START)
 _ONE_METER_KEYS = (
-    CONF_IMPORT_ENERGY, CONF_HISTORY_START, CONF_TYPICAL_AMOUNT, CONF_TYPICAL_PER
+    CONF_IMPORT_ENERGY,
+    CONF_KWH_PER_M3,
+    CONF_HISTORY_START,
+    CONF_TYPICAL_AMOUNT,
+    CONF_TYPICAL_PER,
 )
 _BATTERY_KEYS = (
     CONF_BATTERY_DISCHARGE_ENERGY,
@@ -475,6 +482,15 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
         self, service: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
         self._service = service
+        if service == SERVICE_GAS and user_input and gas_factor_missing(self.hass, user_input):
+            typed = {**self._options_of(service), **_answers(user_input, _ONE_METER_KEYS)}
+            return self.async_show_form(
+                step_id=f"meters_{service}",
+                data_schema=_schema(
+                    {**_one_meter_fields(typed, service), vol.Optional(CONF_BACKFILL_NOW): bool}
+                ),
+                errors=GAS_FACTOR_ERROR,
+            )
         fields = _one_meter_fields(self._options_of(service), service)
         return await self._meters_page(f"meters_{service}", fields, _ONE_METER_KEYS, user_input)
 
@@ -585,7 +601,13 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
         fuel = self._new_fuel
         assert fuel is not None  # noqa: S101  set by _plan_ready before this page
         one_meter = fuel.service in ONE_METER_SERVICES
+        step_id = f"new_options_{fuel.service}" if one_meter else "new_options"
         if user_input is not None:
+            if fuel.service == SERVICE_GAS and gas_factor_missing(self.hass, user_input):
+                fields = {**_one_meter_fields(user_input, fuel.service), **_bill_fields(user_input)}
+                return self.async_show_form(
+                    step_id=step_id, data_schema=_schema(fields), errors=GAS_FACTOR_ERROR
+                )
             fuel.options = _saved_setup(user_input)
             return await self.async_step_init()
         if one_meter:
@@ -594,7 +616,6 @@ class TariffOptionsFlow(PlanSteps, OptionsFlow):
         else:
             suggested = await energy_dashboard_meters(self.hass)
             fields = {**_meter_fields(suggested), **_bill_fields(suggested)}
-        step_id = f"new_options_{fuel.service}" if one_meter else "new_options"
         return self.async_show_form(step_id=step_id, data_schema=_schema(fields))
 
     # -- save ------------------------------------------------------------------------------------

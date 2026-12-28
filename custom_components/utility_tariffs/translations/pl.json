@@ -176,9 +176,10 @@
       },
       "options_gas": {
         "title": "Twój licznik gazu i rachunek",
-        "description": "Oba pola są opcjonalne i można je zmienić później w opcjach. Licznik to czujnik w kWh, którego wartość tylko rośnie, na przykład suma zużycia gazu z inteligentnego licznika. Licznik gazu z panelu Energia jest podpowiadany, gdy liczy w kWh. Bez licznika zobaczysz tylko ceny.",
+        "description": "Oba pola są opcjonalne i można je zmienić później w opcjach. Licznik to czujnik, którego wartość tylko rośnie, na przykład łączne zużycie gazu z inteligentnego licznika, w kWh lub m³. Licznik gazu z panelu Energia jest podpowiadany, gdy liczy w kWh lub m³. Bez licznika zobaczysz tylko ceny.",
         "data": {
           "import_energy_entity": "Zużyty gaz",
+          "kwh_per_m3": "Energia w 1 m³ gazu",
           "history_start": "Początek historii",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
@@ -189,14 +190,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh / m³, którego wartość tylko rośnie. Odczyt co minutę.",
+          "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Opcjonalnie. Służy do szacowanego rachunku, gdy nie ma licznika. W kWh, tak jak na rachunku.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -391,7 +393,8 @@
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "W tym dniu zaczyna się już zmiana ceny. Edytuj ją albo wybierz inny dzień.",
-      "too_many": "Osiągnięto limit 100 zmian ceny. Najpierw usuń stare."
+      "too_many": "Osiągnięto limit 100 zmian ceny. Najpierw usuń stare.",
+      "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku."
     }
   },
   "entity": {
@@ -913,19 +916,21 @@
       },
       "meters_gas": {
         "title": "Licznik gazu",
-        "description": "Licznik to czujnik w kWh, którego wartość tylko rośnie, na przykład suma zużycia gazu z inteligentnego licznika. Zostaw puste, aby zobaczyć tylko ceny.",
+        "description": "Licznik to czujnik, którego wartość tylko rośnie, na przykład łączne zużycie gazu z inteligentnego licznika, w kWh lub m³. Zostaw puste, aby zobaczyć tylko ceny.",
         "data": {
           "import_energy_entity": "Zużyty gaz",
+          "kwh_per_m3": "Energia w 1 m³ gazu",
           "history_start": "Początek historii",
           "backfill_now": "Uzupełnij historię teraz",
           "typical_amount": "Typical use",
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh / m³, którego wartość tylko rośnie. Odczyt co minutę.",
+          "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Opcjonalnie. Służy do szacowanego rachunku, gdy nie ma licznika. W kWh, tak jak na rachunku.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1173,9 +1178,10 @@
       },
       "new_options_gas": {
         "title": "Licznik gazu i rachunek dla nowej taryfy",
-        "description": "Oba pola są opcjonalne i można je zmienić później. Licznik gazu z panelu Energia jest podpowiadany, gdy liczy w kWh.",
+        "description": "Oba pola są opcjonalne i można je zmienić później. Licznik gazu z panelu Energia jest podpowiadany, gdy liczy w kWh lub m³.",
         "data": {
           "import_energy_entity": "Zużyty gaz",
+          "kwh_per_m3": "Energia w 1 m³ gazu",
           "history_start": "Początek historii",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
@@ -1186,14 +1192,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh / m³, którego wartość tylko rośnie. Odczyt co minutę.",
+          "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Opcjonalnie. Służy do szacowanego rachunku, gdy nie ma licznika. W kWh, tak jak na rachunku.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1261,7 +1268,8 @@
       "empty_period": "Stawka musi zaczynać się i kończyć o różnych godzinach.",
       "unknown_plan": "Wybierz plan z listy.",
       "backfill_needs_meter": "Najpierw wybierz licznik poboru. Uzupełnianie odczytuje jego statystyki.",
-      "meter_reused": "{entity} wybrano dla więcej niż jednego licznika. Daj każdemu licznikowi własny czujnik. Licznik całego domu musi liczyć całą energię zużytą w domu, także ze słońca i baterii, nie tylko z sieci."
+      "meter_reused": "{entity} wybrano dla więcej niż jednego licznika. Daj każdemu licznikowi własny czujnik. Licznik całego domu musi liczyć całą energię zużytą w domu, także ze słońca i baterii, nie tylko z sieci.",
+      "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku."
     },
     "abort": {
       "cannot_connect": "Nie udało się odczytać magazynu taryf. Sprawdź połączenie i spróbuj ponownie.",

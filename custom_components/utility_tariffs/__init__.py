@@ -21,6 +21,7 @@ from .const import (
     CONF_BATTERY_SOC,
     CONF_HISTORY_START,
     CONF_IMPORT_ENERGY,
+    CONF_KWH_PER_M3,
     CONF_MAX_METER_KW,
     CONF_MOVED_TO,
     DOMAIN,
@@ -140,6 +141,7 @@ async def _async_start_accounting(
             _history_start(fuel),
             unit,
             fuel.subentry_id,
+            fuel.options.get(CONF_KWH_PER_M3),
         ),
         coordinator.async_update_listeners,
     )

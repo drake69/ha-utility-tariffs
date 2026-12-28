@@ -176,9 +176,10 @@
       },
       "options_gas": {
         "title": "Your gas meter and bill",
-        "description": "Both are optional and can be changed later in the options. A meter is a sensor in kWh that only ever rises, such as your smart meter's gas total. A gas meter from your Energy dashboard is suggested when it counts in kWh. Without a meter you see prices only.",
+        "description": "Both are optional and can be changed later in the options. A meter is a sensor that only ever rises, such as your smart meter's gas total, in kWh or in m³. A gas meter from your Energy dashboard is suggested when it counts in kWh or m³. Without a meter you see prices only.",
         "data": {
           "import_energy_entity": "Gas used",
+          "kwh_per_m3": "Energy in 1 m³ of gas",
           "history_start": "Start of history",
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
@@ -189,14 +190,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. A sensor in kWh that only rises. Read every minute.",
+          "import_energy_entity": "Needed for the bill. A sensor in kWh or m³ that only rises. Read every minute.",
+          "kwh_per_m3": "Only for a meter that counts volume (m³, ft³ or CCF). Gas is priced per kWh, so each reading is multiplied by this. To find it, divide the kWh on a bill by the m³ it charged for. It is often about 11.",
           "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
           "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter. In kWh, as your bill shows it.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -391,7 +393,8 @@
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
-      "too_many": "You have reached the limit of 100 price changes. Remove old ones first."
+      "too_many": "You have reached the limit of 100 price changes. Remove old ones first.",
+      "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, from your bill."
     }
   },
   "entity": {
@@ -913,19 +916,21 @@
       },
       "meters_gas": {
         "title": "Gas meter",
-        "description": "A meter is a sensor in kWh that only ever rises, such as your smart meter's gas total. Leave it empty to show prices only.",
+        "description": "A meter is a sensor that only ever rises, such as your smart meter's gas total, in kWh or in m³. Leave it empty to show prices only.",
         "data": {
           "import_energy_entity": "Gas used",
+          "kwh_per_m3": "Energy in 1 m³ of gas",
           "history_start": "Start of history",
           "backfill_now": "Fill history now",
           "typical_amount": "Typical use",
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. A sensor in kWh that only rises. Read every minute.",
+          "import_energy_entity": "Needed for the bill. A sensor in kWh or m³ that only rises. Read every minute.",
+          "kwh_per_m3": "Only for a meter that counts volume (m³, ft³ or CCF). Gas is priced per kWh, so each reading is multiplied by this. To find it, divide the kWh on a bill by the m³ it charged for. It is often about 11.",
           "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
           "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter. In kWh, as your bill shows it.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1173,9 +1178,10 @@
       },
       "new_options_gas": {
         "title": "Gas meter and bill for the new tariff",
-        "description": "Both are optional and can be changed later. A gas meter from your Energy dashboard is suggested when it counts in kWh.",
+        "description": "Both are optional and can be changed later. A gas meter from your Energy dashboard is suggested when it counts in kWh or m³.",
         "data": {
           "import_energy_entity": "Gas used",
+          "kwh_per_m3": "Energy in 1 m³ of gas",
           "history_start": "Start of history",
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
@@ -1186,14 +1192,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Needed for the bill. A sensor in kWh that only rises. Read every minute.",
+          "import_energy_entity": "Needed for the bill. A sensor in kWh or m³ that only rises. Read every minute.",
+          "kwh_per_m3": "Only for a meter that counts volume (m³, ft³ or CCF). Gas is priced per kWh, so each reading is multiplied by this. To find it, divide the kWh on a bill by the m³ it charged for. It is often about 11.",
           "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
           "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter. In kWh, as your bill shows it.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1261,7 +1268,8 @@
       "empty_period": "The rate must start and end at different times.",
       "unknown_plan": "Choose a plan from the list.",
       "backfill_needs_meter": "Choose the import meter first. The fill reads its statistics.",
-      "meter_reused": "{entity} is chosen for more than one meter. Give each meter its own sensor. The whole home meter must count all the energy the home used, including solar and battery, not only what came from the grid."
+      "meter_reused": "{entity} is chosen for more than one meter. Give each meter its own sensor. The whole home meter must count all the energy the home used, including solar and battery, not only what came from the grid.",
+      "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, from your bill."
     },
     "abort": {
       "cannot_connect": "The tariff store could not be read. Check the connection and try again.",

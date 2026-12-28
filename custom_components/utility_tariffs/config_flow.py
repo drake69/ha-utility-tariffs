@@ -41,11 +41,19 @@ from .const import (
     ONE_METER_SERVICES,
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
+    SERVICE_GAS,
     SERVICES,
 )
 from .energy_suggest import energy_dashboard_meters, one_meter_dashboard_meter
 from .migrate import ENTRY_VERSION
-from .option_fields import _bill_fields, _meter_fields, _one_meter_fields, _saved_setup
+from .option_fields import (
+    GAS_FACTOR_ERROR,
+    _bill_fields,
+    _meter_fields,
+    _one_meter_fields,
+    _saved_setup,
+    gas_factor_missing,
+)
 from .options_flow import TariffOptionsFlow
 from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data, service_data
 from .utility_flow import CustomUtilityFlow
@@ -186,6 +194,11 @@ class UtilityTariffsConfigFlow(PlanSteps, UtilitySteps, ConfigFlow, domain=DOMAI
         self, step_id: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
         if user_input is not None:
+            if self._service == SERVICE_GAS and gas_factor_missing(self.hass, user_input):
+                fields = {**_one_meter_fields(user_input, self._service), **_bill_fields(user_input)}
+                return self.async_show_form(
+                    step_id=step_id, data_schema=_schema(fields), errors=GAS_FACTOR_ERROR
+                )
             return self._save(*self._pending, options=_saved_setup(user_input))
         if self._service in ONE_METER_SERVICES:
             suggested = await one_meter_dashboard_meter(self.hass, self._service)

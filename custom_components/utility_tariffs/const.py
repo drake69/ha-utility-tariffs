@@ -119,6 +119,8 @@ DEFAULT_HIGH_PERCENTILE = 90
 MAX_LOW_PERCENTILE = 49
 MIN_HIGH_PERCENTILE = 51
 
+# The kWh in one cubic metre of gas, for a gas meter that counts volume.
+CONF_KWH_PER_M3 = "kwh_per_m3"
 CONF_IMPORT_ENERGY = "import_energy_entity"  # the user's meter: kWh imported, only ever rising
 CONF_EXPORT_TARIFF = "export_tariff"  # "country/provider/tariff" picked to sell power
 CONF_EXPORT_SINCE = "export_started_on"  # the day the sell contract began

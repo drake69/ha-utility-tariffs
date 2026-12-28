@@ -21,7 +21,12 @@ from pytest_homeassistant_custom_component.components.recorder.common import (
 )
 from utility_tariffs_lib.tariff import SlotEnergy, SlotHistory
 
-from custom_components.utility_tariffs.backfill import Filler, Hour, slot_totals
+from custom_components.utility_tariffs.backfill import (
+    Filler,
+    Hour,
+    async_read_hours,
+    slot_totals,
+)
 from custom_components.utility_tariffs.const import (
     CONF_EXPORT_ENERGY,
     CONF_HISTORY_START,
@@ -322,3 +327,24 @@ async def test_what_was_filled_is_kept_across_a_restart(
     assert accountant.store.backfilled[DAY] == {10, 11, 12, 13}
     assert day is not None
     assert day.flows["import"][12] == pytest.approx(1.0)
+
+
+async def test_gas_volume_statistics_are_read_as_kwh(hass: HomeAssistant) -> None:
+    about = StatisticMetaData(
+        has_sum=True,
+        mean_type=StatisticMeanType.NONE,
+        name=None,
+        source="recorder",
+        statistic_id=METER,
+        unit_class="volume",
+        unit_of_measurement="m\u00b3",
+    )
+    rows = [StatisticData(start=FIRST, sum=1.0), StatisticData(start=FIRST + timedelta(hours=1), sum=3.0)]
+    async_import_statistics(hass, about, rows)
+    await async_wait_recording_done(hass)
+
+    hours = await async_read_hours(
+        hass, {CONF_IMPORT_ENERGY: METER}, (FIRST, FIRST + timedelta(hours=2)), ("kWh", 11.0)
+    )
+
+    assert [hour.kwh for hour in hours[CONF_IMPORT_ENERGY]][-1] == pytest.approx(22.0)

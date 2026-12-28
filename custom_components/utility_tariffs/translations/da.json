@@ -176,9 +176,10 @@
       },
       "options_gas": {
         "title": "Din gasmåler og din regning",
-        "description": "Begge dele er valgfrie og kan ændres senere i indstillingerne. En måler er en sensor i kWh, der kun stiger, for eksempel din smartmålers gastotal. En gasmåler fra dit Energi-dashboard foreslås, når den tæller i kWh. Uden måler ser du kun priser.",
+        "description": "Begge dele er valgfrie og kan ændres senere i indstillingerne. En måler er en sensor, der kun stiger, f.eks. din smartmålers samlede gasforbrug, i kWh eller m³. En gasmåler fra dit Energi-dashboard foreslås, når den tæller i kWh eller m³. Uden måler ser du kun priser.",
         "data": {
           "import_energy_entity": "Brugt gas",
+          "kwh_per_m3": "Energi i 1 m³ gas",
           "history_start": "Start på historikken",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
@@ -189,14 +190,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Nødvendig for regningen. En sensor i kWh, der kun stiger. Aflæses hvert minut.",
+          "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
+          "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -391,7 +393,8 @@
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "En prisændring starter allerede denne dag. Rediger den, eller vælg en anden dag.",
-      "too_many": "Du har nået grænsen på 100 prisændringer. Fjern gamle først."
+      "too_many": "Du har nået grænsen på 100 prisændringer. Fjern gamle først.",
+      "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning."
     }
   },
   "entity": {
@@ -913,19 +916,21 @@
       },
       "meters_gas": {
         "title": "Gasmåler",
-        "description": "En måler er en sensor i kWh, der kun stiger, for eksempel din smartmålers gastotal. Lad den stå tom for kun at vise priser.",
+        "description": "En måler er en sensor, der kun stiger, f.eks. din smartmålers samlede gasforbrug, i kWh eller m³. Lad den stå tom for kun at vise priser.",
         "data": {
           "import_energy_entity": "Brugt gas",
+          "kwh_per_m3": "Energi i 1 m³ gas",
           "history_start": "Start på historikken",
           "backfill_now": "Udfyld historik nu",
           "typical_amount": "Typical use",
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Nødvendig for regningen. En sensor i kWh, der kun stiger. Aflæses hvert minut.",
+          "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
+          "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1173,9 +1178,10 @@
       },
       "new_options_gas": {
         "title": "Gasmåler og regning for den nye tarif",
-        "description": "Begge dele er valgfrie og kan ændres senere. En gasmåler fra dit Energi-dashboard foreslås, når den tæller i kWh.",
+        "description": "Begge dele er valgfrie og kan ændres senere. En gasmåler fra dit Energi-dashboard foreslås, når den tæller i kWh eller m³.",
         "data": {
           "import_energy_entity": "Brugt gas",
+          "kwh_per_m3": "Energi i 1 m³ gas",
           "history_start": "Start på historikken",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
@@ -1186,14 +1192,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Nødvendig for regningen. En sensor i kWh, der kun stiger. Aflæses hvert minut.",
+          "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
+          "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1261,7 +1268,8 @@
       "empty_period": "Taksten skal starte og slutte på forskellige tidspunkter.",
       "unknown_plan": "Vælg en plan fra listen.",
       "backfill_needs_meter": "Vælg først importmåleren. Opfyldningen læser dens statistik.",
-      "meter_reused": "{entity} er valgt til mere end én måler. Giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet brugte, også fra sol og batteri, ikke kun det fra nettet."
+      "meter_reused": "{entity} er valgt til mere end én måler. Giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet brugte, også fra sol og batteri, ikke kun det fra nettet.",
+      "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning."
     },
     "abort": {
       "cannot_connect": "Tarifdatabasen kunne ikke læses. Tjek forbindelsen, og prøv igen.",
