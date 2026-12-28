@@ -22,7 +22,7 @@ from homeassistant.helpers.selector import (
     NumberSelectorMode,
 )
 
-from .manual import problem_with, rates_in_force, steps_of, tiers_from, with_changes
+from .manual import problem_with, rates_to_change, steps_of, tiers_from, with_changes
 from .plan_steps import _schema
 
 STEP_KEYS = ("after", "rate")
@@ -95,7 +95,9 @@ class RateTierSteps(FlowHandler[Any, Any, Any]):
         errors: dict[str, str] = {}
         if user_input is not None:
             ask = self._tier_ask
-            held = with_changes(rates_in_force(self._data_so_far(), ask["day"]), self._tiered())
+            held = with_changes(
+                rates_to_change(self._data_so_far(), ask["day"], ask["old"]), self._tiered()
+            )
             trial = with_step(held, user_input)
             if trial.get("periods"):
                 errors["base"] = "timed_or_tiers"

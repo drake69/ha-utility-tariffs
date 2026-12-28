@@ -11,6 +11,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Fixes**
 
+- **A moved price change keeps its own prices.** Changing the start day of a price change of a utility of your own used to replace its timed rates and price steps with those in force on the new day. It now keeps its own and only the day moves.
 - **The region list only offers regions with a plan.** In a country sold by region, such as Japan, choosing a region with no plan used to end the setup. Those regions are no longer listed, for water, gas and electricity. A country with no plan at all is not listed either. A plan you already follow is not changed.
 
 ## 1.11.0b5

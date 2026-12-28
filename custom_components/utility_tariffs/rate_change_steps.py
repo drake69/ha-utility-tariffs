@@ -41,6 +41,7 @@ from .manual import (
     changes_of,
     problem_with,
     rates_in_force,
+    rates_to_change,
     steps_of,
     with_change,
     with_changes,
@@ -232,7 +233,7 @@ class RateChangeSteps(RateTierSteps, FlowHandler[Any, Any, Any]):
             period = {k: v for k, v in user_input.items() if v not in ("", [], None)}
             ask = self._timed_ask
             rates = with_changes(
-                rates_in_force(self._data_so_far(), ask["day"]),
+                rates_to_change(self._data_so_far(), ask["day"], ask["old"]),
                 {**self._changed(ask["given"]), "periods": [*self._timed, period]},
             )
             if user_input["start"] == user_input["end"]:
@@ -265,7 +266,8 @@ class RateChangeSteps(RateTierSteps, FlowHandler[Any, Any, Any]):
             return {"base": "too_many"}
         if given.get("edit_timed") and given.get("edit_tiers"):
             return {"base": "timed_or_tiers"}
-        rates = with_changes(rates_in_force(self._data_so_far(), day), self._changed(given))
+        start = rates_to_change(self._data_so_far(), day, moved_from)
+        rates = with_changes(start, self._changed(given))
         if problem_with(rates, "check", self.hass.config.currency):
             return {"base": "invalid_tariff"}
         return {}
@@ -314,7 +316,7 @@ class RateChangeSteps(RateTierSteps, FlowHandler[Any, Any, Any]):
                 )
             return
         data = self._data_so_far()
-        rates = with_changes(rates_in_force(data, day), self._changed(change["given"]))
+        rates = with_changes(rates_to_change(data, day, old), self._changed(change["given"]))
         self._changes = (
             without_change(data, day) if remove else with_change(data, day, rates)
         )

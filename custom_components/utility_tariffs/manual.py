@@ -181,6 +181,23 @@ class RateChangeError(ValueError):
     """A change to the dated rates that cannot be made. The message is a translation key."""
 
 
+def rates_to_change(
+    data: Mapping[str, Any], day: date, moved_from: date | None = None
+) -> dict[str, Any]:
+    """The rates a change starting on *day* is made from.
+
+    A change being edited starts from its own rates, wherever it moves to, so it keeps its timed
+    rates and price steps. *moved_from* is the day it started on. A new change starts from the
+    rates in force on *day*.
+    """
+    if moved_from is None:
+        return rates_in_force(data, day)
+    held = dict(changes_of(data))
+    if moved_from not in held:
+        raise RateChangeError("no_such_change")
+    return held[moved_from]
+
+
 def with_change(
     data: Mapping[str, Any], day: date, rates: dict[str, Any], *, replace_day: bool = False
 ) -> list[dict[str, Any]]:

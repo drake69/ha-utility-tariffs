@@ -296,3 +296,48 @@ async def test_a_step_is_refused_on_a_price_change_that_has_timed_rates(
 
     assert result["step_id"] == "rate_tier_add"
     assert result["errors"] == {"base": "timed_or_tiers"}
+
+
+async def test_a_price_change_moved_to_another_day_keeps_its_own_steps(
+    hass: HomeAssistant,
+) -> None:
+    await add_first(hass, "Tank", "m3", TYPICAL, SECOND)
+    flows, result = await _open_changes(hass)
+    result = await flows.async_configure(result["flow_id"], {"next_step_id": "rate_add"})
+    form = {**FORM, "start": "2026-12-01", "base_rate": 5.0, "edit_tiers": True}
+    result = await flows.async_configure(result["flow_id"], form)
+    result = await flows.async_configure(result["flow_id"], {"next_step_id": "rate_tier_clear"})
+    result = await flows.async_configure(result["flow_id"], {"next_step_id": "rate_tier_add"})
+    result = await flows.async_configure(result["flow_id"], {"after": 3.0, "rate": 4.0})
+    result = await flows.async_configure(result["flow_id"], {"next_step_id": "rate_tier_done"})
+    result = await flows.async_configure(result["flow_id"], {})
+
+    result = await flows.async_configure(result["flow_id"], {"next_step_id": "rate_pick"})
+    result = await flows.async_configure(result["flow_id"], {"day": "2026-12-01"})
+    moved = {**FORM, "start": "2026-11-20", "base_rate": 5.0, "remove": False}
+    result = await flows.async_configure(result["flow_id"], moved)
+    await flows.async_configure(result["flow_id"], {})
+
+    (change,) = _changes(hass)
+    assert change["from"] == "2026-11-20"
+    assert change["rates"]["tiers"] == [{"rate": 5.0, "upto": 3.0}, {"rate": 4.0}]
+
+
+async def test_a_price_change_moved_past_a_later_one_keeps_its_own_steps(
+    hass: HomeAssistant,
+) -> None:
+    await add_first(hass, "Tank", "m3", TYPICAL, SECOND)
+    own = [{"rate": 5.0, "upto": 3.0}, {"rate": 4.0}]
+    await _call(hass, "set_rates", **{"from": "2026-12-01", "tiers": own})
+    await _call(hass, "set_rates", **{"from": "2026-12-10", "tiers": []})
+    flows, result = await _open_changes(hass)
+
+    result = await flows.async_configure(result["flow_id"], {"next_step_id": "rate_pick"})
+    result = await flows.async_configure(result["flow_id"], {"day": "2026-12-01"})
+    moved = {**FORM, "start": "2026-12-15", "base_rate": 5.0, "remove": False}
+    result = await flows.async_configure(result["flow_id"], moved)
+    await flows.async_configure(result["flow_id"], {})
+
+    middle, last = _changes(hass)
+    assert (middle["from"], last["from"]) == ("2026-12-10", "2026-12-15")
+    assert last["rates"]["tiers"] == own
