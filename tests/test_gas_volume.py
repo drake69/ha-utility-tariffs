@@ -18,8 +18,8 @@ from custom_components.utility_tariffs.const import (
 )
 from custom_components.utility_tariffs.meter import quantity_of
 from tests.options_support import open_menu
-from tests.support.manual import BASE, flow_step
 from tests.support.fuel import GAS, NOON, options_of, setup_fuel
+from tests.support.manual import BASE, flow_step
 from tests.support.meters import METER, pass_minute, set_meter
 
 M3 = "m\u00b3"
