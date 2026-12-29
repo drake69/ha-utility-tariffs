@@ -995,6 +995,18 @@
       "high_percentile": {
         "name": "Percentil for høj pris"
       }
+    },
+    "select": {
+      "compare_bills": {
+        "name": "Sammenlign planer over",
+        "state": {
+          "longest": "Længste gemte periode",
+          "1": "Seneste regning",
+          "3": "3 regninger",
+          "6": "6 regninger",
+          "12": "12 regninger"
+        }
+      }
     }
   },
   "options": {
@@ -2075,7 +2087,7 @@
     },
     "cheaper_plan": {
       "title": "En billigere plan er tilgængelig",
-      "description": "Beregnet over din seneste hele regning ({first} til {last}, {days} dage med registreret forbrug) ville {plan} have kostet {saving} mindre end din plan. Det er en sammenligning af tidligere forbrug, ikke en prognose. Tjek planens aktuelle vilkår hos leverandøren, før du skifter, og brug derefter Omkonfigurer til at følge den."
+      "description": "Beregnet over dit registrerede forbrug fra {first} til {last} ({days} dage) ville {plan} have kostet {saving} mindre end din plan. Det er en sammenligning af tidligere forbrug, ikke en prognose. Tjek planens aktuelle vilkår hos leverandøren, før du skifter, og brug derefter Omkonfigurer til at følge den."
     },
     "prices_not_published": {
       "title": "Morgendagens priser er ikke offentliggjort endnu",

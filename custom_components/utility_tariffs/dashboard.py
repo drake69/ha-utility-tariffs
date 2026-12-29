@@ -5,6 +5,10 @@ It has one tab for each tariff added. Each kind of tariff has its own example in
 folder. An example names the entities a new tariff gets. This module swaps each for the id the
 entity registry holds for that tariff, so a renamed device or entity still works. A tab never
 names another tariff's entity.
+
+That is the classic look, kept for a page that still runs an older copy of the script and for a
+dashboard that asks for it. The dashboard a new page asks for has the same tabs and the same page
+addresses, and each holds the one card in `frontend/utility-tariffs-dashboard.js`.
 """
 
 from __future__ import annotations
@@ -127,6 +131,15 @@ CUSTOM_TAB = TabKind(
     "Utility", "custom", "mdi:counter",
 )
 TABS = (ELECTRICITY_TAB, GAS_TAB, WATER_TAB, CUSTOM_TAB)  # in the order the tabs show
+# The card that draws a tab, and the page of it each address behind an electricity tab opens. Gas
+# has one page, so its addresses all open that.
+CARD = "custom:utility-tariffs-dashboard"
+LOOK_CARDS = "cards"
+CARD_PAGES = {
+    "save": "plan", "plan": "plan", "savings": "home", "efficiency": "home",
+    "best-time": "prices", "tariff": "prices", "this-bill": "bills",
+}
+_VIEW_KEYS = ("title", "path", "icon", "subview", "back_path")
 # Stands in for a sensor the tariff does not have. No entity has such an id.
 _MISSING = "sensor.utility_tariffs_not_set_up_"
 # The pictures are images, which cannot read the theme. Their text is drawn in this grey, which
@@ -307,23 +320,33 @@ def _texts_in(language: str) -> dict[Path, str]:
     return {path: translated(path.read_text("utf-8"), phrases) for path in paths}
 
 
+@dataclass(frozen=True)
+class Drawn:
+    """How the tabs are drawn: the examples in the home's language, and whether as cards."""
+
+    texts: dict[Path, str]
+    cards: bool = False
+
+
 async def build_dashboard(
-    hass: HomeAssistant, *, dark: bool | None = None
+    hass: HomeAssistant, *, dark: bool | None = None, look: str | None = None
 ) -> dict[str, Any] | None:
     """A tab for each tariff added, or None when there is none to show.
 
     *dark* is the theme of the page that asked. Without it the pictures keep the example's grey.
+    *look* is `LOOK_CARDS` for a page that has the dashboard card, and anything else is classic.
     """
     texts = await hass.async_add_executor_job(_texts_in, hass.config.language)
     if dark is not None:
         texts = {path: with_ink(text, dark=dark) for path, text in texts.items()}
     entries = hass.config_entries.async_loaded_entries(DOMAIN)
-    views = [v for kind in TABS for entry in entries for v in _views(hass, entry, kind, texts)]
+    drawn = Drawn(texts, look == LOOK_CARDS)
+    views = [v for kind in TABS for entry in entries for v in _views(hass, entry, kind, drawn)]
     return {"views": views} if views else None
 
 
 def _views(
-    hass: HomeAssistant, entry: TariffConfigEntry, kind: TabKind, texts: dict[Path, str]
+    hass: HomeAssistant, entry: TariffConfigEntry, kind: TabKind, drawn: Drawn
 ) -> list[dict[str, Any]]:
     """The tabs of one kind of tariff with the pages behind them, or nothing when none is added.
 
@@ -334,20 +357,27 @@ def _views(
             view
             for coordinator in entry.runtime_data.values()
             if coordinator.service == SERVICE_CUSTOM
-            for view in _utility_tab(hass, coordinator, kind, texts)
+            for view in _utility_tab(hass, coordinator, kind, drawn)
         ]
     for coordinator in entry.runtime_data.values():
         if coordinator.service == kind.service:
-            return _tab(hass, coordinator, kind, texts)
+            return _tab(hass, coordinator, kind, drawn)
     ended = (entry.subentries.get(i) for i in entry.runtime_data.ended)
     if any(sub is not None and sub.subentry_type == kind.service for sub in ended):
-        return [_gone_view(kind, texts)]
+        return [_gone_view(kind, drawn.texts)]
     return []
 
 
 def _tab(
-    hass: HomeAssistant, coordinator: TariffCoordinator, kind: TabKind, texts: dict[Path, str]
+    hass: HomeAssistant, coordinator: TariffCoordinator, kind: TabKind, drawn: Drawn
 ) -> list[dict[str, Any]]:
+    """The first view of a tariff with the pages behind it."""
+    texts = drawn.texts
+    if drawn.cards:
+        carded = _card_views(coordinator, texts[kind.template])
+        if kind.service == SERVICE_WATER:
+            carded[0].update(_water_front(kind, texts))
+        return carded
     ids = entity_ids(hass, coordinator.fuel.key, kind)
     details = _hint_details(hass, coordinator)
     template = texts[kind.template]
@@ -369,15 +399,34 @@ def _tab(
 
 
 def _utility_tab(
-    hass: HomeAssistant, coordinator: TariffCoordinator, kind: TabKind, texts: dict[Path, str]
+    hass: HomeAssistant, coordinator: TariffCoordinator, kind: TabKind, drawn: Drawn
 ) -> list[dict[str, Any]]:
     """The tab of one custom utility: its name and icon, and a path no other utility shares."""
-    views = _tab(hass, coordinator, kind, texts)
+    views = _tab(hass, coordinator, kind, drawn)
     fuel = coordinator.fuel
     views[0]["title"] = fuel.title
     views[0]["icon"] = str(fuel.data.get(CONF_ICON) or UNIT_ICONS[coordinator.data.definition.unit])
     views[0]["path"] = fuel.key.replace("_", "-")  # fixed for life, so a rename keeps the link
     return views
+
+
+def _card_views(coordinator: TariffCoordinator, example: str) -> list[dict[str, Any]]:
+    """The views of an example with its titles and addresses, each filled with the dashboard card.
+
+    A page someone linked to or saved still opens, at the page of the card that shows the same.
+    """
+    return [
+        {
+            **{key: view[key] for key in _VIEW_KEYS if key in view},
+            "type": "panel",
+            "cards": [{
+                "type": CARD,
+                "tariff": coordinator.fuel.key,
+                "page": CARD_PAGES.get(view["path"], "overview"),
+            }],
+        }
+        for view in yaml.safe_load(example)["views"]
+    ]
 
 
 def _water_front(kind: TabKind, texts: dict[Path, str]) -> dict[str, str]:

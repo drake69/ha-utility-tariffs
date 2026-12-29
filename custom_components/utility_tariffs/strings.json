@@ -995,6 +995,18 @@
       "high_percentile": {
         "name": "High price percentile"
       }
+    },
+    "select": {
+      "compare_bills": {
+        "name": "Compare plans over",
+        "state": {
+          "longest": "Longest held",
+          "1": "Last bill",
+          "3": "3 bills",
+          "6": "6 bills",
+          "12": "12 bills"
+        }
+      }
     }
   },
   "options": {
@@ -2075,7 +2087,7 @@
     },
     "cheaper_plan": {
       "title": "A cheaper plan is available",
-      "description": "Priced over your last whole bill ({first} to {last}, {days} days of recorded use), {plan} would have cost {saving} less than your plan. This is a comparison of past use, not a forecast. Check the plan's current terms with the supplier before switching, then use Reconfigure to follow it."
+      "description": "Priced over your recorded use from {first} to {last} ({days} days), {plan} would have cost {saving} less than your plan. This is a comparison of past use, not a forecast. Check the plan's current terms with the supplier before switching, then use Reconfigure to follow it."
     },
     "prices_not_published": {
       "title": "Tomorrow's prices are not published yet",

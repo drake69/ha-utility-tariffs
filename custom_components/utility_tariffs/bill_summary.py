@@ -53,6 +53,20 @@ def statement(key: str, line: Line) -> list[tuple[str, Decimal, bool]]:
     return [(_label(key, line), line.amount, False)]
 
 
+def line_kinds(key: str, line: Line) -> dict[str, str]:
+    """The kind of each line `statement` lists, by its name, such as `per_day`."""
+    if line.kind == "sum":
+        found: dict[str, str] = {}
+        for child_key, child in line.children.items():
+            found |= line_kinds(child_key, child)
+        return found
+    if line.kind in {"adjust", "tax"}:
+        return {**line_kinds("of", line.children["of"]), _label(key, line): line.kind}
+    if line.children and line.kind in {"energy_by_band", "tiered_energy", "export_credit"}:
+        return {label: line.kind for label, _amount, _included in statement(key, line)}
+    return {_label(key, line): line.kind}
+
+
 def _rows(lines: list[tuple[str, Decimal, bool]], currency: str) -> list[str]:
     return [
         f'<tr><td>{escape(label)}</td><td class="n">{escape(_money(amount, currency))}</td></tr>'

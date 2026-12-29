@@ -49,7 +49,8 @@ STRATEGY = "custom:utility-tariffs"
 ENTITY_KEYS = (
     "cost_rate", "bill_so_far", "last_bill", "import_price", "export_price",
     "cheapest_plan_saving", "savings_this_period", "solar_savings_this_period",
-    "battery_savings_this_period",
+    "battery_savings_this_period", "savings_share_this_period", "unit_cost", "possible_saving",
+    "tariff_history", "estimated_bill", "next_tariff_change",
 )
 METERS = {
     "import": CONF_IMPORT_ENERGY,
@@ -59,7 +60,8 @@ METERS = {
     "battery_charge": CONF_BATTERY_CHARGE_ENERGY,
 }
 # The jobs the "best time to run something" list prices: a key, the energy and the hours it runs.
-JOBS = (("dishwasher", 1.2, 2), ("car", 30.0, 4), ("washing_machine", 1.0, 1))
+JOBS = (("dishwasher", 1.2, 2), ("car", 30.0, 4), ("washing_machine", 1.0, 1),
+        ("dryer", 2.5, 2), ("hot_water", 3.0, 2))
 PRICE_HOURS = 48  # today and tomorrow
 
 
@@ -175,6 +177,20 @@ def _saved_today(coordinator: TariffCoordinator) -> float | None:
     return None if figure is None else float(figure.total)
 
 
+def _cheaper(coordinator: TariffCoordinator) -> dict[str, Any] | None:
+    """The plan worth moving to over the range plans are compared over, if there is one."""
+    ranker = coordinator.ranker
+    ranking = None if ranker is None else ranker.compared
+    if ranker is None or ranking is None or not ranking.worth_suggesting:
+        return None
+    return {
+        "plan": ranking.cheapest,
+        "saving": ranking.saving,
+        "bills": ranker.compared_over,
+        "year_ahead": ranking.twelve_months,
+    }
+
+
 def _tab(coordinator: TariffCoordinator) -> tuple[str, str]:
     """The path of this tariff's tab on the bundled dashboard, and its icon."""
     fuel, service = coordinator.fuel, coordinator.service
@@ -213,6 +229,7 @@ def tile_of(hass: HomeAssistant, coordinator: TariffCoordinator) -> dict[str, An
         "cost_today": _cost_today(coordinator),
         "best_times": best_times(data, now) if electricity else [],
         "saved_today": _saved_today(coordinator),
+        "cheaper": _cheaper(coordinator),
     }
 
 

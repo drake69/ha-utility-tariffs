@@ -15,9 +15,8 @@ from .bill_lines import revised_lines
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .plan_memory import name_on
+from .plan_ranker import WHOLE_BILL
 from .priced import last_bill_now
-
-WHOLE_BILL = 0.95  # the share of a period's half hours a bill needs to count as a whole bill
 
 
 def with_days(bills: list[dict[str, Any]]) -> list[dict[str, Any]]:

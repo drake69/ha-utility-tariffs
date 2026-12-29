@@ -128,6 +128,11 @@ CONF_PRICE_UNIT = "price_unit"  # the form field that asks for it
 PRICE_UNITS = {"kwh": "kWh", "m3": "m3"}  # its choices, by translation key
 # The kWh in one cubic metre of gas, for a gas meter that counts volume.
 CONF_KWH_PER_M3 = "kwh_per_m3"
+# How many whole bills the plans are compared over. "longest" is every bill held, up to a year.
+CONF_COMPARE_BILLS = "compare_bills"
+COMPARE_LONGEST = "longest"
+COMPARE_BILLS = (1, 3, 6, 12)
+
 CONF_IMPORT_ENERGY = "import_energy_entity"  # the user's meter: kWh imported, only ever rising
 CONF_EXPORT_TARIFF = "export_tariff"  # "country/provider/tariff" picked to sell power
 CONF_EXPORT_SINCE = "export_started_on"  # the day the sell contract began
