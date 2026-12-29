@@ -339,6 +339,10 @@ set_rates:
       example: '[{"name": "Night", "rate": 0.5, "start": "23:00:00", "end": "08:00:00"}]'
       selector:
         object:
+    tiers:
+      example: '[{"rate": 1.2, "upto": 50}, {"rate": 1.0}]'
+      selector:
+        object:
     base_rate_name:
       selector:
         text:

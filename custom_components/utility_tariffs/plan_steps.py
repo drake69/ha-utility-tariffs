@@ -32,7 +32,9 @@ from .const import (
     CONF_ENTITY_KEY,
     CONF_MANUAL,
     CONF_NAME,
+    CONF_PRICE_UNIT,
     CONF_PROVIDER,
+    CONF_QUANTITY_UNIT,
     CONF_REGION,
     CONF_SERVICE,
     CONF_SUPPLY_AREA,
@@ -40,13 +42,17 @@ from .const import (
     CONF_SUPPLY_TARIFF,
     CONF_TARIFF,
     DOMAIN,
+    PRICE_UNITS,
     SERVICE_ELECTRICITY,
+    SERVICE_GAS,
+    SERVICE_WATER,
 )
 from .country_reason import reason_for
 from .helper.store_access import TariffStoreAccess
-from .manual import HOLIDAY_RULES, WEEKDAYS, CountryDefaults, problem_with
+from .manual import HOLIDAY_RULES, WEEKDAYS, CountryDefaults, priced_in, problem_with
 from .manual_templates import BLANK, TEMPLATES, Template, timed_periods
 from .store import store_access
+from .units import shown_unit
 
 # What a plan stores, replaced when the plan changes. The rest of a fuel's settings is kept.
 PLAN_KEYS = (
@@ -136,6 +142,7 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         self._manual: dict[str, Any] = {}
         self._prefill: dict[str, Any] = {}  # the saved own rates, while they are being edited
         self._picked_rate = 0
+        self._price_unit = "kWh"  # what one typed price is for
         self._template: Template = TEMPLATES[BLANK]
         self._defaults = CountryDefaults("GB", "GBP")
         self._slot = ""  # "supply_" while the supply plan of a pair is being chosen
@@ -174,7 +181,10 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         """Step 2: the country. Own rates are the first choice on the next page."""
         access = store_access(self.hass, self._service)
         try:
-            held = [code for code, row in (await access.async_countries()).items() if "path" in row]
+            held = [
+                code for code, row in (await access.async_countries()).items()
+                if "path" in row and row.get("tariffs") != 0
+            ]
         except STORE_ERRORS as err:
             return self._store_unreadable(err)
         if user_input is not None:
@@ -194,7 +204,9 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         """Where the household lives, only in a country whose plans are sold by region."""
         access = store_access(self.hass, self._service)
         try:
-            regions = await access.async_regions(self._chosen[CONF_COUNTRY])
+            regions = await access.async_regions(
+                self._chosen[CONF_COUNTRY], dt_util.now().date()
+            )
         except STORE_ERRORS as err:
             return self._store_unreadable(err)
         if user_input is not None:
@@ -397,12 +409,16 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
     ) -> ConfigFlowResult:
         """The shape of a tariff that is not in the store. It only fills the next form."""
         if user_input is not None:
+            self._price_unit = "m3" if self._service == SERVICE_WATER else "kWh"
+            if self._service == SERVICE_GAS:
+                self._price_unit = PRICE_UNITS[user_input[CONF_PRICE_UNIT]]
+            self._prefill = {}  # rates edited earlier in this flow are not part of new ones
             self._template = TEMPLATES[user_input["template"]]
             self._defaults = await self._country_defaults()
             return await self.async_step_manual()
         return self.async_show_form(
             step_id="manual_template",
-            data_schema=_schema({vol.Required("template", default=BLANK): _template_choice()}),
+            data_schema=_schema(_template_fields(self._service)),
             last_step=False,
         )
 
@@ -426,6 +442,9 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         self._prefill = dict(self._saved_rates() or {})
         if country := self._chosen.get(CONF_COUNTRY):
             self._prefill["country"] = country
+        self._price_unit = priced_in(
+            {CONF_MANUAL: self._prefill, CONF_SERVICE: self._service}
+        )
         self._template = TEMPLATES[BLANK]
         self._defaults = CountryDefaults(
             self._prefill["country"], self.hass.config.currency,
@@ -445,6 +464,8 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
                 *self._prefill.get("periods", ()), *timed_periods(self._template, timed)
             ]
             rates = {**typed, "timezone": self.hass.config.time_zone, "periods": periods}
+            if self._price_unit != "kWh":
+                rates[CONF_QUANTITY_UNIT] = self._price_unit
             reason = problem_with(rates, user_input[CONF_NAME], self.hass.config.currency)
             if reason is None:
                 self._manual = rates
@@ -453,7 +474,8 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         return self.async_show_form(
             step_id="manual",
             data_schema=_manual_schema(
-                user_input or self._prefill, self._template, self._defaults
+                user_input or self._prefill, self._template, self._defaults,
+                shown_unit(self._price_unit),
             ),
             errors=errors,
             last_step=False,
@@ -510,7 +532,10 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
                 self._manual = {**self._manual, "periods": periods}
                 return await self.async_step_manual_more()
         given = user_input or self._manual["periods"][self._picked_rate]
-        fields = {**_period_schema(given).schema, vol.Required("remove", default=False): bool}
+        fields = {
+            **_period_schema(given, shown_unit(self._price_unit)).schema,
+            vol.Required("remove", default=False): bool,
+        }
         return self.async_show_form(
             step_id="manual_change", data_schema=_schema(fields), errors=errors,
             last_step=False,
@@ -540,7 +565,7 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
                 return await self.async_step_manual_more()
         return self.async_show_form(
             step_id="manual_period",
-            data_schema=_period_schema(user_input),
+            data_schema=_period_schema(user_input, shown_unit(self._price_unit)),
             errors=errors,
             last_step=False,
         )
@@ -571,8 +596,19 @@ def _template_choice() -> Any:
     )
 
 
+def _template_fields(service: str) -> dict[Any, Any]:
+    """The template, and for gas what the supplier's price is for one of."""
+    fields: dict[Any, Any] = {vol.Required("template", default=BLANK): _template_choice()}
+    if service == SERVICE_GAS:
+        units = SelectSelectorConfig(
+            options=list(PRICE_UNITS), translation_key=CONF_PRICE_UNIT, mode=SelectSelectorMode.LIST
+        )
+        fields[vol.Required(CONF_PRICE_UNIT, default="kwh")] = SelectSelector(units)
+    return fields
+
+
 def _manual_schema(
-    previous: dict[str, Any] | None, template: Template, defaults: CountryDefaults
+    previous: dict[str, Any] | None, template: Template, defaults: CountryDefaults, per: str
 ) -> Any:
     """The base rates. Country and VAT start from the country's values in the store, and each
     price says it is in the home's currency."""
@@ -596,9 +632,9 @@ def _manual_schema(
             field(CONF_NAME, "My tariff"): str,
             field("country", defaults.country): CountrySelector(),
             field("base_rate_name", template.base_name): str,
-            field("base_rate", 0.0): amount("per kWh"),
-            **_timed_field(template, amount),
-            field("export_rate", 0.0): amount("per kWh"),
+            field("base_rate", 0.0): amount(f"per {per}"),
+            **_timed_field(template, amount, per),
+            field("export_rate", 0.0): amount(f"per {per}"),
             field("standing_charge", 0.0): amount("per day"),
             field("levy", 0.0): amount("per month"),
             field("discount_rate", 0.0): amount("%", 100),
@@ -614,21 +650,21 @@ def _manual_schema(
     )
 
 
-def _timed_field(template: Template, amount: Any) -> dict[Any, Any]:
+def _timed_field(template: Template, amount: Any, per: str) -> dict[Any, Any]:
     """The price of the template's timed rate, when it has one."""
     if template.timed is None:
         return {}
-    return {vol.Required("timed_rate", default=0.0): amount("per kWh")}
+    return {vol.Required("timed_rate", default=0.0): amount(f"per {per}")}
 
 
-def _period_schema(previous: dict[str, Any] | None) -> Any:
+def _period_schema(previous: dict[str, Any] | None, per: str) -> Any:
     given = previous or {}
     return _schema(
         {
             vol.Required("name", default=given.get("name", "Night")): str,
             vol.Required("rate", default=given.get("rate", 0.0)): NumberSelector(
                 NumberSelectorConfig(
-                    min=0, step="any", mode=NumberSelectorMode.BOX, unit_of_measurement="per kWh"
+                    min=0, step="any", mode=NumberSelectorMode.BOX, unit_of_measurement=f"per {per}"
                 )
             ),
             vol.Required("start", default=given.get("start", "23:00:00")): TimeSelector(),

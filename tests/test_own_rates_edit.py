@@ -177,3 +177,27 @@ def test_changing_the_same_day_again_keeps_the_plan_from_before_it() -> None:
 
 def _day(number: int) -> date:
     return date(2026, 11, number)
+
+
+async def test_editing_gas_rates_per_cubic_metre_keeps_their_unit(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    own = {**OWN, "service": "gas", "entity_key": "gas/manual"}
+    entry = await setup_fuel(hass, {**own, "manual": {**RATES, "quantity_unit": "m3"}})
+    menu = await open_menu(hass, entry.entry_id)
+    flow, flow_id = hass.config_entries.options, menu["flow_id"]
+    await flow.async_configure(flow_id, {"next_step_id": "tariff_gas"})
+    result = await flow.async_configure(flow_id, {"next_step_id": "manual_edit"})
+    price = next(key for key in result["data_schema"].schema if key == "base_rate")
+    assert result["data_schema"].schema[price].config["unit_of_measurement"].endswith("/m\u00b3")
+
+    await flow.async_configure(flow_id, {**FORM, "base_rate": 1.3})
+    await flow.async_configure(flow_id, {"next_step_id": "manual_done"})
+    await flow.async_configure(flow_id, {CONF_SWITCH_DAY: "2026-11-10", "correction": False})
+    await hass.async_block_till_done()
+
+    saved = subentry_of(entry, "gas").data["manual"]
+    assert (saved["base_rate"], saved["quantity_unit"]) == (1.3, "m3")
+    flow.async_abort(flow_id)
+    await hass.config_entries.async_unload(entry.entry_id)

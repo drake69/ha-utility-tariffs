@@ -207,7 +207,7 @@ tariff. Sync jobs keep the rates current, but suppliers change their pages and a
 
 **Gas:** Australia, Canada, Croatia, Denmark, Hong Kong SAR China, Ireland, Mexico, Poland, Portugal, Singapore, Spain, United Kingdom.
 
-**Water:** Australia, Belgium, Ireland (non-domestic), Norway, Singapore, United Kingdom.
+**Water:** Australia, Belgium, Ireland (non-domestic), Japan (Tokyo), Norway, Singapore, United Kingdom.
 
 <a href="https://powercompare.org"><img src="docs/images/powercompare-logo-card.png" alt="powercompare" height="44"></a>
 

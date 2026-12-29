@@ -36,6 +36,7 @@ from utility_tariffs_lib.tariffstore import (
     StoreError,
     session_reader,
 )
+from utility_tariffs_lib.tariffstore.core import tariffs_of
 from utility_tariffs_lib.tariffstore.schema import vat_on
 
 from .service_access import ServiceLink, reader_through
@@ -163,12 +164,16 @@ class TariffStoreAccess:
         on: date,
         component: str | None = None,
         region: str | None = None,
+        *,
+        open_to_new: bool = False,
     ) -> dict[str, str]:
         """The tariffs in force on a day. A `component` ("network" or "supply") keeps those only,
-        and a `region` (ISO 3166-2) keeps those sold there and those sold everywhere."""
+        and a `region` (ISO 3166-2) keeps those sold there and those sold everywhere.
+        `open_to_new` drops the plans closed to new customers."""
         return await self._run(
             lambda: self._store.tariffs(
-                country, provider, on=on, component=component, region=region
+                country, provider, on=on, component=component, region=region,
+                open_to_new=open_to_new,
             )
         )
 
@@ -186,10 +191,17 @@ class TariffStoreAccess:
             lambda: self._store.tariffs(country, provider, direction="export", on=on)
         )
 
-    async def async_regions(self, country: str) -> dict[str, str]:
-        """The regions plans are sold by in a country, as code to name. Empty when it has none."""
+    async def async_regions(self, country: str, on: date) -> dict[str, str]:
+        """The regions of a country with a plan in force on a day, as code to name. Empty when its
+        plans are not sold by region."""
         block = await self._run(lambda: self._store.country(country))
-        return {code: str(row["name"]) for code, row in block.get("regions", {}).items()}
+        return {
+            code: str(row["name"]) for code, row in block.get("regions", {}).items()
+            if any(
+                tariffs_of(block, country, provider, "import", on, code)
+                for provider in block["providers"]
+            )
+        }
 
     async def async_area_for_region(  # noqa: PLR0913
         self, country: str, provider: str, tariff: str, on: date, region: str | None

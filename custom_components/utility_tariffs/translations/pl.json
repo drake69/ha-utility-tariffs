@@ -53,7 +53,7 @@
       },
       "region": {
         "title": "Wybierz swój region",
-        "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim.",
+        "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim. Na liście są tylko regiony, w których jest dostępny plan.",
         "data": {
           "region": "Region"
         },
@@ -75,10 +75,12 @@
         "title": "Własne stawki: zacznij od wzoru",
         "description": "Wybierz wzór najbliższy Twojej taryfie. Uzupełni on nazwy stawek i godziny na następnej stronie, a Ty wpiszesz ceny. Wybierz ostatnią opcję, aby zacząć od zera.",
         "data": {
-          "template": "Wzór taryfy"
+          "template": "Wzór taryfy",
+          "price_unit": "Twoja cena dotyczy"
         },
         "data_description": {
-          "template": "Uzupełniane są tylko nazwy i godziny. Później możesz dodać kolejne stawki czasowe."
+          "template": "Uzupełniane są tylko nazwy i godziny. Później możesz dodać kolejne stawki czasowe.",
+          "price_unit": "Jednostka, której dotyczy cena sprzedawcy. Wybierz metry sześcienne, jeśli rachunek jest liczony za m³."
         }
       },
       "manual": {
@@ -177,9 +179,10 @@
       },
       "options_gas": {
         "title": "Twój licznik gazu i rachunek",
-        "description": "Oba pola są opcjonalne i można je zmienić później w opcjach. Licznik to czujnik w kWh, którego wartość tylko rośnie, na przykład suma zużycia gazu z inteligentnego licznika. Licznik gazu z panelu Energia jest podpowiadany, gdy liczy w kWh. Bez licznika zobaczysz tylko ceny.",
+        "description": "Oba pola są opcjonalne i można je zmienić później w opcjach. Licznik to czujnik, którego wartość tylko rośnie, na przykład łączne zużycie gazu z inteligentnego licznika, w kWh lub m³. Licznik gazu z panelu Energia jest podpowiadany, gdy liczy w kWh lub m³. Bez licznika zobaczysz tylko ceny.",
         "data": {
           "import_energy_entity": "Zużyty gaz",
+          "kwh_per_m3": "Energia w 1 m³ gazu",
           "history_start": "Początek historii",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
@@ -190,14 +193,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh / m³, którego wartość tylko rośnie. Odczyt co minutę.",
+          "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11. Dla gazu miejskiego w Japonii, sprzedawanego za m³, wpisz 12,5.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Opcjonalnie. Służy do szacowanego rachunku, gdy nie ma licznika. W kWh, tak jak na rachunku.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -276,10 +280,12 @@
       },
       "utility_more": {
         "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
+          "utility_tier": "Add a price step",
+          "utility_tier_clear": "Remove the price steps",
           "utility_usage": "Continue",
           "rate_add": "Dodaj późniejszą zmianę ceny"
         }
@@ -291,6 +297,14 @@
           "rate": "Price for one unit",
           "start": "Starts",
           "end": "Ends"
+        }
+      },
+      "utility_tier": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
         }
       },
       "utility_usage": {
@@ -326,7 +340,8 @@
           "levy": "Opłata miesięczna",
           "vat_rate": "VAT lub podatek od sprzedaży, w procentach",
           "vat_included": "Ceny już zawierają podatek",
-          "edit_timed": "Zmień stawki czasowe tej zmiany ceny"
+          "edit_timed": "Zmień stawki czasowe tej zmiany ceny",
+          "edit_tiers": "Zmień progi cenowe tej zmiany ceny"
         }
       },
       "rate_pick": {
@@ -347,7 +362,8 @@
           "vat_rate": "VAT lub podatek od sprzedaży, w procentach",
           "vat_included": "Ceny już zawierają podatek",
           "remove": "Usuń tę zmianę ceny",
-          "edit_timed": "Zmień stawki czasowe tej zmiany ceny"
+          "edit_timed": "Zmień stawki czasowe tej zmiany ceny",
+          "edit_tiers": "Zmień progi cenowe tej zmiany ceny"
         }
       },
       "rate_check": {
@@ -411,6 +427,23 @@
           "switch_day": "Dzisiaj lub wcześniej.",
           "correction": "Włącz, aby użyć nowych stawek dla wszystkich dni, także wcześniejszych. Data jest wtedy pomijana."
         }
+      },
+      "rate_tiers": {
+        "title": "Progi cenowe tej zmiany ceny",
+        "description": "{tiers}\n\nPróg cenowy zastępuje cenę podstawową, gdy na rachunku zużyto taką ilość.",
+        "menu_options": {
+          "rate_tier_add": "Dodaj próg cenowy",
+          "rate_tier_clear": "Usuń progi cenowe",
+          "rate_tier_done": "Dalej"
+        }
+      },
+      "rate_tier_add": {
+        "title": "Próg cenowy",
+        "description": "Cena podstawowa obejmuje zużycie przed pierwszym progiem. Próg podaje cenę od tego miejsca.",
+        "data": {
+          "after": "Zaczyna się po takim zużyciu na rachunku",
+          "rate": "Cena za jednostkę"
+        }
       }
     },
     "abort": {
@@ -425,13 +458,16 @@
     "error": {
       "invalid_tariff": "Tych stawek nie można użyć. Sprawdź wartości.",
       "empty_period": "Stawka musi zaczynać się i kończyć o różnych godzinach.",
+      "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Wybierz plan z listy.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "W tym dniu zaczyna się już zmiana ceny. Edytuj ją albo wybierz inny dzień.",
       "too_many": "Osiągnięto limit 100 zmian ceny. Najpierw usuń stare.",
-      "day_in_future": "Wybierz dzisiaj lub wcześniejszy dzień."
+      "day_in_future": "Wybierz dzisiaj lub wcześniejszy dzień.",
+      "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku.",
+      "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo."
     }
   },
   "entity": {
@@ -954,19 +990,21 @@
       },
       "meters_gas": {
         "title": "Licznik gazu",
-        "description": "Licznik to czujnik w kWh, którego wartość tylko rośnie, na przykład suma zużycia gazu z inteligentnego licznika. Zostaw puste, aby zobaczyć tylko ceny.",
+        "description": "Licznik to czujnik, którego wartość tylko rośnie, na przykład łączne zużycie gazu z inteligentnego licznika, w kWh lub m³. Zostaw puste, aby zobaczyć tylko ceny.",
         "data": {
           "import_energy_entity": "Zużyty gaz",
+          "kwh_per_m3": "Energia w 1 m³ gazu",
           "history_start": "Początek historii",
           "backfill_now": "Uzupełnij historię teraz",
           "typical_amount": "Typical use",
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh / m³, którego wartość tylko rośnie. Odczyt co minutę.",
+          "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11. Dla gazu miejskiego w Japonii, sprzedawanego za m³, wpisz 12,5.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Opcjonalnie. Służy do szacowanego rachunku, gdy nie ma licznika. W kWh, tak jak na rachunku.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1091,7 +1129,7 @@
       },
       "region": {
         "title": "Wybierz swój region",
-        "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim.",
+        "description": "Plany w kraju {country} są sprzedawane według regionów. Wybierz region, w którym mieszkasz, a zobaczysz tylko plany sprzedawane w nim. Na liście są tylko regiony, w których jest dostępny plan.",
         "data": {
           "region": "Region"
         },
@@ -1113,10 +1151,12 @@
         "title": "Własne stawki: zacznij od wzoru",
         "description": "Wybierz wzór najbliższy Twojej taryfie. Uzupełni on nazwy stawek i godziny na następnej stronie, a Ty wpiszesz ceny. Wybierz ostatnią opcję, aby zacząć od zera.",
         "data": {
-          "template": "Wzór taryfy"
+          "template": "Wzór taryfy",
+          "price_unit": "Twoja cena dotyczy"
         },
         "data_description": {
-          "template": "Uzupełniane są tylko nazwy i godziny. Później możesz dodać kolejne stawki czasowe."
+          "template": "Uzupełniane są tylko nazwy i godziny. Później możesz dodać kolejne stawki czasowe.",
+          "price_unit": "Jednostka, której dotyczy cena sprzedawcy. Wybierz metry sześcienne, jeśli rachunek jest liczony za m³."
         }
       },
       "manual": {
@@ -1215,9 +1255,10 @@
       },
       "new_options_gas": {
         "title": "Licznik gazu i rachunek dla nowej taryfy",
-        "description": "Oba pola są opcjonalne i można je zmienić później. Licznik gazu z panelu Energia jest podpowiadany, gdy liczy w kWh.",
+        "description": "Oba pola są opcjonalne i można je zmienić później. Licznik gazu z panelu Energia jest podpowiadany, gdy liczy w kWh lub m³.",
         "data": {
           "import_energy_entity": "Zużyty gaz",
+          "kwh_per_m3": "Energia w 1 m³ gazu",
           "history_start": "Początek historii",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
@@ -1228,14 +1269,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh / m³, którego wartość tylko rośnie. Odczyt co minutę.",
+          "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11. Dla gazu miejskiego w Japonii, sprzedawanego za m³, wpisz 12,5.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Opcjonalnie. Służy do szacowanego rachunku, gdy nie ma licznika. W kWh, tak jak na rachunku.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1342,7 +1384,9 @@
       "unknown_plan": "Wybierz plan z listy.",
       "backfill_needs_meter": "Najpierw wybierz licznik poboru. Uzupełnianie odczytuje jego statystyki.",
       "meter_reused": "{entity} wybrano dla więcej niż jednego licznika. Daj każdemu licznikowi własny czujnik. Licznik całego domu musi liczyć całą energię zużytą w domu, także ze słońca i baterii, nie tylko z sieci.",
-      "day_in_future": "Wybierz dzisiaj lub wcześniejszy dzień."
+      "day_in_future": "Wybierz dzisiaj lub wcześniejszy dzień.",
+      "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku.",
+      "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo."
     },
     "abort": {
       "cannot_connect": "Nie udało się odczytać magazynu taryf. Sprawdź połączenie i spróbuj ponownie.",
@@ -1658,6 +1702,10 @@
         "periods": {
           "name": "Stawki czasowe",
           "description": "Lista stawek czasowych, która zastępuje stawki czasowe tej zmiany ceny. Każda ma nazwę, cenę, godzinę początku i końca oraz opcjonalnie dni i regułę dla świąt. Pomiń, aby zachować obowiązujące, podaj pustą listę, aby je wyczyścić."
+        },
+        "tiers": {
+          "name": "Progi cenowe",
+          "description": "Lista progów cenowych, która zastępuje progi cenowe tej zmiany ceny, od najniższego. Każdy ma cenę (rate) i, poza ostatnim, upto: ile zużywa się na rachunku, zanim zacznie się następny. Pierwsza cena staje się ceną podstawową. Pomiń, aby zachować obowiązujące, podaj pustą listę, aby je wyczyścić."
         }
       }
     },
@@ -1811,6 +1859,12 @@
         "separate": "Osobne przedziały",
         "continuous": "Jeden blok"
       }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "Jednej kWh",
+        "m3": "Jednego metra sześciennego (m³)"
+      }
     }
   },
   "exceptions": {
@@ -1956,10 +2010,12 @@
         },
         "utility_more": {
           "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
+            "utility_tier": "Add a price step",
+            "utility_tier_clear": "Remove the price steps",
             "utility_usage": "Continue",
             "rate_add": "Dodaj późniejszą zmianę ceny"
           }
@@ -1971,6 +2027,14 @@
             "rate": "Price for one unit",
             "start": "Starts",
             "end": "Ends"
+          }
+        },
+        "utility_tier": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
           }
         },
         "utility_usage": {
@@ -2006,7 +2070,8 @@
             "levy": "Opłata miesięczna",
             "vat_rate": "VAT lub podatek od sprzedaży, w procentach",
             "vat_included": "Ceny już zawierają podatek",
-            "edit_timed": "Zmień stawki czasowe tej zmiany ceny"
+            "edit_timed": "Zmień stawki czasowe tej zmiany ceny",
+            "edit_tiers": "Zmień progi cenowe tej zmiany ceny"
           }
         },
         "rate_pick": {
@@ -2027,7 +2092,8 @@
             "vat_rate": "VAT lub podatek od sprzedaży, w procentach",
             "vat_included": "Ceny już zawierają podatek",
             "remove": "Usuń tę zmianę ceny",
-            "edit_timed": "Zmień stawki czasowe tej zmiany ceny"
+            "edit_timed": "Zmień stawki czasowe tej zmiany ceny",
+            "edit_tiers": "Zmień progi cenowe tej zmiany ceny"
           }
         },
         "rate_check": {
@@ -2060,11 +2126,29 @@
             "days": "Dni",
             "holidays": "Święta"
           }
+        },
+        "rate_tiers": {
+          "title": "Progi cenowe tej zmiany ceny",
+          "description": "{tiers}\n\nPróg cenowy zastępuje cenę podstawową, gdy na rachunku zużyto taką ilość.",
+          "menu_options": {
+            "rate_tier_add": "Dodaj próg cenowy",
+            "rate_tier_clear": "Usuń progi cenowe",
+            "rate_tier_done": "Dalej"
+          }
+        },
+        "rate_tier_add": {
+          "title": "Próg cenowy",
+          "description": "Cena podstawowa obejmuje zużycie przed pierwszym progiem. Próg podaje cenę od tego miejsca.",
+          "data": {
+            "after": "Zaczyna się po takim zużyciu na rachunku",
+            "rate": "Cena za jednostkę"
+          }
         }
       },
       "error": {
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
+        "timed_or_tiers": "A price has timed rates or price steps, not both.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",

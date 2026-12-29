@@ -48,11 +48,13 @@ class Rise:
     end: datetime
 
 
-def quantity_of(state: State | None, unit: str = "kWh") -> float | None:
+def quantity_of(
+    state: State | None, unit: str = "kWh", kwh_per_m3: float | None = None
+) -> float | None:
     """The meter's value in the tariff's *unit*, or None when it cannot be read as that."""
     if state is None or state.state in UNUSABLE_STATES:
         return None
-    factor = meter_factor(unit, state.attributes.get(ATTR_UNIT_OF_MEASUREMENT))
+    factor = meter_factor(unit, state.attributes.get(ATTR_UNIT_OF_MEASUREMENT), kwh_per_m3)
     if factor is None:
         return None
     try:
