@@ -9,6 +9,11 @@ Each release has a section here. The release workflow publishes the section for 
 
 - **Price steps for a utility of your own.** A price can now change with how much is used in a bill, such as one price for the first 8 m³ and a lower one after that. Add the steps from the **Timed rates** menu, or on a price change with **Change the price steps of this price change**. The amounts are in the unit of the utility. `set_rates` takes them as `tiers` and `get_rates` gives them back. A utility has timed rates or price steps, not both. Utilities already set up are not changed.
 - **Blueprints for the cheapest hours.** Three ready-made automations charge the car, heat the water or run an appliance in the cheapest hours of your electricity plan, in time for when you need it. Import one from [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#cheapest-hours-blueprints).
+- **A warning before a peak raises your bill.** On a plan that charges for your highest power, **Peak demand warning** turns on while the half hour or hour in progress is heading for a new peak that costs money. It says how much, and what power to stay under until when. **Peak demand this bill period** shows the peak so far, and **Peak demand limit** sets a peak you accept. There is a blueprint that sends the warning. It needs an import meter that updates every minute or so. A plan with no such charge gets none of this.
+
+**Changed**
+
+- **Needs the tariff library 0.20.0**, which Home Assistant installs on the next restart.
 
 **Fixes**
 
