@@ -145,7 +145,7 @@ async def test_the_best_time_for_a_job_is_the_night_rate_and_saves_on_starting_n
 
     jobs = {job["job"]: job for job in (await _tile(hass))["best_times"]}
 
-    assert set(jobs) == {"dishwasher", "car", "washing_machine"}
+    assert set(jobs) == {"dishwasher", "car", "washing_machine", "dryer", "hot_water"}
     dishwasher = jobs["dishwasher"]  # 1.2 kWh over two hours: 0.36 by day, 0.18 by night
     assert dishwasher["start"] == "2026-11-14T23:00:00+00:00"
     assert dishwasher["cost"] == 0.18
@@ -261,6 +261,8 @@ const hour = voice.local(now).hour;
 console.log(JSON.stringify({
   buying: told(story(tile, hass)), selling: told(story(tile, selling)),
   noMeter: told(story({ ...tile, powers: null, cost_today: null }, hass)),
+  waiting: story({ ...tile, powers: {} }, { ...hass, states: { ...hass.states, "sensor.rate": state("unknown") } }),
+  stepped: told(story(tile, { ...hass, states: { ...hass.states, "sensor.bill": state(40, { projected_bill: 90.4, tier: 2 }) } })),
   old: told(story({ ...tile, out_of_date: "2026-11-14" }, hass)), gas: told(story(gas, hass)),
   next: nextChange(slotsOf(tile), now).s === midnight + 24 * HOUR,
   usual: usualDay(days, now, voice), hour, tiles: store.tiles,
@@ -312,6 +314,21 @@ def test_the_card_falls_back_to_the_price_with_no_meter_or_old_prices(
     assert old["flow"] == "Old prices, from Nov 14"
     assert old["until"] == "Money figures are paused"
     assert old["known"] is False
+
+
+def test_the_card_waits_for_the_meter_rather_than_say_nothing_is_used(
+    card_run: dict[str, Any],
+) -> None:
+    waiting = card_run["waiting"]
+
+    assert waiting["waiting"] is True
+    assert waiting["lead"] == "Electricity costs"
+    assert waiting["until"] == "Waiting for your meter to move"
+
+
+def test_a_price_in_steps_has_no_heading(card_run: dict[str, Any]) -> None:
+    assert card_run["buying"]["heading"] == 90.4
+    assert card_run["stepped"]["heading"] is None
 
 
 def test_a_gas_card_leads_with_what_today_has_cost(card_run: dict[str, Any]) -> None:

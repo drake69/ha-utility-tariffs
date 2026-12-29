@@ -227,6 +227,7 @@ const page = (message) => element([element([], element([text(message)]))]);
 (async () => {
   Strategy.retryForMs = 0;
   const ok = await Strategy.generate({}, { callWS: async (m) => ({ views: [m] }) });
+  const classic = await Strategy.generate({ look: "classic" }, { callWS: async (m) => ({ views: [m] }) });
   const broken = await Strategy.generate({}, fail({ code: "boom", message: "it broke" }));
   Strategy.retryEveryMs = 1;
   Strategy.retryForMs = 5000;
@@ -254,7 +255,7 @@ const page = (message) => element([element([], element([text(message)]))]);
   await new Promise((resolve) => setTimeout(resolve, 450));
   console.log(JSON.stringify({
     names: before, againInNewRegistry: Object.keys(fresh), afterFirst, afterSecond,
-    ok: ok.views[0], brokenText: broken.views[0].cards[0].content, slow, tries, calls,
+    ok: ok.views[0], classic: classic.views[0], brokenText: broken.views[0].cards[0].content, slow, tries, calls,
     neverText: never.views[0].cards[0].content, recovery, trace: window.utilityTariffsStrategy,
     suggestions: Strategy.getCreateSuggestions({}), noEditor: Strategy.noEditor,
     listed: window.customStrategies.find((e) => e.type === "utility-tariffs"),
@@ -294,7 +295,9 @@ def test_the_script_lists_itself_once_beside_other_strategies(script_run: dict[s
 
 
 def test_the_script_asks_again_while_the_integration_starts(script_run: dict[str, Any]) -> None:
-    assert script_run["ok"] == {"type": WS_TYPE, "dark": False}  # the page's theme goes along
+    # The page's theme goes along, and the look this script can draw.
+    assert script_run["ok"] == {"type": WS_TYPE, "dark": False, "look": "cards"}
+    assert "look" not in script_run["classic"] or script_run["classic"]["look"] != "cards"
     assert script_run["tries"] == 3
     assert script_run["slow"] == {"views": [{"title": "ready"}]}
     assert script_run["calls"] > 1  # kept asking until the wait ran out
