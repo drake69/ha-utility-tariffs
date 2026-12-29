@@ -2093,6 +2093,10 @@
       "title": "Tomorrow's prices are not published yet",
       "description": "{tariff} reads half-hourly prices, and tomorrow's are still missing late in the evening. The prices already held keep working. The next read is tonight at half past each hour or after midnight. If this continues, the price feed may be down."
     },
+    "prices_waiting": {
+      "title": "Half-hourly prices are late",
+      "description": "{tariff} has no published price for a half hour that is more than an hour old. The bill so far leaves that energy out until the price arrives, and the feed is read again every half hour. This clears by itself. If it continues, the price feed may be down."
+    },
     "meter_readings_left_out": {
       "title": "Meter readings were left out of the bill",
       "description": "{meter} gave a reading that could not be counted ({reason}, at {when}). It was left out of the bill so that use you did not draw is not charged. Check the meter sensor. If the reading was real, raise the largest rise in the options."

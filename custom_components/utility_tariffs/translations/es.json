@@ -2093,6 +2093,10 @@
       "title": "Los precios de mañana aún no se han publicado",
       "description": "{tariff} lee precios por media hora, y los de mañana siguen sin aparecer a última hora de la tarde. Los precios que ya se tienen siguen funcionando. La próxima lectura es esta noche, cada hora y media, o después de medianoche. Si esto continúa, puede que el feed de precios esté caído."
     },
+    "prices_waiting": {
+      "title": "Los precios por media hora llegan con retraso",
+      "description": "A {tariff} le falta el precio publicado de una media hora de hace más de una hora. La factura hasta ahora deja fuera esa energía hasta que llegue el precio, y el feed se vuelve a leer cada media hora. Este aviso desaparece solo. Si esto continúa, puede que el feed de precios esté caído."
+    },
     "meter_readings_left_out": {
       "title": "Se dejaron fuera de la factura unas lecturas del contador",
       "description": "{meter} dio una lectura que no se pudo contar ({reason}, a las {when}). Se dejó fuera de la factura para que no se te cobre un consumo que no hiciste. Comprueba el sensor del contador. Si la lectura era real, aumenta la mayor subida en las opciones."

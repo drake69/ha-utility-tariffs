@@ -2093,6 +2093,10 @@
       "title": "Morgendagens priser er ikke offentliggjort endnu",
       "description": "{tariff} læser halvtimespriser, og morgendagens mangler stadig sent på aftenen. De priser, der allerede er gemt, virker stadig. Næste aflæsning er i aften hver halve time eller efter midnat. Hvis det fortsætter, kan prisfeedet være nede."
     },
+    "prices_waiting": {
+      "title": "Halvtimespriserne er forsinkede",
+      "description": "{tariff} mangler en offentliggjort pris for en halv time, der er mere end en time gammel. Regningen indtil nu tager ikke den energi med, før prisen kommer, og feedet læses igen hver halve time. Dette forsvinder af sig selv. Hvis det fortsætter, kan prisfeedet være nede."
+    },
     "meter_readings_left_out": {
       "title": "Målerværdier blev udeladt af regningen",
       "description": "{meter} gav en værdi, der ikke kunne tælles med ({reason}, kl. {when}). Den blev udeladt af regningen, så forbrug, du ikke har haft, ikke bliver afregnet. Tjek målersensoren. Var værdien reel, så hæv den største stigning i indstillingerne."

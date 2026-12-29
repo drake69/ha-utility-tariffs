@@ -2093,6 +2093,10 @@
       "title": "I prezzi di domani non sono ancora pubblicati",
       "description": "{tariff} legge prezzi per mezz'ora, e quelli di domani mancano ancora a sera inoltrata. I prezzi già disponibili continuano a funzionare. La prossima lettura è stanotte, a ogni ora e mezza, o dopo mezzanotte. Se continua così, il feed dei prezzi potrebbe essere fermo."
     },
+    "prices_waiting": {
+      "title": "I prezzi per mezz'ora sono in ritardo",
+      "description": "A {tariff} manca il prezzo pubblicato di una mezz'ora di più di un'ora fa. La bolletta finora lascia fuori quell'energia finché il prezzo non arriva, e il feed viene riletto ogni mezz'ora. Questo avviso scompare da solo. Se continua così, il feed dei prezzi potrebbe essere fermo."
+    },
     "meter_readings_left_out": {
       "title": "Alcune letture del contatore sono state escluse dalla bolletta",
       "description": "{meter} ha fornito una lettura che non è stato possibile contare ({reason}, alle {when}). È stata esclusa dalla bolletta perché non ti venga addebitato un consumo che non hai fatto. Controlla il sensore del contatore. Se la lettura era reale, aumenta il massimo aumento nelle opzioni."

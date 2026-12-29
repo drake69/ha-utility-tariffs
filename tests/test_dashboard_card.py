@@ -313,12 +313,12 @@ def test_the_home_page_leads_with_what_was_saved(card_run: dict[str, Any]) -> No
     assert "38% off" in banner
 
 
-def test_a_price_in_steps_shows_its_steps_and_no_figure_worked_out_by_the_day(
+def test_a_price_in_steps_shows_its_steps_its_heading_and_its_days(
     card_run: dict[str, Any],
 ) -> None:
     body = card_run["stepped"]["body"]
 
     assert "Price step 1" in body
     assert "tier_1" not in body
-    assert "Heading for" not in body
-    assert "This bill, day by day" not in body
+    assert "€900" in body
+    assert "This bill, day by day" in body

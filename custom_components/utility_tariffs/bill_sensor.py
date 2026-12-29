@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import timedelta
 from typing import Any
 
 from homeassistant.components.sensor import (
@@ -19,14 +19,15 @@ from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import RevisedBill
 
-from .bill import switch_saving
-from .bill_days import DayRows, with_projection
-from .bill_lines import LastBill, band_split, bill_rows, projected_total, revised_lines
+from .bill import switch_saving, waiting_attributes
+from .bill_days import DayRows
+from .bill_lines import LastBill, band_split, bill_rows, pieces_of, revised_lines
 from .const import CONF_EXPORT_ENERGY, CONF_IMPORT_ENERGY
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .plan_memory import name_on
-from .priced import last_bill_now, revised_bill_now, tier_now
+from .priced import last_bill_now, projection_now, revised_bill_now, tier_now
+from .projection import projected_total, with_projection
 from .tier import tier_attributes
 from .units import shown_unit
 
@@ -111,24 +112,22 @@ class BillSensor(TariffEntity, SensorEntity):
             return None
         first, latest = bill.pieces[0][1], bill.latest
         days = sum(piece.days for _, piece in bill.pieces)
-        left = latest.period_days - days
-        rows = self._rows(bill)
-        lines = with_projection(
-            revised_lines([piece for _, piece in bill.pieces]), rows, left, self._changed_on()
-        )
+        ahead = projection_now(self.coordinator)
+        lines = with_projection(revised_lines(pieces_of(bill)), ahead)
         return {
             "period_start": first.first_day.isoformat(),
             "next_period_start": latest.next_first_day.isoformat(),
             "days_priced": days,
             "days_in_period": latest.period_days,
-            "days_left": left,
-            "projected_bill": self._projection(bill),
+            "days_left": latest.period_days - days,
+            "projected_bill": projected_total(bill, ahead),
             "lines": lines,
-            "bands": band_split([piece for _, piece in bill.pieces]),
+            "bands": band_split(pieces_of(bill)),
             "rows": bill_rows(lines, self._last(), self.coordinator.labels),
-            "days": rows,
+            "days": self._rows(bill),
             "plans": self._plans(bill),
             "switch_saving": self._switch_saving(bill),
+            **waiting_attributes(self.coordinator.data, len(bill.unpriced)),
             **tier_attributes(tier_now(self.coordinator)),
         }
 
@@ -136,11 +135,7 @@ class BillSensor(TariffEntity, SensorEntity):
         bill = last_bill_now(self.coordinator)
         if bill is None:
             return LastBill()
-        return LastBill(revised_lines([piece for _, piece in bill.pieces]), float(bill.total))
-
-    def _changed_on(self) -> date | None:
-        past = self.coordinator.data.past_plans
-        return past[-1].until if past else None
+        return LastBill(revised_lines(pieces_of(bill)), float(bill.total))
 
     def _plans(self, bill: RevisedBill) -> list[dict[str, Any]]:
         """Each plan the period was billed under, with its first day here and what it cost."""
@@ -174,17 +169,6 @@ class BillSensor(TariffEntity, SensorEntity):
             self.coordinator.data,
             self.coordinator.fuel.options,
             (first.priced_from or first.first_day, bill.latest.through),
-        )
-
-    def _projection(self, bill: RevisedBill) -> float | None:
-        accountant = self.coordinator.accountant
-        if accountant is None:
-            return None
-        return projected_total(
-            accountant.store.history,
-            self.coordinator.data,
-            self.coordinator.fuel.options,
-            bill,
         )
 
 

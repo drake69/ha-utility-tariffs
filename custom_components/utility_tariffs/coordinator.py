@@ -15,8 +15,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from functools import cached_property
 from typing import TYPE_CHECKING, Any, Literal
@@ -40,7 +40,6 @@ from utility_tariffs_lib.tariff import (
     no_holidays,
     price_stats,
     price_timeline,
-    series_names,
 )
 from utility_tariffs_lib.tariffstore import StoreError
 
@@ -67,7 +66,7 @@ from .manual import changes_of, revisions_of, uses_holidays
 from .pair import merge_slots
 from .plan_follow import find_move
 from .plan_memory import PastPlan
-from .plan_reader import FEED_PAST_DAYS, STORE_ERRORS, PlanReader
+from .plan_reader import FEED_PAST_DAYS, STORE_ERRORS, PlanReader, feed_names
 from .plan_repairs import FEED_HORIZON_DAYS, PRICES_LATE_HOUR, PlanRepairs
 from .price_rebuild import PriceRebuilder, revisions_since
 from .store import price_access, store_access
@@ -106,6 +105,7 @@ class SupplyPlan:
     revisions: tuple[Revision, ...]  # in force today and any that start later
     period_revisions: tuple[Revision, ...] = ()  # in force this bill period, if several
     priced_on: date | None = None  # set when the prices ran out and these are the last ones
+    history: tuple[Revision, ...] = ()  # each set of prices the store holds for the last years
 
 
 @dataclass(frozen=True)
@@ -130,6 +130,8 @@ class TariffData:
     own_revisions: tuple[Revision, ...] = ()  # every set of own rates by its first day, else none
     day_classes: DayClasses | None = None  # today's and tomorrow's class, if the plan has them
     priced_on: date | None = None  # the last day priced, when the prices held are out of date
+    # The published prices of each series the plans of the recorded days read, to price the bills
+    series: Mapping[str, Sequence[PriceSeries]] = field(default_factory=dict)
 
     @property
     def paired(self) -> bool:
@@ -221,12 +223,21 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         self.reader = PlanReader(self.fuel, self._access, self._prices)
         # What was worked out since the listeners were last told to update, by name.
         self._once: dict[str, Any] = {}
+        # What is worked out bit by bit and kept while the fuel is loaded, by name.
+        self._held: dict[str, Any] = {}
 
     def once[T](self, name: str, work: Callable[[], T]) -> T:
         """What *work* gives, worked out once until the listeners are next told to update."""
         if name not in self._once:
             self._once[name] = work()
         found: T = self._once[name]
+        return found
+
+    def held[T](self, name: str, make: Callable[[], T]) -> T:
+        """What *make* made the first time *name* was asked for, kept while the fuel is loaded."""
+        if name not in self._held:
+            self._held[name] = make()
+        found: T = self._held[name]
         return found
 
     @callback
@@ -269,6 +280,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         if clear:
             await self._access.async_clear_cache()
             await self._prices.async_clear_cache()
+            self.reader.forget_prices()
         else:
             await self._access.async_refresh()
         await self.async_refresh()
@@ -280,6 +292,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         @callback
         def tick(_now: datetime) -> None:
             if self.data is not None:
+                self.repairs.check_waiting(self.data)
                 self.async_update_listeners()
 
         @callback
@@ -296,18 +309,22 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         )
 
         @callback
-        def afternoon(now: datetime) -> None:
-            if self.data is not None and self.data.on_a_feed and self._tomorrow_missing(now):
+        def look_for_prices(now: datetime) -> None:
+            due = PRICES_DUE_HOUR <= now.hour < PRICES_LATE_HOUR and self._tomorrow_missing(now)
+            if self.data is not None and self.data.on_a_feed and (due or self._price_missing(now)):
                 self.fuel.async_create_background_task(
                     self.hass, self.async_request_refresh(), "utility_tariffs price read"
                 )
 
         self.fuel.async_on_unload(
             async_track_time_change(
-                self.hass, afternoon, hour=range(PRICES_DUE_HOUR, PRICES_LATE_HOUR),
-                minute=(2, 32), second=0,
+                self.hass, look_for_prices, minute=(2, 32), second=0
             )
         )
+
+    def _price_missing(self, now: datetime) -> bool:
+        """Whether the price of the half hour in progress is still not held."""
+        return self.data is not None and self.data.slot_at(now) is None
 
     async def _nightly_read(self) -> None:
         """Read the store, then trim the saved files. Installs that read through the service wait
@@ -351,6 +368,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             if self.data is not None:
                 _LOGGER.warning("The tariff store could not be read, keeping saved prices: %s", err)
                 self.repairs.check_freshness(self.data)
+                self.repairs.check_waiting(self.data)
                 self.repairs.check_meters()
                 return self.data
             raise UpdateFailed(
@@ -361,6 +379,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         self._gone = None if data.priced_on is None else STATUS_ENDED
         self.repairs.set_gone(self._gone)
         self.repairs.check_freshness(data)
+        self.repairs.check_waiting(data)
         self.repairs.check_meters()
         self.fuel.async_create_background_task(
             self.hass, self._check_corrections(), "utility_tariffs correction check"
@@ -420,8 +439,11 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             (None, None) if self.service == SERVICE_CUSTOM
             else await self.reader.country_status(self.hass.config.language)
         )
-        names = tuple(dict.fromkeys(n for r in revisions for n in series_names(r.definition)))
-        runs = await self._feeds(names, today)
+        names = feed_names([r.definition for r in revisions])
+        past_plans = await self.reader.past_plans(self.hass.config.currency)
+        period = await self._period_revisions(definition, is_holiday, today)
+        runs = await self._feeds(feed_names([r.definition for r in (*revisions, *period)]),
+                                 past_plans, today)
         start, end = self._range(definition, today, feed=bool(names))
         try:
             slots = await self.hass.async_add_executor_job(
@@ -437,13 +459,14 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         return TariffData(
             definition, slots, holidays_known, is_holiday, tuple(revisions),
             tuple(feed_of(name) for name in names), end, self._read_time(), availability, reason,
-            await self._period_revisions(definition, is_holiday, today, names),
+            period,
             await self.reader.history(definition, today, names),
-            await self.reader.past_plans(self.hass.config.currency),
+            past_plans,
             pair,
             self._own_revisions(entry),
             classes,
             min(filter(None, (priced_on, pair.priced_on if pair else None)), default=None),
+            runs,
         )
 
     async def _day_classes(
@@ -525,20 +548,21 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         supply = await self.hass.async_add_executor_job(
             price_timeline, revisions, span[0], span[1], {}, is_holiday
         )
-        period = await self._period_revisions(definition, is_holiday, today, (), keys)
+        period = await self._period_revisions(definition, is_holiday, today, keys)
         return (
-            SupplyPlan(definition, tuple(revisions), period, priced_on),
+            SupplyPlan(
+                definition, tuple(revisions), period, priced_on,
+                await self.reader.history(definition, today, (), keys),
+            ),
             merge_slots(slots, supply),
         )
 
-    async def _period_revisions(  # noqa: PLR0913
+    async def _period_revisions(
         self, definition: TariffDefinition, is_holiday: Callable[[date], bool], today: date,
-        feeds: tuple[str, ...], plan: tuple[str, str, str, str] | None = None,
+        plan: tuple[str, str, str, str] | None = None,
     ) -> tuple[Revision, ...]:
         """The definitions in force in this bill period, or none when it had only one. The plan
         is the followed one, or the one *plan* names."""
-        if feeds:
-            return ()
         rules = period_rules(self.fuel.options, is_holiday)
         start_day, months, start_month = period_dates(definition, rules)
         first, _ = bill_period_bounds(start_day, today, months, start_month)
@@ -558,11 +582,28 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         period = with_discounts(found, self.fuel.options)
         return tuple(period) if len(period) > 1 else ()
 
-    async def _feeds(self, names: tuple[str, ...], today: date) -> dict[str, list[PriceSeries]]:
-        """The published prices each series reads, with a repair when tomorrow's are late."""
-        runs = await self.reader.read_feeds(names, today)
-        self.repairs.check_published(runs)
+    async def _feeds(
+        self, names: tuple[str, ...], past: tuple[PastPlan, ...], today: date
+    ) -> dict[str, list[PriceSeries]]:
+        """The published prices of each series the plan reads, and of those an earlier plan read,
+        back to the first day of energy recorded. A repair says when tomorrow's are late."""
+        first = today - timedelta(days=FEED_PAST_DAYS)
+        if self.accountant is not None:
+            held = self.accountant.store.history.between(date.min, today)
+            first = min([first, *(day.day for day in held[:1])])
+        runs = await self.reader.bill_prices(names, past, (first, today + timedelta(days=1)))
+        self.repairs.check_published({name: runs[name] for name in names})
         return runs
+
+    async def async_read_bill_prices(self) -> None:
+        """Read the plan again when its bills need published prices from before those held.
+
+        The first read is made before the recorded energy is loaded, so it holds a month."""
+        data = self.data
+        if data is None:
+            return
+        if feed_names([data.definition, *(plan.definition for plan in data.past_plans)]):
+            await self.async_refresh()
 
     def _read_time(self) -> datetime | None:
         """Now, unless the store was unreachable and the answer came from saved files: then the

@@ -15,9 +15,9 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import MissingSeries
 
-from .bill_lines import PROJECTION_DAYS, daily_series
+from .bill_days import DayCache
+from .bill_lines import line_amounts, pieces_of
 from .const import (
     CONF_COMPARE_BILLS,
     CONF_IMPORT_ENERGY,
@@ -26,9 +26,10 @@ from .const import (
     SERVICE_ELECTRICITY,
 )
 from .meter_candidates import candidates
-from .past_bills import DayCache, Home, day_rows, past_bill_days, past_bills
+from .past_bills import SOLD, Home, day_rows, kinds_of, past_bill_days, past_bills, sold_in
 from .plan_search import summary
-from .priced import revised_bill_now, saving_now
+from .priced import projection_now, projection_without_now, revised_bill_now, saving_now
+from .projection import Projection
 from .tile import METERS
 
 if TYPE_CHECKING:
@@ -39,7 +40,6 @@ if TYPE_CHECKING:
 
 WS_BOARD = f"{DOMAIN}/board"
 WS_DAYS = f"{DOMAIN}/board_days"
-CENT = 0.01
 
 
 @dataclass
@@ -50,7 +50,7 @@ class BillBook:
     data: TariffData | None = None  # held, so that its identity cannot be another's
     bills: list[dict[str, Any]] = field(default_factory=list)
     days: dict[date, list[dict[str, Any]]] = field(default_factory=dict)
-    today: DayCache = field(default_factory=dict)  # the days of the bill so far
+    today: DayCache = field(default_factory=DayCache)  # the days of the bill so far
 
     def read(self, home: Home) -> None:
         """Price the bills again if anything behind them moved."""
@@ -66,11 +66,8 @@ class BillBook:
         )
         if home.data is self.data and mark == self.mark:
             return
-        try:
-            self.bills = past_bills(home, now)
-        except MissingSeries:  # a price feed, whose prices the history does not hold
-            self.bills = []
-        self.days, self.today = {}, {}
+        self.bills = past_bills(home, now)
+        self.days = {}
         self.data, self.mark = home.data, mark
 
     def days_of(self, home: Home, end: date) -> list[dict[str, Any]]:
@@ -123,12 +120,11 @@ def _range(coordinator: TariffCoordinator, ranker: PlanRanker, count: int) -> di
     }
 
 
-def _pace(rows: list[dict[str, Any]], key: str, days_left: int) -> float | None:
-    """The days left at the average of the last whole days, as the projected bill adds them."""
-    recent = [row[key] for row in rows[:-1]][-PROJECTION_DAYS:]
-    if days_left <= 0:
-        return 0.0
-    return sum(recent) / len(recent) * days_left if recent else None
+def _sold_ahead(ahead: Projection | None) -> float | None:
+    """What selling is heading to pay in the days left, as a positive amount."""
+    if ahead is None:
+        return None
+    return -float(sum(v for k, v in ahead.lines.items() if ahead.kinds.get(k) == SOLD))
 
 
 def _this_bill(coordinator: TariffCoordinator, home: Home, book: BillBook) -> dict[str, Any] | None:
@@ -137,31 +133,24 @@ def _this_bill(coordinator: TariffCoordinator, home: Home, book: BillBook) -> di
     if bill is None:
         return None
     days = day_rows(home, bill, book.today)
-    left = bill.latest.period_days - sum(piece.days for _revision, piece in bill.pieces)
-    changed = home.data.past_plans[-1].until.isoformat() if home.data.past_plans else ""
-    rows = [row for row in days if row["date"] >= changed]
-    sold, ahead = sum(row["sold"] for row in days), _pace(rows, "sold", left)
+    ahead = _sold_ahead(projection_now(coordinator))
+    lines = {name: float(amount) for name, amount in line_amounts(pieces_of(bill)).items()}
+    sold = sold_in(lines, kinds_of(pieces_of(bill)))
     return {
         "days": days,
+        "waiting": len(bill.unpriced),
         "sold": round(sold, 2),
         "sold_heading": None if ahead is None else round(sold + ahead, 2),
-        "without_heading": _without_heading(coordinator, home, (float(bill.total), left)),
+        "without_heading": _without_heading(coordinator),
     }
 
 
-def _without_heading(
-    coordinator: TariffCoordinator, home: Home, so_far: tuple[float, int]
-) -> float | None:
+def _without_heading(coordinator: TariffCoordinator) -> float | None:
     """What this bill would be heading for with every kWh the home used bought from the grid."""
-    total, left = so_far
-    saving = saving_now(coordinator)
-    if saving is None or abs(float(saving.actual.priced.total) - total) >= CENT:
-        return None  # it covers only a part of the bill, such as the days since a change of plan
-    rows = coordinator.once(
-        "saving_daily", lambda: daily_series(home.history, home.data, home.options, saving)
-    )
-    ahead = _pace(rows, "would_have_paid", left)
-    return None if ahead is None else round(float(saving.without_system.priced.total) + ahead, 2)
+    saving, ahead = saving_now(coordinator), projection_without_now(coordinator)
+    if saving is None or ahead is None:
+        return None
+    return round(float(saving.without_system.total + ahead.total), 2)
 
 
 def _unset(hass: HomeAssistant, coordinator: TariffCoordinator) -> list[dict[str, Any]]:

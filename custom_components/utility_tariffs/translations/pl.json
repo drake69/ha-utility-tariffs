@@ -2093,6 +2093,10 @@
       "title": "Ceny na jutro nie są jeszcze opublikowane",
       "description": "Taryfa {tariff} odczytuje ceny półgodzinowe, a ceny na jutro wciąż nie są dostępne późnym wieczorem. Posiadane już ceny nadal działają. Następny odczyt jest dziś wieczorem w połowie każdej godziny lub po północy. Jeśli to się powtarza, kanał cen może nie działać."
     },
+    "prices_waiting": {
+      "title": "Ceny półgodzinowe są opóźnione",
+      "description": "Dla taryfy {tariff} brakuje opublikowanej ceny półgodziny sprzed ponad godziny. Dotychczasowy rachunek pomija tę energię do czasu nadejścia ceny, a kanał jest odczytywany ponownie co pół godziny. To zniknie samo. Jeśli to się powtarza, kanał cen może nie działać."
+    },
     "meter_readings_left_out": {
       "title": "Odczyty licznika pominięto w rachunku",
       "description": "{meter} podał odczyt, którego nie można było zliczyć ({reason}, o {when}). Pominięto go w rachunku, aby nie naliczać zużycia, którego nie pobrano. Sprawdź czujnik licznika. Jeśli odczyt był prawdziwy, zwiększ największy wzrost w opcjach."

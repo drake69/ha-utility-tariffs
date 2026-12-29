@@ -20,8 +20,8 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
   (`CARD_PAGES` says which page), so a saved address still opens. A new path needs a row there.
 - It works nothing out about a tariff. A figure is an entity's, or part of the `utility_tariffs/tiles`,
   `board` or `board_days` answer. Say so on the page when there is none.
-- A bill whose price goes by steps (`tier` on Bill so far) gets no figure made from days priced
-  alone, such as the heading and the day chart: each day would start at the first step again.
+- A bill on a price feed can wait for published prices (`half_hours_waiting`). Show the count beside
+  its total, and never fill the gap with a guess.
 - Every mark in a chart carries its value in a `data-tip`, and `Readout` shows it on a point, a tap or
   an arrow key. Never a `<title>`: a phone cannot show one.
 - A word goes in `WORDS.en` in the script and in every `frontend/words/<language>.json`, with the

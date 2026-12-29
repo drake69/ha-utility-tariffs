@@ -59,6 +59,11 @@ def share_rating(percent: float) -> str:
     return next(name for name, floor in RATING_STEPS if percent >= floor)
 
 
+def add_shares(shares: Sequence[CheapShare]) -> CheapShare:
+    """The share over several stretches of days, each cheap by the prices in force then."""
+    return CheapShare(sum(s.cheap_kwh for s in shares), sum(s.total_kwh for s in shares))
+
+
 def cheap_share(
     days: Sequence[SlotDay],
     definition: TariffDefinition,

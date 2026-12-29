@@ -3,6 +3,8 @@
 A card for any dashboard. It says what a tariff is costing right now in one line, and a tap opens
 the detail behind it. It comes with the integration, so nothing needs installing.
 
+![The tile in four sizes: electricity large, wide and half, and gas large and half](images/tile-sizes.png)
+
 ## Add it
 
 Edit a dashboard, choose **Add card** and pick **Utility Tariffs tile**. Or add it by hand:
@@ -41,12 +43,16 @@ are out of date the tile turns grey and the money figures are paused.
 
 ## What a tap opens
 
+![The Now tab: the home's power by source, the prices of today and tomorrow, and the best time to run something](images/tile-now.png)
+
 | Tab | What it shows |
 | --- | --- |
 | Now | Where the home's power comes from, the prices of today and tomorrow, and the best time to run a dishwasher, a car charge, a washing machine, a tumble dryer and the hot water, with the saving against starting now |
 | Today | The cost of each hour, the total, the same weekday over the last four weeks once three are recorded, and what solar and the battery saved |
 | This bill | The bill so far against where it is heading and the last bill, line by line |
 | Last bill | The last bill, the bills before it and the one to come |
+
+![The This bill tab: the bill so far, where it is heading, and each line of it](images/tile-this-bill.png)
 
 The bar under the picture replays today hour by hour. **All tariffs** lists every tariff and opens
 any of them. **Dashboard** opens the tariff's tab. A line marked **Needs you** appears when the

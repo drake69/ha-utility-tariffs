@@ -18,7 +18,9 @@ flowchart LR
 The tariff and its prices are read from the store at start-up and every night shortly after
 midnight, and held on disk so prices keep working with no network. Sensors move at every half hour
 without another read. A tariff on a half-hourly price feed is read every half hour from 16:00 until
-tomorrow's prices are held. Energy meters are read every minute, and only when you set them.
+tomorrow's prices are held, and at any hour while the price in force is missing. With an import
+meter set, the published prices are read back to the first day your meter history holds, so your
+earlier bills can be priced. They are kept in memory, so a day is read once. Energy meters are read every minute, and only when you set them.
 
 Tariffs come from the maintained service, with the store behind it. Requests include an anonymous
 install ID, used for download limits and install counts.

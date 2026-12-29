@@ -14,7 +14,7 @@ from utility_tariffs_lib.tariff import PriceSlot, price_period
 from utility_tariffs_lib.tariffstore import folder_reader
 
 from custom_components.utility_tariffs.bill import supply_view
-from custom_components.utility_tariffs.bill_lines import day_bill
+from custom_components.utility_tariffs.bill_days import day_bill
 from custom_components.utility_tariffs.const import CONF_IMPORT_ENERGY
 from custom_components.utility_tariffs.pair import merge_slots
 from tests.support.building import build_store

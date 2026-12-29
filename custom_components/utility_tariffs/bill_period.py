@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from utility_tariffs_lib.tariff import (
     PeriodRules,
@@ -23,6 +24,9 @@ from .const import (
     LOAD_NAME,
 )
 
+if TYPE_CHECKING:
+    from .coordinator import TariffData
+
 
 def period_rules(options: Mapping[str, Any], is_holiday: Callable[[date], bool]) -> PeriodRules:
     """The saved bill dates as rules. A date the user left unset follows the tariff."""
@@ -39,6 +43,11 @@ def period_rules(options: Mapping[str, Any], is_holiday: Callable[[date], bool])
         is_holiday=is_holiday,
         load_kw={LOAD_NAME: Decimal(str(load))} if load else {},
     )
+
+
+def plan_rules(options: Mapping[str, Any], data: TariffData) -> PeriodRules:
+    """The saved bill dates, with the plan's holidays and the published prices held for it."""
+    return replace(period_rules(options, data.is_holiday), series=data.series)
 
 
 def period_dates(definition: TariffDefinition, rules: PeriodRules) -> tuple[int, int, int]:

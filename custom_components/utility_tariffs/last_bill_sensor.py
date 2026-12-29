@@ -9,7 +9,7 @@ from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import RevisedBill
 
-from .bill import earlier_bills
+from .bill import earlier_bills, waiting_attributes
 from .bill_days import DayRows
 from .bill_lines import revised_lines
 from .coordinator import TariffCoordinator
@@ -87,6 +87,7 @@ class LastBillSensor(TariffEntity, SensorEntity):
             "days": self._rows(bill),
             "bills": bills,
             "bills_per_day": per_day_of(bills),
+            **waiting_attributes(self.coordinator.data, len(bill.unpriced)),
         }
 
     def _bills(self, last: RevisedBill) -> list[dict[str, Any]]:

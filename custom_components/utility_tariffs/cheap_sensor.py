@@ -6,7 +6,8 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
+from decimal import Decimal
 from typing import Any
 
 from homeassistant.components.sensor import (
@@ -17,11 +18,21 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import PERCENTAGE
 from homeassistant.util import dt as dt_util
+from utility_tariffs_lib.tariff import (
+    DateRange,
+    Revision,
+    TariffDefinition,
+    marginal_prices,
+    price_stats,
+    price_timeline,
+)
 
-from .cheap_share import RATINGS, CheapShare, cheap_bands, cheap_share, share_rating
+from .cheap_share import RATINGS, CheapShare, add_shares, cheap_bands, cheap_share, share_rating
 from .const import CHEAP_BAND, CHEAP_BELOW_AVERAGE, CONF_CHEAP_RULE
-from .coordinator import TariffCoordinator
+from .coordinator import TariffCoordinator, TariffData
 from .entity import TariffEntity
+from .plan_memory import plans_between
+from .plan_reader import feed_names
 from .priced import bill_now
 
 LAST_DAYS = 30
@@ -68,20 +79,54 @@ CHEAP_SHARE_SENSORS = (
 
 
 def share_between(coordinator: TariffCoordinator, first: date, last: date) -> CheapShare | None:
-    """The cheap share of the days from *first* to *last*, by the rule set in the options."""
+    """The cheap share of the days from *first* to *last*, by the rule set in the options. Each
+    day is judged by the plan and the prices in force on it."""
     accountant = coordinator.accountant
     data = coordinator.data
     if accountant is None or data.on_a_feed:
-        return None  # a feed has no bands, and its past prices are not held
-    days = accountant.store.history.between(first, last)
-    average = None
-    if coordinator.fuel.options.get(CONF_CHEAP_RULE, CHEAP_BAND) == CHEAP_BELOW_AVERAGE:
-        stats = data.day_stats(dt_util.now(), "import")
-        if stats is None:
+        return None  # a feed has no bands
+    history = accountant.store.history
+    shares = []
+    for definition, days in _stretches(data, (first, last)):
+        if feed_names([definition]):
             return None
-        average = stats.average
-    cheap = cheap_bands(data.marginal.import_prices, average)
-    return cheap_share(days, data.definition, data.is_holiday, cheap)
+        average = None
+        if coordinator.fuel.options.get(CONF_CHEAP_RULE, CHEAP_BAND) == CHEAP_BELOW_AVERAGE:
+            average = _average(data, definition, days.first)
+            if average is None:
+                return None
+        cheap = cheap_bands(marginal_prices(definition).import_prices, average)
+        recorded = history.between(days.first, days.through)
+        shares.append(cheap_share(recorded, definition, data.is_holiday, cheap))
+    return add_shares(shares)
+
+
+def _stretches(
+    data: TariffData, span: tuple[date, date]
+) -> list[tuple[TariffDefinition, DateRange]]:
+    """The days of *span* in runs, each with the prices in force on them."""
+    first, last = span
+    now = data.own_revisions or data.period_revisions or (Revision(first, data.definition),)
+    plans = plans_between(data.past_plans, now, span)
+    ends = [plan.first_day - timedelta(days=1) for plan in plans[1:]] + [last]
+    return [
+        (plan.definition, DateRange(plan.first_day, end))
+        for plan, end in zip(plans, ends, strict=True)
+    ]
+
+
+def _average(data: TariffData, definition: TariffDefinition, day: date) -> Decimal | None:
+    """The average price over a day: today for the prices in force now, else *day*."""
+    if definition is data.definition:
+        stats = data.day_stats(dt_util.now(), "import")
+    else:
+        zone = definition.timezone
+        start, end = (
+            datetime.combine(d, time.min, zone) for d in (day, day + timedelta(days=1))
+        )
+        slots = price_timeline([Revision(day, definition)], start, end, {}, data.is_holiday)
+        stats = price_stats(slots, start, end, "import")
+    return None if stats is None else stats.average
 
 
 class CheapShareSensor(TariffEntity, SensorEntity):

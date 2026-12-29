@@ -29,6 +29,8 @@ if TYPE_CHECKING:
 FEED_HORIZON_DAYS = 2  # a feed is read to the end of tomorrow, the furthest it is ever published
 PRICES_LATE_HOUR = 22  # a repair is raised when tomorrow's prices are still missing at night
 ISSUE_PRICES_LATE = "prices_not_published"
+ISSUE_PRICES_WAITING = "prices_waiting"
+LATE_AFTER = timedelta(hours=1)  # a price this late holds the bill up, and is raised
 ISSUE_PLAN_ENDING = "plan_ending"
 ISSUE_DISCOUNT_ENDING = "discount_ending"
 ISSUE_STORE_UNREACHED = "store_unreached"
@@ -105,6 +107,12 @@ class PlanRepairs:
             self._set(ISSUE_PRICES_LATE, None)
         elif now.hour >= PRICES_LATE_HOUR:
             self._set(ISSUE_PRICES_LATE, {"tariff": self._fuel.title})
+
+    def check_waiting(self, data: TariffData) -> None:
+        """Raise a repair when the feed has no price for a half hour over an hour old, which the
+        bill then waits for. Clear it when the price is there."""
+        late = data.on_a_feed and data.slot_at(dt_util.utcnow() - LATE_AFTER) is None
+        self._set(ISSUE_PRICES_WAITING, {"tariff": self._fuel.title} if late else None)
 
     def _set(self, key: str, placeholders: dict[str, str] | None) -> None:
         """Raise the repair with its text, or clear it when there are no placeholders."""

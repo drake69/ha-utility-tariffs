@@ -11,30 +11,35 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import MissingSeries, price_steps, priced_by_usage
 
-from .bill import bill_so_far, last_bill, next_kwh_price_now, revised_bill_so_far
+from .bill import (
+    bill_so_far,
+    is_priced,
+    last_bill,
+    next_kwh_price_now,
+    revised_bill_so_far,
+)
+from .bill_days import DaySavings
 from .bill_period import period_rules
+from .projection import Projection, from_the_grid, projection
 from .rolling import WindowFigure, cost_over, saving_over, window_span
-from .savings import battery_saving, saving_so_far
+from .savings import Savings, battery_saving, saving_so_far
 from .tier import TierPosition, tier_position
 
 _LOGGER = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
-    from utility_tariffs_lib.tariff import DateRange, DefinitionSavings, PeriodBill, RevisedBill
+    from utility_tariffs_lib.tariff import DateRange, PeriodBill, RevisedBill
 
     from .coordinator import TariffCoordinator
 
 
 def _priced[T](coordinator: TariffCoordinator, name: str, work: Callable[[], T]) -> T | None:
-    """What *work* prices, worked out once, or None for a bill that needs a half-hourly price.
-
-    The history holds the energy of each half hour and not the feed's price for it, so a plan
-    whose energy follows a price feed has no bill to show."""
+    """What *work* prices, worked out once, or None while its published prices were not read."""
 
     def found() -> T | None:
         try:
@@ -46,6 +51,11 @@ def _priced[T](coordinator: TariffCoordinator, name: str, work: Callable[[], T])
     return coordinator.once(name, found)
 
 
+def _shown[T: (PeriodBill, RevisedBill)](bill: T | None) -> T | None:
+    """The bill, or None while over a day of its half hours wait for a published price."""
+    return None if bill is None or not is_priced(bill) else bill
+
+
 def bill_now(coordinator: TariffCoordinator) -> PeriodBill | None:
     """The bill so far under the plan followed now, or None with no meter or nothing to price."""
     accountant = coordinator.accountant
@@ -54,7 +64,7 @@ def bill_now(coordinator: TariffCoordinator) -> PeriodBill | None:
     history, options = accountant.store.history, coordinator.fuel.options
     return _priced(
         coordinator,
-        "bill", lambda: bill_so_far(history, coordinator.data, options, dt_util.now())
+        "bill", lambda: _shown(bill_so_far(history, coordinator.data, options, dt_util.now()))
     )
 
 
@@ -112,7 +122,7 @@ def revised_bill_now(coordinator: TariffCoordinator) -> RevisedBill | None:
     return _priced(
         coordinator,
         "revised_bill",
-        lambda: revised_bill_so_far(history, coordinator.data, options, dt_util.now()),
+        lambda: _shown(revised_bill_so_far(history, coordinator.data, options, dt_util.now())),
     )
 
 
@@ -128,15 +138,58 @@ def last_bill_now(coordinator: TariffCoordinator) -> RevisedBill | None:
     )
 
 
-def saving_now(coordinator: TariffCoordinator) -> DefinitionSavings | None:
-    """The saving this bill period, or None without a house meter."""
+def saving_now(coordinator: TariffCoordinator) -> Savings | None:
+    """The saving this bill period, or None without a house meter or a bill to show."""
     accountant = coordinator.accountant
     if accountant is None:
         return None
     history, options = accountant.store.history, coordinator.fuel.options
     return _priced(
         coordinator,
-        "saving", lambda: saving_so_far(history, coordinator.data, options, dt_util.now())
+        "saving",
+        lambda: None if revised_bill_now(coordinator) is None
+        else saving_so_far(history, coordinator.data, options, dt_util.now()),
+    )
+
+
+def projection_now(coordinator: TariffCoordinator) -> Projection | None:
+    """What the days left are heading to add to the bill, or None with no bill or no pace."""
+    accountant, bill = coordinator.accountant, revised_bill_now(coordinator)
+    if accountant is None or bill is None:
+        return None
+    history, options = accountant.store.history, coordinator.fuel.options
+    return _priced(
+        coordinator, "projection", lambda: projection(history, coordinator.data, options, bill)
+    )
+
+
+def projection_without_now(coordinator: TariffCoordinator) -> Projection | None:
+    """The same had every kWh the home used come from the grid, or None with no house meter."""
+    accountant, saving = coordinator.accountant, saving_now(coordinator)
+    if accountant is None or saving is None:
+        return None
+    options, bill = coordinator.fuel.options, saving.without_system
+    return _priced(
+        coordinator, "projection_without",
+        lambda: projection(
+            from_the_grid(accountant.store.history, bill), coordinator.data, options, bill
+        ),
+    )
+
+
+def daily_saving_now(coordinator: TariffCoordinator) -> list[dict[str, Any]]:
+    """What each day of the bill so far cost, and would have cost without the system."""
+    accountant, saving = coordinator.accountant, saving_now(coordinator)
+    if accountant is None or saving is None:
+        return []
+    first = saving.actual.pieces[0][1]
+    span = (first.priced_from or first.first_day, saving.actual.latest.through)
+    history, options = accountant.store.history, coordinator.fuel.options
+    return coordinator.once(
+        "saving_daily",
+        lambda: coordinator.held("day_savings", DaySavings).rows(
+            history, coordinator.data, options, span
+        ),
     )
 
 

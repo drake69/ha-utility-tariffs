@@ -332,9 +332,9 @@ def test_the_card_waits_for_the_meter_rather_than_say_nothing_is_used(
     assert waiting["until"] == "Waiting for your meter to move"
 
 
-def test_a_price_in_steps_has_no_heading(card_run: dict[str, Any]) -> None:
+def test_a_price_in_steps_has_its_heading_too(card_run: dict[str, Any]) -> None:
     assert card_run["buying"]["heading"] == 90.4
-    assert card_run["stepped"]["heading"] is None
+    assert card_run["stepped"]["heading"] == 90.4
 
 
 def test_a_gas_card_leads_with_what_today_has_cost(card_run: dict[str, Any]) -> None:

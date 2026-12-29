@@ -1,14 +1,15 @@
 """Cost and saving over the last day, 30 days and 365 days, priced by the tariff library.
 
-`price_range` and `range_savings` price a span of days one bill period at a time, so a window
-that crosses a bill date shares the standing charge by the days priced. Nothing here multiplies a
+`added_range` and `added_savings` price a span of days one bill period at a time, so a window
+that crosses a bill date shares the standing charge by the days priced, and a day on a tariff with
+price steps costs what it added to its bill. Nothing here multiplies a
 price by a kWh. A window is whole local days that end today, so the shortest is today so far.
 """
 
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from decimal import Decimal
 from typing import Any
@@ -16,15 +17,17 @@ from typing import Any
 from utility_tariffs_lib.tariff import (
     DateRange,
     MissingLoad,
+    PeriodRules,
     SavingsOptions,
     SlotHistory,
-    price_range,
-    range_savings,
+    TariffDefinition,
+    added_range,
+    added_savings,
 )
 
-from .bill import in_step, network_view, supply_view
-from .bill_period import period_rules
+from .bill import MAX_WAITING
 from .coordinator import TariffData
+from .in_force import InForce, in_force
 from .savings import battery_of, opening_charge
 
 WINDOW_DAYS = (1, 30, 365)
@@ -40,6 +43,7 @@ class WindowFigure:
     days_in_window: int
     days_covered: int
     coverage: float
+    waiting: int = 0  # half hours whose price is not published yet, left out of the figure
 
     @property
     def share(self) -> float | None:
@@ -53,26 +57,43 @@ def window_span(data: TariffData, now: datetime, days: int) -> DateRange:
     return DateRange.last(days, now.astimezone(data.definition.timezone).date())
 
 
-def _views(data: TariffData) -> list[TariffData]:
-    return [network_view(data), supply_view(data)] if data.pair is not None else [data]
+def _whole_enough(waiting: int, span: DateRange) -> bool:
+    """Whether a window has a price for enough of its half hours. A single day needs them all, so
+    today is never shown at less than it cost."""
+    return waiting <= (MAX_WAITING if span.days > 1 else 0)
+
+
+def _dated(plan: InForce, span: DateRange) -> tuple[TariffDefinition, PeriodRules]:
+    """The plan followed now, with the rules that price *span* as its bill does. Price steps count
+    from a price change inside the bill, unless the window reaches back before it."""
+    definition, rules = plan.on(span.through)
+    begins = rules.since
+    return definition, rules if begins is None or begins <= span.first else replace(
+        rules, since=None
+    )
 
 
 def cost_over(
     history: SlotHistory, data: TariffData, options: Mapping[str, Any], span: DateRange
 ) -> WindowFigure | None:
     """What the recorded use over *span* costs under the plan followed now, or None for a
-    connected load charge with no load set, as for the bill."""
-    shared = in_step(data, options) if data.pair is not None else options
+    connected load charge with no load set, as for the bill, or with prices still to come."""
     try:
         bills = [
-            price_range(history, view.definition, span, period_rules(shared, data.is_holiday))
-            for view in _views(data)
+            added_range(history, definition, span, rules)
+            for definition, rules in (
+                _dated(plan, span)
+                for plan in in_force(data, options, span.through, span.through)
+            )
         ]
     except MissingLoad:
         return None
+    waiting = {start for bill in bills for piece in bill.pieces for start in piece.unpriced}
+    if not _whole_enough(len(waiting), span):
+        return None
     return WindowFigure(
         sum((b.total for b in bills), Decimal(0)), None, span.days,
-        bills[0].days_recorded, min(b.coverage for b in bills),
+        bills[0].days_recorded, min(b.coverage for b in bills), len(waiting),
     )
 
 
@@ -80,15 +101,23 @@ def saving_over(
     history: SlotHistory, data: TariffData, options: Mapping[str, Any], span: DateRange
 ) -> WindowFigure | None:
     """What solar and a battery saved over *span*, or None with no house load."""
-    shared = in_step(data, options) if data.pair is not None else options
-    battery = battery_of(shared, opening_charge(history, span.first, span.through))
-    rules = period_rules(shared, data.is_holiday)
+    battery = battery_of(options, opening_charge(history, span.first, span.through))
     try:
         savings = [
-            range_savings(history, view.definition, span, SavingsOptions(battery, rules))
-            for view in _views(data)
+            added_savings(history, definition, span, SavingsOptions(battery, rules))
+            for definition, rules in (
+                _dated(plan, span)
+                for plan in in_force(data, options, span.through, span.through)
+            )
         ]
     except ValueError:
+        return None
+    waiting = {
+        start for saving in savings
+        for piece in (*saving.actual.pieces, *saving.without_system.pieces)
+        for start in piece.unpriced
+    }
+    if not _whole_enough(len(waiting), span):
         return None
     # Each plan prices the same energy, so the differences and the stored energy add. The wear is
     # the battery's, not a plan's, so a pair counts it once.
@@ -96,5 +125,5 @@ def saving_over(
     total -= savings[0].battery_wear
     return WindowFigure(
         total, sum((s.without_system.total for s in savings), Decimal(0)), span.days,
-        savings[0].actual.days_recorded, min(s.coverage for s in savings),
+        savings[0].actual.days_recorded, min(s.coverage for s in savings), len(waiting),
     )

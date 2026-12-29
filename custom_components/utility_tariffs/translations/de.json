@@ -2093,6 +2093,10 @@
       "title": "Die Preise für morgen sind noch nicht veröffentlicht",
       "description": "{tariff} liest Halbstundenpreise, und die für morgen fehlen am späten Abend noch. Die bereits vorhandenen Preise funktionieren weiter. Das nächste Lesen erfolgt heute Nacht jeweils zur halben Stunde oder nach Mitternacht. Wenn das so bleibt, ist der Preis-Feed möglicherweise ausgefallen."
     },
+    "prices_waiting": {
+      "title": "Die Halbstundenpreise sind verspätet",
+      "description": "Für {tariff} fehlt der veröffentlichte Preis einer halben Stunde, die mehr als eine Stunde zurückliegt. Die bisherige Rechnung lässt diese Energie weg, bis der Preis da ist, und der Feed wird jede halbe Stunde erneut gelesen. Der Hinweis verschwindet von selbst. Wenn das so bleibt, ist der Preis-Feed möglicherweise ausgefallen."
+    },
     "meter_readings_left_out": {
       "title": "Zählerstände wurden nicht in die Rechnung aufgenommen",
       "description": "{meter} lieferte einen Wert, der nicht gezählt werden konnte ({reason}, um {when}). Er wurde nicht in die Rechnung aufgenommen, damit dir kein Verbrauch berechnet wird, den du nicht bezogen hast. Prüfe den Zählersensor. War der Wert echt, erhöhe in den Optionen den größten Anstieg."
