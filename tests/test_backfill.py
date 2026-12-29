@@ -392,7 +392,7 @@ async def test_days_on_a_plan_in_another_unit_are_not_filled(  # noqa: PLR0913
     }
 
     entry = await setup_fuel(hass, data, options={CONF_IMPORT_ENERGY: METER, CONF_KWH_PER_M3: 11.0})
-    await hass.async_block_till_done()
+    await hass.async_block_till_done(wait_background_tasks=True)
 
     history = coordinator_of(entry, service).accountant.store.history
     assert (history.get(DAY) is not None) is filled
