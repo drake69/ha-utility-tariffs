@@ -125,3 +125,20 @@ async def test_the_page_refuses_a_timed_rate_that_starts_and_ends_together(
     )
 
     assert result["errors"] == {"base": "empty_period"}
+
+
+async def test_a_change_moved_to_an_earlier_day_keeps_its_own_timed_rates(
+    hass: HomeAssistant,
+) -> None:
+    await _call(hass, "set_rates", **{"from": "2026-12-20", "periods": [TIMED]})
+    flows, result = await _open(hass)
+
+    result = await flows.async_configure(result["flow_id"], {"next_step_id": "rate_pick"})
+    result = await flows.async_configure(result["flow_id"], {"day": "2026-12-20"})
+    moved = {**FORM, "start": "2026-11-20", "remove": False}
+    result = await flows.async_configure(result["flow_id"], moved)
+    await flows.async_configure(result["flow_id"], {})
+
+    listed = await _call(hass, "get_rates")
+    assert listed["rates"][1]["from"] == "2026-11-20"
+    assert [p["rate"] for p in await _periods(hass, 1)] == [0.4]

@@ -275,10 +275,12 @@
       },
       "utility_more": {
         "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
+          "utility_tier": "Add a price step",
+          "utility_tier_clear": "Remove the price steps",
           "utility_usage": "Continue",
           "rate_add": "Add a later price change"
         }
@@ -290,6 +292,14 @@
           "rate": "Price for one unit",
           "start": "Starts",
           "end": "Ends"
+        }
+      },
+      "utility_tier": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
         }
       },
       "utility_usage": {
@@ -325,7 +335,8 @@
           "levy": "Monthly charge",
           "vat_rate": "VAT or sales tax, percent",
           "vat_included": "The prices already include the tax",
-          "edit_timed": "Change the timed rates of this price change"
+          "edit_timed": "Change the timed rates of this price change",
+          "edit_tiers": "Change the price steps of this price change"
         }
       },
       "rate_pick": {
@@ -346,7 +357,8 @@
           "vat_rate": "VAT or sales tax, percent",
           "vat_included": "The prices already include the tax",
           "remove": "Remove this price change",
-          "edit_timed": "Change the timed rates of this price change"
+          "edit_timed": "Change the timed rates of this price change",
+          "edit_tiers": "Change the price steps of this price change"
         }
       },
       "rate_check": {
@@ -372,6 +384,23 @@
           "days": "Days",
           "holidays": "Public holidays"
         }
+      },
+      "rate_tiers": {
+        "title": "Price steps of this price change",
+        "description": "{tiers}\n\nA price step replaces the base price once that much is used in the bill.",
+        "menu_options": {
+          "rate_tier_add": "Add a price step",
+          "rate_tier_clear": "Remove the price steps",
+          "rate_tier_done": "Continue"
+        }
+      },
+      "rate_tier_add": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
+        }
       }
     },
     "abort": {
@@ -386,6 +415,7 @@
     "error": {
       "invalid_tariff": "These rates cannot be used. Check the values.",
       "empty_period": "The rate must start and end at different times.",
+      "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Choose a plan from the list.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
@@ -1577,6 +1607,10 @@
         "periods": {
           "name": "Timed rates",
           "description": "A list of timed rates that replaces the timed rates of this price change. Each has a name, a rate, a start and an end time, and optionally days and a public holiday rule. Leave out to keep the ones in force, give an empty list to clear them."
+        },
+        "tiers": {
+          "name": "Price steps",
+          "description": "A list of price steps that replaces the ones of this price change, the lowest first. Each has a rate and, except the last, upto: how much is used in the bill before the next one starts. The first rate becomes the base price. Leave out to keep the ones in force, give an empty list to clear them."
         }
       }
     },
@@ -1875,10 +1909,12 @@
         },
         "utility_more": {
           "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
+            "utility_tier": "Add a price step",
+            "utility_tier_clear": "Remove the price steps",
             "utility_usage": "Continue",
             "rate_add": "Add a later price change"
           }
@@ -1890,6 +1926,14 @@
             "rate": "Price for one unit",
             "start": "Starts",
             "end": "Ends"
+          }
+        },
+        "utility_tier": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
           }
         },
         "utility_usage": {
@@ -1925,7 +1969,8 @@
             "levy": "Monthly charge",
             "vat_rate": "VAT or sales tax, percent",
             "vat_included": "The prices already include the tax",
-            "edit_timed": "Change the timed rates of this price change"
+            "edit_timed": "Change the timed rates of this price change",
+            "edit_tiers": "Change the price steps of this price change"
           }
         },
         "rate_pick": {
@@ -1946,7 +1991,8 @@
             "vat_rate": "VAT or sales tax, percent",
             "vat_included": "The prices already include the tax",
             "remove": "Remove this price change",
-            "edit_timed": "Change the timed rates of this price change"
+            "edit_timed": "Change the timed rates of this price change",
+            "edit_tiers": "Change the price steps of this price change"
           }
         },
         "rate_check": {
@@ -1979,11 +2025,29 @@
             "days": "Days",
             "holidays": "Public holidays"
           }
+        },
+        "rate_tiers": {
+          "title": "Price steps of this price change",
+          "description": "{tiers}\n\nA price step replaces the base price once that much is used in the bill.",
+          "menu_options": {
+            "rate_tier_add": "Add a price step",
+            "rate_tier_clear": "Remove the price steps",
+            "rate_tier_done": "Continue"
+          }
+        },
+        "rate_tier_add": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
+          }
         }
       },
       "error": {
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
+        "timed_or_tiers": "A price has timed rates or price steps, not both.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",

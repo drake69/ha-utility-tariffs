@@ -19,8 +19,9 @@ from .const import CONF_MANUAL, CONF_RATE_CHANGES, SERVICE_CUSTOM
 from .manual import (
     RateChangeError,
     problem_with,
-    rates_in_force,
+    rates_to_change,
     with_change,
+    with_changes,
     without_change,
 )
 from .plan_reader import HISTORY_DAYS
@@ -50,10 +51,10 @@ def first_rates(coordinator: TariffCoordinator) -> dict[str, Any]:
 
 
 def rates_for(
-    coordinator: TariffCoordinator, day: date, changes: dict[str, Any]
+    coordinator: TariffCoordinator, held: dict[str, Any], changes: dict[str, Any]
 ) -> dict[str, Any]:
-    """The rates in force on *day* with *changes* put over them, checked before they are kept."""
-    rates = {**rates_in_force(coordinator.fuel.data, day), **changes}
+    """The *held* rates with *changes* put over them, checked before they are kept."""
+    rates = with_changes(held, changes)
     if any(p["start"] == p["end"] for p in rates.get("periods", ())):
         raise RateChangeError("invalid_tariff")
     why = problem_with(rates, coordinator.fuel.title, coordinator.hass.config.currency)
@@ -74,10 +75,11 @@ async def async_set(  # noqa: PLR0913
     check_custom(coordinator)
     data = coordinator.fuel.data
     first = min(day, moved_from) if moved_from else day
+    held = rates_to_change(data, day, moved_from)
     if moved_from is not None and moved_from != day:
         data = {**data, CONF_RATE_CHANGES: without_change(data, moved_from)}
     rows = with_change(
-        data, day, rates_for(coordinator, day, changes),
+        data, day, rates_for(coordinator, held, changes),
         replace_day=replace_day or moved_from == day,
     )
     return await _save(coordinator, rows, first)
@@ -92,7 +94,7 @@ async def async_remove(coordinator: TariffCoordinator, day: date) -> Applied:
 async def async_edit_first(coordinator: TariffCoordinator, changes: dict[str, Any]) -> Applied:
     """Change the first set of rates, which have applied since the beginning."""
     check_custom(coordinator)
-    rates = {**first_rates(coordinator), **changes}
+    rates = with_changes(first_rates(coordinator), changes)
     if problem_with(rates, coordinator.fuel.title, coordinator.hass.config.currency):
         raise RateChangeError("invalid_tariff")
     data = {**coordinator.fuel.data, CONF_MANUAL: rates}
