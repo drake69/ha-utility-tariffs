@@ -188,6 +188,7 @@
   "paid": "Pago",
   "saved_days": "Poupança de cada dia",
   "saved_days_note": "O melhor dia foi {day}, {amount}.",
+  "saved_days_low": "O pior foi {day}, {amount}.",
   "from_title": "De onde veio a sua energia",
   "grid_cheap": "Rede, tarifas mais baratas",
   "grid_dear": "Rede, tarifas mais caras",
@@ -309,5 +310,10 @@
   "unset_none": "Nenhum sensor parece certo.",
   "open_settings": "Abrir as definições",
   "bill_feed": "A fatura de um tarifário cujo preço muda ao longo do dia ainda não é calculada.",
-  "bill_wait": "A fatura aparece aqui após o primeiro dia completo."
+  "bill_wait": "A fatura aparece aqui após o primeiro dia completo.",
+  "look": "Aspeto",
+  "look_new": "Novo aspeto",
+  "look_new_note": "Um cartão por tarifa, com as páginas numa fila de botões.",
+  "look_classic": "Aspeto clássico",
+  "look_classic_note": "O painel anterior, feito de cartões padrão."
 }

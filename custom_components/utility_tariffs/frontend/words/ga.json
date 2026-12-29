@@ -188,6 +188,7 @@
   "paid": "Íoctha",
   "saved_days": "Sábháilte gach lá",
   "saved_days_note": "Ba é {day} an lá ab fhearr, {amount}.",
+  "saved_days_low": "Ba é {day} an lá ba mheasa, {amount}.",
   "from_title": "Cárbh as do chuid fuinnimh",
   "grid_cheap": "Eangach, rátaí níos saoire",
   "grid_dear": "Eangach, rátaí níos daoire",
@@ -309,5 +310,10 @@
   "unset_none": "Níl cuma cheart ar aon bhraiteoir anseo.",
   "open_settings": "Oscail na socruithe",
   "bill_feed": "Ní ríomhtar fós bille taraife a n-athraíonn a praghas i rith an lae.",
-  "bill_wait": "Taispeántar an bille anseo tar éis an chéad lae iomláin."
+  "bill_wait": "Taispeántar an bille anseo tar éis an chéad lae iomláin.",
+  "look": "Cuma",
+  "look_new": "Cuma nua",
+  "look_new_note": "Cárta amháin do gach taraif, agus a leathanaigh i sraith cnaipí.",
+  "look_classic": "Cuma chlasaiceach",
+  "look_classic_note": "An deais a bhí ann roimhe seo, déanta as cártaí caighdeánacha."
 }

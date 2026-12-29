@@ -498,8 +498,106 @@ function go(path) {
   window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false }, bubbles: true, composed: true }));
 }
 
-/* Charts for the breakdown, each drawn 400 units wide. */
-const chart = (box, alt, body) => `<svg viewBox="${box}" width="100%" role="img" aria-label="${esc(alt)}" class="chart">${body}</svg>`;
+/* A chart, 400 units wide. Where its marks carry a `data-tip`, `Readout` shows the one pointed at. */
+const chart = (box, alt, body) => {
+  const svg = `<svg viewBox="${box}" width="100%" role="img" aria-label="${esc(alt)}" class="chart">${body}</svg>`;
+  return body.includes("data-tip=") ? `<div class="read" tabindex="0" role="group" aria-label="${esc(alt)}">${svg}</div>` : svg;
+};
+
+/* Up to three lines across a chart with their amounts. `y` places an amount, `word` writes it. */
+function scale(top, y, word) {
+  const ten = 10 ** Math.floor(Math.log10(top / 2)), step = [5, 2, 1].map((n) => n * ten).find((n) => n <= top / 2) ?? ten;
+  return [1, 2, 3].map((n) => n * step).filter((v) => v <= top).map((v) => `<path d="M40 ${r1(y(v))}H392" class="line"/><text x="34" y="${r1(y(v) + 4)}" text-anchor="end" class="soft">${esc(word(v, step))}</text>`).join("");
+}
+
+const moneyScale = (voice) => (v, step) => voice.money(v, step >= 1 ? 0 : 2);
+
+const READ_CSS = `
+.read{position:relative;cursor:pointer;touch-action:pan-y}.read:focus-visible{outline:3px solid #2f8fd6;outline-offset:4px;border-radius:4px}
+.tip{position:absolute;z-index:2;max-width:100%;width:max-content;padding:5px 10px;border-radius:8px;background:var(--primary-text-color,#16202b);color:var(--card-background-color,#fff);font-size:15px;line-height:20px;font-weight:600;pointer-events:none;box-sizing:border-box;white-space:pre-line}
+path.hit{stroke:var(--primary-text-color,#16202b);stroke-width:2;paint-order:stroke}i.hit{outline:2px solid var(--primary-text-color,#16202b)}`;
+
+/* Shows what a mark of a chart stands for: under the mouse, at a tap, or with the arrow keys. It
+   remembers the mark, as a page is drawn again each time Home Assistant has something new. */
+class Readout {
+  constructor(root) {
+    Object.assign(this, { root, at: null });
+    const point = (event) => this.point(event);
+    root.addEventListener("pointerdown", point);
+    root.addEventListener("pointermove", point);
+    root.addEventListener("pointerout", (event) => { if (event.pointerType === "mouse" && !event.relatedTarget?.closest?.(".read")) this.clear(); });
+    root.addEventListener("keydown", (event) => this.key(event));
+    root.addEventListener("focusin", (event) => { if (event.target.dataset?.tip && event.target.matches(":focus-visible")) this.show(event.target.closest(".read"), event.target); });
+    root.addEventListener("focusout", (event) => { const left = event.target.closest(".read"); if (left && !left.contains(event.relatedTarget) && this.id(left) === this.at?.region) this.clear(); });
+  }
+
+  regions() { return [...this.root.querySelectorAll(".read")]; }
+
+  /* The place on the page, or a name where cards above a chart can come and go. */
+  id(region) { return region.dataset.read ?? String(this.regions().indexOf(region)); }
+
+  idOf(region, mark) { return mark.dataset.v ?? String(this.marks(region).indexOf(mark)); }
+
+  marks(region) { return [...region.querySelectorAll("[data-tip]")]; }
+
+  point(event) {
+    const region = event.target.closest?.(".read");
+    if (!region) { if (event.type === "pointerdown") this.clear(); return; }
+    const mark = nearest(this.marks(region).map((one) => [one, one.getBoundingClientRect()]), event.clientX, event.clientY);
+    if (mark) this.show(region, mark); else this.clear();
+  }
+
+  key(event) {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key], region = event.target;
+    if (!by || !region.classList?.contains("read")) return;
+    const marks = this.marks(region), i = this.at?.region === this.id(region) ? Number(this.at.mark) + by : by > 0 ? 0 : marks.length - 1;
+    event.preventDefault();
+    this.show(region, marks[Math.min(Math.max(i, 0), marks.length - 1)]);
+  }
+
+  show(region, mark) {
+    const at = { region: this.id(region), mark: this.idOf(region, mark) };
+    if (mark.classList.contains("hit") && this.at?.region === at.region) return;
+    this.clear();
+    this.at = at;
+    mark.classList.add("hit");
+    const tip = document.createElement("div"), box = region.getBoundingClientRect(), on = mark.getBoundingClientRect();
+    tip.className = "tip";
+    tip.setAttribute("role", "status");
+    tip.textContent = mark.dataset.tip;
+    region.append(tip);
+    const left = on.left + on.width / 2 - box.left - tip.offsetWidth / 2;
+    tip.style.left = `${Math.max(0, Math.min(left, box.width - tip.offsetWidth))}px`;
+    tip.style.top = `${on.top - box.top - tip.offsetHeight - 22}px`; // clear of the amount written over a bar;
+  }
+
+  clear() {
+    this.at = null;
+    for (const hit of this.root.querySelectorAll(".hit")) hit.classList.remove("hit");
+    this.root.querySelector(".tip")?.remove();
+  }
+
+  /* Called before the page is drawn again. The answer puts the mark and the focus back. */
+  keep() {
+    const at = this.at, held = this.regions().indexOf(this.root.activeElement);
+    return () => {
+      if (held >= 0) this.regions()[held]?.focus({ preventScroll: true });
+      const region = at && this.regions().find((one) => this.id(one) === at.region), mark = region && this.marks(region).find((one) => this.idOf(region, one) === at.mark);
+      if (mark) this.show(region, mark);
+    };
+  }
+}
+
+/* The mark over or under the pointer, so that a short bar is as easy to hit as a tall one. */
+function nearest(boxes, px, py) {
+  const off = (from, to, p) => Math.max(from - p, p - to, 0);
+  let best = null;
+  for (const [mark, box] of boxes) {
+    const dx = off(box.left, box.right, px), dy = off(box.top, box.bottom, py);
+    if (dx <= Math.max(box.width, 6) && (!best || dx < best.dx || (dx === best.dx && dy < best.dy))) best = { mark, dx, dy };
+  }
+  return best?.mark ?? null;
+}
 
 /* With `bare` the caller draws the title. */
 function priceChart(st, bare = false) {
@@ -514,7 +612,7 @@ function priceChart(st, bare = false) {
     const a = x(q.s) + (thin ? 0.3 : 1), b = x(Math.min(q.e, first + span)) - (thin ? 0.3 : 1), up = y(q.p), r = thin || Math.abs(up - zero) < 4 || b - a < 8 ? 0 : 3;
     const d = r ? `M${r1(a)} ${r1(zero)}V${r1(up + r)}q0-${r} ${r}-${r}H${r1(b - r)}q${r} 0 ${r} ${r}V${r1(zero)}Z` : `M${r1(a)} ${r1(zero)}V${r1(q.p < 0 ? Math.max(up, zero + 1) : Math.min(up, zero - 1))}H${r1(b)}V${r1(zero)}Z`;
     const label = st.tile.dynamic ? say(q.p < 0 ? "below_zero" : `level_${q.level}`) : q.band;
-    return `<path d="${d}" fill="${q.p < 0 ? EARN : LEVELS[q.level] || LEVELS.mid}" opacity="${q.e <= shown ? 0.35 : 1}"><title>${esc(`${label}, ${voice.clock(q.s)} – ${voice.clock(q.e)}, ${voice.price(q.p)}`)}</title></path>`;
+    return `<path d="${d}" fill="${q.p < 0 ? EARN : LEVELS[q.level] || LEVELS.mid}" opacity="${q.e <= shown ? 0.35 : 1}" data-tip="${esc(`${label}, ${voice.clock(q.s)} – ${voice.clock(q.e)}, ${voice.price(q.p)}`)}"/>`;
   }).join("");
   const ahead = seen.filter((q) => q.s > shown + span / 12);
   const labels = [];
@@ -579,7 +677,7 @@ function dayChart(st, bare = false) {
     if (v === null || Math.abs(v) < 0.0005) return "";
     const a = x(h) + 1.5, b = x(h + 1) - 1.5, yv = y(v), up = v > 0;
     const d = up ? `M${r1(a)} ${r1(zero)}V${r1(Math.min(yv + 2, zero))}q0-2 2-2H${r1(b - 2)}q2 0 2 2V${r1(zero)}Z` : `M${r1(a)} ${r1(zero)}V${r1(Math.max(yv - 2, zero))}q0 2 2 2H${r1(b - 2)}q2 0 2-2V${r1(zero)}Z`;
-    return `<path d="${d}" fill="var(--utt-${up ? "cost" : "earn"})"><title>${esc(say(up ? "hour_cost" : "hour_earned", { from: voice.clock(midnight + h * HOUR + 60000), to: voice.clock(midnight + (h + 1) * HOUR + 60000), amount: voice.money(Math.abs(v)) }))}</title></path>`;
+    return `<path d="${d}" fill="var(--utt-${up ? "cost" : "earn"})" data-tip="${esc(say(up ? "hour_cost" : "hour_earned", { from: voice.clock(midnight + h * HOUR), to: voice.clock(midnight + (h + 1) * HOUR), amount: voice.money(Math.abs(v)) }))}"/>`;
   }).join("");
   const most = seen.reduce((a, v, h) => ((v ?? -1e9) > (seen[a] ?? -1e9) ? h : a), 0), best = seen.reduce((a, v, h) => ((v ?? 1e9) < (seen[a] ?? 1e9) ? h : a), 0);
   let labels = `<text x="${r1(x(most + 0.5))}" y="${r1(y(seen[most] ?? 0) - 5)}" text-anchor="middle" class="ink b">${esc(voice.money(seen[most] ?? 0))}</text>`;
@@ -587,7 +685,7 @@ function dayChart(st, bare = false) {
   const floor = Math.max(zero, y(low));
   const ticks = [0, 6, 12, 18, 24].map((h) => `<text x="${r1(x(h))}" y="${r1(floor + 34)}" text-anchor="middle" class="soft">${String(h % 24).padStart(2, "0")}</text>`).join("");
   const title = st.at === null ? say("hours_so_far") : say("hours_to", { time: voice.clock(shown) });
-  return `${bare ? "" : `<h3>${esc(title)}</h3>`}${chart(`0 0 400 ${r1(floor + 42)}`, title, `<path d="M40 ${r1(zero)}H392" class="axis"/>${bars}${labels}${ticks}`)}`;
+  return `${bare ? "" : `<h3>${esc(title)}</h3>`}${chart(`0 0 400 ${r1(floor + 42)}`, title, `${scale(top, y, moneyScale(voice))}<path d="M40 ${r1(zero)}H392" class="axis"/>${bars}${labels}${ticks}`)}`;
 }
 
 /* `rows` go between the chart and the total: the lines of the day, where the caller has them. */
@@ -640,12 +738,12 @@ function lastTab(st, hass) {
   const { voice, tile } = st, say = (key, values) => voice.say(key, values);
   const last = hass.states[tile.entities.last_bill], a = last?.attributes || {};
   if (st.last === null) return `<p class="note">${esc(say("no_last"))}</p>`;
-  const all = [...(a.bills || []).slice(-5).map((bill) => ({ name: voice.day(bill.period_end), v: bill.total })), { name: voice.day(a.period_end), v: st.last, last: true }];
+  const all = [...(a.bills || []).filter((bill) => bill.period_end !== a.period_end).slice(-5).map((bill) => ({ name: voice.day(bill.period_end), v: bill.total })), { name: voice.day(a.period_end), v: st.last, last: true }];
   if (st.heading !== null) all.push({ name: "", v: st.heading, coming: true });
   const top = Math.max(...all.map((b) => b.v), 0.01) * 1.15, y = (v) => 150 - (Math.max(v, 0) / top) * 122, step = 352 / all.length;
   const bars = all.map((b, i) => {
     const x0 = 40 + i * step + 7, x1 = 40 + (i + 1) * step - 7;
-    return `<path d="M${r1(x0)} 150V${r1(Math.min(y(b.v) + 3, 150))}q0-3 3-3H${r1(x1 - 3)}q3 0 3 3V150Z" class="${b.coming ? "coming" : b.last ? "barfill" : "palefill"}"><title>${esc(b.coming ? say("coming", { amount: voice.money(b.v) }) : say("bill_to", { day: b.name, amount: voice.money(b.v) }))}</title></path><text x="${r1((x0 + x1) / 2)}" y="${r1(y(b.v) - 6)}" text-anchor="middle" class="ink${b.last ? " b" : ""}">${esc(voice.money(b.v, 0))}</text><text x="${r1((x0 + x1) / 2)}" y="168" text-anchor="middle" class="soft">${esc(b.name)}</text>`;
+    return `<path d="M${r1(x0)} 150V${r1(Math.min(y(b.v) + 3, 150))}q0-3 3-3H${r1(x1 - 3)}q3 0 3 3V150Z" class="${b.coming ? "coming" : b.last ? "barfill" : "palefill"}" data-tip="${esc(b.coming ? say("coming", { amount: voice.money(b.v) }) : say("bill_to", { day: b.name, amount: voice.money(b.v) }))}"/><text x="${r1((x0 + x1) / 2)}" y="${r1(y(b.v) - 6)}" text-anchor="middle" class="ink${b.last ? " b" : ""}">${esc(voice.money(b.v, 0))}</text><text x="${r1((x0 + x1) / 2)}" y="168" text-anchor="middle" class="soft">${esc(b.name)}</text>`;
   }).join("");
   const lines = (a.lines || []).filter((line) => !line.included).map((line) => `<div class="row"><span>${esc(line.line)}</span><span class="v">${esc(voice.money(line.paid))}</span></div>`).join("");
   const days = a.days_in_period || 0;
@@ -723,7 +821,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f8fd6;outline-offse
 .flow{animation:flow 1.6s linear infinite}.flow.out{animation-direction:reverse}
 @keyframes flow{to{stroke-dashoffset:-10}}
 @media (max-width:760px){.sheet{width:100vw;height:100vh;height:100dvh;border-radius:0}.main{flex-direction:column;overflow:auto}.left{width:100%}.picbox{flex:none;height:236px}.big{font-size:48px}.stats{display:none}.chart{font-size:14px}.pstats{display:grid;grid-template-columns:repeat(3,1fr);padding:8px 16px;background:${NAVY};color:#fff;border-top:1px solid rgba(255,255,255,.14)}.pstats:empty{display:none}.pstats .l{display:block;font-size:13px;line-height:16px;color:#b9cbd9}.pstats .v{display:block;text-align:left;font-size:18px;line-height:23px;font-weight:700}.body{overflow:visible;flex:none;padding:14px 16px 24px}.hb .t{display:none}.lrow{grid-template-columns:40px 1fr auto}.lrow svg[width="96"]{display:none}}
-@media (prefers-reduced-motion:reduce){.sheet,.flow{animation:none}}`;
+@media (prefers-reduced-motion:reduce){.sheet,.flow{animation:none}}${READ_CSS}`;
 
 const ICONS = {
   close: '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m4 4 12 12M16 4 4 16"/></svg>',
@@ -763,6 +861,7 @@ class TariffSheet extends HTMLElement {
     this.addEventListener("click", (event) => { if (event.composedPath()[0] === this) this.close(); });
     this.shadowRoot.addEventListener("click", (event) => this.clicked(event));
     this.shadowRoot.addEventListener("input", (event) => this.dragged(event));
+    this.read = new Readout(this.shadowRoot);
     this.draw();
     this.shadowRoot.querySelector("[data-do=close]")?.focus();
   }
@@ -786,6 +885,7 @@ class TariffSheet extends HTMLElement {
   clicked(event) {
     const button = event.target.closest?.("[data-do]");
     if (!button) return;
+    this.read.clear();
     const what = button.dataset.do, tile = this.tile();
     if (what === "close") return this.close();
     if (what === "list") this.list = true;
@@ -827,6 +927,7 @@ class TariffSheet extends HTMLElement {
     if (!this.shadowRoot || !hass) return;
     if (!tile) return void this.close();
     this.classList.toggle("dark", !!hass.themes?.darkMode);
+    const back = this.read.keep();
     const st = story(tile, hass, this.at), say = (key, values) => st.voice.say(key, values);
     const board = dashboardOf(this.config, tile);
     const head = `<div class="head"><button type="button" class="hb" data-do="close" aria-label="${esc(say("close"))}">${ICONS.close}</button><h2>${esc(this.list ? say("all") : st.name)}</h2>${this.list ? "" : `${store.tiles.length > 1 ? `<button type="button" class="hb" data-do="list">${ICONS.list}<span class="t">${esc(say("all"))}</span></button>` : ""}${board ? `<button type="button" class="hb" data-do="board" aria-label="${esc(say("dashboard"))}">${ICONS.board}<span class="t">${esc(say("dashboard"))}</span></button>` : ""}<button type="button" class="hb" data-do="info" aria-label="${esc(say("about"))}" aria-pressed="${this.info}">${ICONS.info}</button>`}</div>`;
@@ -847,11 +948,13 @@ class TariffSheet extends HTMLElement {
       this.shadowRoot.querySelector(".picbox").innerHTML = picbox;
       this.shadowRoot.querySelector(".pstats").innerHTML = stats;
       this.shadowRoot.querySelector(".body").innerHTML = body;
+      back();
       return;
     }
     const stops = this.stops(), index = this.at === null ? stops.length : stops.indexOf(this.at);
     const bar = replay ? `<div class="replay"><button type="button" data-do="play" aria-label="${esc(say(this.playing ? "pause" : "replay"))}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="${this.playing ? "M6 4h4v14H6zM13 4h4v14h-4z" : "M6 3l12 8-12 8z"}"/></svg></button><span>${esc(st.voice.clock(stops[0] - HOUR))}</span><input type="range" data-do="slide" min="0" max="${stops.length}" step="1" value="${index}" aria-label="${esc(say("replay"))}" aria-valuetext="${esc(`${st.voice.clock(st.shown)}, ${st.big} ${st.unit}`)}"><span>${esc(say("now"))}</span></div>` : "";
     this.shadowRoot.innerHTML = `<style>${SHEET_CSS}</style><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(st.name)}">${head}<div class="main"><div class="left"><div class="picbox">${picbox}</div><div class="pstats">${stats}</div>${bar}</div><div class="body">${body}</div></div></div>`;
+    back();
   }
 
   bodyView(st, tile, hass, board) {
@@ -897,7 +1000,7 @@ if (typeof document !== "undefined") {
 }
 
 export {
-  story, hoursByDay, usualDay, nextChange, slotsOf, store, TariffTile, TariffSheet,
-  WORDS, Voice, SERVICES, ICONS, LEVELS, NAVY, HOUR, esc, num, r1, go, scene, flowRow, pillOf, statsOf, stopsOf, chart, priceChart,
-  dayChart, sourcesBar, bestTimes, todayTab, billBars, billNote, billTitle, savedNote, cheaperText,
+  story, chart, scale, moneyScale, READ_CSS, Readout, nearest, hoursByDay, usualDay, nextChange, slotsOf, store, TariffTile, TariffSheet,
+  WORDS, Voice, SERVICES, ICONS, LEVELS, NAVY, HOUR, esc, num, r1, go, scene, flowRow, pillOf, statsOf, stopsOf, priceChart,
+  dayChart, lastTab, sourcesBar, bestTimes, todayTab, billBars, billNote, billTitle, savedNote, cheaperText,
 };

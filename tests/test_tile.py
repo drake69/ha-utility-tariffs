@@ -229,7 +229,7 @@ async def test_the_card_script_is_served(
 
 HARNESS = """
 globalThis.HTMLElement = class {};
-const { story, usualDay, nextChange, slotsOf, store } = await import(process.argv[2]);
+const { story, usualDay, nextChange, slotsOf, store, lastTab } = await import(process.argv[2]);
 const HOUR = 3600000, now = Date.now(), midnight = now - (now % (24 * HOUR));
 const iso = (ms) => new Date(ms).toISOString();
 const band = (from, to, name, price, level) => ({
@@ -266,6 +266,8 @@ console.log(JSON.stringify({
   old: told(story({ ...tile, out_of_date: "2026-11-14" }, hass)), gas: told(story(gas, hass)),
   next: nextChange(slotsOf(tile), now).s === midnight + 24 * HOUR,
   usual: usualDay(days, now, voice), hour, tiles: store.tiles,
+  lastBars: lastTab(story(tile, hass), { ...hass, states: { ...hass.states, "sensor.last": state(100, {
+    period_end: "2026-10-31", bills: [{ period_end: "2026-09-30", total: 80 }, { period_end: "2026-10-31", total: 100 }] }) } }).match(/data-tip="[^"]+"/g),
 }));
 """
 
@@ -291,6 +293,10 @@ def test_the_card_leads_with_what_buying_costs_an_hour(card_run: dict[str, Any])
     assert buying["flow"] == "Buying 2.0 kW at €0.300 per kWh"
     assert buying["until"] == "Day rate until 00:00"
     assert buying["heading"] == 90.4
+
+
+def test_the_last_bill_is_drawn_once_among_the_earlier_ones(card_run: dict[str, Any]) -> None:
+    assert len(card_run["lastBars"]) == 3  # one earlier bill, the last one and what this one heads for
 
 
 def test_the_card_says_earning_while_more_is_sold(card_run: dict[str, Any]) -> None:

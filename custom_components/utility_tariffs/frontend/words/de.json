@@ -188,6 +188,7 @@
   "paid": "Gezahlt",
   "saved_days": "Ersparnis pro Tag",
   "saved_days_note": "Der beste Tag war {day}, {amount}.",
+  "saved_days_low": "Der schlechteste war der {day}, {amount}.",
   "from_title": "Woher Ihre Energie kam",
   "grid_cheap": "Netz, günstigere Preise",
   "grid_dear": "Netz, teurere Preise",
@@ -309,5 +310,10 @@
   "unset_none": "Hier scheint kein Sensor zu passen.",
   "open_settings": "Einstellungen öffnen",
   "bill_feed": "Für einen Tarif, dessen Preis sich im Lauf des Tages ändert, wird noch keine Rechnung berechnet.",
-  "bill_wait": "Die Rechnung erscheint hier nach dem ersten ganzen Tag."
+  "bill_wait": "Die Rechnung erscheint hier nach dem ersten ganzen Tag.",
+  "look": "Aussehen",
+  "look_new": "Neues Aussehen",
+  "look_new_note": "Eine Karte je Tarif, mit den Seiten in einer Reihe von Schaltflächen.",
+  "look_classic": "Klassisches Aussehen",
+  "look_classic_note": "Das frühere Dashboard aus Standardkarten."
 }

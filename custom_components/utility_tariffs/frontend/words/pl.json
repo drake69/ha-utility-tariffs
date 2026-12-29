@@ -188,6 +188,7 @@
   "paid": "Zapłacono",
   "saved_days": "Oszczędność każdego dnia",
   "saved_days_note": "Najlepszy dzień: {day}, {amount}.",
+  "saved_days_low": "Najgorszy dzień to {day}, {amount}.",
   "from_title": "Skąd pochodziła energia",
   "grid_cheap": "Sieć, tańsze stawki",
   "grid_dear": "Sieć, droższe stawki",
@@ -309,5 +310,10 @@
   "unset_none": "Żaden czujnik nie wygląda na właściwy.",
   "open_settings": "Otwórz ustawienia",
   "bill_feed": "Rachunek dla taryfy z ceną zmienną w ciągu dnia nie jest jeszcze liczony.",
-  "bill_wait": "Rachunek pojawi się tu po pierwszym pełnym dniu."
+  "bill_wait": "Rachunek pojawi się tu po pierwszym pełnym dniu.",
+  "look": "Wygląd",
+  "look_new": "Nowy wygląd",
+  "look_new_note": "Jedna karta dla każdej taryfy, ze stronami w rzędzie przycisków.",
+  "look_classic": "Klasyczny wygląd",
+  "look_classic_note": "Poprzedni panel złożony ze standardowych kart."
 }

@@ -125,8 +125,8 @@ async def test_the_card_and_its_words_are_served(
 HARNESS = """
 globalThis.HTMLElement = class {};
 const [, , tileFile, boardFile, words] = process.argv;
-const { WORDS, story } = await import(tileFile);
-const { DRAW, View, bannerWords, boards } = await import(boardFile);
+const { WORDS, story, nearest, scale } = await import(tileFile);
+const { DRAW, View, bannerWords, boards, DashboardEditor } = await import(boardFile);
 const fs = await import("node:fs");
 const english = { ...WORDS.en };
 for (const file of fs.readdirSync(words)) WORDS[file.split(".")[0]] = JSON.parse(fs.readFileSync(`${words}/${file}`, "utf8"));
@@ -149,7 +149,7 @@ const states = {
   "sensor.cost_rate": state(0.6, { import_power_kw: 2, export_power_kw: 0 }), "sensor.last_bill": state(100), "sensor.import_price": state(0.3),
   "sensor.bill_so_far": state(40, { projected_bill: 90.4, days_priced: 12, days_in_period: 30, rows: [
     { line: "Day", paid: 30, projected: 75, last: 80 }, { line: "Levy", paid: 0, projected: 0, last: 0 }, { line: "Total", paid: 40, projected: 90.4, last: 100, total: true }] }),
-  "sensor.savings_this_period": state(25), "sensor.savings_share_this_period": state(38), "sensor.unit_cost": state(0.21, { daily_kwh: 12, always_on_w: 300, always_on_cost: 46, days: 28 }),
+  "sensor.savings_this_period": state(25, { daily: [["2026-11-01", 3], ["2026-11-02", 5.03], ["2026-11-03", 0.8]].map(([date, saved]) => ({ date, saved })) }), "sensor.savings_share_this_period": state(38), "sensor.unit_cost": state(0.21, { daily_kwh: 12, always_on_w: 300, always_on_cost: 46, days: 28 }),
   "sensor.possible_saving": state(20, { days: 28, ways: [{ kind: "battery_empty", amount: 8, stops_at: 1155, days: 18, of_days: 28, short_kwh: 4.1, filled_days: 3 }, { kind: "always_on", amount: 12, watts: 322, per_watts: 50 }] }),
   "sensor.tariff_history": state("2026-10-12"),
 };
@@ -176,10 +176,28 @@ const drawn = (language, page, { over = {}, card = {}, one = tile } = {}) => {
   const b = bannerWords(view, page === "one" ? "overview" : page);
   return { body: plain(DRAW[page](view)), raw: DRAW[page](view), banner: [b.lead, b.big, b.unit, plain(b.flow), b.until].join(" | ") };
 };
+const r2 = (v) => Math.round(v * 1000) / 1000;
 const pages = {};
 for (const language of Object.keys(WORDS)) for (const page of Object.keys(DRAW)) (pages[language] ??= {})[page] = drawn(language, page);
 const stepped = drawn("en", "one", { one: { ...tile, service: "gas" }, over: { "sensor.bill_so_far": state(40, { projected_bill: 900, tier: 2, tier_count: 2, tier_price: 0.5, tier_kwh_left: null, rows: [{ line: "tier_1", paid: 30, projected: 700, last: null }, { line: "Total", paid: 40, projected: 900, last: 100, total: true }] }) } });
-console.log(JSON.stringify({ english, pages, stepped }));
+globalThis.CustomEvent = class { constructor(type, init) { Object.assign(this, { type }, init); } };
+const picked = (config, look) => {
+  const editor = new DashboardEditor(), sent = [];
+  const root = { innerHTML: "", querySelectorAll: () => [] };
+  Object.assign(editor, { shadowRoot: root, dispatchEvent: (event) => sent.push(event) });
+  editor.setConfig(config);
+  editor.hass = { locale: { language: "en" } };
+  const shown = /value="(\\w+)" checked/.exec(root.innerHTML)[1];
+  editor.choose(look);
+  return { shown, type: sent[0].type, config: sent[0].detail.config };
+};
+const type = "custom:utility-tariffs";
+const looks = { classic: picked({ type }, "classic"), back: picked({ type, look: "classic" }, "new") };
+const box = (left, right, top, bottom) => ({ left, right, top, bottom, width: right - left });
+const boxes = [["up", box(0, 10, 50, 100)], ["down", box(0, 10, 100, 120)], ["short", box(12, 22, 99, 100)]];
+const hits = { above: nearest(boxes, 5, 10), below: nearest(boxes, 5, 130), short: nearest(boxes, 17, 10), gap: nearest(boxes, 11.8, 60), far: nearest(boxes, 90, 60) };
+const lines = [0.05, 5.03, 1758].map((top) => scale(top, (v) => v, (v) => `<${r2(v)}>`).match(/&lt;[^&]+/g).map((word) => Number(word.slice(4))));
+console.log(JSON.stringify({ english, pages, stepped, looks, hits, lines }));
 """
 
 
@@ -222,6 +240,16 @@ def test_every_word_is_translated_and_keeps_its_values(
         assert sorted(GAP.findall(words[key])) == sorted(GAP.findall(text)), key
 
 
+def test_the_editor_sets_the_look_and_takes_it_out_again(card_run: dict[str, Any]) -> None:
+    kind = "custom:utility-tariffs"
+    assert card_run["looks"] == {
+        "classic": {
+            "shown": "new", "type": "config-changed", "config": {"type": kind, "look": "classic"},
+        },
+        "back": {"shown": "classic", "type": "config-changed", "config": {"type": kind}},
+    }
+
+
 def test_every_page_is_drawn_whole_in_every_language(card_run: dict[str, Any]) -> None:
     for language, pages in card_run["pages"].items():
         for page, drawn in pages.items():
@@ -230,6 +258,32 @@ def test_every_page_is_drawn_whole_in_every_language(card_run: dict[str, Any]) -
             for fault in ("undefined", "NaN", "null", "[object"):
                 assert fault not in text, (language, page, fault)
             assert not GAP.search(text), (language, page)
+
+
+def test_every_bar_has_a_value_to_show(card_run: dict[str, Any]) -> None:
+    """A phone cannot show a `<title>`, so a mark carries its value for the page to show."""
+    pages = card_run["pages"]["en"]
+
+    assert all("<title>" not in page["raw"] for page in pages.values())
+    assert 'data-tip="2 Nov: €5.03"' in pages["home"]["raw"].replace("Nov 2", "2 Nov")
+    assert "You paid: €110.00\nSelling paid you: €10.00" in pages["bills"]["raw"]
+
+
+def test_the_best_and_the_worst_day_stand_out(card_run: dict[str, Any]) -> None:
+    home = card_run["pages"]["en"]["home"]
+
+    assert [home["raw"].count(f'class="{kind}" data-tip') for kind in ("earnpale", "worst")] == [1, 1]
+    assert "€5.03. The worst was" in home["body"]
+
+
+def test_the_bar_over_or_under_the_pointer_is_the_one_read(card_run: dict[str, Any]) -> None:
+    assert card_run["hits"] == {
+        "above": "up", "below": "down", "short": "short", "gap": "short", "far": None,
+    }
+
+
+def test_a_chart_has_up_to_three_round_amounts_beside_it(card_run: dict[str, Any]) -> None:
+    assert card_run["lines"] == [[0.02, 0.04], [2, 4], [500, 1000, 1500]]
 
 
 def test_the_bills_page_shows_each_line_and_what_selling_paid(card_run: dict[str, Any]) -> None:

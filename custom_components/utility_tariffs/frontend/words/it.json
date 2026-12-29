@@ -188,6 +188,7 @@
   "paid": "Pagato",
   "saved_days": "Risparmio di ogni giorno",
   "saved_days_note": "Il giorno migliore è stato il {day}, {amount}.",
+  "saved_days_low": "Il peggiore è stato il {day}, {amount}.",
   "from_title": "Da dove è arrivata la tua energia",
   "grid_cheap": "Rete, fasce più economiche",
   "grid_dear": "Rete, fasce più care",
@@ -309,5 +310,10 @@
   "unset_none": "Nessun sensore sembra giusto.",
   "open_settings": "Apri le impostazioni",
   "bill_feed": "La bolletta di una tariffa il cui prezzo cambia durante il giorno non è ancora calcolata.",
-  "bill_wait": "La bolletta appare qui dopo il primo giorno intero."
+  "bill_wait": "La bolletta appare qui dopo il primo giorno intero.",
+  "look": "Aspetto",
+  "look_new": "Nuovo aspetto",
+  "look_new_note": "Una scheda per ogni tariffa, con le sue pagine in una fila di pulsanti.",
+  "look_classic": "Aspetto classico",
+  "look_classic_note": "La plancia precedente, fatta di schede standard."
 }

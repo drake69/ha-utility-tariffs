@@ -20,8 +20,11 @@ has, so a renamed device or entity still works and nothing is pasted. It leaves 
 sensor the tariff does not have. If the page says the strategy timed out, reload it once. To change
 the cards, paste the YAML below instead.
 
-An address of a page from an earlier version still opens, at the page that now shows the same. To
-keep the look of the earlier version, made of standard cards, add `look: classic` under `type`.
+An address of a page from an earlier version still opens, at the page that now shows the same.
+
+To go back to the look of the earlier version, made of standard cards, open the dashboard, choose
+**Edit dashboard** (the pencil, or the three dots on a phone) and pick **Classic look**. The same
+form brings the new look back. In YAML it is `look: classic` under `type`.
 
 ## A tab for each tariff
 
@@ -54,6 +57,8 @@ the bill is heading, because a day on its own does not say which step of the pri
 | Your home | What solar and the battery saved, in all and each day, where the energy came from, how much the home uses, the load that is always on, and what you buy by weekday and hour |
 | Bills | **Line by line**, **day by day** and **bill by bill**. The arrows, or a tap on a bar, open an earlier bill, and its lines and days follow. The bars show what each bill would have been without solar and a battery, with what selling paid you on top |
 | Plan | Your plan among the others, with the range to compare over, ways to pay less, and the same bills line by line on the cheapest other plan |
+
+Point at a bar in a chart, or tap it, to see what it stands for.
 
 ![The Prices, Your home, Bills and Plan pages on a phone](../images/bill-dashboard-pages.png)
 
