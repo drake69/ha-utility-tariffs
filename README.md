@@ -258,6 +258,14 @@ own billing engine, which prices a bill the way a supplier does. This repository
 Assistant part that puts the results in your home. When I saw the data I had collected, I put it on
 [powercompare.org](https://powercompare.org) so that you can browse the same data there.
 
+## Thanks
+
+Thank you to [@drake69](https://github.com/drake69), who asked for tariffs on any
+utility, not only electricity and gas ([#153](https://github.com/macuistin/ha-utility-tariffs/issues/153)),
+and then contributed the code for price steps: one price for the first units in a bill and another
+after that. The same change fixed a price change losing its own prices when its day moved
+([#331](https://github.com/macuistin/ha-utility-tariffs/pull/331)).
+
 ## Licence
 
 MIT. See `LICENSE`.
