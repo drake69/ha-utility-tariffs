@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.11.0b6
+
+This beta adds price steps for your own utilities, gas and water priced per m³, a warning before a peak raises your bill, and blueprints that run things in the cheapest hours. Tell us if a gas or water bill looks wrong after changing its unit, or if a peak warning comes too often.
+
 **Added**
 
 - **Price steps for a utility of your own.** A price can now change with how much is used in a bill, such as one price for the first 8 m³ and a lower one after that. Add the steps from the **Timed rates** menu, or on a price change with **Change the price steps of this price change**. The amounts are in the unit of the utility. `set_rates` takes them as `tiers` and `get_rates` gives them back. A utility has timed rates or price steps, not both. Utilities already set up are not changed.
