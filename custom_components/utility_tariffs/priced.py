@@ -9,11 +9,12 @@ whenever energy is booked, the plan is read again or a minute passes.
 from __future__ import annotations
 
 import logging
+from collections.abc import Callable
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import price_steps, priced_by_usage
+from utility_tariffs_lib.tariff import MissingSeries, price_steps, priced_by_usage
 
 from .bill import bill_so_far, last_bill, next_kwh_price_now, revised_bill_so_far
 from .bill_period import period_rules
@@ -29,13 +30,30 @@ if TYPE_CHECKING:
     from .coordinator import TariffCoordinator
 
 
+def _priced[T](coordinator: TariffCoordinator, name: str, work: Callable[[], T]) -> T | None:
+    """What *work* prices, worked out once, or None for a bill that needs a half-hourly price.
+
+    The history holds the energy of each half hour and not the feed's price for it, so a plan
+    whose energy follows a price feed has no bill to show."""
+
+    def found() -> T | None:
+        try:
+            return work()
+        except MissingSeries as err:
+            _LOGGER.debug("%s of %s: %s", name, coordinator.data.definition.id, err)
+            return None
+
+    return coordinator.once(name, found)
+
+
 def bill_now(coordinator: TariffCoordinator) -> PeriodBill | None:
     """The bill so far under the plan followed now, or None with no meter or nothing to price."""
     accountant = coordinator.accountant
     if accountant is None:
         return None
     history, options = accountant.store.history, coordinator.fuel.options
-    return coordinator.once(
+    return _priced(
+        coordinator,
         "bill", lambda: bill_so_far(history, coordinator.data, options, dt_util.now())
     )
 
@@ -91,7 +109,8 @@ def revised_bill_now(coordinator: TariffCoordinator) -> RevisedBill | None:
     if accountant is None:
         return None
     history, options = accountant.store.history, coordinator.fuel.options
-    return coordinator.once(
+    return _priced(
+        coordinator,
         "revised_bill",
         lambda: revised_bill_so_far(history, coordinator.data, options, dt_util.now()),
     )
@@ -103,7 +122,8 @@ def last_bill_now(coordinator: TariffCoordinator) -> RevisedBill | None:
     if accountant is None:
         return None
     history, options = accountant.store.history, coordinator.fuel.options
-    return coordinator.once(
+    return _priced(
+        coordinator,
         "last_bill", lambda: last_bill(history, coordinator.data, options, dt_util.now())
     )
 
@@ -114,7 +134,8 @@ def saving_now(coordinator: TariffCoordinator) -> DefinitionSavings | None:
     if accountant is None:
         return None
     history, options = accountant.store.history, coordinator.fuel.options
-    return coordinator.once(
+    return _priced(
+        coordinator,
         "saving", lambda: saving_so_far(history, coordinator.data, options, dt_util.now())
     )
 
@@ -125,7 +146,8 @@ def battery_saving_now(coordinator: TariffCoordinator) -> Decimal | None:
     if accountant is None or saving is None:
         return None
     history, options = accountant.store.history, coordinator.fuel.options
-    return coordinator.once(
+    return _priced(
+        coordinator,
         "battery_saving", lambda: battery_saving(history, coordinator.data, options, saving)
     )
 
@@ -136,7 +158,8 @@ def cost_window_now(coordinator: TariffCoordinator, days: int) -> WindowFigure |
     if accountant is None:
         return None
     history, options = accountant.store.history, coordinator.fuel.options
-    return coordinator.once(
+    return _priced(
+        coordinator,
         f"cost_{days}",
         lambda: cost_over(history, coordinator.data, options, _window(coordinator, days)),
     )
@@ -148,7 +171,8 @@ def saving_window_now(coordinator: TariffCoordinator, days: int) -> WindowFigure
     if accountant is None:
         return None
     history, options = accountant.store.history, coordinator.fuel.options
-    return coordinator.once(
+    return _priced(
+        coordinator,
         f"saving_{days}",
         lambda: saving_over(history, coordinator.data, options, _window(coordinator, days)),
     )
