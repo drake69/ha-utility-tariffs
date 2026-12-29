@@ -3,11 +3,51 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## Unreleased
+## 1.11.0
+
+This release adds a tariff tile and a new look for the bundled dashboard, a bill for plans on a half-hourly price feed, water tariffs, price steps for your own utilities and a warning before a peak raises your bill. Tell us if a price, a bill or a translation looks wrong.
+
+**Upgrading**
+
+- **You may need to restart twice.** This release needs the tariff library 0.21.0, which Home Assistant installs on the next restart. If another integration uses the library too, such as GivEnergy Inverter Manager, the older version can still be in memory after that restart. A repair then says to restart Home Assistant once more, and the second restart loads it. Your settings and history are kept.
+- **The bundled dashboard changes its look.** Reload the page after updating. To keep the earlier one, open **Edit dashboard** and choose **Classic look**. A copy you pasted does not change.
+
+**Added**
+
+- **A tariff tile for any dashboard.** Add the **Utility Tariffs tile** card to see what a tariff is costing you right now, or for gas and water what today has cost. Tap it for the detail: prices today and tomorrow, the cost of each hour, this bill and the last one. See [the tile page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/tile.md).
+- **A new look for the bundled dashboard.** What you are paying right now is on top, then pages for prices, your home, your bills and your plan. Every earlier bill opens line by line and day by day, and the bill by bill chart shows what each would have cost without solar and a battery. Every chart shows its values when you point at a bar or tap it, and the arrow keys work too. Page addresses you saved still work. See [the dashboard page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/examples/README.md).
+- **The tile and the new dashboard speak ten languages.** Danish, Dutch, French, German, Irish, Italian, Polish, Portuguese and Spanish join English. They follow the language of the user. The translations were not written by native speakers, so tell us about a wrong one.
+- **A bill for plans on a half-hourly price feed**, such as Agile Octopus. **Bill so far**, **Last bill**, the savings and today's cost are priced half hour by half hour from the published prices. Energy whose price is not published yet is left out and counted in the `half_hours_waiting` attribute. The bill is unknown while more than 48 half hours wait. A repair tells you when prices are more than an hour late.
+- **Water tariffs.** Pick water as a service, then your country, supplier and plan from the tariff store. It has its own device, one meter in m³ or litres, and a tab on the bundled dashboard. Stepped prices and bills of two months or longer are followed. Water plans are not ranked against each other, and the Assist tools answer for electricity and gas only.
+- **Price steps for a utility of your own.** A price can now change with how much is used in a bill, such as one price for the first 8 m³ and a lower one after that. Add the steps from the **Timed rates** menu, or on a price change with **Change the price steps of this price change**. `set_rates` takes them as `tiers` and `get_rates` gives them back. A utility has timed rates or price steps, not both. Contributed by [@drake69](https://github.com/drake69) in [#331](https://github.com/macuistin/ha-utility-tariffs/pull/331).
+- **A warning before a peak raises your bill.** On a plan that charges for your highest power, **Peak demand warning** turns on while the half hour or hour in progress is heading for a new peak that costs money. It says how much, and what power to stay under until when. **Peak demand this bill period** shows the peak so far, and **Peak demand limit** sets a peak you accept. It needs an import meter that updates every minute or so. A plan with no such charge gets none of this.
+- **Blueprints.** Three ready-made automations charge the car, heat the water or run an appliance in the cheapest hours of your electricity plan, and a fourth sends the peak warning. Import one from [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#cheapest-hours-blueprints).
+- **Plans compared over up to a year.** Plans are priced over your last 3, 6 and 12 bills too, as your history holds them. **Compare plans over** sets which range the dashboard, the tile and the repair about a cheaper plan use. It starts on the longest one, so the repair may name another plan than before. **Plan rank** and **Cheapest plan saving** still use the last bill.
+- **Cost and saving over 30 days, 365 days and today.** New sensors price the recorded history, with `days_covered` and `coverage` so a short history is never passed off as a full one. The 30-day cost and saving are on by default. The others are off until you enable them.
+- **Pick your selling tariff.** Where the store holds export tariffs for your country, the Electricity tariff page has a **Selling price** page: choose what you are paid for exported power, and the day that contract started. It is not offered for your own rates or for a plan made of a network and a supply part.
+- **Edit your own rates without typing them again.** Configure, Tariff has **Edit my rates**, and the form starts from the rates you have. The timed rates are listed, and each can be changed or removed. The **Timed rates** menu also has **Timed export prices**, for an export price that changes by time of day.
+- **A price when a plan has just run out.** When the store holds no price for today and no plan took over, the last price is shown for up to 31 days. It is marked: Tariff status says the plan is no longer offered, a repair is raised, and the price sensors carry `out_of_date` and `last_priced_day`.
+
+**Changed**
+
+- **Tariffs are read through a maintained service.** The files come from the service first and from the store when the service cannot give them, so a service that is down changes nothing. The nightly read is spread over an hour from five past midnight, and saved files nobody has needed for a month go once the folder is over 100 MB.
+- **One entry only.** Home Assistant offers the integration once. Extra utilities are still added inside that entry. An install that already has one is not changed.
+- **Changed own rates ask for their first day.** Days before it keep the old rates. If you are only correcting a mistake, say so and the new rates apply to every day.
+- **A new icon and logo**, and the integration is listed under Energy prices and Meters and monitoring.
 
 **Fixes**
 
-- **An update that needs a newer tariff library asks for one more restart.** When another integration already uses the library, such as GivEnergy Inverter Manager, the older version can still be in memory on the first restart. Utility Tariffs then failed to load with `cannot import name` in the log. A repair now says to restart Home Assistant once more, and the second restart loads it.
+- **A price that steps with the units used is right day by day.** Each day was priced as if the bill started again that morning, so every day cost the first step's price, and the forecast stayed on the step reached. A day now costs what it added to the bill, and the forecast goes through the steps still to come.
+- **A price change inside a bill counts from its own day in the savings, in the cheap electricity used this bill period and in `check_bill`.** They priced the whole period at the latest prices, while the bill did not.
+- **A gas meter in cubic metres can be used.** Choose a sensor in m³, ft³ or CCF and fill in the energy in 1 m³ of gas, from your bill. A meter already in kWh needs no change.
+- **Typed-in gas and water rates can be priced per m³.** Gas asks whether your price is per kWh or per m³. Water is per m³, where it used to be taken as per kWh. Own water rates saved earlier are now read as per m³. If you change between a price per kWh and one per m³, energy used before the change is left out of the bill so far.
+- **Meters in ft³, CCF, gallons, MJ and GJ are read.**
+- **The cost of each unit used says m³ for water.** It was labelled per kWh. Home Assistant may ask you to confirm the changed unit in its statistics.
+- **A moved price change keeps its own prices.** Changing the start day of a price change of a utility of your own used to replace its timed rates with those in force on the new day. Contributed by [@drake69](https://github.com/drake69) in [#331](https://github.com/macuistin/ha-utility-tariffs/pull/331).
+- **The region list only offers regions with a plan.** Choosing a region with no plan used to end the setup.
+- **Plans closed to new customers are no longer suggested** in **Plan rank**, **Cheapest plan saving** and the repair that names a cheaper plan. If you are on such a plan you keep it, and you can still choose it in setup.
+- **Configure now saves changed own rates.** It used to drop them without a message.
+- **Changing plan twice from the same day keeps the plan from before that day.**
 
 ## 1.11.0b8
 
