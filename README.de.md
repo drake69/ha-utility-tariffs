@@ -265,7 +265,8 @@ gestellt, damit du dieselben Daten dort durchstöbern kannst.
 Danke an [@drake69](https://github.com/drake69). Von dort kam der Wunsch nach Tarifen für jede
 Versorgungsart, nicht nur für Strom und Gas
 ([#153](https://github.com/macuistin/ha-utility-tariffs/issues/153)), und danach auch der Code für die
-Preisstufen: ein Preis für die ersten Einheiten einer Rechnung und danach ein anderer
+Preisstufen: ein Preis für die ersten Einheiten einer Rechnung und danach ein anderer. Dieselbe
+Änderung behebt, dass eine Preisänderung ihre eigenen Preise verlor, wenn ihr Tag verschoben wurde
 ([#331](https://github.com/macuistin/ha-utility-tariffs/pull/331)).
 
 ## Lizenz
