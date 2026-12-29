@@ -1,0 +1,147 @@
+blueprint:
+  name: "Utility Tariffs: run an appliance in the cheapest window"
+  description: >-
+    Load the washing machine, dishwasher or dryer, say it is ready, and it starts in the cheapest window that still finishes in time.
+  domain: automation
+  source_url: https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/run_appliance.yaml
+  homeassistant:
+    min_version: 2026.5.0
+  input:
+    tariff:
+      name: Utility Tariffs
+      description: The Utility Tariffs entry that holds your electricity plan.
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    loaded:
+      name: Loaded and ready
+      description: >-
+        A toggle helper you turn on when the machine is loaded, or the machine's own
+        remote start sensor. Turn it off to cancel. A toggle helper is turned off again
+        when the machine starts.
+      selector:
+        entity:
+          filter:
+            - domain: [input_boolean, binary_sensor]
+    start_actions:
+      name: Start the machine
+      description: What starts it, such as its start button or a smart plug.
+      selector:
+        action: {}
+    length:
+      name: Programme length
+      description: How long the programme takes.
+      default:
+        hours: 2
+        minutes: 0
+        seconds: 0
+      selector:
+        duration: {}
+    finish_by:
+      name: Finished by
+      description: The time it must be finished. If it cannot finish by then today, the next day is used.
+      default: "07:00:00"
+      selector:
+        time: {}
+    more:
+      name: More options
+      icon: mdi:tune
+      collapsed: true
+      input:
+        planned_actions:
+          name: When the start is planned
+          description: >-
+            Run once when the start time is known, such as a notification with
+            `{{ message }}`. `start_time` is available too.
+          default: []
+          selector:
+            action: {}
+
+# A trigger during a run is ignored. The run follows the toggle and the prices itself.
+mode: single
+max_exceeded: silent
+variables:
+  loaded: !input loaded
+  length: !input length
+  finish_by: !input finish_by
+triggers:
+  - trigger: state
+    entity_id: !input loaded
+    from: "off"
+    to: "on"
+  # A restart or an edit ends a run, so it plans again.
+  - trigger: homeassistant
+    event: start
+  - trigger: event
+    event_type: automation_reloaded
+conditions:
+  - condition: state
+    entity_id: !input loaded
+    state: "on"
+actions:
+  - variables:
+      seconds: >-
+        {{ length.get('days', 0) * 86400 + length.get('hours', 0) * 3600
+           + length.get('minutes', 0) * 60 + length.get('seconds', 0) }}
+      finish: >-
+        {% set at, soonest = today_at(finish_by), as_timestamp(now()) + seconds %}
+        {% set next = at + timedelta(days=1) %}
+        {{ as_timestamp(at if as_timestamp(at) >= soonest else next
+           if as_timestamp(next) >= soonest else next + timedelta(days=1)) }}
+      told: false
+      due: false
+      plan: {}
+  # Each pass looks again, so prices published later are used.
+  - repeat:
+      while:
+        - condition: template
+          value_template: "{{ not due and states(loaded) != 'off' }}"
+      sequence:
+        - variables:
+            plan: {}
+        - action: utility_tariffs.find_window
+          data:
+            config_entry_id: !input tariff
+            duration:
+              seconds: "{{ seconds | int }}"
+            latest_end: "{{ finish | timestamp_local }}"
+          response_variable: plan
+          continue_on_error: true
+        - variables:
+            moment: "{{ as_timestamp(now()) }}"
+            # With no plan it starts at the last moment that still fits.
+            start: >-
+              {{ [as_timestamp(plan.start) if plan.get('found') else finish - seconds,
+                  finish - seconds] | min }}
+            due: "{{ start <= moment }}"
+            start_time: "{{ start | timestamp_custom('%H:%M') }}"
+            message: "The cheapest time to run it is {{ start_time }}."
+        - if:
+            - condition: template
+              value_template: "{{ not told and plan.get('found', false) }}"
+          then:
+            - variables:
+                told: true
+            - choose: []
+              default: !input planned_actions
+        - if:
+            - condition: template
+              value_template: "{{ not due }}"
+          then:
+            - wait_for_trigger:
+                - trigger: state
+                  entity_id: !input loaded
+                  to: "off"
+              timeout:
+                seconds: "{{ [1, [start - as_timestamp(now()), 300] | min] | max }}"
+  - condition: template
+    value_template: "{{ due }}"
+  - choose: []
+    default: !input start_actions
+  - if:
+      - condition: template
+        value_template: "{{ loaded.startswith('input_boolean.') }}"
+    then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: !input loaded
