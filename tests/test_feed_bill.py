@@ -203,4 +203,4 @@ async def test_a_price_over_an_hour_late_opens_a_repair_that_clears_when_it_arri
     feed.publish(date(2026, 11, 15), date(2026, 11, 15))
     await at(_utc(11, 15, 1) + timedelta(minutes=32))  # read again with no one asking
     assert issues.async_get_issue(DOMAIN, issue) is None
-    await at(_utc(11, 15, 1) + timedelta(minutes=33))  # the refresh leaves a timer of some seconds
+    assert await hass.config_entries.async_unload(entry.entry_id)  # ends the timer of the refresh
