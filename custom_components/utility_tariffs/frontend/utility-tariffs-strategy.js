@@ -130,3 +130,12 @@ if (typeof document !== "undefined" && typeof window.setTimeout === "function") 
     }, delay);
   }
 }
+
+// The tariff tile card ships beside this script. It is loaded from here so the page needs only
+// the one resource. A page with no module support for it simply has no tile.
+if (typeof document !== "undefined") {
+  import("/utility_tariffs/utility-tariffs-tile.js").catch((err) => {
+    trace.errors.push(String(err));
+    console.error("Utility Tariffs: could not load the tile card", err);
+  });
+}
