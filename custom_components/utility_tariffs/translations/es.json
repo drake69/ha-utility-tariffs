@@ -119,9 +119,10 @@
       },
       "manual_more": {
         "title": "Precios por franja horaria",
-        "description": "Añade un precio que se aplica a ciertas horas, como un precio nocturno. Donde los precios se solapan, se aplica el más barato.",
+        "description": "Añada un precio que se aplica a ciertas horas, como uno nocturno. Donde se solapen, se aplica el más barato.\n\nPrecios por horas hasta ahora:\n{timed}",
         "menu_options": {
           "manual_period": "Añadir un precio por franja horaria",
+          "manual_pick": "Cambiar o quitar un precio por horas",
           "manual_done": "Finalizar"
         }
       },
@@ -387,6 +388,32 @@
           "end": "Termina",
           "days": "Días",
           "holidays": "Festivos"
+        }
+      },
+      "manual_pick": {
+        "title": "Cambiar un precio por horas",
+        "data": {
+          "timed_rate": "Precio por horas"
+        }
+      },
+      "manual_change": {
+        "title": "Precio por horas",
+        "data": {
+          "name": "Nombre",
+          "rate": "Precio",
+          "start": "Desde",
+          "end": "Hasta",
+          "days": "Días",
+          "holidays": "Festivos",
+          "remove": "Quitar este precio por horas"
+        },
+        "data_description": {
+          "name": "Un nombre para este precio por franja horaria, por ejemplo Noche.",
+          "rate": "El precio de un kWh mientras se aplica este precio.",
+          "start": "La hora a la que empieza este precio cada día.",
+          "end": "La hora a la que termina este precio. Puede ser anterior al inicio, para un precio que se extiende durante la noche.",
+          "days": "Los días en que se aplica este precio. Déjalo vacío para todos los días.",
+          "holidays": "Cómo se tarifica un festivo. Puede contar como un día de fin de semana o como un domingo. Los festivos proceden del calendario del repositorio para tu país."
         }
       },
       "rates_day": {
@@ -942,6 +969,7 @@
         "title": "Tarifa",
         "description": "Se sigue ahora: {tariff_summary}. Facturas: {bills_summary}. Franjas: {windows_summary}. Si eliges otro plan, se conservan tus sensores, sus nombres y su historial.",
         "menu_options": {
+          "manual_edit": "Editar mis precios",
           "country": "Elegir otro plan",
           "bills": "Facturas",
           "windows": "Franjas baratas y caras",
@@ -1176,9 +1204,10 @@
       },
       "manual_more": {
         "title": "Precios por franja horaria",
-        "description": "Añade un precio que se aplica a ciertas horas, como un precio nocturno. Donde los precios se solapan, se aplica el más barato.",
+        "description": "Añada un precio que se aplica a ciertas horas, como uno nocturno. Donde se solapen, se aplica el más barato.\n\nPrecios por horas hasta ahora:\n{timed}",
         "menu_options": {
           "manual_period": "Añadir un precio por franja horaria",
+          "manual_pick": "Cambiar o quitar un precio por horas",
           "manual_done": "Finalizar"
         }
       },
@@ -1316,6 +1345,32 @@
         },
         "data_description": {
           "export_started_on": "Solo hace falta si el precio cambia con la antigüedad del contrato. Sin fecha se usa el primer precio."
+        }
+      },
+      "manual_pick": {
+        "title": "Cambiar un precio por horas",
+        "data": {
+          "timed_rate": "Precio por horas"
+        }
+      },
+      "manual_change": {
+        "title": "Precio por horas",
+        "data": {
+          "name": "Nombre",
+          "rate": "Precio",
+          "start": "Desde",
+          "end": "Hasta",
+          "days": "Días",
+          "holidays": "Festivos",
+          "remove": "Quitar este precio por horas"
+        },
+        "data_description": {
+          "name": "Un nombre para este precio por franja horaria, por ejemplo Noche.",
+          "rate": "El precio de un kWh mientras se aplica este precio.",
+          "start": "La hora a la que empieza este precio cada día.",
+          "end": "La hora a la que termina este precio. Puede ser anterior al inicio, para un precio que se extiende durante la noche.",
+          "days": "Los días en que se aplica este precio. Déjalo vacío para todos los días.",
+          "holidays": "Cómo se tarifica un festivo. Puede contar como un día de fin de semana o como un domingo. Los festivos proceden del calendario del repositorio para tu país."
         }
       },
       "rates_day": {

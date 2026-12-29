@@ -119,9 +119,10 @@
       },
       "manual_more": {
         "title": "Timed rates",
-        "description": "Add a rate that applies at certain hours, such as a night rate. Where rates overlap, the cheapest applies.",
+        "description": "Add a rate that applies at certain hours, such as a night rate. Where rates overlap, the cheapest applies.\n\nTimed rates so far:\n{timed}",
         "menu_options": {
           "manual_period": "Add a timed rate",
+          "manual_pick": "Change or remove a timed rate",
           "manual_done": "Finish"
         }
       },
@@ -387,6 +388,32 @@
           "end": "Ends",
           "days": "Days",
           "holidays": "Public holidays"
+        }
+      },
+      "manual_pick": {
+        "title": "Change a timed rate",
+        "data": {
+          "timed_rate": "Timed rate"
+        }
+      },
+      "manual_change": {
+        "title": "Timed rate",
+        "data": {
+          "name": "Name",
+          "rate": "Rate",
+          "start": "From",
+          "end": "To",
+          "days": "Days",
+          "holidays": "Public holidays",
+          "remove": "Remove this timed rate"
+        },
+        "data_description": {
+          "name": "A name for this timed rate, such as Night.",
+          "rate": "The price of one kWh while this rate applies.",
+          "start": "The time this rate starts each day.",
+          "end": "The time this rate ends. It may be earlier than the start, for a rate that runs overnight.",
+          "days": "The days this rate applies on. Leave empty for every day.",
+          "holidays": "How a public holiday is priced. It can count as a weekend day or as a Sunday. The holidays come from the store's calendar for your country."
         }
       },
       "rates_day": {
@@ -942,6 +969,7 @@
         "title": "Tariff",
         "description": "Followed now: {tariff_summary}. Bills: {bills_summary}. Windows: {windows_summary}. Choosing a different plan keeps your sensors, their names and their history.",
         "menu_options": {
+          "manual_edit": "Edit my rates",
           "country": "Choose a different plan",
           "bills": "Bills",
           "windows": "Cheap and dear windows",
@@ -1176,9 +1204,10 @@
       },
       "manual_more": {
         "title": "Timed rates",
-        "description": "Add a rate that applies at certain hours, such as a night rate. Where rates overlap, the cheapest applies.",
+        "description": "Add a rate that applies at certain hours, such as a night rate. Where rates overlap, the cheapest applies.\n\nTimed rates so far:\n{timed}",
         "menu_options": {
           "manual_period": "Add a timed rate",
+          "manual_pick": "Change or remove a timed rate",
           "manual_done": "Finish"
         }
       },
@@ -1316,6 +1345,32 @@
         },
         "data_description": {
           "export_started_on": "Only needed where the price changes with the age of the contract. Without it, the first price is used."
+        }
+      },
+      "manual_pick": {
+        "title": "Change a timed rate",
+        "data": {
+          "timed_rate": "Timed rate"
+        }
+      },
+      "manual_change": {
+        "title": "Timed rate",
+        "data": {
+          "name": "Name",
+          "rate": "Rate",
+          "start": "From",
+          "end": "To",
+          "days": "Days",
+          "holidays": "Public holidays",
+          "remove": "Remove this timed rate"
+        },
+        "data_description": {
+          "name": "A name for this timed rate, such as Night.",
+          "rate": "The price of one kWh while this rate applies.",
+          "start": "The time this rate starts each day.",
+          "end": "The time this rate ends. It may be earlier than the start, for a rate that runs overnight.",
+          "days": "The days this rate applies on. Leave empty for every day.",
+          "holidays": "How a public holiday is priced. It can count as a weekend day or as a Sunday. The holidays come from the store's calendar for your country."
         }
       },
       "rates_day": {

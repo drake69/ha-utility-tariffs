@@ -103,6 +103,10 @@ class UtilityTariffsConfigFlow(
         self._reconfigured: ConfigSubentry | None = None
         self._switch_day: date | None = None
 
+    def _saved_rates(self) -> dict[str, Any] | None:
+        subentry = self._reconfigured
+        return subentry.data.get(CONF_MANUAL) if subentry else None
+
     def _current_country(self) -> str | None:
         """On reconfigure the list starts at the followed plan's country."""
         subentry = self._reconfigured

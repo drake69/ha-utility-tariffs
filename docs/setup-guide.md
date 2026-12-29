@@ -84,8 +84,8 @@ flowchart TD
 
    ![Pick another plan](images/reconfigure-2-plan.png)
 
-3. To change your own rates, choose **Type in my own rates**, enter the new rates in the form, then
-   give their first day.
+3. To change your own rates, choose **Type in my own rates**. The form starts from the rates you
+   have, so change only what differs, then give the first day of the new rates.
 
    ![Own rates form](images/reconfigure-3-own-rates.png)
 

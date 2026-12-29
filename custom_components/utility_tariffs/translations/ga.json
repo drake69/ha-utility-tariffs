@@ -119,9 +119,10 @@
       },
       "manual_more": {
         "title": "Rátaí ama",
-        "description": "Cuir ráta leis a bhaineann ag amanna áirithe, mar ráta oíche. Nuair a fhorluíonn rátaí a chéile, baineann an ceann is saoire.",
+        "description": "Cuir ráta leis a bhaineann le huaireanta áirithe, mar ráta oíche. Nuair a fhorluíonn rátaí, is é an ceann is saoire a bhaineann.\n\nRátaí ama go dtí seo:\n{timed}",
         "menu_options": {
           "manual_period": "Cuir ráta ama leis",
+          "manual_pick": "Athraigh nó bain ráta ama",
           "manual_done": "Críochnaigh"
         }
       },
@@ -387,6 +388,32 @@
           "end": "Críochnaíonn",
           "days": "Laethanta",
           "holidays": "Laethanta saoire poiblí"
+        }
+      },
+      "manual_pick": {
+        "title": "Athraigh ráta ama",
+        "data": {
+          "timed_rate": "Ráta ama"
+        }
+      },
+      "manual_change": {
+        "title": "Ráta ama",
+        "data": {
+          "name": "Ainm",
+          "rate": "Ráta",
+          "start": "Ó",
+          "end": "Go dtí",
+          "days": "Laethanta",
+          "holidays": "Laethanta saoire poiblí",
+          "remove": "Bain an ráta ama seo"
+        },
+        "data_description": {
+          "name": "Ainm don ráta ama seo, mar Oíche.",
+          "rate": "Praghas aon kWh amháin fad a bhaineann an ráta seo.",
+          "start": "An t-am a thosaíonn an ráta seo gach lá.",
+          "end": "An t-am a chríochnaíonn an ráta seo. Is féidir é a bheith níos luaithe ná an tosach, i gcás ráta a ritheann thar oíche.",
+          "days": "Na laethanta a bhfuil an ráta seo i bhfeidhm. Fág folamh le haghaidh gach lá.",
+          "holidays": "Conas a phraghsáiltear lá saoire poiblí: mar lá deireadh seachtaine nó mar Domhnach. Tagann na laethanta saoire ó fhéilire an stórais do do thír."
         }
       },
       "rates_day": {
@@ -942,6 +969,7 @@
         "title": "Taraif",
         "description": "Á leanúint anois: {tariff_summary}. Billí: {bills_summary}. Fuinneoga: {windows_summary}. Má roghnaíonn tú plean difriúil, coimeádtar do bhraiteoirí, a n-ainmneacha agus a stair.",
         "menu_options": {
+          "manual_edit": "Cuir mo rátaí in eagar",
           "country": "Roghnaigh plean difriúil",
           "bills": "Billí",
           "windows": "Fuinneoga saora agus daora",
@@ -1176,9 +1204,10 @@
       },
       "manual_more": {
         "title": "Rátaí ama",
-        "description": "Cuir ráta leis a bhaineann ag amanna áirithe, mar ráta oíche. Nuair a fhorluíonn rátaí a chéile, baineann an ceann is saoire.",
+        "description": "Cuir ráta leis a bhaineann le huaireanta áirithe, mar ráta oíche. Nuair a fhorluíonn rátaí, is é an ceann is saoire a bhaineann.\n\nRátaí ama go dtí seo:\n{timed}",
         "menu_options": {
           "manual_period": "Cuir ráta ama leis",
+          "manual_pick": "Athraigh nó bain ráta ama",
           "manual_done": "Críochnaigh"
         }
       },
@@ -1316,6 +1345,32 @@
         },
         "data_description": {
           "export_started_on": "Níl sé ag teastáil ach nuair a athraíonn an praghas le haois an chonartha. Gan é, úsáidtear an chéad phraghas."
+        }
+      },
+      "manual_pick": {
+        "title": "Athraigh ráta ama",
+        "data": {
+          "timed_rate": "Ráta ama"
+        }
+      },
+      "manual_change": {
+        "title": "Ráta ama",
+        "data": {
+          "name": "Ainm",
+          "rate": "Ráta",
+          "start": "Ó",
+          "end": "Go dtí",
+          "days": "Laethanta",
+          "holidays": "Laethanta saoire poiblí",
+          "remove": "Bain an ráta ama seo"
+        },
+        "data_description": {
+          "name": "Ainm don ráta ama seo, mar Oíche.",
+          "rate": "Praghas aon kWh amháin fad a bhaineann an ráta seo.",
+          "start": "An t-am a thosaíonn an ráta seo gach lá.",
+          "end": "An t-am a chríochnaíonn an ráta seo. Is féidir é a bheith níos luaithe ná an tosach, i gcás ráta a ritheann thar oíche.",
+          "days": "Na laethanta a bhfuil an ráta seo i bhfeidhm. Fág folamh le haghaidh gach lá.",
+          "holidays": "Conas a phraghsáiltear lá saoire poiblí: mar lá deireadh seachtaine nó mar Domhnach. Tagann na laethanta saoire ó fhéilire an stórais do do thír."
         }
       },
       "rates_day": {

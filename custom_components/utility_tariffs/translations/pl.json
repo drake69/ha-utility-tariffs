@@ -119,9 +119,10 @@
       },
       "manual_more": {
         "title": "Stawki czasowe",
-        "description": "Dodaj stawkę obowiązującą w określonych godzinach, na przykład nocną. Gdy stawki się nakładają, obowiązuje najtańsza.",
+        "description": "Dodaj stawkę obowiązującą w określonych godzinach, np. nocną. Gdy stawki się nakładają, obowiązuje najtańsza.\n\nDotychczasowe stawki godzinowe:\n{timed}",
         "menu_options": {
           "manual_period": "Dodaj stawkę czasową",
+          "manual_pick": "Zmień lub usuń stawkę godzinową",
           "manual_done": "Zakończ"
         }
       },
@@ -387,6 +388,32 @@
           "end": "Kończy się",
           "days": "Dni",
           "holidays": "Święta"
+        }
+      },
+      "manual_pick": {
+        "title": "Zmień stawkę godzinową",
+        "data": {
+          "timed_rate": "Stawka godzinowa"
+        }
+      },
+      "manual_change": {
+        "title": "Stawka godzinowa",
+        "data": {
+          "name": "Nazwa",
+          "rate": "Stawka",
+          "start": "Od",
+          "end": "Do",
+          "days": "Dni",
+          "holidays": "Dni ustawowo wolne od pracy",
+          "remove": "Usuń tę stawkę godzinową"
+        },
+        "data_description": {
+          "name": "Nazwa tej stawki czasowej, na przykład Noc.",
+          "rate": "Cena jednej kWh, gdy obowiązuje ta stawka.",
+          "start": "Godzina, o której ta stawka zaczyna obowiązywać każdego dnia.",
+          "end": "Godzina, o której ta stawka przestaje obowiązywać. Może być wcześniejsza niż początek, w przypadku stawki obejmującej noc.",
+          "days": "Dni, w których obowiązuje ta stawka. Zostaw puste dla wszystkich dni.",
+          "holidays": "Sposób rozliczania dnia ustawowo wolnego od pracy. Może być liczony jako dzień weekendu lub jako niedziela. Dni wolne pochodzą z kalendarza magazynu dla Twojego kraju."
         }
       },
       "rates_day": {
@@ -942,6 +969,7 @@
         "title": "Taryfa",
         "description": "Aktualnie śledzone: {tariff_summary}. Rachunki: {bills_summary}. Okna: {windows_summary}. Wybór innego planu zachowuje Twoje czujniki, ich nazwy i historię.",
         "menu_options": {
+          "manual_edit": "Edytuj moje stawki",
           "country": "Wybierz inny plan",
           "bills": "Rachunki",
           "windows": "Tanie i drogie okna",
@@ -1176,9 +1204,10 @@
       },
       "manual_more": {
         "title": "Stawki czasowe",
-        "description": "Dodaj stawkę obowiązującą w określonych godzinach, na przykład nocną. Gdy stawki się nakładają, obowiązuje najtańsza.",
+        "description": "Dodaj stawkę obowiązującą w określonych godzinach, np. nocną. Gdy stawki się nakładają, obowiązuje najtańsza.\n\nDotychczasowe stawki godzinowe:\n{timed}",
         "menu_options": {
           "manual_period": "Dodaj stawkę czasową",
+          "manual_pick": "Zmień lub usuń stawkę godzinową",
           "manual_done": "Zakończ"
         }
       },
@@ -1316,6 +1345,32 @@
         },
         "data_description": {
           "export_started_on": "Potrzebne tylko, gdy cena zmienia się z wiekiem umowy. Bez daty stosowana jest pierwsza cena."
+        }
+      },
+      "manual_pick": {
+        "title": "Zmień stawkę godzinową",
+        "data": {
+          "timed_rate": "Stawka godzinowa"
+        }
+      },
+      "manual_change": {
+        "title": "Stawka godzinowa",
+        "data": {
+          "name": "Nazwa",
+          "rate": "Stawka",
+          "start": "Od",
+          "end": "Do",
+          "days": "Dni",
+          "holidays": "Dni ustawowo wolne od pracy",
+          "remove": "Usuń tę stawkę godzinową"
+        },
+        "data_description": {
+          "name": "Nazwa tej stawki czasowej, na przykład Noc.",
+          "rate": "Cena jednej kWh, gdy obowiązuje ta stawka.",
+          "start": "Godzina, o której ta stawka zaczyna obowiązywać każdego dnia.",
+          "end": "Godzina, o której ta stawka przestaje obowiązywać. Może być wcześniejsza niż początek, w przypadku stawki obejmującej noc.",
+          "days": "Dni, w których obowiązuje ta stawka. Zostaw puste dla wszystkich dni.",
+          "holidays": "Sposób rozliczania dnia ustawowo wolnego od pracy. Może być liczony jako dzień weekendu lub jako niedziela. Dni wolne pochodzą z kalendarza magazynu dla Twojego kraju."
         }
       },
       "rates_day": {

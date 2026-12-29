@@ -119,9 +119,10 @@
       },
       "manual_more": {
         "title": "Tidsstyrede priser",
-        "description": "Tilføj en pris, der gælder på bestemte tidspunkter, fx en natpris. Hvor priser overlapper, gælder den billigste.",
+        "description": "Tilføj en pris, der gælder på bestemte tidspunkter, f.eks. en natpris. Hvor priser overlapper, gælder den billigste.\n\nTidsbestemte priser indtil nu:\n{timed}",
         "menu_options": {
           "manual_period": "Tilføj en tidsstyret pris",
+          "manual_pick": "Ret eller fjern en tidsbestemt pris",
           "manual_done": "Afslut"
         }
       },
@@ -387,6 +388,32 @@
           "end": "Slutter",
           "days": "Dage",
           "holidays": "Helligdage"
+        }
+      },
+      "manual_pick": {
+        "title": "Ret en tidsbestemt pris",
+        "data": {
+          "timed_rate": "Tidsbestemt pris"
+        }
+      },
+      "manual_change": {
+        "title": "Tidsbestemt pris",
+        "data": {
+          "name": "Navn",
+          "rate": "Pris",
+          "start": "Fra",
+          "end": "Til",
+          "days": "Dage",
+          "holidays": "Helligdage",
+          "remove": "Fjern denne tidsbestemte pris"
+        },
+        "data_description": {
+          "name": "Et navn til denne tidsstyrede pris, fx Nat.",
+          "rate": "Prisen for én kWh, mens denne pris gælder.",
+          "start": "Det tidspunkt, hvor denne pris starter hver dag.",
+          "end": "Det tidspunkt, hvor denne pris slutter. Det kan være før starten, for en pris, der løber natten over.",
+          "days": "De dage, denne takst gælder. Lad feltet stå tomt for alle dage.",
+          "holidays": "Hvordan en helligdag prissættes: som en weekenddag eller som en søndag. Helligdagene kommer fra butikkens kalender for dit land."
         }
       },
       "rates_day": {
@@ -942,6 +969,7 @@
         "title": "Tarif",
         "description": "Følges nu: {tariff_summary}. Regninger: {bills_summary}. Tidsrum: {windows_summary}. Hvis du vælger en anden plan, beholdes dine sensorer, deres navne og deres historik.",
         "menu_options": {
+          "manual_edit": "Rediger mine priser",
           "country": "Vælg en anden plan",
           "bills": "Regninger",
           "windows": "Billige og dyre tidsrum",
@@ -1176,9 +1204,10 @@
       },
       "manual_more": {
         "title": "Tidsstyrede priser",
-        "description": "Tilføj en pris, der gælder på bestemte tidspunkter, fx en natpris. Hvor priser overlapper, gælder den billigste.",
+        "description": "Tilføj en pris, der gælder på bestemte tidspunkter, f.eks. en natpris. Hvor priser overlapper, gælder den billigste.\n\nTidsbestemte priser indtil nu:\n{timed}",
         "menu_options": {
           "manual_period": "Tilføj en tidsstyret pris",
+          "manual_pick": "Ret eller fjern en tidsbestemt pris",
           "manual_done": "Afslut"
         }
       },
@@ -1316,6 +1345,32 @@
         },
         "data_description": {
           "export_started_on": "Kun nødvendig, når prisen ændrer sig med aftalens alder. Uden dato bruges den første pris."
+        }
+      },
+      "manual_pick": {
+        "title": "Ret en tidsbestemt pris",
+        "data": {
+          "timed_rate": "Tidsbestemt pris"
+        }
+      },
+      "manual_change": {
+        "title": "Tidsbestemt pris",
+        "data": {
+          "name": "Navn",
+          "rate": "Pris",
+          "start": "Fra",
+          "end": "Til",
+          "days": "Dage",
+          "holidays": "Helligdage",
+          "remove": "Fjern denne tidsbestemte pris"
+        },
+        "data_description": {
+          "name": "Et navn til denne tidsstyrede pris, fx Nat.",
+          "rate": "Prisen for én kWh, mens denne pris gælder.",
+          "start": "Det tidspunkt, hvor denne pris starter hver dag.",
+          "end": "Det tidspunkt, hvor denne pris slutter. Det kan være før starten, for en pris, der løber natten over.",
+          "days": "De dage, denne takst gælder. Lad feltet stå tomt for alle dage.",
+          "holidays": "Hvordan en helligdag prissættes: som en weekenddag eller som en søndag. Helligdagene kommer fra butikkens kalender for dit land."
         }
       },
       "rates_day": {
