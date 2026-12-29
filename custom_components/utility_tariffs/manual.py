@@ -62,6 +62,17 @@ def _time(text: str) -> time:
     return time.fromisoformat(text).replace(second=0, microsecond=0)
 
 
+def _periods(rates: Mapping[str, Any], key: str) -> list[RatePeriod]:
+    """The saved timed rates under *key*."""
+    return [
+        RatePeriod(
+            p["name"], float(p["rate"]), _time(p["start"]), _time(p["end"]),
+            days=tuple(p.get("days", ())), holidays=p.get("holidays", "normal"),
+        )
+        for p in rates.get(key, ())
+    ]
+
+
 def tiers_of(rates: Mapping[str, Any]) -> tuple[PriceTier, ...]:
     """The consumption tier table of saved rates, lowest first. Empty for a price with no steps.
 
@@ -113,13 +124,8 @@ def tiers_from(base_rate: float, steps: Sequence[Mapping[str, float]]) -> list[d
 def config_from(rates: dict[str, Any]) -> TariffConfig:
     """The saved rates as the tariff configuration the bill maths reads."""
     return TariffConfig(
-        rate_periods=[
-            RatePeriod(
-                p["name"], float(p["rate"]), _time(p["start"]), _time(p["end"]),
-                days=tuple(p.get("days", ())), holidays=p.get("holidays", "normal"),
-            )
-            for p in rates.get("periods", [])
-        ],
+        rate_periods=_periods(rates, "periods"),
+        export_periods=tuple(_periods(rates, "export_periods")),
         base_rate=float(rates["base_rate"]),
         base_rate_name=rates["base_rate_name"],
         export_rate=float(rates.get("export_rate", 0)),
@@ -162,7 +168,8 @@ def problem_with(rates: dict[str, Any], name: str, currency: str) -> str | None:
 
 def uses_holidays(rates: dict[str, Any]) -> bool:
     """Whether any timed rate treats a public holiday as a weekend day or a Sunday."""
-    return any(p.get("holidays", "normal") != "normal" for p in rates.get("periods", []))
+    timed = [*rates.get("periods", ()), *rates.get("export_periods", ())]
+    return any(p.get("holidays", "normal") != "normal" for p in timed)
 
 
 def changes_of(data: Mapping[str, Any]) -> list[tuple[date, dict[str, Any]]]:

@@ -7,9 +7,8 @@ from dataclasses import dataclass, replace
 from typing import Any
 
 import voluptuous as vol
-from homeassistant.config_entries import ConfigFlowContext, ConfigFlowResult
+from homeassistant.config_entries import ConfigFlowResult
 from homeassistant.core import HomeAssistant
-from homeassistant.data_entry_flow import FlowHandler
 from homeassistant.helpers.selector import (
     CountrySelector,
     CountrySelectorConfig,
@@ -49,9 +48,10 @@ from .const import (
 )
 from .country_reason import reason_for
 from .helper.store_access import TariffStoreAccess
-from .manual import HOLIDAY_RULES, WEEKDAYS, CountryDefaults, problem_with
-from .manual_templates import BLANK, TEMPLATES, Template, timed_periods
+from .manual import CountryDefaults, priced_in, problem_with
+from .manual_templates import BLANK, TEMPLATES, Template, timed_period, typed_shape
 from .store import store_access
+from .timed_rate_steps import TimedRateSteps
 from .units import shown_unit
 
 # What a plan stores, replaced when the plan changes. The rest of a fuel's settings is kept.
@@ -123,7 +123,7 @@ def _progress(step: int) -> dict[str, str]:
     return {"step": str(step)}
 
 
-class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
+class PlanSteps(TimedRateSteps):
     """Country, supplier and plan together, an area where the plan has one, or own rates.
 
     Setup and Configure both mix this in. Each says what to do with the chosen plan in
@@ -140,6 +140,8 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         self._chosen: dict[str, str] = {}
         self._names: dict[str, str] = {}
         self._manual: dict[str, Any] = {}
+        self._prefill: dict[str, Any] = {}  # the saved own rates, while they are being edited
+        self._picked_rate = 0
         self._price_unit = "kWh"  # what one typed price is for
         self._template: Template = TEMPLATES[BLANK]
         self._defaults = CountryDefaults("GB", "GBP")
@@ -148,6 +150,10 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
 
     def _current_country(self) -> str | None:
         """The country the list starts at, or None to start at the home's own."""
+        return None
+
+    def _saved_rates(self) -> dict[str, Any] | None:
+        """The own rates the fuel in `_service` is priced by now, or None."""
         return None
 
     async def _plan_ready(self, unique: str, title: str, plan: dict[str, Any]) -> ConfigFlowResult:
@@ -298,6 +304,8 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
     async def _take(self, plan: _Plan | None) -> ConfigFlowResult:
         """Go on with the chosen plan, or to the own-rates form when none was chosen."""
         if plan is None:
+            if self._saved_rates() is not None:
+                return await self.async_step_manual_edit()
             return await self.async_step_manual_template()
         self._chosen[CONF_PROVIDER], self._chosen[CONF_TARIFF] = plan.provider, plan.tariff
         self._names["provider"], self._names["tariff"] = plan.provider_name, plan.tariff_name
@@ -404,6 +412,7 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
             self._price_unit = "m3" if self._service == SERVICE_WATER else "kWh"
             if self._service == SERVICE_GAS:
                 self._price_unit = PRICE_UNITS[user_input[CONF_PRICE_UNIT]]
+            self._prefill = {}  # rates edited earlier in this flow are not part of new ones
             self._template = TEMPLATES[user_input["template"]]
             self._defaults = await self._country_defaults()
             return await self.async_step_manual()
@@ -426,6 +435,23 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
             pass  # the form still works from the home's settings
         return CountryDefaults(country, self.hass.config.currency, float(vat) if vat else 0.0)
 
+    async def async_step_manual_edit(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The own-rates form, starting from the saved rates."""
+        self._prefill = dict(self._saved_rates() or {})
+        if country := self._chosen.get(CONF_COUNTRY):
+            self._prefill["country"] = country
+        self._price_unit = priced_in(
+            {CONF_MANUAL: self._prefill, CONF_SERVICE: self._service}
+        )
+        self._template = TEMPLATES[BLANK]
+        self._defaults = CountryDefaults(
+            self._prefill["country"], self.hass.config.currency,
+            float(self._prefill.get("vat_rate", 0)),
+        )
+        return await self.async_step_manual()
+
     async def async_step_manual(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
@@ -433,53 +459,40 @@ class PlanSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
         errors: dict[str, str] = {}
         if user_input is not None:
             typed = dict(user_input)
-            timed = typed.pop("timed_rate", None)
-            periods = timed_periods(self._template, timed)
-            rates = {**typed, "timezone": self.hass.config.time_zone, "periods": periods}
+            timed = typed_shape(typed)
+            shaped = [timed_period(self._template, timed)] if timed else []
+            rates = {
+                **typed, "timezone": self.hass.config.time_zone,
+                "periods": [*self._prefill.get("periods", ()), *shaped],
+            }
+            if exports := self._prefill.get("export_periods"):
+                rates["export_periods"] = exports
             if self._price_unit != "kWh":
                 rates[CONF_QUANTITY_UNIT] = self._price_unit
-            reason = problem_with(rates, user_input[CONF_NAME], self.hass.config.currency)
-            if reason is None:
+            errors = self._rates_problem(rates)
+            if not errors:
                 self._manual = rates
                 return await self.async_step_manual_more()
-            errors["base"] = "invalid_tariff"
         return self.async_show_form(
             step_id="manual",
             data_schema=_manual_schema(
-                user_input, self._template, self._defaults, shown_unit(self._price_unit)
+                user_input or self._prefill, self._template, self._defaults,
+                shown_unit(self._price_unit),
             ),
             errors=errors,
             last_step=False,
         )
 
-    async def async_step_manual_more(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
-        """Add a timed rate such as a night rate, or finish."""
-        return self.async_show_menu(
-            step_id="manual_more", menu_options=["manual_period", "manual_done"]
-        )
-
-    async def async_step_manual_period(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
-        errors: dict[str, str] = {}
-        if user_input is not None:
-            period = {k: v for k, v in user_input.items() if v not in ("", [], None)}
-            trial = {**self._manual, "periods": [*self._manual["periods"], period]}
-            if user_input["start"] == user_input["end"]:
-                errors["base"] = "empty_period"
-            elif problem_with(trial, self._manual[CONF_NAME], self.hass.config.currency):
-                errors["base"] = "invalid_tariff"
-            else:
-                self._manual = trial
-                return await self.async_step_manual_more()
-        return self.async_show_form(
-            step_id="manual_period",
-            data_schema=_period_schema(user_input, shown_unit(self._price_unit)),
-            errors=errors,
-            last_step=False,
-        )
+    def _rates_problem(self, rates: dict[str, Any]) -> dict[str, str]:
+        """Why the base rates cannot be kept with the timed ones, as errors for the form."""
+        periods = rates["periods"]
+        if any(p["start"] == p["end"] for p in periods):
+            return {"base": "empty_period"}
+        if rates["base_rate_name"] in [p["name"] for p in periods]:
+            return {"base_rate_name": "rate_name_used"}
+        if problem_with(rates, rates[CONF_NAME], self.hass.config.currency):
+            return {"base": "invalid_tariff"}
+        return {}
 
     async def async_step_manual_done(
         self, user_input: dict[str, Any] | None = None
@@ -534,7 +547,7 @@ def _manual_schema(
             field("country", defaults.country): CountrySelector(),
             field("base_rate_name", template.base_name): str,
             field("base_rate", 0.0): amount(f"per {per}"),
-            **_timed_field(template, amount, per),
+            **_timed_field(template, given, amount, per),
             field("export_rate", 0.0): amount(f"per {per}"),
             field("standing_charge", 0.0): amount("per day"),
             field("levy", 0.0): amount("per month"),
@@ -551,36 +564,17 @@ def _manual_schema(
     )
 
 
-def _timed_field(template: Template, amount: Any, per: str) -> dict[Any, Any]:
-    """The price of the template's timed rate, when it has one."""
+def _timed_field(
+    template: Template, given: dict[str, Any], amount: Any, per: str
+) -> dict[Any, Any]:
+    """The price and the hours of the template's timed rate, when it has one."""
     if template.timed is None:
         return {}
-    return {vol.Required("timed_rate", default=0.0): amount(f"per {per}")}
-
-
-def _period_schema(previous: dict[str, Any] | None, per: str) -> Any:
-    given = previous or {}
-    return _schema(
-        {
-            vol.Required("name", default=given.get("name", "Night")): str,
-            vol.Required("rate", default=given.get("rate", 0.0)): NumberSelector(
-                NumberSelectorConfig(
-                    min=0, step="any", mode=NumberSelectorMode.BOX, unit_of_measurement=f"per {per}"
-                )
-            ),
-            vol.Required("start", default=given.get("start", "23:00:00")): TimeSelector(),
-            vol.Required("end", default=given.get("end", "08:00:00")): TimeSelector(),
-            vol.Optional("days", default=given.get("days", [])): SelectSelector(
-                SelectSelectorConfig(
-                    options=list(WEEKDAYS), multiple=True, translation_key="weekday",
-                    mode=SelectSelectorMode.DROPDOWN,
-                )
-            ),
-            vol.Required("holidays", default=given.get("holidays", "normal")): SelectSelector(
-                SelectSelectorConfig(
-                    options=list(HOLIDAY_RULES), translation_key="holiday_rule",
-                    mode=SelectSelectorMode.DROPDOWN,
-                )
-            ),
-        }
-    )
+    shape = template.timed
+    return {
+        vol.Required("timed_rate", default=given.get("timed_rate", 0.0)): amount(
+            f"per {per}"
+        ),
+        vol.Required("timed_start", default=given.get("timed_start", shape.start)): TimeSelector(),
+        vol.Required("timed_end", default=given.get("timed_end", shape.end)): TimeSelector(),
+    }

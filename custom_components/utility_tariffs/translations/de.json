@@ -99,14 +99,16 @@
           "vat_rate": "Mehrwertsteuer",
           "vat_included": "Preise enthalten bereits die Mehrwertsteuer",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
-          "timed_rate": "Preis des zeitabhängigen Tarifs"
+          "timed_rate": "Preis des zeitabhängigen Tarifs",
+          "timed_start": "Zeitabhängiger Preis von",
+          "timed_end": "Zeitabhängiger Preis bis"
         },
         "data_description": {
           "name": "Ein Name für den Tarif, der als Titel der Integration angezeigt wird.",
           "country": "Das Land der Versorgung.",
           "base_rate_name": "Der Name des Preises, der gilt, wenn kein zeitabhängiger Preis greift.",
           "base_rate": "Der Preis einer kWh im Haupttarif (Arbeitspreis), so wie er auf deiner Rechnung steht. Zum Beispiel 0.30.",
-          "export_rate": "Was du für eine eingespeiste kWh erhältst. Lass 0 stehen, wenn du nichts erhältst.",
+          "export_rate": "Was Sie für eine eingespeiste kWh erhalten. Wenn sich der Betrag mit der Tageszeit ändert, geben Sie hier den Preis für den Rest des Tages ein und fügen Sie die anderen unter Zeitabhängige Einspeisepreise hinzu. Bei 0 belassen, wenn Sie nichts erhalten.",
           "standing_charge": "Der feste Betrag pro Tag, ohne Mehrwertsteuer, sofern du nicht angibst, dass die Preise sie enthalten.",
           "levy": "Ein fester Betrag pro Monat, etwa eine Abgabe für öffentliche Dienste. Lass 0 stehen, wenn es keine gibt.",
           "discount_rate": "Ein Prozentsatz, der von den Energiekosten abgezogen wird, etwa ein Skonto bei pünktlicher Zahlung.",
@@ -114,15 +116,73 @@
           "vat_rate": "Der Mehrwertsteuersatz in Prozent. Er beginnt mit dem heute im Land geltenden Satz aus dem Tarifspeicher, und du kannst ihn ändern. Aktiviere „Preise enthalten bereits die Mehrwertsteuer“, wenn die Preise oben sie schon enthalten.",
           "vat_included": "Aktiviere dies, wenn die Preise oben die Preise sind, die du zahlst, inklusive Mehrwertsteuer.",
           "bill_start_day": "Der Tag des Monats, an dem der Abrechnungszeitraum deines Anbieters beginnt, 1 bis 28.",
-          "timed_rate": "Der Preis einer kWh im zeitabhängigen Tarif der gewählten Vorlage, so wie er auf deiner Rechnung steht. Zum Beispiel 0.15."
+          "timed_rate": "Der Preis einer kWh im zeitabhängigen Tarif der gewählten Vorlage, so wie er auf deiner Rechnung steht. Zum Beispiel 0.15.",
+          "timed_start": "Die Uhrzeit, zu der der zeitabhängige Preis beginnt. Ändern Sie sie, wenn Ihr Tarif andere Zeiten hat.",
+          "timed_end": "Die Uhrzeit, zu der der zeitabhängige Preis endet. Sie darf vor dem Beginn liegen, wenn der Preis über Nacht gilt."
         }
       },
       "manual_more": {
         "title": "Zeitabhängige Preise",
-        "description": "Füge einen Preis hinzu, der zu bestimmten Zeiten gilt, etwa einen Nachtpreis. Wo sich Preise überschneiden, gilt der günstigste.",
+        "description": "Fügen Sie einen Preis hinzu, der zu bestimmten Zeiten gilt, etwa einen Nachttarif. Bei Überschneidungen gilt der günstigste.\n\nBisherige Zeittarife:\n{timed}",
         "menu_options": {
           "manual_period": "Zeitabhängigen Preis hinzufügen",
+          "manual_pick": "Zeittarif ändern oder entfernen",
+          "manual_export": "Zeitabhängige Einspeisepreise",
           "manual_done": "Abschließen"
+        }
+      },
+      "manual_export": {
+        "title": "Zeitabhängige Einspeisepreise",
+        "description": "Fügen Sie einen Preis hinzu, den Sie zu bestimmten Zeiten für die Einspeisung erhalten, etwa einen Abendpreis. Bei Überschneidungen gilt der höchste.\n\nBisherige Zeittarife:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Zeitabhängigen Einspeisepreis hinzufügen",
+          "manual_export_pick": "Zeitabhängigen Einspeisepreis ändern oder entfernen",
+          "manual_more": "Zurück zu den zeitabhängigen Preisen"
+        }
+      },
+      "manual_export_period": {
+        "title": "Zeitabhängigen Einspeisepreis hinzufügen",
+        "data": {
+          "name": "Name",
+          "rate": "Preis",
+          "start": "Von",
+          "end": "Bis",
+          "days": "Tage",
+          "holidays": "Feiertage"
+        },
+        "data_description": {
+          "name": "Ein Name für diesen Einspeisepreis, etwa Abend.",
+          "rate": "Was Sie für eine eingespeiste kWh erhalten, solange dieser Preis gilt.",
+          "start": "Die Uhrzeit, zu der dieser Preis jeden Tag beginnt.",
+          "end": "Die Uhrzeit, zu der dieser Preis endet. Sie darf vor dem Beginn liegen, wenn der Preis über Nacht gilt.",
+          "days": "Die Tage, an denen dieser Preis gilt. Leer lassen für jeden Tag.",
+          "holidays": "Wie ein Feiertag abgerechnet wird. Er kann wie ein Wochenendtag oder wie ein Sonntag zählen. Die Feiertage stammen aus dem Kalender des Tarifspeichers für dein Land."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Zeitabhängigen Einspeisepreis ändern oder entfernen",
+        "data": {
+          "timed_rate": "Zeitabhängige Einspeisepreise"
+        }
+      },
+      "manual_export_change": {
+        "title": "Zeitabhängigen Einspeisepreis ändern oder entfernen",
+        "data": {
+          "name": "Name",
+          "rate": "Preis",
+          "start": "Von",
+          "end": "Bis",
+          "days": "Tage",
+          "holidays": "Feiertage",
+          "remove": "Diesen zeitabhängigen Einspeisepreis entfernen"
+        },
+        "data_description": {
+          "name": "Ein Name für diesen Einspeisepreis, etwa Abend.",
+          "rate": "Was Sie für eine eingespeiste kWh erhalten, solange dieser Preis gilt.",
+          "start": "Die Uhrzeit, zu der dieser Preis jeden Tag beginnt.",
+          "end": "Die Uhrzeit, zu der dieser Preis endet. Sie darf vor dem Beginn liegen, wenn der Preis über Nacht gilt.",
+          "days": "Die Tage, an denen dieser Preis gilt. Leer lassen für jeden Tag.",
+          "holidays": "Wie ein Feiertag abgerechnet wird. Er kann wie ein Wochenendtag oder wie ein Sonntag zählen. Die Feiertage stammen aus dem Kalender des Tarifspeichers für dein Land."
         }
       },
       "manual_period": {
@@ -389,6 +449,44 @@
           "holidays": "Feiertage"
         }
       },
+      "manual_pick": {
+        "title": "Zeittarif ändern",
+        "data": {
+          "timed_rate": "Zeittarif"
+        }
+      },
+      "manual_change": {
+        "title": "Zeittarif",
+        "data": {
+          "name": "Name",
+          "rate": "Preis",
+          "start": "Von",
+          "end": "Bis",
+          "days": "Tage",
+          "holidays": "Feiertage",
+          "remove": "Diesen Zeittarif entfernen"
+        },
+        "data_description": {
+          "name": "Ein Name für diesen zeitabhängigen Preis, zum Beispiel Nacht.",
+          "rate": "Der Preis einer kWh, solange dieser Preis gilt.",
+          "start": "Die Uhrzeit, zu der dieser Preis jeden Tag beginnt.",
+          "end": "Die Uhrzeit, zu der dieser Preis endet. Sie darf vor dem Beginn liegen, wenn der Preis über Nacht gilt.",
+          "days": "Die Tage, an denen dieser Preis gilt. Leer lassen für jeden Tag.",
+          "holidays": "Wie ein Feiertag abgerechnet wird. Er kann wie ein Wochenendtag oder wie ein Sonntag zählen. Die Feiertage stammen aus dem Kalender des Tarifspeichers für dein Land."
+        }
+      },
+      "rates_day": {
+        "title": "Ab wann gelten die neuen Preise?",
+        "description": "Frühere Tage behalten die alten Preise.",
+        "data": {
+          "switch_day": "Erster Tag der neuen Preise",
+          "correction": "Das korrigiert einen Fehler"
+        },
+        "data_description": {
+          "switch_day": "Heute oder früher.",
+          "correction": "Einschalten, um die neuen Preise für alle Tage zu verwenden, auch frühere. Das Datum wird dann ignoriert."
+        }
+      },
       "rate_tiers": {
         "title": "Preisstufen dieser Preisänderung",
         "description": "{tiers}\n\nEine Preisstufe ersetzt den Grundpreis, sobald so viel in der Rechnung verbraucht ist.",
@@ -419,6 +517,7 @@
     "error": {
       "invalid_tariff": "Diese Preise können nicht verwendet werden. Prüfe die Werte.",
       "empty_period": "Der Preis muss zu unterschiedlichen Zeiten beginnen und enden.",
+      "rate_name_used": "Ein anderer dieser Preise hat diesen Namen. Geben Sie diesem einen eigenen Namen oder ändern Sie den anderen.",
       "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Wähle einen Tarif aus der Liste.",
       "name_used": "Give a name that no other utility of yours has.",
@@ -426,6 +525,7 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Am selben Tag beginnt bereits eine Preisänderung. Bearbeite diese oder wähle einen anderen Tag.",
       "too_many": "Du hast die Grenze von 100 Preisänderungen erreicht. Entferne zuerst alte.",
+      "day_in_future": "Wählen Sie heute oder einen früheren Tag.",
       "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein.",
       "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt."
     }
@@ -929,6 +1029,7 @@
         "title": "Tarif",
         "description": "Aktuell verfolgt: {tariff_summary}. Abrechnungen: {bills_summary}. Zeitfenster: {windows_summary}. Wenn du einen anderen Tarif wählst, bleiben deine Sensoren samt Namen und Verlauf erhalten.",
         "menu_options": {
+          "manual_edit": "Meine Preise bearbeiten",
           "country": "Anderen Tarif wählen",
           "bills": "Abrechnungen",
           "windows": "Günstige und teure Zeitfenster",
@@ -1143,14 +1244,16 @@
           "vat_rate": "Mehrwertsteuer",
           "vat_included": "Preise enthalten bereits die Mehrwertsteuer",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
-          "timed_rate": "Preis des zeitabhängigen Tarifs"
+          "timed_rate": "Preis des zeitabhängigen Tarifs",
+          "timed_start": "Zeitabhängiger Preis von",
+          "timed_end": "Zeitabhängiger Preis bis"
         },
         "data_description": {
           "name": "Ein Name für den Tarif, der als Titel der Integration angezeigt wird.",
           "country": "Das Land der Versorgung.",
           "base_rate_name": "Der Name des Preises, der gilt, wenn kein zeitabhängiger Preis greift.",
           "base_rate": "Der Preis einer kWh im Haupttarif (Arbeitspreis), so wie er auf deiner Rechnung steht. Zum Beispiel 0.30.",
-          "export_rate": "Was du für eine eingespeiste kWh erhältst. Lass 0 stehen, wenn du nichts erhältst.",
+          "export_rate": "Was Sie für eine eingespeiste kWh erhalten. Wenn sich der Betrag mit der Tageszeit ändert, geben Sie hier den Preis für den Rest des Tages ein und fügen Sie die anderen unter Zeitabhängige Einspeisepreise hinzu. Bei 0 belassen, wenn Sie nichts erhalten.",
           "standing_charge": "Der feste Betrag pro Tag, ohne Mehrwertsteuer, sofern du nicht angibst, dass die Preise sie enthalten.",
           "levy": "Ein fester Betrag pro Monat, etwa eine Abgabe für öffentliche Dienste. Lass 0 stehen, wenn es keine gibt.",
           "discount_rate": "Ein Prozentsatz, der von den Energiekosten abgezogen wird, etwa ein Skonto bei pünktlicher Zahlung.",
@@ -1158,15 +1261,73 @@
           "vat_rate": "Der Mehrwertsteuersatz in Prozent. Er beginnt mit dem heute im Land geltenden Satz aus dem Tarifspeicher, und du kannst ihn ändern. Aktiviere „Preise enthalten bereits die Mehrwertsteuer“, wenn die Preise oben sie schon enthalten.",
           "vat_included": "Aktiviere dies, wenn die Preise oben die Preise sind, die du zahlst, inklusive Mehrwertsteuer.",
           "bill_start_day": "Der Tag des Monats, an dem der Abrechnungszeitraum deines Anbieters beginnt, 1 bis 28.",
-          "timed_rate": "Der Preis einer kWh im zeitabhängigen Tarif der gewählten Vorlage, so wie er auf deiner Rechnung steht. Zum Beispiel 0.15."
+          "timed_rate": "Der Preis einer kWh im zeitabhängigen Tarif der gewählten Vorlage, so wie er auf deiner Rechnung steht. Zum Beispiel 0.15.",
+          "timed_start": "Die Uhrzeit, zu der der zeitabhängige Preis beginnt. Ändern Sie sie, wenn Ihr Tarif andere Zeiten hat.",
+          "timed_end": "Die Uhrzeit, zu der der zeitabhängige Preis endet. Sie darf vor dem Beginn liegen, wenn der Preis über Nacht gilt."
         }
       },
       "manual_more": {
         "title": "Zeitabhängige Preise",
-        "description": "Füge einen Preis hinzu, der zu bestimmten Zeiten gilt, etwa einen Nachtpreis. Wo sich Preise überschneiden, gilt der günstigste.",
+        "description": "Fügen Sie einen Preis hinzu, der zu bestimmten Zeiten gilt, etwa einen Nachttarif. Bei Überschneidungen gilt der günstigste.\n\nBisherige Zeittarife:\n{timed}",
         "menu_options": {
           "manual_period": "Zeitabhängigen Preis hinzufügen",
+          "manual_pick": "Zeittarif ändern oder entfernen",
+          "manual_export": "Zeitabhängige Einspeisepreise",
           "manual_done": "Abschließen"
+        }
+      },
+      "manual_export": {
+        "title": "Zeitabhängige Einspeisepreise",
+        "description": "Fügen Sie einen Preis hinzu, den Sie zu bestimmten Zeiten für die Einspeisung erhalten, etwa einen Abendpreis. Bei Überschneidungen gilt der höchste.\n\nBisherige Zeittarife:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Zeitabhängigen Einspeisepreis hinzufügen",
+          "manual_export_pick": "Zeitabhängigen Einspeisepreis ändern oder entfernen",
+          "manual_more": "Zurück zu den zeitabhängigen Preisen"
+        }
+      },
+      "manual_export_period": {
+        "title": "Zeitabhängigen Einspeisepreis hinzufügen",
+        "data": {
+          "name": "Name",
+          "rate": "Preis",
+          "start": "Von",
+          "end": "Bis",
+          "days": "Tage",
+          "holidays": "Feiertage"
+        },
+        "data_description": {
+          "name": "Ein Name für diesen Einspeisepreis, etwa Abend.",
+          "rate": "Was Sie für eine eingespeiste kWh erhalten, solange dieser Preis gilt.",
+          "start": "Die Uhrzeit, zu der dieser Preis jeden Tag beginnt.",
+          "end": "Die Uhrzeit, zu der dieser Preis endet. Sie darf vor dem Beginn liegen, wenn der Preis über Nacht gilt.",
+          "days": "Die Tage, an denen dieser Preis gilt. Leer lassen für jeden Tag.",
+          "holidays": "Wie ein Feiertag abgerechnet wird. Er kann wie ein Wochenendtag oder wie ein Sonntag zählen. Die Feiertage stammen aus dem Kalender des Tarifspeichers für dein Land."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Zeitabhängigen Einspeisepreis ändern oder entfernen",
+        "data": {
+          "timed_rate": "Zeitabhängige Einspeisepreise"
+        }
+      },
+      "manual_export_change": {
+        "title": "Zeitabhängigen Einspeisepreis ändern oder entfernen",
+        "data": {
+          "name": "Name",
+          "rate": "Preis",
+          "start": "Von",
+          "end": "Bis",
+          "days": "Tage",
+          "holidays": "Feiertage",
+          "remove": "Diesen zeitabhängigen Einspeisepreis entfernen"
+        },
+        "data_description": {
+          "name": "Ein Name für diesen Einspeisepreis, etwa Abend.",
+          "rate": "Was Sie für eine eingespeiste kWh erhalten, solange dieser Preis gilt.",
+          "start": "Die Uhrzeit, zu der dieser Preis jeden Tag beginnt.",
+          "end": "Die Uhrzeit, zu der dieser Preis endet. Sie darf vor dem Beginn liegen, wenn der Preis über Nacht gilt.",
+          "days": "Die Tage, an denen dieser Preis gilt. Leer lassen für jeden Tag.",
+          "holidays": "Wie ein Feiertag abgerechnet wird. Er kann wie ein Wochenendtag oder wie ein Sonntag zählen. Die Feiertage stammen aus dem Kalender des Tarifspeichers für dein Land."
         }
       },
       "manual_period": {
@@ -1304,15 +1465,55 @@
         "data_description": {
           "export_started_on": "Nur nötig, wenn sich der Preis mit dem Alter des Vertrags ändert. Ohne Datum gilt der erste Preis."
         }
+      },
+      "manual_pick": {
+        "title": "Zeittarif ändern",
+        "data": {
+          "timed_rate": "Zeittarif"
+        }
+      },
+      "manual_change": {
+        "title": "Zeittarif",
+        "data": {
+          "name": "Name",
+          "rate": "Preis",
+          "start": "Von",
+          "end": "Bis",
+          "days": "Tage",
+          "holidays": "Feiertage",
+          "remove": "Diesen Zeittarif entfernen"
+        },
+        "data_description": {
+          "name": "Ein Name für diesen zeitabhängigen Preis, zum Beispiel Nacht.",
+          "rate": "Der Preis einer kWh, solange dieser Preis gilt.",
+          "start": "Die Uhrzeit, zu der dieser Preis jeden Tag beginnt.",
+          "end": "Die Uhrzeit, zu der dieser Preis endet. Sie darf vor dem Beginn liegen, wenn der Preis über Nacht gilt.",
+          "days": "Die Tage, an denen dieser Preis gilt. Leer lassen für jeden Tag.",
+          "holidays": "Wie ein Feiertag abgerechnet wird. Er kann wie ein Wochenendtag oder wie ein Sonntag zählen. Die Feiertage stammen aus dem Kalender des Tarifspeichers für dein Land."
+        }
+      },
+      "rates_day": {
+        "title": "Ab wann gelten die neuen Preise?",
+        "description": "Frühere Tage behalten die alten Preise.",
+        "data": {
+          "switch_day": "Erster Tag der neuen Preise",
+          "correction": "Das korrigiert einen Fehler"
+        },
+        "data_description": {
+          "switch_day": "Heute oder früher.",
+          "correction": "Einschalten, um die neuen Preise für alle Tage zu verwenden, auch frühere. Das Datum wird dann ignoriert."
+        }
       }
     },
     "error": {
       "clear_while_offline": "Der Tarifspeicher ist nicht erreichbar, daher blieben nach dem Löschen der gespeicherten Dateien keine Preise übrig. Versuche es erneut, wenn er erreichbar ist.",
       "invalid_tariff": "Diese Preise können nicht verwendet werden. Prüfe die Werte.",
       "empty_period": "Der Preis muss zu unterschiedlichen Zeiten beginnen und enden.",
+      "rate_name_used": "Ein anderer dieser Preise hat diesen Namen. Geben Sie diesem einen eigenen Namen oder ändern Sie den anderen.",
       "unknown_plan": "Wähle einen Tarif aus der Liste.",
       "backfill_needs_meter": "Wähle zuerst den Bezugszähler. Das Auffüllen liest dessen Statistiken.",
       "meter_reused": "{entity} ist für mehr als einen Zähler gewählt. Gib jedem Zähler einen eigenen Sensor. Der Zähler für das ganze Haus muss die gesamte Energie zählen, die das Haus verbraucht hat, auch von Solar und Batterie, nicht nur den Bezug aus dem Netz.",
+      "day_in_future": "Wählen Sie heute oder einen früheren Tag.",
       "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein.",
       "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt."
     },

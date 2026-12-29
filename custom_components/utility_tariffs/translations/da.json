@@ -99,14 +99,16 @@
           "vat_rate": "Moms",
           "vat_included": "Priserne er inkl. moms",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
-          "timed_rate": "Pris for den tidsstyrede takst"
+          "timed_rate": "Pris for den tidsstyrede takst",
+          "timed_start": "Tidsstyret pris fra",
+          "timed_end": "Tidsstyret pris til"
         },
         "data_description": {
           "name": "Et navn til tariffen, som vises som integrationens titel.",
           "country": "Forsyningens land.",
           "base_rate_name": "Det navn, der vises for den pris, der gælder, når ingen tidsstyret pris gælder.",
           "base_rate": "Prisen for én kWh til hovedprisen, som den står på din regning. Fx 0,30.",
-          "export_rate": "Hvad du får for én eksporteret kWh. Lad den stå på 0, hvis du ikke får noget.",
+          "export_rate": "Det, du får betalt for én eksporteret kWh. Hvis prisen skifter i løbet af døgnet, så skriv prisen for resten af døgnet her og tilføj de andre under Tidsstyrede eksportpriser. Lad stå på 0, hvis du ikke får noget.",
           "standing_charge": "Det faste gebyr pr. dag, før moms, medmindre du angiver, at priserne er inkl. moms.",
           "levy": "Et fast gebyr pr. måned, fx en afgift til offentlig service. Lad den stå på 0, hvis der ikke er nogen.",
           "discount_rate": "En procentdel, der trækkes fra energiomkostningen, fx en rabat for hurtig betaling.",
@@ -114,15 +116,73 @@
           "vat_rate": "Momssatsen i procent. Den starter ved den sats, der gælder i landet i dag, fra tarifdepotet, og du kan ændre den. Slå \"Priserne er inkl. moms\" til, hvis priserne ovenfor allerede indeholder den.",
           "vat_included": "Slå til, når priserne ovenfor er dem, du betaler, inklusive moms.",
           "bill_start_day": "Den dag i måneden, hvor din leverandørs regningsperiode starter, 1 til 28.",
-          "timed_rate": "Prisen for en kWh i den tidsstyrede takst i den valgte skabelon, som den står på din regning. For eksempel 0,15."
+          "timed_rate": "Prisen for en kWh i den tidsstyrede takst i den valgte skabelon, som den står på din regning. For eksempel 0,15.",
+          "timed_start": "Det tidspunkt, hvor den tidsstyrede pris starter. Ret det, hvis din aftale har andre tider.",
+          "timed_end": "Det tidspunkt, hvor den tidsstyrede pris slutter. Det kan være tidligere end starten for en pris, der løber hen over natten."
         }
       },
       "manual_more": {
         "title": "Tidsstyrede priser",
-        "description": "Tilføj en pris, der gælder på bestemte tidspunkter, fx en natpris. Hvor priser overlapper, gælder den billigste.",
+        "description": "Tilføj en pris, der gælder på bestemte tidspunkter, f.eks. en natpris. Hvor priser overlapper, gælder den billigste.\n\nTidsbestemte priser indtil nu:\n{timed}",
         "menu_options": {
           "manual_period": "Tilføj en tidsstyret pris",
+          "manual_pick": "Ret eller fjern en tidsbestemt pris",
+          "manual_export": "Tidsstyrede eksportpriser",
           "manual_done": "Afslut"
+        }
+      },
+      "manual_export": {
+        "title": "Tidsstyrede eksportpriser",
+        "description": "Tilføj en pris, du får for eksport på bestemte tidspunkter, f.eks. en aftenpris. Hvor priser overlapper, gælder den højeste.\n\nTidsbestemte priser indtil nu:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Tilføj en tidsstyret eksportpris",
+          "manual_export_pick": "Ret eller fjern en tidsstyret eksportpris",
+          "manual_more": "Tilbage til tidsstyrede priser"
+        }
+      },
+      "manual_export_period": {
+        "title": "Tilføj en tidsstyret eksportpris",
+        "data": {
+          "name": "Navn",
+          "rate": "Pris",
+          "start": "Fra",
+          "end": "Til",
+          "days": "Dage",
+          "holidays": "Helligdage"
+        },
+        "data_description": {
+          "name": "Et navn til denne eksportpris, f.eks. Aften.",
+          "rate": "Det, du får betalt for én eksporteret kWh, mens denne pris gælder.",
+          "start": "Det tidspunkt, hvor denne pris starter hver dag.",
+          "end": "Det tidspunkt, hvor denne pris slutter. Det kan være før starten, for en pris, der løber natten over.",
+          "days": "De dage, denne takst gælder. Lad feltet stå tomt for alle dage.",
+          "holidays": "Hvordan en helligdag prissættes: som en weekenddag eller som en søndag. Helligdagene kommer fra butikkens kalender for dit land."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Ret eller fjern en tidsstyret eksportpris",
+        "data": {
+          "timed_rate": "Tidsstyrede eksportpriser"
+        }
+      },
+      "manual_export_change": {
+        "title": "Ret eller fjern en tidsstyret eksportpris",
+        "data": {
+          "name": "Navn",
+          "rate": "Pris",
+          "start": "Fra",
+          "end": "Til",
+          "days": "Dage",
+          "holidays": "Helligdage",
+          "remove": "Fjern denne tidsstyrede eksportpris"
+        },
+        "data_description": {
+          "name": "Et navn til denne eksportpris, f.eks. Aften.",
+          "rate": "Det, du får betalt for én eksporteret kWh, mens denne pris gælder.",
+          "start": "Det tidspunkt, hvor denne pris starter hver dag.",
+          "end": "Det tidspunkt, hvor denne pris slutter. Det kan være før starten, for en pris, der løber natten over.",
+          "days": "De dage, denne takst gælder. Lad feltet stå tomt for alle dage.",
+          "holidays": "Hvordan en helligdag prissættes: som en weekenddag eller som en søndag. Helligdagene kommer fra butikkens kalender for dit land."
         }
       },
       "manual_period": {
@@ -389,6 +449,44 @@
           "holidays": "Helligdage"
         }
       },
+      "manual_pick": {
+        "title": "Ret en tidsbestemt pris",
+        "data": {
+          "timed_rate": "Tidsbestemt pris"
+        }
+      },
+      "manual_change": {
+        "title": "Tidsbestemt pris",
+        "data": {
+          "name": "Navn",
+          "rate": "Pris",
+          "start": "Fra",
+          "end": "Til",
+          "days": "Dage",
+          "holidays": "Helligdage",
+          "remove": "Fjern denne tidsbestemte pris"
+        },
+        "data_description": {
+          "name": "Et navn til denne tidsstyrede pris, fx Nat.",
+          "rate": "Prisen for én kWh, mens denne pris gælder.",
+          "start": "Det tidspunkt, hvor denne pris starter hver dag.",
+          "end": "Det tidspunkt, hvor denne pris slutter. Det kan være før starten, for en pris, der løber natten over.",
+          "days": "De dage, denne takst gælder. Lad feltet stå tomt for alle dage.",
+          "holidays": "Hvordan en helligdag prissættes: som en weekenddag eller som en søndag. Helligdagene kommer fra butikkens kalender for dit land."
+        }
+      },
+      "rates_day": {
+        "title": "Hvornår gælder de nye priser fra?",
+        "description": "Tidligere dage beholder de gamle priser.",
+        "data": {
+          "switch_day": "Første dag med de nye priser",
+          "correction": "Dette retter en fejl"
+        },
+        "data_description": {
+          "switch_day": "I dag eller tidligere.",
+          "correction": "Slå til for at bruge de nye priser for alle dage, også tidligere. Datoen ignoreres så."
+        }
+      },
       "rate_tiers": {
         "title": "Pristrin for denne prisændring",
         "description": "{tiers}\n\nEt pristrin erstatter grundprisen, når så meget er brugt på regningen.",
@@ -419,6 +517,7 @@
     "error": {
       "invalid_tariff": "Disse priser kan ikke bruges. Tjek værdierne.",
       "empty_period": "Prisen skal starte og slutte på forskellige tidspunkter.",
+      "rate_name_used": "En anden af disse priser har dette navn. Giv denne sit eget navn, eller ret den anden.",
       "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Vælg en plan fra listen.",
       "name_used": "Give a name that no other utility of yours has.",
@@ -426,6 +525,7 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "En prisændring starter allerede denne dag. Rediger den, eller vælg en anden dag.",
       "too_many": "Du har nået grænsen på 100 prisændringer. Fjern gamle først.",
+      "day_in_future": "Vælg i dag eller en tidligere dag.",
       "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
       "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen."
     }
@@ -929,6 +1029,7 @@
         "title": "Tarif",
         "description": "Følges nu: {tariff_summary}. Regninger: {bills_summary}. Tidsrum: {windows_summary}. Hvis du vælger en anden plan, beholdes dine sensorer, deres navne og deres historik.",
         "menu_options": {
+          "manual_edit": "Rediger mine priser",
           "country": "Vælg en anden plan",
           "bills": "Regninger",
           "windows": "Billige og dyre tidsrum",
@@ -1143,14 +1244,16 @@
           "vat_rate": "Moms",
           "vat_included": "Priserne er inkl. moms",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
-          "timed_rate": "Pris for den tidsstyrede takst"
+          "timed_rate": "Pris for den tidsstyrede takst",
+          "timed_start": "Tidsstyret pris fra",
+          "timed_end": "Tidsstyret pris til"
         },
         "data_description": {
           "name": "Et navn til tariffen, som vises som integrationens titel.",
           "country": "Forsyningens land.",
           "base_rate_name": "Det navn, der vises for den pris, der gælder, når ingen tidsstyret pris gælder.",
           "base_rate": "Prisen for én kWh til hovedprisen, som den står på din regning. Fx 0,30.",
-          "export_rate": "Hvad du får for én eksporteret kWh. Lad den stå på 0, hvis du ikke får noget.",
+          "export_rate": "Det, du får betalt for én eksporteret kWh. Hvis prisen skifter i løbet af døgnet, så skriv prisen for resten af døgnet her og tilføj de andre under Tidsstyrede eksportpriser. Lad stå på 0, hvis du ikke får noget.",
           "standing_charge": "Det faste gebyr pr. dag, før moms, medmindre du angiver, at priserne er inkl. moms.",
           "levy": "Et fast gebyr pr. måned, fx en afgift til offentlig service. Lad den stå på 0, hvis der ikke er nogen.",
           "discount_rate": "En procentdel, der trækkes fra energiomkostningen, fx en rabat for hurtig betaling.",
@@ -1158,15 +1261,73 @@
           "vat_rate": "Momssatsen i procent. Den starter ved den sats, der gælder i landet i dag, fra tarifdepotet, og du kan ændre den. Slå \"Priserne er inkl. moms\" til, hvis priserne ovenfor allerede indeholder den.",
           "vat_included": "Slå til, når priserne ovenfor er dem, du betaler, inklusive moms.",
           "bill_start_day": "Den dag i måneden, hvor din leverandørs regningsperiode starter, 1 til 28.",
-          "timed_rate": "Prisen for en kWh i den tidsstyrede takst i den valgte skabelon, som den står på din regning. For eksempel 0,15."
+          "timed_rate": "Prisen for en kWh i den tidsstyrede takst i den valgte skabelon, som den står på din regning. For eksempel 0,15.",
+          "timed_start": "Det tidspunkt, hvor den tidsstyrede pris starter. Ret det, hvis din aftale har andre tider.",
+          "timed_end": "Det tidspunkt, hvor den tidsstyrede pris slutter. Det kan være tidligere end starten for en pris, der løber hen over natten."
         }
       },
       "manual_more": {
         "title": "Tidsstyrede priser",
-        "description": "Tilføj en pris, der gælder på bestemte tidspunkter, fx en natpris. Hvor priser overlapper, gælder den billigste.",
+        "description": "Tilføj en pris, der gælder på bestemte tidspunkter, f.eks. en natpris. Hvor priser overlapper, gælder den billigste.\n\nTidsbestemte priser indtil nu:\n{timed}",
         "menu_options": {
           "manual_period": "Tilføj en tidsstyret pris",
+          "manual_pick": "Ret eller fjern en tidsbestemt pris",
+          "manual_export": "Tidsstyrede eksportpriser",
           "manual_done": "Afslut"
+        }
+      },
+      "manual_export": {
+        "title": "Tidsstyrede eksportpriser",
+        "description": "Tilføj en pris, du får for eksport på bestemte tidspunkter, f.eks. en aftenpris. Hvor priser overlapper, gælder den højeste.\n\nTidsbestemte priser indtil nu:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Tilføj en tidsstyret eksportpris",
+          "manual_export_pick": "Ret eller fjern en tidsstyret eksportpris",
+          "manual_more": "Tilbage til tidsstyrede priser"
+        }
+      },
+      "manual_export_period": {
+        "title": "Tilføj en tidsstyret eksportpris",
+        "data": {
+          "name": "Navn",
+          "rate": "Pris",
+          "start": "Fra",
+          "end": "Til",
+          "days": "Dage",
+          "holidays": "Helligdage"
+        },
+        "data_description": {
+          "name": "Et navn til denne eksportpris, f.eks. Aften.",
+          "rate": "Det, du får betalt for én eksporteret kWh, mens denne pris gælder.",
+          "start": "Det tidspunkt, hvor denne pris starter hver dag.",
+          "end": "Det tidspunkt, hvor denne pris slutter. Det kan være før starten, for en pris, der løber natten over.",
+          "days": "De dage, denne takst gælder. Lad feltet stå tomt for alle dage.",
+          "holidays": "Hvordan en helligdag prissættes: som en weekenddag eller som en søndag. Helligdagene kommer fra butikkens kalender for dit land."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Ret eller fjern en tidsstyret eksportpris",
+        "data": {
+          "timed_rate": "Tidsstyrede eksportpriser"
+        }
+      },
+      "manual_export_change": {
+        "title": "Ret eller fjern en tidsstyret eksportpris",
+        "data": {
+          "name": "Navn",
+          "rate": "Pris",
+          "start": "Fra",
+          "end": "Til",
+          "days": "Dage",
+          "holidays": "Helligdage",
+          "remove": "Fjern denne tidsstyrede eksportpris"
+        },
+        "data_description": {
+          "name": "Et navn til denne eksportpris, f.eks. Aften.",
+          "rate": "Det, du får betalt for én eksporteret kWh, mens denne pris gælder.",
+          "start": "Det tidspunkt, hvor denne pris starter hver dag.",
+          "end": "Det tidspunkt, hvor denne pris slutter. Det kan være før starten, for en pris, der løber natten over.",
+          "days": "De dage, denne takst gælder. Lad feltet stå tomt for alle dage.",
+          "holidays": "Hvordan en helligdag prissættes: som en weekenddag eller som en søndag. Helligdagene kommer fra butikkens kalender for dit land."
         }
       },
       "manual_period": {
@@ -1304,15 +1465,55 @@
         "data_description": {
           "export_started_on": "Kun nødvendig, når prisen ændrer sig med aftalens alder. Uden dato bruges den første pris."
         }
+      },
+      "manual_pick": {
+        "title": "Ret en tidsbestemt pris",
+        "data": {
+          "timed_rate": "Tidsbestemt pris"
+        }
+      },
+      "manual_change": {
+        "title": "Tidsbestemt pris",
+        "data": {
+          "name": "Navn",
+          "rate": "Pris",
+          "start": "Fra",
+          "end": "Til",
+          "days": "Dage",
+          "holidays": "Helligdage",
+          "remove": "Fjern denne tidsbestemte pris"
+        },
+        "data_description": {
+          "name": "Et navn til denne tidsstyrede pris, fx Nat.",
+          "rate": "Prisen for én kWh, mens denne pris gælder.",
+          "start": "Det tidspunkt, hvor denne pris starter hver dag.",
+          "end": "Det tidspunkt, hvor denne pris slutter. Det kan være før starten, for en pris, der løber natten over.",
+          "days": "De dage, denne takst gælder. Lad feltet stå tomt for alle dage.",
+          "holidays": "Hvordan en helligdag prissættes: som en weekenddag eller som en søndag. Helligdagene kommer fra butikkens kalender for dit land."
+        }
+      },
+      "rates_day": {
+        "title": "Hvornår gælder de nye priser fra?",
+        "description": "Tidligere dage beholder de gamle priser.",
+        "data": {
+          "switch_day": "Første dag med de nye priser",
+          "correction": "Dette retter en fejl"
+        },
+        "data_description": {
+          "switch_day": "I dag eller tidligere.",
+          "correction": "Slå til for at bruge de nye priser for alle dage, også tidligere. Datoen ignoreres så."
+        }
       }
     },
     "error": {
       "clear_while_offline": "Tarifdatabasen kan ikke nås, så sletning af de gemte filer ville ikke efterlade nogen priser. Prøv igen, når den kan nås.",
       "invalid_tariff": "Disse priser kan ikke bruges. Tjek værdierne.",
       "empty_period": "Taksten skal starte og slutte på forskellige tidspunkter.",
+      "rate_name_used": "En anden af disse priser har dette navn. Giv denne sit eget navn, eller ret den anden.",
       "unknown_plan": "Vælg en plan fra listen.",
       "backfill_needs_meter": "Vælg først importmåleren. Opfyldningen læser dens statistik.",
       "meter_reused": "{entity} er valgt til mere end én måler. Giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet brugte, også fra sol og batteri, ikke kun det fra nettet.",
+      "day_in_future": "Vælg i dag eller en tidligere dag.",
       "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
       "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen."
     },

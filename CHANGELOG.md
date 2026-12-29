@@ -14,10 +14,13 @@ This beta adds price steps for your own utilities, gas and water priced per m³,
 - **Price steps for a utility of your own.** A price can now change with how much is used in a bill, such as one price for the first 8 m³ and a lower one after that. Add the steps from the **Timed rates** menu, or on a price change with **Change the price steps of this price change**. The amounts are in the unit of the utility. `set_rates` takes them as `tiers` and `get_rates` gives them back. A utility has timed rates or price steps, not both. Utilities already set up are not changed.
 - **Blueprints for the cheapest hours.** Three ready-made automations charge the car, heat the water or run an appliance in the cheapest hours of your electricity plan, in time for when you need it. Import one from [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#cheapest-hours-blueprints).
 - **A warning before a peak raises your bill.** On a plan that charges for your highest power, **Peak demand warning** turns on while the half hour or hour in progress is heading for a new peak that costs money. It says how much, and what power to stay under until when. **Peak demand this bill period** shows the peak so far, and **Peak demand limit** sets a peak you accept. There is a blueprint that sends the warning. It needs an import meter that updates every minute or so. A plan with no such charge gets none of this.
+- **Edit your own rates without typing them again.** Configure, Tariff has **Edit my rates**, and the form starts from the rates you have, in Reconfigure too. The timed rates are listed, and each can be changed or removed.
+- **Export prices by time of day in your own rates.** After the main rates, the **Timed rates** menu has **Timed export prices**: add a price for certain hours, such as an evening price, and the export rate covers the rest of the day. Where two overlap, the highest applies.
 
 **Changed**
 
 - **Needs the tariff library 0.20.0**, which Home Assistant installs on the next restart.
+- **The hours of a shape can be changed as you type its price.** The peak and off-peak shape used to add a peak from 17:00 to 19:00 without asking, and a second rate named Peak was then refused.
 
 **Fixes**
 
@@ -29,6 +32,10 @@ This beta adds price steps for your own utilities, gas and water priced per m³,
 - **A price change added before a later one matches its page.** The page starts from the latest prices, but the timed rates and price steps were taken from the day the change starts, so the two could be mixed. All of them now come from the latest prices. `set_rates` still copies the ones in force on its day.
 - **The region list only offers regions with a plan.** In a country sold by region, such as Japan, choosing a region with no plan used to end the setup. Those regions are no longer listed, for water, gas and electricity. A country with no plan at all is not listed either. A plan you already follow is not changed.
 - **Plans closed to new customers are no longer suggested.** A plan the supplier has stopped selling is left out of **Plan rank**, **Cheapest plan saving** and the repair that names a cheaper plan. If you are on such a plan you keep it, with its prices and its place in the ranking, and you can still choose it in setup.
+- **Configure now saves changed own rates.** It used to drop them without a message.
+- **Changed own rates ask for their first day.** Days before it keep the old rates. If you are only correcting a mistake, say so and the new rates apply to every day.
+- **Changing plan twice from the same day keeps the plan from before that day.**
+- **A rate with a name already used says so**, instead of only that the rates cannot be used.
 
 ## 1.11.0b5
 

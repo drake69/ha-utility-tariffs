@@ -99,14 +99,16 @@
           "vat_rate": "TVA",
           "vat_included": "Prix TTC",
           "bill_start_day": "Jour du mois où commence une facture",
-          "timed_rate": "Prix du tarif horaire"
+          "timed_rate": "Prix du tarif horaire",
+          "timed_start": "Tarif horaire de",
+          "timed_end": "Tarif horaire à"
         },
         "data_description": {
           "name": "Un nom pour le tarif, affiché comme titre de l'intégration.",
           "country": "Le pays de l'alimentation.",
           "base_rate_name": "Le nom affiché pour le tarif qui s'applique quand aucun tarif horaire ne s'applique.",
           "base_rate": "Le prix d'un kWh au tarif principal, tel qu'il figure sur votre facture. Par exemple 0,30.",
-          "export_rate": "Ce que vous recevez pour un kWh exporté. Laissez 0 si vous ne recevez rien.",
+          "export_rate": "Ce qui vous est payé pour un kWh injecté. Si ce prix change selon l'heure, saisissez ici celui du reste de la journée et ajoutez les autres sous Tarifs de rachat horaires. Laissez 0 si rien n'est payé.",
           "standing_charge": "Le montant fixe par jour, hors TVA sauf si vous indiquez que les prix la comprennent.",
           "levy": "Un montant fixe par mois, comme une taxe de service public. Laissez 0 s'il n'y en a pas.",
           "discount_rate": "Un pourcentage retiré du coût de l'énergie, comme une remise pour paiement rapide.",
@@ -114,15 +116,73 @@
           "vat_rate": "Le taux de TVA en pourcentage. Il part du taux en vigueur aujourd'hui dans le pays, d'après le dépôt de tarifs, et vous pouvez le changer. Activez « Prix TTC » si les prix ci-dessus la contiennent déjà.",
           "vat_included": "Activez-le quand les tarifs ci-dessus sont les prix que vous payez, TVA comprise.",
           "bill_start_day": "Le jour du mois où commence la période de facturation de votre fournisseur, de 1 à 28.",
-          "timed_rate": "Le prix d'un kWh au tarif horaire du modèle choisi, tel qu'il figure sur votre facture. Par exemple 0,15."
+          "timed_rate": "Le prix d'un kWh au tarif horaire du modèle choisi, tel qu'il figure sur votre facture. Par exemple 0,15.",
+          "timed_start": "L'heure à laquelle le tarif horaire commence. Modifiez-la si votre offre a d'autres heures.",
+          "timed_end": "L'heure à laquelle le tarif horaire se termine. Elle peut précéder le début, pour un tarif qui passe minuit."
         }
       },
       "manual_more": {
         "title": "Tarifs horaires",
-        "description": "Ajoutez un tarif qui s'applique à certaines heures, comme un tarif de nuit. Quand des tarifs se chevauchent, le moins cher s'applique.",
+        "description": "Ajoutez un tarif appliqué à certaines heures, comme un tarif de nuit. Quand des tarifs se chevauchent, le moins cher s'applique.\n\nTarifs horaires saisis :\n{timed}",
         "menu_options": {
           "manual_period": "Ajouter un tarif horaire",
+          "manual_pick": "Modifier ou retirer un tarif horaire",
+          "manual_export": "Tarifs de rachat horaires",
           "manual_done": "Terminer"
+        }
+      },
+      "manual_export": {
+        "title": "Tarifs de rachat horaires",
+        "description": "Ajoutez un prix qui vous est payé pour l'injection à certaines heures, comme un prix du soir. Quand des prix se chevauchent, le plus élevé s'applique.\n\nTarifs horaires saisis :\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Ajouter un tarif de rachat horaire",
+          "manual_export_pick": "Modifier ou retirer un tarif de rachat horaire",
+          "manual_more": "Retour aux tarifs horaires"
+        }
+      },
+      "manual_export_period": {
+        "title": "Ajouter un tarif de rachat horaire",
+        "data": {
+          "name": "Nom",
+          "rate": "Tarif",
+          "start": "De",
+          "end": "À",
+          "days": "Jours",
+          "holidays": "Jours fériés"
+        },
+        "data_description": {
+          "name": "Un nom pour ce tarif de rachat, comme Soir.",
+          "rate": "Ce qui vous est payé pour un kWh injecté tant que ce prix s'applique.",
+          "start": "L'heure à laquelle ce tarif commence chaque jour.",
+          "end": "L'heure à laquelle ce tarif se termine. Elle peut précéder le début, pour un tarif qui court pendant la nuit.",
+          "days": "Les jours où ce tarif s'applique. Laissez vide pour tous les jours.",
+          "holidays": "Comment un jour férié est facturé : comme un jour de week-end ou comme un dimanche. Les jours fériés viennent du calendrier du dépôt pour votre pays."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Modifier ou retirer un tarif de rachat horaire",
+        "data": {
+          "timed_rate": "Tarifs de rachat horaires"
+        }
+      },
+      "manual_export_change": {
+        "title": "Modifier ou retirer un tarif de rachat horaire",
+        "data": {
+          "name": "Nom",
+          "rate": "Tarif",
+          "start": "De",
+          "end": "À",
+          "days": "Jours",
+          "holidays": "Jours fériés",
+          "remove": "Retirer ce tarif de rachat horaire"
+        },
+        "data_description": {
+          "name": "Un nom pour ce tarif de rachat, comme Soir.",
+          "rate": "Ce qui vous est payé pour un kWh injecté tant que ce prix s'applique.",
+          "start": "L'heure à laquelle ce tarif commence chaque jour.",
+          "end": "L'heure à laquelle ce tarif se termine. Elle peut précéder le début, pour un tarif qui court pendant la nuit.",
+          "days": "Les jours où ce tarif s'applique. Laissez vide pour tous les jours.",
+          "holidays": "Comment un jour férié est facturé : comme un jour de week-end ou comme un dimanche. Les jours fériés viennent du calendrier du dépôt pour votre pays."
         }
       },
       "manual_period": {
@@ -389,6 +449,44 @@
           "holidays": "Jours fériés"
         }
       },
+      "manual_pick": {
+        "title": "Modifier un tarif horaire",
+        "data": {
+          "timed_rate": "Tarif horaire"
+        }
+      },
+      "manual_change": {
+        "title": "Tarif horaire",
+        "data": {
+          "name": "Nom",
+          "rate": "Tarif",
+          "start": "De",
+          "end": "À",
+          "days": "Jours",
+          "holidays": "Jours fériés",
+          "remove": "Retirer ce tarif horaire"
+        },
+        "data_description": {
+          "name": "Un nom pour ce tarif horaire, comme Nuit.",
+          "rate": "Le prix d'un kWh tant que ce tarif s'applique.",
+          "start": "L'heure à laquelle ce tarif commence chaque jour.",
+          "end": "L'heure à laquelle ce tarif se termine. Elle peut précéder le début, pour un tarif qui court pendant la nuit.",
+          "days": "Les jours où ce tarif s'applique. Laissez vide pour tous les jours.",
+          "holidays": "Comment un jour férié est facturé : comme un jour de week-end ou comme un dimanche. Les jours fériés viennent du calendrier du dépôt pour votre pays."
+        }
+      },
+      "rates_day": {
+        "title": "Quand commencent les nouveaux tarifs ?",
+        "description": "Les jours précédents gardent les anciens tarifs.",
+        "data": {
+          "switch_day": "Premier jour des nouveaux tarifs",
+          "correction": "Il s'agit d'une correction"
+        },
+        "data_description": {
+          "switch_day": "Aujourd'hui ou avant.",
+          "correction": "Activez pour appliquer les nouveaux tarifs à tous les jours, y compris les précédents. La date est alors ignorée."
+        }
+      },
       "rate_tiers": {
         "title": "Tranches de prix de ce changement de prix",
         "description": "{tiers}\n\nUne tranche de prix remplace le prix de base une fois cette quantité consommée sur la facture.",
@@ -419,6 +517,7 @@
     "error": {
       "invalid_tariff": "Ces tarifs ne peuvent pas être utilisés. Vérifiez les valeurs.",
       "empty_period": "Le tarif doit commencer et se terminer à des heures différentes.",
+      "rate_name_used": "Un autre de ces tarifs porte ce nom. Donnez à celui-ci son propre nom, ou modifiez l'autre.",
       "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Choisissez une offre dans la liste.",
       "name_used": "Give a name that no other utility of yours has.",
@@ -426,6 +525,7 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Un changement de prix commence déjà ce jour-là. Modifiez celui-là ou choisissez un autre jour.",
       "too_many": "Vous avez atteint la limite de 100 changements de prix. Supprimez d'abord les anciens.",
+      "day_in_future": "Choisissez aujourd'hui ou un jour antérieur.",
       "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz, d'après votre facture.",
       "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume."
     }
@@ -929,6 +1029,7 @@
         "title": "Tarif",
         "description": "Suivi actuellement : {tariff_summary}. Factures : {bills_summary}. Périodes : {windows_summary}. Choisir une autre offre conserve vos capteurs, leurs noms et leur historique.",
         "menu_options": {
+          "manual_edit": "Modifier mes tarifs",
           "country": "Choisir une autre offre",
           "bills": "Factures",
           "windows": "Périodes bon marché et chères",
@@ -1143,14 +1244,16 @@
           "vat_rate": "TVA",
           "vat_included": "Prix TTC",
           "bill_start_day": "Jour du mois où commence une facture",
-          "timed_rate": "Prix du tarif horaire"
+          "timed_rate": "Prix du tarif horaire",
+          "timed_start": "Tarif horaire de",
+          "timed_end": "Tarif horaire à"
         },
         "data_description": {
           "name": "Un nom pour le tarif, affiché comme titre de l'intégration.",
           "country": "Le pays de l'alimentation.",
           "base_rate_name": "Le nom affiché pour le tarif qui s'applique quand aucun tarif horaire ne s'applique.",
           "base_rate": "Le prix d'un kWh au tarif principal, tel qu'il figure sur votre facture. Par exemple 0,30.",
-          "export_rate": "Ce que vous recevez pour un kWh exporté. Laissez 0 si vous ne recevez rien.",
+          "export_rate": "Ce qui vous est payé pour un kWh injecté. Si ce prix change selon l'heure, saisissez ici celui du reste de la journée et ajoutez les autres sous Tarifs de rachat horaires. Laissez 0 si rien n'est payé.",
           "standing_charge": "Le montant fixe par jour, hors TVA sauf si vous indiquez que les prix la comprennent.",
           "levy": "Un montant fixe par mois, comme une taxe de service public. Laissez 0 s'il n'y en a pas.",
           "discount_rate": "Un pourcentage retiré du coût de l'énergie, comme une remise pour paiement rapide.",
@@ -1158,15 +1261,73 @@
           "vat_rate": "Le taux de TVA en pourcentage. Il part du taux en vigueur aujourd'hui dans le pays, d'après le dépôt de tarifs, et vous pouvez le changer. Activez « Prix TTC » si les prix ci-dessus la contiennent déjà.",
           "vat_included": "Activez-le quand les tarifs ci-dessus sont les prix que vous payez, TVA comprise.",
           "bill_start_day": "Le jour du mois où commence la période de facturation de votre fournisseur, de 1 à 28.",
-          "timed_rate": "Le prix d'un kWh au tarif horaire du modèle choisi, tel qu'il figure sur votre facture. Par exemple 0,15."
+          "timed_rate": "Le prix d'un kWh au tarif horaire du modèle choisi, tel qu'il figure sur votre facture. Par exemple 0,15.",
+          "timed_start": "L'heure à laquelle le tarif horaire commence. Modifiez-la si votre offre a d'autres heures.",
+          "timed_end": "L'heure à laquelle le tarif horaire se termine. Elle peut précéder le début, pour un tarif qui passe minuit."
         }
       },
       "manual_more": {
         "title": "Tarifs horaires",
-        "description": "Ajoutez un tarif qui s'applique à certaines heures, comme un tarif de nuit. Quand des tarifs se chevauchent, le moins cher s'applique.",
+        "description": "Ajoutez un tarif appliqué à certaines heures, comme un tarif de nuit. Quand des tarifs se chevauchent, le moins cher s'applique.\n\nTarifs horaires saisis :\n{timed}",
         "menu_options": {
           "manual_period": "Ajouter un tarif horaire",
+          "manual_pick": "Modifier ou retirer un tarif horaire",
+          "manual_export": "Tarifs de rachat horaires",
           "manual_done": "Terminer"
+        }
+      },
+      "manual_export": {
+        "title": "Tarifs de rachat horaires",
+        "description": "Ajoutez un prix qui vous est payé pour l'injection à certaines heures, comme un prix du soir. Quand des prix se chevauchent, le plus élevé s'applique.\n\nTarifs horaires saisis :\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Ajouter un tarif de rachat horaire",
+          "manual_export_pick": "Modifier ou retirer un tarif de rachat horaire",
+          "manual_more": "Retour aux tarifs horaires"
+        }
+      },
+      "manual_export_period": {
+        "title": "Ajouter un tarif de rachat horaire",
+        "data": {
+          "name": "Nom",
+          "rate": "Tarif",
+          "start": "De",
+          "end": "À",
+          "days": "Jours",
+          "holidays": "Jours fériés"
+        },
+        "data_description": {
+          "name": "Un nom pour ce tarif de rachat, comme Soir.",
+          "rate": "Ce qui vous est payé pour un kWh injecté tant que ce prix s'applique.",
+          "start": "L'heure à laquelle ce tarif commence chaque jour.",
+          "end": "L'heure à laquelle ce tarif se termine. Elle peut précéder le début, pour un tarif qui court pendant la nuit.",
+          "days": "Les jours où ce tarif s'applique. Laissez vide pour tous les jours.",
+          "holidays": "Comment un jour férié est facturé : comme un jour de week-end ou comme un dimanche. Les jours fériés viennent du calendrier du dépôt pour votre pays."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Modifier ou retirer un tarif de rachat horaire",
+        "data": {
+          "timed_rate": "Tarifs de rachat horaires"
+        }
+      },
+      "manual_export_change": {
+        "title": "Modifier ou retirer un tarif de rachat horaire",
+        "data": {
+          "name": "Nom",
+          "rate": "Tarif",
+          "start": "De",
+          "end": "À",
+          "days": "Jours",
+          "holidays": "Jours fériés",
+          "remove": "Retirer ce tarif de rachat horaire"
+        },
+        "data_description": {
+          "name": "Un nom pour ce tarif de rachat, comme Soir.",
+          "rate": "Ce qui vous est payé pour un kWh injecté tant que ce prix s'applique.",
+          "start": "L'heure à laquelle ce tarif commence chaque jour.",
+          "end": "L'heure à laquelle ce tarif se termine. Elle peut précéder le début, pour un tarif qui court pendant la nuit.",
+          "days": "Les jours où ce tarif s'applique. Laissez vide pour tous les jours.",
+          "holidays": "Comment un jour férié est facturé : comme un jour de week-end ou comme un dimanche. Les jours fériés viennent du calendrier du dépôt pour votre pays."
         }
       },
       "manual_period": {
@@ -1304,15 +1465,55 @@
         "data_description": {
           "export_started_on": "Utile seulement si le prix change avec l'ancienneté du contrat. Sans date, le premier prix est utilisé."
         }
+      },
+      "manual_pick": {
+        "title": "Modifier un tarif horaire",
+        "data": {
+          "timed_rate": "Tarif horaire"
+        }
+      },
+      "manual_change": {
+        "title": "Tarif horaire",
+        "data": {
+          "name": "Nom",
+          "rate": "Tarif",
+          "start": "De",
+          "end": "À",
+          "days": "Jours",
+          "holidays": "Jours fériés",
+          "remove": "Retirer ce tarif horaire"
+        },
+        "data_description": {
+          "name": "Un nom pour ce tarif horaire, comme Nuit.",
+          "rate": "Le prix d'un kWh tant que ce tarif s'applique.",
+          "start": "L'heure à laquelle ce tarif commence chaque jour.",
+          "end": "L'heure à laquelle ce tarif se termine. Elle peut précéder le début, pour un tarif qui court pendant la nuit.",
+          "days": "Les jours où ce tarif s'applique. Laissez vide pour tous les jours.",
+          "holidays": "Comment un jour férié est facturé : comme un jour de week-end ou comme un dimanche. Les jours fériés viennent du calendrier du dépôt pour votre pays."
+        }
+      },
+      "rates_day": {
+        "title": "Quand commencent les nouveaux tarifs ?",
+        "description": "Les jours précédents gardent les anciens tarifs.",
+        "data": {
+          "switch_day": "Premier jour des nouveaux tarifs",
+          "correction": "Il s'agit d'une correction"
+        },
+        "data_description": {
+          "switch_day": "Aujourd'hui ou avant.",
+          "correction": "Activez pour appliquer les nouveaux tarifs à tous les jours, y compris les précédents. La date est alors ignorée."
+        }
       }
     },
     "error": {
       "clear_while_offline": "La base de tarifs est inaccessible : supprimer les fichiers enregistrés ne laisserait aucun prix. Réessayez quand elle sera accessible.",
       "invalid_tariff": "Ces tarifs ne peuvent pas être utilisés. Vérifiez les valeurs.",
       "empty_period": "Le tarif doit commencer et finir à des heures différentes.",
+      "rate_name_used": "Un autre de ces tarifs porte ce nom. Donnez à celui-ci son propre nom, ou modifiez l'autre.",
       "unknown_plan": "Choisissez une offre dans la liste.",
       "backfill_needs_meter": "Choisissez d'abord le compteur d'achat. Le remplissage lit ses statistiques.",
       "meter_reused": "{entity} est choisi pour plus d'un compteur. Donnez à chaque compteur son propre capteur. Le compteur de toute la maison doit compter toute l'énergie utilisée, solaire et batterie comprises, pas seulement celle venue du réseau.",
+      "day_in_future": "Choisissez aujourd'hui ou un jour antérieur.",
       "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz, d'après votre facture.",
       "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume."
     },

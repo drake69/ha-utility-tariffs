@@ -99,14 +99,16 @@
           "vat_rate": "IVA",
           "vat_included": "Los precios ya incluyen el IVA",
           "bill_start_day": "Día del mes en que empieza una factura",
-          "timed_rate": "Precio de la franja horaria"
+          "timed_rate": "Precio de la franja horaria",
+          "timed_start": "Precio por franja desde",
+          "timed_end": "Precio por franja hasta"
         },
         "data_description": {
           "name": "Un nombre para la tarifa, que se muestra como título de la integración.",
           "country": "El país del suministro.",
           "base_rate_name": "El nombre que se muestra para el precio que se aplica cuando no rige ninguna franja horaria.",
           "base_rate": "El precio de un kWh en el precio principal, tal como figura en tu factura. Por ejemplo, 0.30.",
-          "export_rate": "Lo que cobras por cada kWh exportado. Déjalo en 0 si no cobras nada.",
+          "export_rate": "Lo que le pagan por un kWh exportado. Si cambia según la hora, escriba aquí el precio del resto del día y añada los demás en Precios de exportación por franja horaria. Déjelo en 0 si no le pagan nada.",
           "standing_charge": "El cargo fijo diario, sin IVA salvo que indiques que los precios lo incluyen.",
           "levy": "Un cargo fijo mensual, como una tasa de servicio público. Déjalo en 0 si no hay ninguno.",
           "discount_rate": "Un porcentaje que se descuenta del coste de la energía, como un descuento por pronto pago.",
@@ -114,15 +116,73 @@
           "vat_rate": "El tipo de IVA en porcentaje. Parte del tipo vigente hoy en el país, tomado del repositorio de tarifas, y puedes cambiarlo. Activa «Los precios ya incluyen el IVA» cuando los precios de arriba ya lo contengan.",
           "vat_included": "Actívalo cuando los precios de arriba sean los que pagas, con el IVA incluido.",
           "bill_start_day": "El día del mes en que empieza el periodo de facturación de tu proveedor, de 1 a 28.",
-          "timed_rate": "El precio de un kWh en la franja horaria de la plantilla elegida, tal como figura en tu factura. Por ejemplo, 0.15."
+          "timed_rate": "El precio de un kWh en la franja horaria de la plantilla elegida, tal como figura en tu factura. Por ejemplo, 0.15.",
+          "timed_start": "La hora a la que empieza el precio por franja horaria. Cámbiela si su tarifa tiene otro horario.",
+          "timed_end": "La hora a la que termina el precio por franja horaria. Puede ser anterior al inicio si el precio pasa de medianoche."
         }
       },
       "manual_more": {
         "title": "Precios por franja horaria",
-        "description": "Añade un precio que se aplica a ciertas horas, como un precio nocturno. Donde los precios se solapan, se aplica el más barato.",
+        "description": "Añada un precio que se aplica a ciertas horas, como uno nocturno. Donde se solapen, se aplica el más barato.\n\nPrecios por horas hasta ahora:\n{timed}",
         "menu_options": {
           "manual_period": "Añadir un precio por franja horaria",
+          "manual_pick": "Cambiar o quitar un precio por horas",
+          "manual_export": "Precios de exportación por franja horaria",
           "manual_done": "Finalizar"
+        }
+      },
+      "manual_export": {
+        "title": "Precios de exportación por franja horaria",
+        "description": "Añada un precio que le pagan por exportar a ciertas horas, como uno de tarde. Donde se solapen, se aplica el más alto.\n\nPrecios por horas hasta ahora:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Añadir un precio de exportación por franja horaria",
+          "manual_export_pick": "Cambiar o quitar un precio de exportación por franja horaria",
+          "manual_more": "Volver a los precios por franja horaria"
+        }
+      },
+      "manual_export_period": {
+        "title": "Añadir un precio de exportación por franja horaria",
+        "data": {
+          "name": "Nombre",
+          "rate": "Precio",
+          "start": "Desde",
+          "end": "Hasta",
+          "days": "Días",
+          "holidays": "Festivos"
+        },
+        "data_description": {
+          "name": "Un nombre para este precio de exportación, como Tarde.",
+          "rate": "Lo que le pagan por un kWh exportado mientras se aplica este precio.",
+          "start": "La hora a la que empieza este precio cada día.",
+          "end": "La hora a la que termina este precio. Puede ser anterior al inicio, para un precio que se extiende durante la noche.",
+          "days": "Los días en que se aplica este precio. Déjalo vacío para todos los días.",
+          "holidays": "Cómo se tarifica un festivo. Puede contar como un día de fin de semana o como un domingo. Los festivos proceden del calendario del repositorio para tu país."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Cambiar o quitar un precio de exportación por franja horaria",
+        "data": {
+          "timed_rate": "Precios de exportación por franja horaria"
+        }
+      },
+      "manual_export_change": {
+        "title": "Cambiar o quitar un precio de exportación por franja horaria",
+        "data": {
+          "name": "Nombre",
+          "rate": "Precio",
+          "start": "Desde",
+          "end": "Hasta",
+          "days": "Días",
+          "holidays": "Festivos",
+          "remove": "Quitar este precio de exportación por franja horaria"
+        },
+        "data_description": {
+          "name": "Un nombre para este precio de exportación, como Tarde.",
+          "rate": "Lo que le pagan por un kWh exportado mientras se aplica este precio.",
+          "start": "La hora a la que empieza este precio cada día.",
+          "end": "La hora a la que termina este precio. Puede ser anterior al inicio, para un precio que se extiende durante la noche.",
+          "days": "Los días en que se aplica este precio. Déjalo vacío para todos los días.",
+          "holidays": "Cómo se tarifica un festivo. Puede contar como un día de fin de semana o como un domingo. Los festivos proceden del calendario del repositorio para tu país."
         }
       },
       "manual_period": {
@@ -389,6 +449,44 @@
           "holidays": "Festivos"
         }
       },
+      "manual_pick": {
+        "title": "Cambiar un precio por horas",
+        "data": {
+          "timed_rate": "Precio por horas"
+        }
+      },
+      "manual_change": {
+        "title": "Precio por horas",
+        "data": {
+          "name": "Nombre",
+          "rate": "Precio",
+          "start": "Desde",
+          "end": "Hasta",
+          "days": "Días",
+          "holidays": "Festivos",
+          "remove": "Quitar este precio por horas"
+        },
+        "data_description": {
+          "name": "Un nombre para este precio por franja horaria, por ejemplo Noche.",
+          "rate": "El precio de un kWh mientras se aplica este precio.",
+          "start": "La hora a la que empieza este precio cada día.",
+          "end": "La hora a la que termina este precio. Puede ser anterior al inicio, para un precio que se extiende durante la noche.",
+          "days": "Los días en que se aplica este precio. Déjalo vacío para todos los días.",
+          "holidays": "Cómo se tarifica un festivo. Puede contar como un día de fin de semana o como un domingo. Los festivos proceden del calendario del repositorio para tu país."
+        }
+      },
+      "rates_day": {
+        "title": "¿Desde cuándo valen los nuevos precios?",
+        "description": "Los días anteriores conservan los precios antiguos.",
+        "data": {
+          "switch_day": "Primer día de los nuevos precios",
+          "correction": "Esto corrige un error"
+        },
+        "data_description": {
+          "switch_day": "Hoy o antes.",
+          "correction": "Actívelo para usar los nuevos precios todos los días, también los anteriores. La fecha se ignora."
+        }
+      },
       "rate_tiers": {
         "title": "Tramos de precio de este cambio de precio",
         "description": "{tiers}\n\nUn tramo de precio sustituye al precio base cuando se ha consumido esa cantidad en la factura.",
@@ -419,6 +517,7 @@
     "error": {
       "invalid_tariff": "Estos precios no se pueden usar. Comprueba los valores.",
       "empty_period": "El precio debe empezar y terminar a horas distintas.",
+      "rate_name_used": "Otro de estos precios tiene este nombre. Dé a este un nombre propio o cambie el otro.",
       "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Elige un plan de la lista.",
       "name_used": "Give a name that no other utility of yours has.",
@@ -426,6 +525,7 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Ya empieza un cambio de precio ese día. Edita ese o elige otro día.",
       "too_many": "Has llegado al límite de 100 cambios de precio. Quita primero los antiguos.",
+      "day_in_future": "Elija hoy o un día anterior.",
       "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura.",
       "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen."
     }
@@ -929,6 +1029,7 @@
         "title": "Tarifa",
         "description": "Se sigue ahora: {tariff_summary}. Facturas: {bills_summary}. Franjas: {windows_summary}. Si eliges otro plan, se conservan tus sensores, sus nombres y su historial.",
         "menu_options": {
+          "manual_edit": "Editar mis precios",
           "country": "Elegir otro plan",
           "bills": "Facturas",
           "windows": "Franjas baratas y caras",
@@ -1143,14 +1244,16 @@
           "vat_rate": "IVA",
           "vat_included": "Los precios ya incluyen el IVA",
           "bill_start_day": "Día del mes en que empieza una factura",
-          "timed_rate": "Precio de la franja horaria"
+          "timed_rate": "Precio de la franja horaria",
+          "timed_start": "Precio por franja desde",
+          "timed_end": "Precio por franja hasta"
         },
         "data_description": {
           "name": "Un nombre para la tarifa, que se muestra como título de la integración.",
           "country": "El país del suministro.",
           "base_rate_name": "El nombre que se muestra para el precio que se aplica cuando no rige ninguna franja horaria.",
           "base_rate": "El precio de un kWh en el precio principal, tal como figura en tu factura. Por ejemplo, 0.30.",
-          "export_rate": "Lo que cobras por cada kWh exportado. Déjalo en 0 si no cobras nada.",
+          "export_rate": "Lo que le pagan por un kWh exportado. Si cambia según la hora, escriba aquí el precio del resto del día y añada los demás en Precios de exportación por franja horaria. Déjelo en 0 si no le pagan nada.",
           "standing_charge": "El cargo fijo diario, sin IVA salvo que indiques que los precios lo incluyen.",
           "levy": "Un cargo fijo mensual, como una tasa de servicio público. Déjalo en 0 si no hay ninguno.",
           "discount_rate": "Un porcentaje que se descuenta del coste de la energía, como un descuento por pronto pago.",
@@ -1158,15 +1261,73 @@
           "vat_rate": "El tipo de IVA en porcentaje. Parte del tipo vigente hoy en el país, tomado del repositorio de tarifas, y puedes cambiarlo. Activa «Los precios ya incluyen el IVA» cuando los precios de arriba ya lo contengan.",
           "vat_included": "Actívalo cuando los precios de arriba sean los que pagas, con el IVA incluido.",
           "bill_start_day": "El día del mes en que empieza el periodo de facturación de tu proveedor, de 1 a 28.",
-          "timed_rate": "El precio de un kWh en la franja horaria de la plantilla elegida, tal como figura en tu factura. Por ejemplo, 0.15."
+          "timed_rate": "El precio de un kWh en la franja horaria de la plantilla elegida, tal como figura en tu factura. Por ejemplo, 0.15.",
+          "timed_start": "La hora a la que empieza el precio por franja horaria. Cámbiela si su tarifa tiene otro horario.",
+          "timed_end": "La hora a la que termina el precio por franja horaria. Puede ser anterior al inicio si el precio pasa de medianoche."
         }
       },
       "manual_more": {
         "title": "Precios por franja horaria",
-        "description": "Añade un precio que se aplica a ciertas horas, como un precio nocturno. Donde los precios se solapan, se aplica el más barato.",
+        "description": "Añada un precio que se aplica a ciertas horas, como uno nocturno. Donde se solapen, se aplica el más barato.\n\nPrecios por horas hasta ahora:\n{timed}",
         "menu_options": {
           "manual_period": "Añadir un precio por franja horaria",
+          "manual_pick": "Cambiar o quitar un precio por horas",
+          "manual_export": "Precios de exportación por franja horaria",
           "manual_done": "Finalizar"
+        }
+      },
+      "manual_export": {
+        "title": "Precios de exportación por franja horaria",
+        "description": "Añada un precio que le pagan por exportar a ciertas horas, como uno de tarde. Donde se solapen, se aplica el más alto.\n\nPrecios por horas hasta ahora:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Añadir un precio de exportación por franja horaria",
+          "manual_export_pick": "Cambiar o quitar un precio de exportación por franja horaria",
+          "manual_more": "Volver a los precios por franja horaria"
+        }
+      },
+      "manual_export_period": {
+        "title": "Añadir un precio de exportación por franja horaria",
+        "data": {
+          "name": "Nombre",
+          "rate": "Precio",
+          "start": "Desde",
+          "end": "Hasta",
+          "days": "Días",
+          "holidays": "Festivos"
+        },
+        "data_description": {
+          "name": "Un nombre para este precio de exportación, como Tarde.",
+          "rate": "Lo que le pagan por un kWh exportado mientras se aplica este precio.",
+          "start": "La hora a la que empieza este precio cada día.",
+          "end": "La hora a la que termina este precio. Puede ser anterior al inicio, para un precio que se extiende durante la noche.",
+          "days": "Los días en que se aplica este precio. Déjalo vacío para todos los días.",
+          "holidays": "Cómo se tarifica un festivo. Puede contar como un día de fin de semana o como un domingo. Los festivos proceden del calendario del repositorio para tu país."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Cambiar o quitar un precio de exportación por franja horaria",
+        "data": {
+          "timed_rate": "Precios de exportación por franja horaria"
+        }
+      },
+      "manual_export_change": {
+        "title": "Cambiar o quitar un precio de exportación por franja horaria",
+        "data": {
+          "name": "Nombre",
+          "rate": "Precio",
+          "start": "Desde",
+          "end": "Hasta",
+          "days": "Días",
+          "holidays": "Festivos",
+          "remove": "Quitar este precio de exportación por franja horaria"
+        },
+        "data_description": {
+          "name": "Un nombre para este precio de exportación, como Tarde.",
+          "rate": "Lo que le pagan por un kWh exportado mientras se aplica este precio.",
+          "start": "La hora a la que empieza este precio cada día.",
+          "end": "La hora a la que termina este precio. Puede ser anterior al inicio, para un precio que se extiende durante la noche.",
+          "days": "Los días en que se aplica este precio. Déjalo vacío para todos los días.",
+          "holidays": "Cómo se tarifica un festivo. Puede contar como un día de fin de semana o como un domingo. Los festivos proceden del calendario del repositorio para tu país."
         }
       },
       "manual_period": {
@@ -1304,15 +1465,55 @@
         "data_description": {
           "export_started_on": "Solo hace falta si el precio cambia con la antigüedad del contrato. Sin fecha se usa el primer precio."
         }
+      },
+      "manual_pick": {
+        "title": "Cambiar un precio por horas",
+        "data": {
+          "timed_rate": "Precio por horas"
+        }
+      },
+      "manual_change": {
+        "title": "Precio por horas",
+        "data": {
+          "name": "Nombre",
+          "rate": "Precio",
+          "start": "Desde",
+          "end": "Hasta",
+          "days": "Días",
+          "holidays": "Festivos",
+          "remove": "Quitar este precio por horas"
+        },
+        "data_description": {
+          "name": "Un nombre para este precio por franja horaria, por ejemplo Noche.",
+          "rate": "El precio de un kWh mientras se aplica este precio.",
+          "start": "La hora a la que empieza este precio cada día.",
+          "end": "La hora a la que termina este precio. Puede ser anterior al inicio, para un precio que se extiende durante la noche.",
+          "days": "Los días en que se aplica este precio. Déjalo vacío para todos los días.",
+          "holidays": "Cómo se tarifica un festivo. Puede contar como un día de fin de semana o como un domingo. Los festivos proceden del calendario del repositorio para tu país."
+        }
+      },
+      "rates_day": {
+        "title": "¿Desde cuándo valen los nuevos precios?",
+        "description": "Los días anteriores conservan los precios antiguos.",
+        "data": {
+          "switch_day": "Primer día de los nuevos precios",
+          "correction": "Esto corrige un error"
+        },
+        "data_description": {
+          "switch_day": "Hoy o antes.",
+          "correction": "Actívelo para usar los nuevos precios todos los días, también los anteriores. La fecha se ignora."
+        }
       }
     },
     "error": {
       "clear_while_offline": "No se puede acceder al repositorio, así que borrar los archivos guardados no dejaría ningún precio. Inténtalo de nuevo cuando sea accesible.",
       "invalid_tariff": "Estos precios no se pueden usar. Comprueba los valores.",
       "empty_period": "El precio debe empezar y terminar a horas distintas.",
+      "rate_name_used": "Otro de estos precios tiene este nombre. Dé a este un nombre propio o cambie el otro.",
       "unknown_plan": "Elige un plan de la lista.",
       "backfill_needs_meter": "Elige primero el contador de importación. El relleno lee sus estadísticas.",
       "meter_reused": "{entity} está elegido para más de un contador. Da a cada contador su propio sensor. El contador de toda la casa debe contar toda la energía que usó la casa, incluidas la solar y la batería, no solo la que vino de la red.",
+      "day_in_future": "Elija hoy o un día anterior.",
       "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura.",
       "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen."
     },
