@@ -12,6 +12,7 @@ import {
 } from "./utility-tariffs-tile.js";
 
 const CARD = "utility-tariffs-dashboard";
+const EDITOR = "utility-tariffs-dashboard-editor";
 const SETTINGS = "/config/integrations/integration/utility_tariffs";
 const REPAIRS = "/config/repairs";
 const PAGES = ["overview", "prices", "home", "bills", "plan"];
@@ -64,6 +65,8 @@ Object.assign(WORDS.en, {
   unset_battery_discharge: "Energy taken out of the battery splits the saving between solar and the battery.", unset_battery_charge: "Energy put into the battery makes that split exact.", unset_fits: "This looks right: {sensors}.", unset_none: "No sensor here looks right.", open_settings: "Open the settings",
   bill_feed: "The bill of a tariff whose price changes through the day is not worked out yet.",
   bill_wait: "The bill appears here after the first whole day.",
+  look: "Look", look_new: "New look", look_new_note: "One card for each tariff, with its pages in a row of buttons.",
+  look_classic: "Classic look", look_classic_note: "The earlier dashboard, made of standard cards.",
 });
 
 const CHEVRON = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>';
@@ -824,10 +827,50 @@ class TariffDashboard extends HTMLElement {
   }
 }
 
+/* The dashboard's own settings, opened by Home Assistant from the pencil on the dashboard. */
+class DashboardEditor extends HTMLElement {
+  setConfig(config) { this.config = config; this.draw(); }
+
+  set hass(hass) {
+    const first = !this._hass;
+    this._hass = hass;
+    if (first) { store.readWords(hass); this.draw(); }
+  }
+
+  connectedCallback() { this.unwatch = store.watch(() => this.draw()); this.draw(); }
+
+  disconnectedCallback() { this.unwatch?.(); }
+
+  /* The new look is the default, so choosing it leaves nothing in the configuration. */
+  choose(look) {
+    const { look: _was, ...config } = this.config;
+    this.config = look === "classic" ? { ...config, look } : config;
+    this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this.config }, bubbles: true, composed: true }));
+  }
+
+  draw() {
+    if (!this.config || !this._hass) return;
+    const root = this.shadowRoot || this.attachShadow({ mode: "open" });
+    const voice = new Voice(this._hass, null), text = (key) => esc(voice.say(key)), now = this.config.look === "classic" ? "classic" : "new";
+    root.innerHTML = `<style>${EDITOR_CSS}</style><fieldset><legend>${text("look")}</legend>${["new", "classic"].map((look) =>
+      `<label><input type="radio" name="look" value="${look}" ${look === now ? "checked" : ""}><span><b>${text(`look_${look}`)}</b><small>${text(`look_${look}_note`)}</small></span></label>`).join("")}</fieldset>`;
+    for (const input of root.querySelectorAll("input")) input.addEventListener("change", () => this.choose(input.value));
+  }
+}
+
+const EDITOR_CSS = `
+fieldset{border:0;margin:0;padding:0;color:var(--primary-text-color)}
+legend{padding:0 0 8px;font-weight:500}
+label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 0;cursor:pointer}
+input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--primary-color)}
+b{display:block;font-weight:500}
+small{display:block;margin-top:2px;font-size:14px;color:var(--secondary-text-color)}`;
+
 const CSS_ = globalThis.CSS ?? { escape: (text) => text };
 
 function define() {
   if (!customElements.get(CARD)) customElements.define(CARD, TariffDashboard);
+  if (!customElements.get(EDITOR)) customElements.define(EDITOR, DashboardEditor);
 }
 if (typeof document !== "undefined") {
   define();
@@ -836,4 +879,4 @@ if (typeof document !== "undefined") {
   const again = setInterval(() => { define(); if (++tries > 300) clearInterval(again); }, 100);
 }
 
-export { View, DRAW, boards, bannerWords, rangeOf, rangeNote, TariffDashboard };
+export { View, DRAW, boards, bannerWords, rangeOf, rangeNote, TariffDashboard, DashboardEditor };

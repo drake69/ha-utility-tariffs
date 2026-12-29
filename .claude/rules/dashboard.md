@@ -11,6 +11,8 @@ paths:
 
 There are two looks. A page with this version's script asks for `look: cards` and gets the card in
 `frontend/utility-tariffs-dashboard.js`. An older script, or `look: classic`, gets the examples below.
+The look is chosen in the form behind **Edit dashboard** (`DashboardEditor`, `getConfigElement`).
+Never set `noEditor`: a dashboard added from Community dashboards then has no way to its settings.
 
 ## The card
 

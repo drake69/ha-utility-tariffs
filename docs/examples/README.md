@@ -20,8 +20,11 @@ has, so a renamed device or entity still works and nothing is pasted. It leaves 
 sensor the tariff does not have. If the page says the strategy timed out, reload it once. To change
 the cards, paste the YAML below instead.
 
-An address of a page from an earlier version still opens, at the page that now shows the same. To
-keep the look of the earlier version, made of standard cards, add `look: classic` under `type`.
+An address of a page from an earlier version still opens, at the page that now shows the same.
+
+To go back to the look of the earlier version, made of standard cards, open the dashboard, choose
+**Edit dashboard** (the pencil, or the three dots on a phone) and pick **Classic look**. The same
+form brings the new look back. In YAML it is `look: classic` under `type`.
 
 ## A tab for each tariff
 

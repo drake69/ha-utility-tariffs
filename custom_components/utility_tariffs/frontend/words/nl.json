@@ -309,5 +309,10 @@
   "unset_none": "Geen sensor lijkt hier te kloppen.",
   "open_settings": "De instellingen openen",
   "bill_feed": "De rekening van een tarief waarvan de prijs door de dag heen verandert, wordt nog niet berekend.",
-  "bill_wait": "De rekening verschijnt hier na de eerste hele dag."
+  "bill_wait": "De rekening verschijnt hier na de eerste hele dag.",
+  "look": "Uiterlijk",
+  "look_new": "Nieuw uiterlijk",
+  "look_new_note": "Eén kaart per tarief, met de pagina’s in een rij knoppen.",
+  "look_classic": "Klassiek uiterlijk",
+  "look_classic_note": "Het eerdere dashboard, gemaakt van standaardkaarten."
 }

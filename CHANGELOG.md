@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Choose the look of the bundled dashboard without YAML.** **Edit dashboard** now opens a form with **New look** and **Classic look**. Before, it only offered to take control, which stops the dashboard following your tariffs. **Take control** is still there, under the three dots of the form.
+
 ## 1.11.0b7
 
 This beta gives the bundled dashboard a new look, compares plans over up to a year, and brings back the prices and tiles of a half-hourly tariff with a meter. Tell us if a figure on the new dashboard looks wrong, or if a translation reads badly.

@@ -309,5 +309,10 @@
   "unset_none": "Ingen sensor ser rigtig ud her.",
   "open_settings": "Åbn indstillingerne",
   "bill_feed": "Regningen for en tarif, hvis pris ændrer sig i løbet af dagen, beregnes ikke endnu.",
-  "bill_wait": "Regningen vises her efter den første hele dag."
+  "bill_wait": "Regningen vises her efter den første hele dag.",
+  "look": "Udseende",
+  "look_new": "Nyt udseende",
+  "look_new_note": "Ét kort for hver tarif, med siderne i en række knapper.",
+  "look_classic": "Klassisk udseende",
+  "look_classic_note": "Det tidligere dashboard, lavet af standardkort."
 }

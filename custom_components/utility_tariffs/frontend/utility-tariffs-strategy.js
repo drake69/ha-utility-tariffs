@@ -3,8 +3,8 @@
 // whose whole configuration is:
 //   strategy:
 //     type: custom:utility-tariffs
-// The integration builds the tabs for the tariffs this install has, so nothing is renamed. Add
-// `look: classic` under the type for the dashboard as it was before the redesign.
+// The integration builds the tabs for the tariffs this install has, so nothing is renamed. The
+// pencil on the dashboard chooses the look: `look: classic` is the one from before the redesign.
 const WS_TYPE = "utility_tariffs/dashboard";
 const NAME = "utility-tariffs";
 const NOT_READY = ["unknown_command", "not_found"];
@@ -27,7 +27,12 @@ const MAX_REBUILDS = 2;
 const MAX_NODES = 60000;
 
 class UtilityTariffsStrategy extends HTMLElement {
-  static noEditor = true;
+  // The form behind the pencil. Without one Home Assistant only offers to take control, which
+  // freezes the dashboard as it is.
+  static async getConfigElement() {
+    await import("/utility_tariffs/utility-tariffs-dashboard.js");
+    return document.createElement("utility-tariffs-dashboard-editor");
+  }
 
   // True when the page shows Home Assistant's timeout for this strategy and `rebuild` was called.
   // The error card is drawn inside a shadow root, so the search goes through them.

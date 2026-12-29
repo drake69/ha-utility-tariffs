@@ -126,7 +126,7 @@ HARNESS = """
 globalThis.HTMLElement = class {};
 const [, , tileFile, boardFile, words] = process.argv;
 const { WORDS, story } = await import(tileFile);
-const { DRAW, View, bannerWords, boards } = await import(boardFile);
+const { DRAW, View, bannerWords, boards, DashboardEditor } = await import(boardFile);
 const fs = await import("node:fs");
 const english = { ...WORDS.en };
 for (const file of fs.readdirSync(words)) WORDS[file.split(".")[0]] = JSON.parse(fs.readFileSync(`${words}/${file}`, "utf8"));
@@ -179,7 +179,20 @@ const drawn = (language, page, { over = {}, card = {}, one = tile } = {}) => {
 const pages = {};
 for (const language of Object.keys(WORDS)) for (const page of Object.keys(DRAW)) (pages[language] ??= {})[page] = drawn(language, page);
 const stepped = drawn("en", "one", { one: { ...tile, service: "gas" }, over: { "sensor.bill_so_far": state(40, { projected_bill: 900, tier: 2, tier_count: 2, tier_price: 0.5, tier_kwh_left: null, rows: [{ line: "tier_1", paid: 30, projected: 700, last: null }, { line: "Total", paid: 40, projected: 900, last: 100, total: true }] }) } });
-console.log(JSON.stringify({ english, pages, stepped }));
+globalThis.CustomEvent = class { constructor(type, init) { Object.assign(this, { type }, init); } };
+const picked = (config, look) => {
+  const editor = new DashboardEditor(), sent = [];
+  const root = { innerHTML: "", querySelectorAll: () => [] };
+  Object.assign(editor, { shadowRoot: root, dispatchEvent: (event) => sent.push(event) });
+  editor.setConfig(config);
+  editor.hass = { locale: { language: "en" } };
+  const shown = /value="(\\w+)" checked/.exec(root.innerHTML)[1];
+  editor.choose(look);
+  return { shown, type: sent[0].type, config: sent[0].detail.config };
+};
+const type = "custom:utility-tariffs";
+const looks = { classic: picked({ type }, "classic"), back: picked({ type, look: "classic" }, "new") };
+console.log(JSON.stringify({ english, pages, stepped, looks }));
 """
 
 
@@ -220,6 +233,16 @@ def test_every_word_is_translated_and_keeps_its_values(
     for key, text in english.items():
         assert words[key].strip(), key
         assert sorted(GAP.findall(words[key])) == sorted(GAP.findall(text)), key
+
+
+def test_the_editor_sets_the_look_and_takes_it_out_again(card_run: dict[str, Any]) -> None:
+    kind = "custom:utility-tariffs"
+    assert card_run["looks"] == {
+        "classic": {
+            "shown": "new", "type": "config-changed", "config": {"type": kind, "look": "classic"},
+        },
+        "back": {"shown": "classic", "type": "config-changed", "config": {"type": kind}},
+    }
 
 
 def test_every_page_is_drawn_whole_in_every_language(card_run: dict[str, Any]) -> None:

@@ -257,7 +257,7 @@ const page = (message) => element([element([], element([text(message)]))]);
     names: before, againInNewRegistry: Object.keys(fresh), afterFirst, afterSecond,
     ok: ok.views[0], classic: classic.views[0], brokenText: broken.views[0].cards[0].content, slow, tries, calls,
     neverText: never.views[0].cards[0].content, recovery, trace: window.utilityTariffsStrategy,
-    suggestions: Strategy.getCreateSuggestions({}), noEditor: Strategy.noEditor,
+    suggestions: Strategy.getCreateSuggestions({}), noEditor: Strategy.noEditor ?? false, editor: typeof Strategy.getConfigElement,
     listed: window.customStrategies.find((e) => e.type === "utility-tariffs"),
   }));
   process.exit(0); // the script's 30 second watch would otherwise hold node open
@@ -290,7 +290,8 @@ def test_the_script_lists_itself_once_beside_other_strategies(script_run: dict[s
     assert script_run["afterFirst"] == ["someone-elses", "utility-tariffs"]
     assert script_run["afterSecond"] == ["someone-elses", "utility-tariffs"]
     assert script_run["listed"]["name"] == "Utility Tariffs"
-    assert script_run["noEditor"] is True
+    # The pencil opens the form for the look. With `noEditor` it only offers to take control.
+    assert (script_run["noEditor"], script_run["editor"]) == (False, "function")
     assert script_run["suggestions"]["title"] == "Utility Tariffs"
 
 

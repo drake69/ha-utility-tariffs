@@ -309,5 +309,10 @@
   "unset_none": "Aucun capteur ne semble convenir.",
   "open_settings": "Ouvrir les paramètres",
   "bill_feed": "La facture d’un tarif dont le prix change au fil de la journée n’est pas encore calculée.",
-  "bill_wait": "La facture apparaît ici après le premier jour complet."
+  "bill_wait": "La facture apparaît ici après le premier jour complet.",
+  "look": "Apparence",
+  "look_new": "Nouvelle apparence",
+  "look_new_note": "Une carte par tarif, avec ses pages dans une rangée de boutons.",
+  "look_classic": "Apparence classique",
+  "look_classic_note": "L’ancien tableau de bord, fait de cartes standard."
 }

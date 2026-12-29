@@ -309,5 +309,10 @@
   "unset_none": "Ningún sensor parece correcto.",
   "open_settings": "Abrir los ajustes",
   "bill_feed": "Aún no se calcula la factura de una tarifa cuyo precio cambia a lo largo del día.",
-  "bill_wait": "La factura aparece aquí tras el primer día completo."
+  "bill_wait": "La factura aparece aquí tras el primer día completo.",
+  "look": "Aspecto",
+  "look_new": "Aspecto nuevo",
+  "look_new_note": "Una tarjeta por tarifa, con sus páginas en una fila de botones.",
+  "look_classic": "Aspecto clásico",
+  "look_classic_note": "El panel anterior, hecho con tarjetas estándar."
 }
