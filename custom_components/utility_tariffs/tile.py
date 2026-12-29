@@ -125,9 +125,11 @@ def price_rows(coordinator: TariffCoordinator, now: datetime) -> list[dict[str, 
 
 
 def powers(coordinator: TariffCoordinator) -> dict[str, float] | None:
-    """The power each meter shows, in kW over the last minutes, or None with no import meter."""
+    """The power each meter shows, in kW over the last minutes, or None with no import meter.
+
+    A meter that has not risen twice yet has no power to show, so it is left out."""
     accountant = coordinator.accountant
-    if accountant is None or accountant.power_kw(CONF_IMPORT_ENERGY) is None:
+    if accountant is None:
         return None
     found = {}
     for name, option in METERS.items():

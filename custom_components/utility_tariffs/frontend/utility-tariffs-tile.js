@@ -237,7 +237,7 @@ function story(tile, hass, at = null) {
   const today = voice.local(now);
   const hours = days[today.day] || Array(24).fill(null);
   const old = state("import_price")?.attributes?.out_of_date === true || !!tile.out_of_date;
-  const metered = tile.powers !== null && tile.cost_today !== null;
+  const metered = tile.powers !== null;
   const base = { voice, tile, name, slots, slot, price, per: unit, days, hours, now, shown, at, electricity, old, metered, hod: voice.local(shown).hod,
     heading: num(state("bill_so_far")?.attributes?.projected_bill), last: value("last_bill"), spent: tile.cost_today,
     solar: electricity && !!tile.meters.house, battery: electricity && !!tile.meters.battery_discharge, charge: num(hass.states[tile.battery_soc]?.state),
@@ -292,7 +292,7 @@ function other(base, say) {
   const meterUnit = store.hass?.states[tile.meters.import]?.attributes?.unit_of_measurement || unit;
   const amount = rows.length ? voice.amount(used, meterUnit) : null;
   const colour = (SERVICES[tile.service] || SERVICES.custom).colour;
-  return { ...base, lead: say(tile.cost_today < 0 ? "has_made" : "has_cost", { name }), big: voice.money(Math.abs(tile.cost_today)), unit: say("today"),
+  return { ...base, lead: say(tile.cost_today < 0 ? "has_made" : "has_cost", { name }), big: voice.money(Math.abs(tile.cost_today ?? 0)), unit: say("today"),
     flow: { long: amount === null ? "" : price === null ? say("used", { amount }) : say("used_at", { amount, price: voice.price(price), unit }), short: amount === null ? "" : say("used", { amount }), d: "", colour } };
 }
 
@@ -589,7 +589,7 @@ function billTab(st, hass) {
   const note = gap === null ? "" : `<p class="note">${esc(say(gap >= 0 ? "bill_less" : "bill_more", { amount: voice.money(st.heading, 0), gap: voice.money(Math.abs(gap), 0) }))}</p>`;
   const solar = num(hass.states[tile.entities.solar_savings_this_period]?.state), battery = num(hass.states[tile.entities.battery_savings_this_period]?.state), all = num(hass.states[tile.entities.savings_this_period]?.state);
   const saved = solar !== null && battery !== null && solar + battery > 0.005 ? say("period_split", { solar: voice.money(solar), battery: voice.money(battery) }) : all !== null && all > 0.005 ? say("period_saved", { amount: voice.money(all) }) : "";
-  const title = a.days_in_period ? say("bill_day", { day: Math.min((a.days_priced ?? 0) + 1, a.days_in_period), days: a.days_in_period }) : say("this_bill");
+  const title = a.days_in_period ? say("bill_day", { day: Math.min(Math.max(a.days_priced ?? 1, 1), a.days_in_period), days: a.days_in_period }) : say("this_bill");
   return `<h3>${esc(title)}</h3>${bars}${rows}${note}${saved ? `<p class="note">${esc(saved)}</p>` : ""}`;
 }
 
