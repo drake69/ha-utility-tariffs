@@ -118,6 +118,9 @@ DEFAULT_LOW_PERCENTILE = 10
 DEFAULT_HIGH_PERCENTILE = 90
 MAX_LOW_PERCENTILE = 49
 MIN_HIGH_PERCENTILE = 51
+CONF_PEAK_LIMIT = "peak_limit_kw"  # a peak up to this raises no warning
+DEFAULT_PEAK_LIMIT = 0
+MAX_PEAK_LIMIT = 100
 
 CONF_IMPORT_ENERGY = "import_energy_entity"  # the user's meter: kWh imported, only ever rising
 CONF_EXPORT_TARIFF = "export_tariff"  # "country/provider/tariff" picked to sell power

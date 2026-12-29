@@ -14,6 +14,7 @@ from .entity import TariffEntity, per_fuel
 from .forecast import is_spike, percents_of
 from .info_sensor import info_binary_sensors
 from .off_peak import around, off_peak_stretches
+from .peak_sensor import add_peak_entity
 from .windows import current_window
 
 if TYPE_CHECKING:
@@ -37,6 +38,7 @@ async def async_setup_entry(
             ]
         )
         add(info_binary_sensors(data))
+        add_peak_entity(data, add, "binary_sensor")
         if data.data.on_a_feed:  # only a published price can fall below zero
             add([NegativePrice(data, "negative_price"), PriceSpike(data, "price_spike")])
 

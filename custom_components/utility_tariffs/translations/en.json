@@ -396,6 +396,9 @@
   },
   "entity": {
     "sensor": {
+      "peak_demand": {
+        "name": "Peak demand this bill period"
+      },
       "valid_from": {
         "name": "Prices valid from"
       },
@@ -821,6 +824,9 @@
       }
     },
     "binary_sensor": {
+      "peak_demand_warning": {
+        "name": "Peak demand warning"
+      },
       "tomorrow_prices_available": {
         "name": "Tomorrow's prices available"
       },
@@ -844,6 +850,9 @@
       }
     },
     "number": {
+      "peak_limit_kw": {
+        "name": "Peak demand limit"
+      },
       "low_percentile": {
         "name": "Low price percentile"
       },

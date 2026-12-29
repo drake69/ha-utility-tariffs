@@ -396,6 +396,9 @@
   },
   "entity": {
     "sensor": {
+      "peak_demand": {
+        "name": "Buaic-éileamh sa tréimhse bhille seo"
+      },
       "valid_from": {
         "name": "Praghsanna bailí ó"
       },
@@ -821,6 +824,9 @@
       }
     },
     "binary_sensor": {
+      "peak_demand_warning": {
+        "name": "Rabhadh buaicéilimh"
+      },
       "tomorrow_prices_available": {
         "name": "Praghsanna an lae amárach ar fáil"
       },
@@ -844,6 +850,9 @@
       }
     },
     "number": {
+      "peak_limit_kw": {
+        "name": "Teorainn buaicéilimh"
+      },
       "low_percentile": {
         "name": "Peircintíl praghais íseal"
       },

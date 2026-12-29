@@ -51,6 +51,7 @@ from .info_sensor import info_sensors
 from .insight_sensor import PossibleSavingSensor, TariffHistorySensor, UnitCostSensor
 from .last_bill_sensor import LastBillSensor
 from .manual import changes_of
+from .peak_sensor import add_peak_entity
 from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
 from .price_attributes import band_price_parts, price_attributes
 from .price_figures import cheaper_periods, extreme_time, percent_of_highest
@@ -338,6 +339,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         for description in SENSORS
         if coordinator.service == SERVICE_ELECTRICITY or not _is_export(description.key)
     )
+    add_peak_entity(coordinator, add, "sensor")
     add(info_sensors(coordinator))
     add(day_class_sensors(coordinator))
     async_setup_band_sensors(coordinator, add)

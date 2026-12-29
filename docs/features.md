@@ -22,6 +22,7 @@ Every feature below that uses energy needs an import meter set in the
 - Run a load for a number of hours that need not be next to each other, such as the cheapest three
   hours of the night: call `utility_tariffs.find_cheapest_slots` with `mode: separate`.
 - Warn when the price is high or low with a ready-made blueprint (see [Price alert blueprints](#price-alert-blueprints)), or trigger on **Import price rating** becoming `high` or `very_high`.
+- Warn before a new peak raises the bill, on a plan that charges for your highest power: trigger on **Peak demand warning** (see [Peak demand](#peak-demand)).
 - Send the bill by email or notification with `utility_tariffs.bill_summary`.
 - Check a supplier's bill: call `utility_tariffs.check_bill` with the bill's first and last day and
   its total. It prices the same days from your meters and says how far the bill is off. A bill
@@ -58,6 +59,38 @@ prices in force on it.
 **Cost** and **Saving** over a window are priced for the last 30 days, the last 365 days and today, from the recorded half-hourly history. **Cost, last 30 days** is on by default and needs an import meter. **Saving, last 30 days** also needs a whole-home energy sensor. The other windows are off until you enable them on the entity page. A window crosses bill dates without trouble: the library prices it one bill period at a time and shares each standing charge by the days priced. A window longer than the history says so. `days_in_window` is its length, `days_covered` is how many days hold readings and `coverage` is the share of its time that was observed, so a new install does not claim a year. A saving window also has `bill_without_system` and `share`, the saving as a percentage of that bill. "Today" is the current local day so far.
 
 **Export credit this bill period** is what the energy you exported earned, in the plan's currency, each half hour priced at the export price in force. It is the same figure as the export compensation statistic, summed over the bill period, and it updates a few minutes after each hour. It needs an export meter in the options. A plan that pays nothing for export shows 0.
+
+## Peak demand
+
+Some plans charge for the highest power you draw in a bill period, as well as for the energy. One
+busy half hour, with the oven, a heater and a car charging together, then costs money for the whole
+month. On such a plan, with an import meter set, you get three entities:
+
+- **Peak demand warning** is on while the interval in progress is heading for a peak that raises
+  the bill. It joins the energy used since the interval began with the power you are drawing now.
+- **Peak demand this bill period** is the power the charge is set by so far.
+- **Peak demand limit** is a peak you accept. At the start of a bill period no peak is set, so on a
+  plan that charges for every kW almost any use raises the bill. Set the limit to a peak you
+  normally cannot avoid, for example 4 kW, and the warning stays off up to it.
+
+`extra_cost` on the warning is what the interval adds to the bill if the power stays as it is,
+taxes included, compared with drawing nothing. It comes from the same calculation as the bill. So
+a charge with a minimum gives no warning below it, and a charge that goes up in steps gives none
+until a step is crossed. `stay_under_kw` is the power that avoids it for the rest of the interval.
+It is 0 when the peak is already set.
+
+- The import meter must update every minute or so. With a meter that reports every half hour or
+  hour, the warning sees only energy already counted and can come too late.
+- An interval is a half hour, or an hour where the plan says so. A network that measures quarter
+  hours can count a peak a little higher than the one shown.
+- Some networks charge for the average of several peaks where the tariff store holds one peak. The
+  cost shown is then higher than the real one.
+- The charge is not in the import price, or in the cheapest window.
+
+To be told, import the peak demand blueprint with **Settings > Automations & scenes > Blueprints >
+Import blueprint**: `https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/peak_demand.yaml`.
+Its actions can use `{{ message }}`, `{{ extra_cost }}`, `{{ currency }}`, `{{ stay_under_kw }}` and
+`{{ until }}`. It waits a minute first, so a kettle does not set it off, and can skip a small cost.
 
 ## Cheap electricity used
 
