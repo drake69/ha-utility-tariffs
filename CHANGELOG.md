@@ -7,10 +7,11 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.11.0b6
 
-This beta adds price steps for your own utilities, gas and water priced per m³, a warning before a peak raises your bill, and blueprints that run things in the cheapest hours. Tell us if a gas or water bill looks wrong after changing its unit, or if a peak warning comes too often.
+This beta adds a tariff tile for your dashboard, price steps for your own utilities, own rates you can edit, gas and water priced per m³, a warning before a peak raises your bill, and blueprints that run things in the cheapest hours. Tell us if the tile shows a figure that looks wrong, or if a bill looks wrong after changing your own rates or their unit.
 
 **Added**
 
+- **A tariff tile for any dashboard.** Add the **Utility Tariffs tile** card to see what a tariff is costing you right now, or for gas and water what today has cost. Tap it for the detail: prices today and tomorrow, the cost of each hour, this bill and the last one. It is in English only for now. See [the tile page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/tile.md).
 - **Price steps for a utility of your own.** A price can now change with how much is used in a bill, such as one price for the first 8 m³ and a lower one after that. Add the steps from the **Timed rates** menu, or on a price change with **Change the price steps of this price change**. The amounts are in the unit of the utility. `set_rates` takes them as `tiers` and `get_rates` gives them back. A utility has timed rates or price steps, not both. Utilities already set up are not changed.
 - **Blueprints for the cheapest hours.** Three ready-made automations charge the car, heat the water or run an appliance in the cheapest hours of your electricity plan, in time for when you need it. Import one from [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#cheapest-hours-blueprints).
 - **A warning before a peak raises your bill.** On a plan that charges for your highest power, **Peak demand warning** turns on while the half hour or hour in progress is heading for a new peak that costs money. It says how much, and what power to stay under until when. **Peak demand this bill period** shows the peak so far, and **Peak demand limit** sets a peak you accept. There is a blueprint that sends the warning. It needs an import meter that updates every minute or so. A plan with no such charge gets none of this.
