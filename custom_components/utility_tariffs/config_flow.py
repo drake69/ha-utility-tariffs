@@ -31,6 +31,7 @@ from .const import (
     ALL_SERVICES,
     CONF_COUNTRY,
     CONF_ENTITY_KEY,
+    CONF_MANUAL,
     CONF_NAME,
     CONF_PAST_PLANS,
     CONF_SERVICE,
@@ -55,17 +56,16 @@ from .option_fields import (
     gas_meter_errors,
 )
 from .options_flow import TariffOptionsFlow
+from .plan_memory import plans_to_remember
 from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data, service_data
+from .rates_day import RatesDaySteps, prices_differ
 from .utility_flow import CustomUtilityFlow
 from .utility_steps import UtilitySteps
 
 
-def _plans_before(rows: Any, switch_day: date) -> list[dict[str, Any]]:
-    """The remembered plans that ended before *switch_day*. A later one is a change made again."""
-    return [dict(row) for row in rows if row[CONF_SWITCH_DAY] < switch_day.isoformat()]
-
-
-class UtilityTariffsConfigFlow(PlanSteps, UtilitySteps, ConfigFlow, domain=DOMAIN):
+class UtilityTariffsConfigFlow(
+    PlanSteps, UtilitySteps, RatesDaySteps, ConfigFlow, domain=DOMAIN
+):
     """Country, then supplier and plan together, then an area only where the plan has one."""
 
     VERSION = ENTRY_VERSION
@@ -226,13 +226,22 @@ class UtilityTariffsConfigFlow(PlanSteps, UtilitySteps, ConfigFlow, domain=DOMAI
             if unique in followed:
                 return self.async_abort(reason="already_configured")
             self._pending = (unique, title, plan)
-            if self._reconfigured is None or unique == self._reconfigured.unique_id:
+            if self._reconfigured is None:
+                return self._save(unique, title, plan)
+            if unique == self._reconfigured.unique_id:
+                saved = self._reconfigured.data.get(CONF_MANUAL)
+                if CONF_MANUAL in plan and saved and prices_differ(saved, plan[CONF_MANUAL]):
+                    return await self.async_step_rates_day()
                 return self._save(unique, title, plan)
             return await self.async_step_switch_day()
         self._pending = (unique, title, plan)
         if self._service in ONE_METER_SERVICES:
             return await self._options_page(f"options_{self._service}", None)
         return await self.async_step_options()
+
+    async def _rates_day_chosen(self, day: date | None) -> ConfigFlowResult:
+        self._switch_day = day
+        return self._save(*self._pending)
 
     async def async_step_switch_day(
         self, user_input: dict[str, Any] | None = None
@@ -280,12 +289,8 @@ class UtilityTariffsConfigFlow(PlanSteps, UtilitySteps, ConfigFlow, domain=DOMAI
         entry = self._get_reconfigure_entry()
         key = subentry.data.get(CONF_ENTITY_KEY) or subentry.unique_id or subentry.subentry_id
         kept = {k: v for k, v in subentry.data.items() if k not in PLAN_KEYS}
-        before = {k: subentry.data[k] for k in PLAN_KEYS if k in subentry.data}
-        if self._switch_day is not None and CONF_NAME in before:
-            kept[CONF_PAST_PLANS] = [
-                *_plans_before(subentry.data.get(CONF_PAST_PLANS, ()), self._switch_day),
-                {**before, CONF_SWITCH_DAY: self._switch_day.isoformat()},
-            ]
+        if self._switch_day is not None:
+            kept[CONF_PAST_PLANS] = plans_to_remember(subentry.data, self._switch_day, PLAN_KEYS)
         self.hass.config_entries.async_update_subentry(
             entry,
             subentry,

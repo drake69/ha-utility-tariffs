@@ -29,7 +29,8 @@ WATER = {**DATA, "service": "water", "tariff": "flat", "area": "all", "name": "W
 
 def _subentry(data: dict[str, str], options: dict[str, str] | None) -> ConfigSubentryData:
     """A followed fuel as the integration stores it: the plan and the options in one mapping."""
-    unique = "/".join(data[k] for k in ("country", "provider", "tariff", "area"))
+    keys = ("country", "provider", "tariff", "area")
+    unique = "manual" if "manual" in data else "/".join(data[k] for k in keys)
     service = data.get("service", "electricity")
     if service != "electricity":
         unique = f"{service}/{unique}"  # as the setup pages name a plan of another fuel

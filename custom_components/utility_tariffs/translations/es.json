@@ -106,7 +106,7 @@
           "country": "El país del suministro.",
           "base_rate_name": "El nombre que se muestra para el precio que se aplica cuando no rige ninguna franja horaria.",
           "base_rate": "El precio de un kWh en el precio principal, tal como figura en tu factura. Por ejemplo, 0.30.",
-          "export_rate": "Lo que cobras por cada kWh exportado. Déjalo en 0 si no cobras nada.",
+          "export_rate": "Lo que le pagan por un kWh exportado, igual a cualquier hora. Déjelo en 0 si no le pagan nada.",
           "standing_charge": "El cargo fijo diario, sin IVA salvo que indiques que los precios lo incluyen.",
           "levy": "Un cargo fijo mensual, como una tasa de servicio público. Déjalo en 0 si no hay ninguno.",
           "discount_rate": "Un porcentaje que se descuenta del coste de la energía, como un descuento por pronto pago.",
@@ -389,6 +389,18 @@
           "holidays": "Festivos"
         }
       },
+      "rates_day": {
+        "title": "¿Desde cuándo valen los nuevos precios?",
+        "description": "Los días anteriores conservan los precios antiguos.",
+        "data": {
+          "switch_day": "Primer día de los nuevos precios",
+          "correction": "Esto corrige un error"
+        },
+        "data_description": {
+          "switch_day": "Hoy o antes.",
+          "correction": "Actívelo para usar los nuevos precios todos los días, también los anteriores. La fecha se ignora."
+        }
+      },
       "rate_tiers": {
         "title": "Tramos de precio de este cambio de precio",
         "description": "{tiers}\n\nUn tramo de precio sustituye al precio base cuando se ha consumido esa cantidad en la factura.",
@@ -426,6 +438,7 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Ya empieza un cambio de precio ese día. Edita ese o elige otro día.",
       "too_many": "Has llegado al límite de 100 cambios de precio. Quita primero los antiguos.",
+      "day_in_future": "Elija hoy o un día anterior.",
       "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura.",
       "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen."
     }
@@ -1150,7 +1163,7 @@
           "country": "El país del suministro.",
           "base_rate_name": "El nombre que se muestra para el precio que se aplica cuando no rige ninguna franja horaria.",
           "base_rate": "El precio de un kWh en el precio principal, tal como figura en tu factura. Por ejemplo, 0.30.",
-          "export_rate": "Lo que cobras por cada kWh exportado. Déjalo en 0 si no cobras nada.",
+          "export_rate": "Lo que le pagan por un kWh exportado, igual a cualquier hora. Déjelo en 0 si no le pagan nada.",
           "standing_charge": "El cargo fijo diario, sin IVA salvo que indiques que los precios lo incluyen.",
           "levy": "Un cargo fijo mensual, como una tasa de servicio público. Déjalo en 0 si no hay ninguno.",
           "discount_rate": "Un porcentaje que se descuenta del coste de la energía, como un descuento por pronto pago.",
@@ -1304,6 +1317,18 @@
         "data_description": {
           "export_started_on": "Solo hace falta si el precio cambia con la antigüedad del contrato. Sin fecha se usa el primer precio."
         }
+      },
+      "rates_day": {
+        "title": "¿Desde cuándo valen los nuevos precios?",
+        "description": "Los días anteriores conservan los precios antiguos.",
+        "data": {
+          "switch_day": "Primer día de los nuevos precios",
+          "correction": "Esto corrige un error"
+        },
+        "data_description": {
+          "switch_day": "Hoy o antes.",
+          "correction": "Actívelo para usar los nuevos precios todos los días, también los anteriores. La fecha se ignora."
+        }
       }
     },
     "error": {
@@ -1313,6 +1338,7 @@
       "unknown_plan": "Elige un plan de la lista.",
       "backfill_needs_meter": "Elige primero el contador de importación. El relleno lee sus estadísticas.",
       "meter_reused": "{entity} está elegido para más de un contador. Da a cada contador su propio sensor. El contador de toda la casa debe contar toda la energía que usó la casa, incluidas la solar y la batería, no solo la que vino de la red.",
+      "day_in_future": "Elija hoy o un día anterior.",
       "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura.",
       "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen."
     },

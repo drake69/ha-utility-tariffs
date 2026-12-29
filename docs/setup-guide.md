@@ -63,7 +63,8 @@ flowchart TD
 ## Reconfigure
 
 Reconfigure changes the plan or your own rates. The sensors keep their entity IDs, history and
-place in the Energy dashboard, and the saved energy history is priced again under the new plan.
+place in the Energy dashboard. A change of plan, or of your own rates, asks for its first day, so
+earlier days keep the old prices. Configure asks the day for your own rates only.
 
 ```mermaid
 flowchart TD
@@ -72,7 +73,7 @@ flowchart TD
     B -->|My own rates| D[Rates form]
     C --> E[Integration reloads]
     D --> E
-    E --> F[Same entity IDs and history,<br/>energy history re-priced]
+    E --> F[Same entity IDs and history,<br/>earlier days keep the old prices]
 ```
 
 1. Open the integration, choose the three dots, then **Reconfigure**.
@@ -83,8 +84,8 @@ flowchart TD
 
    ![Pick another plan](images/reconfigure-2-plan.png)
 
-3. To change your own rates, enter the new rates in the form. Changing the rates means
-   reconfiguring again.
+3. To change your own rates, choose **Type in my own rates**, enter the new rates in the form, then
+   give their first day.
 
    ![Own rates form](images/reconfigure-3-own-rates.png)
 

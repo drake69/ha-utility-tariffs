@@ -106,7 +106,7 @@
           "country": "Das Land der Versorgung.",
           "base_rate_name": "Der Name des Preises, der gilt, wenn kein zeitabhängiger Preis greift.",
           "base_rate": "Der Preis einer kWh im Haupttarif (Arbeitspreis), so wie er auf deiner Rechnung steht. Zum Beispiel 0.30.",
-          "export_rate": "Was du für eine eingespeiste kWh erhältst. Lass 0 stehen, wenn du nichts erhältst.",
+          "export_rate": "Was Sie für eine eingespeiste kWh erhalten, zu jeder Tageszeit gleich. Bei 0 belassen, wenn Sie nichts erhalten.",
           "standing_charge": "Der feste Betrag pro Tag, ohne Mehrwertsteuer, sofern du nicht angibst, dass die Preise sie enthalten.",
           "levy": "Ein fester Betrag pro Monat, etwa eine Abgabe für öffentliche Dienste. Lass 0 stehen, wenn es keine gibt.",
           "discount_rate": "Ein Prozentsatz, der von den Energiekosten abgezogen wird, etwa ein Skonto bei pünktlicher Zahlung.",
@@ -389,6 +389,18 @@
           "holidays": "Feiertage"
         }
       },
+      "rates_day": {
+        "title": "Ab wann gelten die neuen Preise?",
+        "description": "Frühere Tage behalten die alten Preise.",
+        "data": {
+          "switch_day": "Erster Tag der neuen Preise",
+          "correction": "Das korrigiert einen Fehler"
+        },
+        "data_description": {
+          "switch_day": "Heute oder früher.",
+          "correction": "Einschalten, um die neuen Preise für alle Tage zu verwenden, auch frühere. Das Datum wird dann ignoriert."
+        }
+      },
       "rate_tiers": {
         "title": "Preisstufen dieser Preisänderung",
         "description": "{tiers}\n\nEine Preisstufe ersetzt den Grundpreis, sobald so viel in der Rechnung verbraucht ist.",
@@ -426,6 +438,7 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Am selben Tag beginnt bereits eine Preisänderung. Bearbeite diese oder wähle einen anderen Tag.",
       "too_many": "Du hast die Grenze von 100 Preisänderungen erreicht. Entferne zuerst alte.",
+      "day_in_future": "Wählen Sie heute oder einen früheren Tag.",
       "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein.",
       "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt."
     }
@@ -1150,7 +1163,7 @@
           "country": "Das Land der Versorgung.",
           "base_rate_name": "Der Name des Preises, der gilt, wenn kein zeitabhängiger Preis greift.",
           "base_rate": "Der Preis einer kWh im Haupttarif (Arbeitspreis), so wie er auf deiner Rechnung steht. Zum Beispiel 0.30.",
-          "export_rate": "Was du für eine eingespeiste kWh erhältst. Lass 0 stehen, wenn du nichts erhältst.",
+          "export_rate": "Was Sie für eine eingespeiste kWh erhalten, zu jeder Tageszeit gleich. Bei 0 belassen, wenn Sie nichts erhalten.",
           "standing_charge": "Der feste Betrag pro Tag, ohne Mehrwertsteuer, sofern du nicht angibst, dass die Preise sie enthalten.",
           "levy": "Ein fester Betrag pro Monat, etwa eine Abgabe für öffentliche Dienste. Lass 0 stehen, wenn es keine gibt.",
           "discount_rate": "Ein Prozentsatz, der von den Energiekosten abgezogen wird, etwa ein Skonto bei pünktlicher Zahlung.",
@@ -1304,6 +1317,18 @@
         "data_description": {
           "export_started_on": "Nur nötig, wenn sich der Preis mit dem Alter des Vertrags ändert. Ohne Datum gilt der erste Preis."
         }
+      },
+      "rates_day": {
+        "title": "Ab wann gelten die neuen Preise?",
+        "description": "Frühere Tage behalten die alten Preise.",
+        "data": {
+          "switch_day": "Erster Tag der neuen Preise",
+          "correction": "Das korrigiert einen Fehler"
+        },
+        "data_description": {
+          "switch_day": "Heute oder früher.",
+          "correction": "Einschalten, um die neuen Preise für alle Tage zu verwenden, auch frühere. Das Datum wird dann ignoriert."
+        }
       }
     },
     "error": {
@@ -1313,6 +1338,7 @@
       "unknown_plan": "Wähle einen Tarif aus der Liste.",
       "backfill_needs_meter": "Wähle zuerst den Bezugszähler. Das Auffüllen liest dessen Statistiken.",
       "meter_reused": "{entity} ist für mehr als einen Zähler gewählt. Gib jedem Zähler einen eigenen Sensor. Der Zähler für das ganze Haus muss die gesamte Energie zählen, die das Haus verbraucht hat, auch von Solar und Batterie, nicht nur den Bezug aus dem Netz.",
+      "day_in_future": "Wählen Sie heute oder einen früheren Tag.",
       "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein.",
       "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt."
     },

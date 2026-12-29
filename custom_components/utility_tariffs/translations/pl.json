@@ -106,7 +106,7 @@
           "country": "Kraj, w którym jest zasilanie.",
           "base_rate_name": "Nazwa stawki, która obowiązuje, gdy nie obowiązuje żadna stawka czasowa.",
           "base_rate": "Cena jednej kWh w stawce głównej, tak jak jest podana na rachunku. Na przykład 0.30.",
-          "export_rate": "Kwota, jaką otrzymujesz za jedną kWh oddaną do sieci. Zostaw 0, jeśli nic nie otrzymujesz.",
+          "export_rate": "Ile otrzymujesz za jedną oddaną kWh, tyle samo o każdej porze. Zostaw 0, jeśli nic nie otrzymujesz.",
           "standing_charge": "Stała opłata za każdy dzień, bez VAT, chyba że zaznaczysz, że ceny go zawierają.",
           "levy": "Stała opłata za każdy miesiąc, na przykład opłata na cele publiczne. Zostaw 0, jeśli jej nie ma.",
           "discount_rate": "Procent odliczany od opłaty za energię, na przykład rabat za terminową płatność.",
@@ -389,6 +389,18 @@
           "holidays": "Święta"
         }
       },
+      "rates_day": {
+        "title": "Od kiedy obowiązują nowe stawki?",
+        "description": "Wcześniejsze dni zachowują stare stawki.",
+        "data": {
+          "switch_day": "Pierwszy dzień nowych stawek",
+          "correction": "To poprawka błędu"
+        },
+        "data_description": {
+          "switch_day": "Dzisiaj lub wcześniej.",
+          "correction": "Włącz, aby użyć nowych stawek dla wszystkich dni, także wcześniejszych. Data jest wtedy pomijana."
+        }
+      },
       "rate_tiers": {
         "title": "Progi cenowe tej zmiany ceny",
         "description": "{tiers}\n\nPróg cenowy zastępuje cenę podstawową, gdy na rachunku zużyto taką ilość.",
@@ -426,6 +438,7 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "W tym dniu zaczyna się już zmiana ceny. Edytuj ją albo wybierz inny dzień.",
       "too_many": "Osiągnięto limit 100 zmian ceny. Najpierw usuń stare.",
+      "day_in_future": "Wybierz dzisiaj lub wcześniejszy dzień.",
       "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku.",
       "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo."
     }
@@ -1150,7 +1163,7 @@
           "country": "Kraj, w którym jest zasilanie.",
           "base_rate_name": "Nazwa stawki, która obowiązuje, gdy nie obowiązuje żadna stawka czasowa.",
           "base_rate": "Cena jednej kWh w stawce głównej, tak jak jest podana na rachunku. Na przykład 0.30.",
-          "export_rate": "Kwota, jaką otrzymujesz za jedną kWh oddaną do sieci. Zostaw 0, jeśli nic nie otrzymujesz.",
+          "export_rate": "Ile otrzymujesz za jedną oddaną kWh, tyle samo o każdej porze. Zostaw 0, jeśli nic nie otrzymujesz.",
           "standing_charge": "Stała opłata za każdy dzień, bez VAT, chyba że zaznaczysz, że ceny go zawierają.",
           "levy": "Stała opłata za każdy miesiąc, na przykład opłata na cele publiczne. Zostaw 0, jeśli jej nie ma.",
           "discount_rate": "Procent odliczany od opłaty za energię, na przykład rabat za terminową płatność.",
@@ -1304,6 +1317,18 @@
         "data_description": {
           "export_started_on": "Potrzebne tylko, gdy cena zmienia się z wiekiem umowy. Bez daty stosowana jest pierwsza cena."
         }
+      },
+      "rates_day": {
+        "title": "Od kiedy obowiązują nowe stawki?",
+        "description": "Wcześniejsze dni zachowują stare stawki.",
+        "data": {
+          "switch_day": "Pierwszy dzień nowych stawek",
+          "correction": "To poprawka błędu"
+        },
+        "data_description": {
+          "switch_day": "Dzisiaj lub wcześniej.",
+          "correction": "Włącz, aby użyć nowych stawek dla wszystkich dni, także wcześniejszych. Data jest wtedy pomijana."
+        }
       }
     },
     "error": {
@@ -1313,6 +1338,7 @@
       "unknown_plan": "Wybierz plan z listy.",
       "backfill_needs_meter": "Najpierw wybierz licznik poboru. Uzupełnianie odczytuje jego statystyki.",
       "meter_reused": "{entity} wybrano dla więcej niż jednego licznika. Daj każdemu licznikowi własny czujnik. Licznik całego domu musi liczyć całą energię zużytą w domu, także ze słońca i baterii, nie tylko z sieci.",
+      "day_in_future": "Wybierz dzisiaj lub wcześniejszy dzień.",
       "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku.",
       "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo."
     },

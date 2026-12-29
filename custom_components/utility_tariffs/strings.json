@@ -106,7 +106,7 @@
           "country": "The country of the supply.",
           "base_rate_name": "The name shown for the rate that applies when no timed rate does.",
           "base_rate": "The price of one kWh at the main rate, as it appears on your bill. For example 0.30.",
-          "export_rate": "What you are paid for one kWh exported. Leave at 0 if you are paid nothing.",
+          "export_rate": "What you are paid for one kWh exported, the same at all times of day. Leave at 0 if you are paid nothing.",
           "standing_charge": "The fixed charge for each day, before VAT unless you say prices include it.",
           "levy": "A fixed charge for each month, such as a public service levy. Leave at 0 if there is none.",
           "discount_rate": "A percentage taken off the energy charge, such as a prompt payment discount.",
@@ -389,6 +389,18 @@
           "holidays": "Public holidays"
         }
       },
+      "rates_day": {
+        "title": "When do the new rates start?",
+        "description": "Earlier days keep the old rates.",
+        "data": {
+          "switch_day": "First day of the new rates",
+          "correction": "These correct a mistake"
+        },
+        "data_description": {
+          "switch_day": "Today or earlier.",
+          "correction": "Turn on to use the new rates for every day, earlier ones too. The date is then ignored."
+        }
+      },
       "rate_tiers": {
         "title": "Price steps of this price change",
         "description": "{tiers}\n\nA price step replaces the base price once that much is used in the bill.",
@@ -426,6 +438,7 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
       "too_many": "You have reached the limit of 100 price changes. Remove old ones first.",
+      "day_in_future": "Choose today or an earlier day.",
       "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, from your bill.",
       "gas_needs_volume": "Your price is per m³, so choose a meter that counts gas by volume."
     }
@@ -1150,7 +1163,7 @@
           "country": "The country of the supply.",
           "base_rate_name": "The name shown for the rate that applies when no timed rate does.",
           "base_rate": "The price of one kWh at the main rate, as it appears on your bill. For example 0.30.",
-          "export_rate": "What you are paid for one kWh exported. Leave at 0 if you are paid nothing.",
+          "export_rate": "What you are paid for one kWh exported, the same at all times of day. Leave at 0 if you are paid nothing.",
           "standing_charge": "The fixed charge for each day, before VAT unless you say prices include it.",
           "levy": "A fixed charge for each month, such as a public service levy. Leave at 0 if there is none.",
           "discount_rate": "A percentage taken off the energy charge, such as a prompt payment discount.",
@@ -1304,6 +1317,18 @@
         "data_description": {
           "export_started_on": "Only needed where the price changes with the age of the contract. Without it, the first price is used."
         }
+      },
+      "rates_day": {
+        "title": "When do the new rates start?",
+        "description": "Earlier days keep the old rates.",
+        "data": {
+          "switch_day": "First day of the new rates",
+          "correction": "These correct a mistake"
+        },
+        "data_description": {
+          "switch_day": "Today or earlier.",
+          "correction": "Turn on to use the new rates for every day, earlier ones too. The date is then ignored."
+        }
       }
     },
     "error": {
@@ -1313,6 +1338,7 @@
       "unknown_plan": "Choose a plan from the list.",
       "backfill_needs_meter": "Choose the import meter first. The fill reads its statistics.",
       "meter_reused": "{entity} is chosen for more than one meter. Give each meter its own sensor. The whole home meter must count all the energy the home used, including solar and battery, not only what came from the grid.",
+      "day_in_future": "Choose today or an earlier day.",
       "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, from your bill.",
       "gas_needs_volume": "Your price is per m³, so choose a meter that counts gas by volume."
     },

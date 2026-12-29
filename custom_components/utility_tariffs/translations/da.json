@@ -106,7 +106,7 @@
           "country": "Forsyningens land.",
           "base_rate_name": "Det navn, der vises for den pris, der gælder, når ingen tidsstyret pris gælder.",
           "base_rate": "Prisen for én kWh til hovedprisen, som den står på din regning. Fx 0,30.",
-          "export_rate": "Hvad du får for én eksporteret kWh. Lad den stå på 0, hvis du ikke får noget.",
+          "export_rate": "Det, du får betalt for én eksporteret kWh, det samme hele døgnet. Lad stå på 0, hvis du ikke får noget.",
           "standing_charge": "Det faste gebyr pr. dag, før moms, medmindre du angiver, at priserne er inkl. moms.",
           "levy": "Et fast gebyr pr. måned, fx en afgift til offentlig service. Lad den stå på 0, hvis der ikke er nogen.",
           "discount_rate": "En procentdel, der trækkes fra energiomkostningen, fx en rabat for hurtig betaling.",
@@ -389,6 +389,18 @@
           "holidays": "Helligdage"
         }
       },
+      "rates_day": {
+        "title": "Hvornår gælder de nye priser fra?",
+        "description": "Tidligere dage beholder de gamle priser.",
+        "data": {
+          "switch_day": "Første dag med de nye priser",
+          "correction": "Dette retter en fejl"
+        },
+        "data_description": {
+          "switch_day": "I dag eller tidligere.",
+          "correction": "Slå til for at bruge de nye priser for alle dage, også tidligere. Datoen ignoreres så."
+        }
+      },
       "rate_tiers": {
         "title": "Pristrin for denne prisændring",
         "description": "{tiers}\n\nEt pristrin erstatter grundprisen, når så meget er brugt på regningen.",
@@ -426,6 +438,7 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "En prisændring starter allerede denne dag. Rediger den, eller vælg en anden dag.",
       "too_many": "Du har nået grænsen på 100 prisændringer. Fjern gamle først.",
+      "day_in_future": "Vælg i dag eller en tidligere dag.",
       "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
       "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen."
     }
@@ -1150,7 +1163,7 @@
           "country": "Forsyningens land.",
           "base_rate_name": "Det navn, der vises for den pris, der gælder, når ingen tidsstyret pris gælder.",
           "base_rate": "Prisen for én kWh til hovedprisen, som den står på din regning. Fx 0,30.",
-          "export_rate": "Hvad du får for én eksporteret kWh. Lad den stå på 0, hvis du ikke får noget.",
+          "export_rate": "Det, du får betalt for én eksporteret kWh, det samme hele døgnet. Lad stå på 0, hvis du ikke får noget.",
           "standing_charge": "Det faste gebyr pr. dag, før moms, medmindre du angiver, at priserne er inkl. moms.",
           "levy": "Et fast gebyr pr. måned, fx en afgift til offentlig service. Lad den stå på 0, hvis der ikke er nogen.",
           "discount_rate": "En procentdel, der trækkes fra energiomkostningen, fx en rabat for hurtig betaling.",
@@ -1304,6 +1317,18 @@
         "data_description": {
           "export_started_on": "Kun nødvendig, når prisen ændrer sig med aftalens alder. Uden dato bruges den første pris."
         }
+      },
+      "rates_day": {
+        "title": "Hvornår gælder de nye priser fra?",
+        "description": "Tidligere dage beholder de gamle priser.",
+        "data": {
+          "switch_day": "Første dag med de nye priser",
+          "correction": "Dette retter en fejl"
+        },
+        "data_description": {
+          "switch_day": "I dag eller tidligere.",
+          "correction": "Slå til for at bruge de nye priser for alle dage, også tidligere. Datoen ignoreres så."
+        }
       }
     },
     "error": {
@@ -1313,6 +1338,7 @@
       "unknown_plan": "Vælg en plan fra listen.",
       "backfill_needs_meter": "Vælg først importmåleren. Opfyldningen læser dens statistik.",
       "meter_reused": "{entity} er valgt til mere end én måler. Giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet brugte, også fra sol og batteri, ikke kun det fra nettet.",
+      "day_in_future": "Vælg i dag eller en tidligere dag.",
       "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
       "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen."
     },

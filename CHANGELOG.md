@@ -25,6 +25,9 @@ Each release has a section here. The release workflow publishes the section for 
 - **A price change added before a later one matches its page.** The page starts from the latest prices, but the timed rates and price steps were taken from the day the change starts, so the two could be mixed. All of them now come from the latest prices. `set_rates` still copies the ones in force on its day.
 - **The region list only offers regions with a plan.** In a country sold by region, such as Japan, choosing a region with no plan used to end the setup. Those regions are no longer listed, for water, gas and electricity. A country with no plan at all is not listed either. A plan you already follow is not changed.
 - **Plans closed to new customers are no longer suggested.** A plan the supplier has stopped selling is left out of **Plan rank**, **Cheapest plan saving** and the repair that names a cheaper plan. If you are on such a plan you keep it, with its prices and its place in the ranking, and you can still choose it in setup.
+- **Configure now saves changed own rates.** It used to drop them without a message.
+- **Changed own rates ask for their first day.** Days before it keep the old rates. If you are only correcting a mistake, say so and the new rates apply to every day.
+- **Changing plan twice from the same day keeps the plan from before that day.**
 
 ## 1.11.0b5
 

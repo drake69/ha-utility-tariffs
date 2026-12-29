@@ -106,7 +106,7 @@
           "country": "Il paese della fornitura.",
           "base_rate_name": "Il nome mostrato per il prezzo che si applica quando non vale nessuna fascia oraria.",
           "base_rate": "Il prezzo di un kWh al prezzo principale, come appare in bolletta. Ad esempio 0.30.",
-          "export_rate": "Quanto ti viene pagato per ogni kWh immesso. Lascia 0 se non ricevi nulla.",
+          "export_rate": "Quanto ti pagano per un kWh immesso, uguale a tutte le ore. Lascia 0 se non ti pagano nulla.",
           "standing_charge": "L'importo fisso giornaliero, IVA esclusa a meno che tu non indichi che i prezzi la includono.",
           "levy": "Un importo fisso mensile, come un onere di servizio pubblico. Lascia 0 se non ce n'è.",
           "discount_rate": "Una percentuale sottratta al costo dell'energia, come uno sconto per pagamento puntuale.",
@@ -389,6 +389,18 @@
           "holidays": "Festivi"
         }
       },
+      "rates_day": {
+        "title": "Da quando valgono le nuove tariffe?",
+        "description": "I giorni precedenti mantengono le vecchie tariffe.",
+        "data": {
+          "switch_day": "Primo giorno delle nuove tariffe",
+          "correction": "Sto correggendo un errore"
+        },
+        "data_description": {
+          "switch_day": "Oggi o prima.",
+          "correction": "Attiva per usare le nuove tariffe per tutti i giorni, anche precedenti. La data viene ignorata."
+        }
+      },
       "rate_tiers": {
         "title": "Scaglioni di prezzo di questa variazione di prezzo",
         "description": "{tiers}\n\nUno scaglione di prezzo sostituisce il prezzo base quando in bolletta si è consumata quella quantità.",
@@ -426,6 +438,7 @@
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Una variazione di prezzo inizia già in questo giorno. Modifica quella oppure scegli un altro giorno.",
       "too_many": "Hai raggiunto il limite di 100 variazioni di prezzo. Rimuovi prima quelle vecchie.",
+      "day_in_future": "Scegli oggi o un giorno precedente.",
       "gas_needs_factor": "Questo contatore misura il gas a volume. Inserisci l'energia di 1 m³ di gas, dalla bolletta.",
       "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume."
     }
@@ -1150,7 +1163,7 @@
           "country": "Il paese della fornitura.",
           "base_rate_name": "Il nome mostrato per il prezzo che si applica quando non vale nessuna fascia oraria.",
           "base_rate": "Il prezzo di un kWh al prezzo principale, come appare in bolletta. Ad esempio 0.30.",
-          "export_rate": "Quanto ti viene pagato per ogni kWh immesso. Lascia 0 se non ricevi nulla.",
+          "export_rate": "Quanto ti pagano per un kWh immesso, uguale a tutte le ore. Lascia 0 se non ti pagano nulla.",
           "standing_charge": "L'importo fisso giornaliero, IVA esclusa a meno che tu non indichi che i prezzi la includono.",
           "levy": "Un importo fisso mensile, come un onere di servizio pubblico. Lascia 0 se non ce n'è.",
           "discount_rate": "Una percentuale sottratta al costo dell'energia, come uno sconto per pagamento puntuale.",
@@ -1304,6 +1317,18 @@
         "data_description": {
           "export_started_on": "Serve solo se il prezzo cambia con l'età del contratto. Senza data si usa il primo prezzo."
         }
+      },
+      "rates_day": {
+        "title": "Da quando valgono le nuove tariffe?",
+        "description": "I giorni precedenti mantengono le vecchie tariffe.",
+        "data": {
+          "switch_day": "Primo giorno delle nuove tariffe",
+          "correction": "Sto correggendo un errore"
+        },
+        "data_description": {
+          "switch_day": "Oggi o prima.",
+          "correction": "Attiva per usare le nuove tariffe per tutti i giorni, anche precedenti. La data viene ignorata."
+        }
       }
     },
     "error": {
@@ -1313,6 +1338,7 @@
       "unknown_plan": "Scegli un'offerta dall'elenco.",
       "backfill_needs_meter": "Scegli prima il contatore di prelievo. Il riempimento ne legge le statistiche.",
       "meter_reused": "{entity} è scelto per più di un contatore. Dai a ogni contatore il suo sensore. Il contatore di tutta la casa deve contare tutta l'energia usata, compresi solare e batteria, non solo quella dalla rete.",
+      "day_in_future": "Scegli oggi o un giorno precedente.",
       "gas_needs_factor": "Questo contatore misura il gas a volume. Inserisci l'energia di 1 m³ di gas, dalla bolletta.",
       "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume."
     },
