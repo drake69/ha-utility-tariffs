@@ -432,6 +432,9 @@
   },
   "entity": {
     "sensor": {
+      "peak_demand": {
+        "name": "Picco di potenza in questo periodo di fatturazione"
+      },
       "valid_from": {
         "name": "Prezzi validi dal"
       },
@@ -857,6 +860,9 @@
       }
     },
     "binary_sensor": {
+      "peak_demand_warning": {
+        "name": "Avviso di picco di potenza"
+      },
       "tomorrow_prices_available": {
         "name": "Prezzi di domani disponibili"
       },
@@ -880,6 +886,9 @@
       }
     },
     "number": {
+      "peak_limit_kw": {
+        "name": "Limite del picco di potenza"
+      },
       "low_percentile": {
         "name": "Percentile di prezzo basso"
       },

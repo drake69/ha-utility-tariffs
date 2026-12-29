@@ -1,0 +1,65 @@
+blueprint:
+  name: "Utility Tariffs: peak demand alert"
+  description: >-
+    Runs your actions when the power you are drawing is about to set a new peak that raises your bill, so you can pause a load or send a notification. For plans that charge for your highest power.
+  domain: automation
+  source_url: https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/peak_demand.yaml
+  input:
+    warning_sensor:
+      name: Peak demand warning
+      description: The Peak demand warning sensor of your tariff.
+      selector:
+        entity:
+          filter:
+            - integration: utility_tariffs
+              domain: binary_sensor
+    minimum_cost:
+      name: Smallest cost to act on
+      description: >-
+        The alert is skipped when the new peak would add less than this to the bill, in the currency of your tariff.
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 1000
+          step: 0.5
+          mode: box
+    wait:
+      name: Wait before acting
+      description: How long the warning must stay on first, so a short burst such as a kettle is ignored.
+      default:
+        minutes: 1
+      selector:
+        duration: {}
+    actions:
+      name: Actions
+      description: >-
+        What to do. The variables `extra_cost`, `currency`, `stay_under_kw`, `until` and `message` are available,
+        for example a notification with `{{ message }}`.
+      default: []
+      selector:
+        action: {}
+
+mode: single
+variables:
+  warning_sensor: !input warning_sensor
+  minimum_cost: !input minimum_cost
+triggers:
+  - trigger: state
+    entity_id: !input warning_sensor
+    to: "on"
+    for: !input wait
+conditions:
+  - condition: template
+    value_template: "{{ state_attr(warning_sensor, 'extra_cost') | float(0) >= minimum_cost | float(0) }}"
+actions:
+  - variables:
+      extra_cost: "{{ state_attr(warning_sensor, 'extra_cost') }}"
+      currency: "{{ state_attr(warning_sensor, 'currency') }}"
+      stay_under_kw: "{{ state_attr(warning_sensor, 'stay_under_kw') }}"
+      until: "{{ (state_attr(warning_sensor, 'interval_end') | as_datetime | as_local).strftime('%H:%M') }}"
+      message: >-
+        You are heading for a new peak that adds {{ extra_cost }} {{ currency }} to the bill.
+        Stay under {{ stay_under_kw }} kW until {{ until }} to avoid it.
+  - choose: []
+    default: !input actions

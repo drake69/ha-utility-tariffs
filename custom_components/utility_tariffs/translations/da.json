@@ -432,6 +432,9 @@
   },
   "entity": {
     "sensor": {
+      "peak_demand": {
+        "name": "Højeste effekt i denne regningsperiode"
+      },
       "valid_from": {
         "name": "Priser gælder fra"
       },
@@ -857,6 +860,9 @@
       }
     },
     "binary_sensor": {
+      "peak_demand_warning": {
+        "name": "Advarsel om spidsforbrug"
+      },
       "tomorrow_prices_available": {
         "name": "Morgendagens priser er tilgængelige"
       },
@@ -880,6 +886,9 @@
       }
     },
     "number": {
+      "peak_limit_kw": {
+        "name": "Grænse for spidsforbrug"
+      },
       "low_percentile": {
         "name": "Percentil for lav pris"
       },

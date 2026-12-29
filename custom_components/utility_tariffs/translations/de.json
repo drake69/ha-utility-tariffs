@@ -432,6 +432,9 @@
   },
   "entity": {
     "sensor": {
+      "peak_demand": {
+        "name": "Lastspitze in diesem Abrechnungszeitraum"
+      },
       "valid_from": {
         "name": "Preise gültig ab"
       },
@@ -857,6 +860,9 @@
       }
     },
     "binary_sensor": {
+      "peak_demand_warning": {
+        "name": "Warnung vor Lastspitze"
+      },
       "tomorrow_prices_available": {
         "name": "Preise für morgen verfügbar"
       },
@@ -880,6 +886,9 @@
       }
     },
     "number": {
+      "peak_limit_kw": {
+        "name": "Grenze für Lastspitze"
+      },
       "low_percentile": {
         "name": "Perzentil für niedrige Preise"
       },
