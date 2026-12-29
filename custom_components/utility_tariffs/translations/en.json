@@ -2065,6 +2065,10 @@
     }
   },
   "issues": {
+    "restart_needed": {
+      "title": "Restart Home Assistant once more",
+      "description": "This update needs a newer version of the tariff library. It is installed, but an older version was already in memory, so Utility Tariffs has not started. Restart Home Assistant once more to load it. Your settings and history are kept. If this is still here after the restart, see the troubleshooting page."
+    },
     "plan_ending": {
       "title": "Your plan's prices are ending",
       "description": "The store lists the prices of {tariff} as ending on {date}, and holds no later prices for it. Check the plan's current terms with your supplier. If the plan has changed, use Reconfigure to follow the new one."

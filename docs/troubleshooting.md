@@ -10,9 +10,13 @@
   published yet. The energy is recorded and is added to the bill when the prices arrive.
 - **The bill is empty.** Set an import meter in the options. It must be a kWh sensor that only
   rises.
-- **The integration shows "Not loaded" after an update, with nothing in its own log.** Open
+- **A repair asks you to restart Home Assistant once more.** Another integration loaded an older
+  version of the shared `utility-tariffs-lib` package before the new one was installed. Restart
+  Home Assistant (a full restart, not a quick reload) and the repair goes. If it comes back after
+  each restart, the next point says why.
+- **The integration still does not load after a second restart.** Open
   **Settings > System > Logs**, choose **Show raw logs** and look for `Setup failed for custom
-  integration 'utility_tariffs'` with `cannot import name`. Home Assistant keeps one copy of the
+  integration 'utility_tariffs'` and for the lines about the tariff library. Home Assistant keeps one copy of the
   `utility-tariffs-lib` package for every integration. If another installed integration pins an
   older exact version, it can put the older copy back, and this integration then cannot import
   what it needs. Update that integration to a release that uses the same library version as this

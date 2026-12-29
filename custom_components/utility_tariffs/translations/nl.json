@@ -2065,6 +2065,10 @@
     }
   },
   "issues": {
+    "restart_needed": {
+      "title": "Start Home Assistant nog een keer opnieuw",
+      "description": "Deze update heeft een nieuwere versie van de tariefbibliotheek nodig. Die is geïnstalleerd, maar er zat al een oudere versie in het geheugen, dus Utility Tariffs is niet gestart. Start Home Assistant nog een keer opnieuw om de nieuwe te laden. Je instellingen en geschiedenis blijven bewaard. Staat deze melding er na de herstart nog, bekijk dan de pagina voor probleemoplossing."
+    },
     "plan_ending": {
       "title": "De prijzen van je contract lopen af",
       "description": "Het archief vermeldt dat de prijzen van {tariff} eindigen op {date} en heeft geen latere prijzen. Controleer de actuele voorwaarden van het contract bij je leverancier. Als het contract is gewijzigd, gebruik dan Opnieuw configureren om het nieuwe te volgen."

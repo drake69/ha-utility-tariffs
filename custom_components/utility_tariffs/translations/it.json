@@ -2065,6 +2065,10 @@
     }
   },
   "issues": {
+    "restart_needed": {
+      "title": "Riavvia Home Assistant ancora una volta",
+      "description": "Questo aggiornamento richiede una versione più recente della libreria delle tariffe. È installata, ma una versione precedente era già in memoria, quindi Utility Tariffs non si è avviato. Riavvia Home Assistant ancora una volta per caricarla. Le impostazioni e lo storico vengono conservati. Se questo avviso è ancora qui dopo il riavvio, consulta la pagina di risoluzione dei problemi."
+    },
     "plan_ending": {
       "title": "I prezzi della tua offerta stanno per scadere",
       "description": "L'archivio indica che i prezzi di {tariff} terminano il {date} e non ha prezzi successivi. Verifica le condizioni attuali dell'offerta con il tuo fornitore. Se l'offerta è cambiata, usa Riconfigura per seguire quella nuova."

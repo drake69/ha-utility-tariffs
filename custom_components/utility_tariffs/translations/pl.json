@@ -2065,6 +2065,10 @@
     }
   },
   "issues": {
+    "restart_needed": {
+      "title": "Uruchom Home Assistant ponownie jeszcze raz",
+      "description": "Ta aktualizacja wymaga nowszej wersji biblioteki taryf. Jest ona zainstalowana, ale w pamięci była już starsza wersja, więc Utility Tariffs nie wystartowało. Uruchom Home Assistant ponownie jeszcze raz, aby ją wczytać. Ustawienia i historia zostaną zachowane. Jeśli ten komunikat nadal tu jest po ponownym uruchomieniu, zajrzyj na stronę rozwiązywania problemów."
+    },
     "plan_ending": {
       "title": "Ceny Twojego planu wygasają",
       "description": "Magazyn podaje, że ceny taryfy {tariff} wygasają {date}, i nie ma dla niej późniejszych cen. Sprawdź aktualne warunki planu u dostawcy. Jeśli plan się zmienił, użyj Zmień konfigurację, aby śledzić nowy."

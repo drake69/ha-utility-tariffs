@@ -2065,6 +2065,10 @@
     }
   },
   "issues": {
+    "restart_needed": {
+      "title": "Atosaigh Home Assistant uair amháin eile",
+      "description": "Tá leagan níos nuaí den leabharlann taraifí ag teastáil ón nuashonrú seo. Tá sé suiteáilte, ach bhí leagan níos sine sa chuimhne cheana féin, mar sin níor thosaigh Utility Tariffs. Atosaigh Home Assistant uair amháin eile chun é a lódáil. Coinnítear do shocruithe agus do stair. Má tá an teachtaireacht seo fós anseo tar éis an atosaithe, féach an leathanach fabhtcheartaithe."
+    },
     "plan_ending": {
       "title": "Tá praghsanna do phlean ag teacht chun deiridh",
       "description": "Liostaíonn an stór praghsanna {tariff} mar ag teacht chun deiridh ar {date}, agus níl aon phraghsanna níos déanaí aige dó. Seiceáil téarmaí reatha an phlean le do sholáthraí. Má tá an plean athraithe, úsáid Athchumraigh chun an ceann nua a leanúint."

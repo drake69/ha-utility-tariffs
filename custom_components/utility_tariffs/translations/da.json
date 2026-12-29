@@ -2065,6 +2065,10 @@
     }
   },
   "issues": {
+    "restart_needed": {
+      "title": "Genstart Home Assistant én gang til",
+      "description": "Denne opdatering kræver en nyere version af tarifbiblioteket. Den er installeret, men en ældre version lå allerede i hukommelsen, så Utility Tariffs er ikke startet. Genstart Home Assistant én gang til for at indlæse den. Dine indstillinger og din historik bevares. Hvis denne besked stadig vises efter genstarten, så se fejlfindingssiden."
+    },
     "plan_ending": {
       "title": "Din plans priser udløber",
       "description": "Lageret angiver, at priserne for {tariff} udløber den {date}, og har ingen senere priser. Tjek planens aktuelle vilkår hos din leverandør. Hvis planen er ændret, så brug Omkonfigurer til at følge den nye."

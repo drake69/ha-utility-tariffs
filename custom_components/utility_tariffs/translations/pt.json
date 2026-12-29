@@ -2065,6 +2065,10 @@
     }
   },
   "issues": {
+    "restart_needed": {
+      "title": "Reinicie o Home Assistant mais uma vez",
+      "description": "Esta atualização precisa de uma versão mais recente da biblioteca de tarifários. Está instalada, mas já havia uma versão mais antiga em memória, por isso o Utility Tariffs não arrancou. Reinicie o Home Assistant mais uma vez para a carregar. As suas definições e o seu histórico são mantidos. Se este aviso continuar aqui depois do reinício, consulte a página de resolução de problemas."
+    },
     "plan_ending": {
       "title": "Os preços do seu plano vão terminar",
       "description": "O repositório indica que os preços de {tariff} terminam em {date} e não tem preços posteriores. Verifique as condições atuais do plano junto do seu fornecedor. Se o plano mudou, use Reconfigurar para seguir o novo."
