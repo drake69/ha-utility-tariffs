@@ -202,6 +202,7 @@ async def _async_backfill(coordinator: TariffCoordinator, accountant: EnergyAcco
         await async_fill_history(coordinator, accountant)
     except (OSError, ValueError, KeyError, TypeError) as err:
         _LOGGER.warning("The meter history could not be filled: %s", err)
+    await coordinator.async_read_bill_prices()
     coordinator.async_update_listeners()
     if coordinator.cost_stats is not None:
         await coordinator.cost_stats.async_rebuild()

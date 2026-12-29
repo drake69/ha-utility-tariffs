@@ -48,7 +48,26 @@ the current bill period. You get the bill so far, the energy imported this perio
 the period the history covers. A meter that updates only every half hour or day books each step in
 the minute it appears, so the bill by rate band can differ slightly from your supplier's. When the
 tariff's prices change or are corrected inside the bill period, each day is priced under the
-prices in force on it.
+prices in force on it. The savings, the cheap electricity used this bill period and the
+`check_bill` action price each day the same way.
+
+On a plan whose price steps with the units used, a day costs what it added to the bill, so the days
+add up to the bill and the later days show the later price. The forecast goes through the steps still
+to come.
+
+### The bill on a half-hourly price feed
+
+A plan on a price feed, such as Agile Octopus, is billed at the published price of each half hour.
+Energy used in a half hour whose price is not published yet is left out of the total, never guessed:
+
+- **Bill so far** has `complete`, which is false while a half hour waits for its price, and
+  `half_hours_waiting`, how many do. The dashboard says so under the bill.
+- When more than 48 half hours wait, a day's worth, the bill is unknown until the prices arrive. An
+  earlier bill lacking that many is left out.
+- A day with a half hour that waits is not in the list of days, and today's cost is unknown until each
+  of its half hours has a price.
+- When a price is more than an hour late, a repair says so. The feed is read again every half hour
+  and the repair clears by itself.
 
 ### The last bill
 
@@ -107,8 +126,7 @@ rating for the day.
   which suits a tariff with three or more bands.
 - A tariff with a single price all day has nothing cheap to use, so the share is 0 and cannot
   improve. The sensor is not unavailable.
-- A tariff that follows a price feed has no bands, and the prices of past days are not held, so
-  the sensors are unavailable for it.
+- A tariff that follows a price feed has no bands, so the sensors are unavailable for it.
 - They read the half-hourly history, so a new plan shows them from the filled history.
 
 A fourth sensor, **Cheap electricity rating today**, labels today's share: `very_good` from 75%,
@@ -162,16 +180,15 @@ are. The translations were not written by native speakers, so a correction is we
 - A day with no recorded house load is left out.
 - These attributes are not kept in the history.
 
-**Bill so far** also has `projected_bill` and `days_left`. The projection is the bill so far plus the
-days left, each at the average cost of the last seven whole days before today. Each of those days
-is priced on its own, so a standing charge is shared by the days priced. It is a pace, not a
-forecast: it knows nothing of the weather, a holiday or a price change still to come. It is
+**Bill so far** also has `projected_bill` and `days_left`. The projection is the whole period
+priced with each day left using the average energy, band by band, of the last seven whole days
+before today. On a price feed those days keep the prices they had. It is a pace, not a forecast: it knows nothing of the weather, a holiday or a price change still to come. It is
 unknown until one whole day before today is recorded, and it equals the bill once the period ends.
 
-Each of its `lines` has a `projected` figure worked out the same way, so the lines add up to
+Each of its `lines` has a `projected` figure from the same bill, so the lines add up to
 `projected_bill`. `days` lists each recorded day of the period with its `date`, its `total` and its
-`lines`, priced on its own with a period charge shared by the day. The bill dashboard draws its
-**Line by line** and **Day by day** panels from them.
+`lines`: what that day added to the bill, with a period charge shared by the day. The bill
+dashboard draws its **Line by line** and **Day by day** panels from them.
 
 ## Changing plan or supplier
 

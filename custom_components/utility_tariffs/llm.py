@@ -25,12 +25,14 @@ from homeassistant.helpers.llm import (
 )
 from homeassistant.util import dt as dt_util
 
-from .bill_lines import day_bill, projected_total
+from .bill import waiting_attributes
+from .bill_days import day_bill
 from .const import DOMAIN, SERVICE_ELECTRICITY, SERVICE_GAS
 from .insight_sensor import recent
 from .insights import savings_of
 from .plan_search import summary
-from .priced import last_bill_now, revised_bill_now, saving_now
+from .priced import last_bill_now, projection_now, revised_bill_now, saving_now
+from .projection import projected_total
 from .windows import current_window
 
 if TYPE_CHECKING:
@@ -110,17 +112,13 @@ class BillTool(_TariffTool):
             "period_ends": bill.latest.next_first_day.isoformat(),
             "projected_bill": _projected(coordinator, bill),
             "last_bill": _last_bill(coordinator),
+            **waiting_attributes(coordinator.data, len(bill.unpriced)),
         }
 
 
 def _projected(coordinator: TariffCoordinator, bill: Any) -> float | None:
     """The bill for the whole period at the pace of the recent days, None while it is unknown."""
-    accountant = coordinator.accountant
-    if accountant is None:
-        return None
-    total = projected_total(
-        accountant.store.history, coordinator.data, coordinator.fuel.options, bill
-    )
+    total = projected_total(bill, projection_now(coordinator))
     return None if total is None else _money(total)
 
 
@@ -145,8 +143,8 @@ class SavingsTool(_TariffTool):
         return {
             "saving": _money(saving.total),
             "currency": coordinator.data.definition.currency,
-            "bill_so_far": _money(saving.actual.priced.total),
-            "bill_without_solar_and_battery": _money(saving.without_system.priced.total),
+            "bill_so_far": _money(saving.actual.total),
+            "bill_without_solar_and_battery": _money(saving.without_system.total),
         }
 
 
@@ -229,7 +227,10 @@ class CostTool(_TariffTool):
             ),
         }
     )
-    missing = "No energy meter is set, or nothing has been recorded for that day."
+    missing = (
+        "No energy meter is set, nothing has been recorded for that day, or its prices are not "
+        "published yet."
+    )
 
     def answer(self, coordinator: TariffCoordinator, args: dict[str, Any]) -> dict[str, Any] | None:
         accountant = coordinator.accountant
@@ -243,6 +244,8 @@ class CostTool(_TariffTool):
         if not any(d.coverage > 0 for d in history.between(day, day)):
             return None
         bill = day_bill(history, coordinator.data, coordinator.fuel.options, day)
+        if bill.unpriced:
+            return None
         return {
             "day": day.isoformat(),
             "cost": _money(bill.priced.total),

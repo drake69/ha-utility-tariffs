@@ -2093,6 +2093,10 @@
       "title": "Níl praghsanna an lae amárach foilsithe fós",
       "description": "Léann {tariff} praghsanna leathuaire, agus tá praghsanna an lae amárach in easnamh fós go déanach san oíche. Lean na praghsanna atá ann cheana ag obair. Is é an chéad léamh eile anocht ag leathuair tar éis gach uaire nó tar éis meán oíche. Má leanann sé seo, b'fhéidir go bhfuil an fotha praghsanna as feidhm."
     },
+    "prices_waiting": {
+      "title": "Tá na praghsanna leathuaire déanach",
+      "description": "Níl praghas foilsithe ag {tariff} do leathuair atá níos mó ná uair an chloig d'aois. Fágann an bille go dtí seo an fuinneamh sin ar lár go dtí go dtagann an praghas, agus léitear an fotha arís gach leathuair. Imíonn sé seo as féin. Má leanann sé, b'fhéidir go bhfuil an fotha praghsanna as feidhm."
+    },
     "meter_readings_left_out": {
       "title": "Fágadh léamha méadair as an mbille",
       "description": "Thug {meter} léamh nach raibh sé indéanta a chomhaireamh ({reason}, ag {when}). Fágadh as an mbille é ionas nach muirear úsáid nár tharraing tú. Seiceáil braiteoir an mhéadair. Má bhí an léamh fíor, ardaigh an t-ardú is mó sna roghanna."

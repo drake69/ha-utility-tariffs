@@ -6,6 +6,8 @@
   `raw.githubusercontent.com` over https, then try again.
 - **Prices stopped updating.** The held prices keep working while the store is unreachable. For a
   price-feed tariff, a repair issue appears if tomorrow's prices are still missing after 22:00.
+- **The bill on a price-feed tariff is unknown, or says half hours are waiting.** Their prices are not
+  published yet. The energy is recorded and is added to the bill when the prices arrive.
 - **The bill is empty.** Set an import meter in the options. It must be a kWh sensor that only
   rises.
 - **The integration shows "Not loaded" after an update, with nothing in its own log.** Open

@@ -2093,6 +2093,10 @@
       "title": "Os preços de amanhã ainda não foram publicados",
       "description": "{tariff} lê preços de meia em meia hora e os de amanhã ainda faltam ao fim da noite. Os preços já guardados continuam a funcionar. A próxima leitura é esta noite, aos 30 minutos de cada hora ou depois da meia-noite. Se isto continuar, o feed de preços pode estar em baixo."
     },
+    "prices_waiting": {
+      "title": "Os preços de meia em meia hora estão atrasados",
+      "description": "Falta a {tariff} o preço publicado de uma meia hora com mais de uma hora. A fatura até agora deixa essa energia de fora até o preço chegar, e o feed é lido de novo a cada meia hora. Este aviso desaparece sozinho. Se isto continuar, o feed de preços pode estar em baixo."
+    },
     "meter_readings_left_out": {
       "title": "Leituras do contador foram deixadas de fora da fatura",
       "description": "{meter} deu uma leitura que não pôde ser contada ({reason}, às {when}). Foi deixada de fora da fatura para não cobrar consumo que não existiu. Verifique o sensor do contador. Se a leitura era real, aumente a maior subida nas opções."

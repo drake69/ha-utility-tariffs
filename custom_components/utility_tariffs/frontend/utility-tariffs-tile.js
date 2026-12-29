@@ -259,8 +259,7 @@ function story(tile, hass, at = null) {
   const old = state("import_price")?.attributes?.out_of_date === true || !!tile.out_of_date;
   const metered = tile.powers !== null;
   const base = { voice, tile, name, slots, slot, price, per: unit, days, hours, now, shown, at, electricity, old, metered, hod: voice.local(shown).hod,
-    // A price in steps is left without a heading: a day priced alone starts at the first step again.
-    heading: state("bill_so_far")?.attributes?.tier ? null : num(state("bill_so_far")?.attributes?.projected_bill), last: value("last_bill"), spent: tile.cost_today,
+    heading: num(state("bill_so_far")?.attributes?.projected_bill), last: value("last_bill"), spent: tile.cost_today,
     solar: electricity && !!tile.meters.house, battery: electricity && !!tile.meters.battery_discharge, charge: num(hass.states[tile.battery_soc]?.state),
     buy: 0, sell: 0, rate: null, pill: null, known: metered && !old };
   if (old) {

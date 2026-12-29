@@ -21,18 +21,19 @@ from utility_tariffs_lib.tariff import (
     SlotHistory,
     TariffDefinition,
     definition_savings,
-    price_period,
 )
 
-from .bill import earlier_bills, in_step, network_view, supply_view
-from .bill_lines import day_bill, line_amounts, revised_lines
-from .bill_period import period_rules
+from .bill import earlier_bills, in_step, is_priced, network_view, supply_view
+from .bill_days import DayCache, day_bill
+from .bill_lines import line_amounts, pieces_of, revised_lines
+from .bill_period import plan_rules
 from .bill_summary import line_kinds
 from .coordinator import TariffData
 from .plan_memory import name_on
 from .plan_ranker import WHOLE_BILL
 
 SOLD = "export_credit"
+FEED_ENERGY = "series_energy"
 
 
 @dataclass(frozen=True)
@@ -43,10 +44,6 @@ class Home:
     data: TariffData
     options: Mapping[str, Any]
     title: str
-
-
-def pieces_of(bill: RevisedBill) -> list[PeriodBill]:
-    return [piece for _revision, piece in bill.pieces]
 
 
 def kinds_of(pieces: list[PeriodBill]) -> dict[str, str]:
@@ -71,6 +68,9 @@ def detailed_lines(home: Home, bill: RevisedBill) -> list[dict[str, Any]]:
     sold = [name for name, kind in kinds.items() if kind == SOLD]
     if len(sold) == 1:  # the history does not split what was sold between several prices
         used[sold[0]] = sum(day.total("export") for day in home.history.between(*span_of(bill)))
+    fed = [name for name, kind in kinds.items() if kind == FEED_ENERGY]
+    if len(fed) == 1:  # a price feed has no bands, so its line is all the energy bought
+        used[fed[0]] = float(sum(sum(piece.import_kwh_by_band.values()) for piece in pieces))
     days = sum(piece.days for piece in pieces)
     return [
         {
@@ -90,38 +90,23 @@ def sold_in(lines: Mapping[str, float], kinds: Mapping[str, str]) -> float:
     return -sum(amount for name, amount in lines.items() if kinds.get(name) == SOLD) or 0.0
 
 
-type DayCache = dict[tuple[date, int], tuple[tuple[float, float], dict[str, Any]]]
-
-
 def day_rows(home: Home, bill: RevisedBill, kept: DayCache | None = None) -> list[dict[str, Any]]:
-    """What each recorded day of a bill cost, and what selling paid on it.
+    """What each recorded day of a bill added to it, and what selling paid on it.
 
-    A day is priced under the piece of the bill it falls in, so the days follow a price change
-    inside the bill. *kept* holds the rows already priced, as only today's energy still moves.
+    The days add up to the bill. A day that waits for a published price is left out. *kept* holds
+    the rows already priced, as only today's energy still moves.
     """
-    cache: DayCache = {} if kept is None else kept
-    rows = []
-    for revision, piece in bill.pieces:
-        first = piece.priced_from or piece.first_day
-        for day in home.history.between(first, piece.through):
-            if day.coverage <= 0:
-                continue
-            key = (day.day, id(revision.definition))
-            mark = (day.total("import"), day.total("export"))
-            found = cache.get(key)
-            if found is None or found[0] != mark:
-                found = cache[key] = (mark, _day_row(home, revision.definition, day.day))
-            rows.append(found[1])
-    return rows
+    cache = DayCache() if kept is None else kept
+    return cache.rows(
+        home.history, (home.data, home.options), span_of(bill), lambda day: _day_row(home, day)
+    )
 
 
-def _day_row(home: Home, definition: TariffDefinition, day: date) -> dict[str, Any]:
-    if home.data.pair is not None:
-        bill = day_bill(home.history, home.data, home.options, day)
-    else:
-        rules = replace(period_rules(home.options, home.data.is_holiday), since=day)
-        bill = price_period(home.history, definition, day, rules)
-    lines = {name: float(amount) for name, amount in line_amounts(bill).items()}
+def _day_row(home: Home, day: date) -> dict[str, Any] | None:
+    bill = day_bill(home.history, home.data, home.options, day)
+    if bill.unpriced:
+        return None
+    lines = {name: float(amount) for name, amount in line_amounts([bill]).items()}
     return {
         "date": day.isoformat(),
         "total": round(float(bill.priced.total), 4),
@@ -160,13 +145,13 @@ def _without(home: Home, piece: PeriodBill, definition: TariffDefinition) -> Dec
     if not _home_use_recorded(home, piece):
         return None
     rules = replace(
-        period_rules(home.options, home.data.is_holiday),
+        plan_rules(home.options, home.data),
         since=piece.priced_from or piece.first_day,
     )
     saving = definition_savings(
         home.history, definition, piece.through, SavingsOptions(None, rules)
     )
-    return saving.without_system.priced.total
+    return saving.without_system.priced.total if is_priced(saving.without_system) else None
 
 
 def _summary(home: Home, bill: RevisedBill) -> dict[str, Any]:
@@ -179,6 +164,7 @@ def _summary(home: Home, bill: RevisedBill) -> dict[str, Any]:
         "days": sum(piece.days for piece in pieces),
         "whole": bill.coverage >= WHOLE_BILL,
         "coverage": round(bill.coverage, 3),
+        "waiting": len(bill.unpriced),
         "total": round(float(bill.total), 2),
         "sold": round(
             sold_in({x["line"]: x["paid"] for x in lines}, {x["line"]: x["kind"] for x in lines}), 2

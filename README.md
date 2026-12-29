@@ -102,7 +102,8 @@ are recorded, because the cheapest plan in winter may not be the cheapest over a
 ## Half-hourly prices
 
 A plan on a half-hourly price feed, such as Agile Octopus, is priced from the published prices.
-Tomorrow's prices appear when they are published, and nothing is guessed before that. The cheapest
+Tomorrow's prices appear when they are published, and nothing is guessed before that. With an import
+meter, your bill is priced half hour by half hour from the same prices. The cheapest
 and dearest windows, the price rating and the low and high price alerts work on any tariff.
 
 ![Today's half-hourly import price on a dynamic tariff, with the price now, its rating and the cheapest window](docs/images/dynamic-prices.png)
@@ -126,7 +127,7 @@ standing charge.
 | | |
 | --- | --- |
 | **Prices** | Import and export price now, rate band, next change, rating from very low to very high |
-| **Dynamic tariffs** | Plans on a half-hourly price feed, such as Agile Octopus, are priced from the published prices, with a price spike sensor and the cheapest window |
+| **Dynamic tariffs** | Plans on a half-hourly price feed, such as Agile Octopus, are priced from the published prices, with the bill so far, a price spike sensor and the cheapest window |
 | **Windows** | Cheapest and dearest stretch of a length you choose, and a `find_window` action for a load of a given power |
 | **Forecast** | Prices known for the next 48 hours, upcoming revisions, low and high price alerts |
 | **Bill** | The bill so far from your own meters, lined up with your supplier's bill dates, line by line, and an HTML bill summary |

@@ -24,6 +24,7 @@ class PastPlan:
     until: date  # the first day on the plan that followed
     name: str
     definition: TariffDefinition
+    prices_at: tuple[str, str] | None = None  # country and area its price feed is read for
 
 
 def plans_to_remember(

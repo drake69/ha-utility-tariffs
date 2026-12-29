@@ -149,9 +149,10 @@ async def test_the_bill_so_far_has_its_days_and_what_it_is_heading_for_without_s
 
     assert [day["date"] for day in this_bill["days"]][-1] == "2026-11-14"
     assert len(this_bill["days"]) == 14
-    assert this_bill["sold"] == pytest.approx(sum(d["sold"] for d in this_bill["days"]), abs=0.01)
+    days = this_bill["days"]  # each rounded to the cent, which the bill's own line is not
+    assert this_bill["sold"] == pytest.approx(sum(d["sold"] for d in days), abs=0.005 * len(days))
     a_day = this_bill["days"][0]["sold"]
-    assert this_bill["sold_heading"] == pytest.approx(this_bill["sold"] + 16 * a_day, abs=0.05)
+    assert this_bill["sold_heading"] == pytest.approx(this_bill["sold"] + 16 * a_day, abs=0.005 * 17)
     heading = float(hass.states.get("sensor.electricity_tariff_bill_so_far").state)
     assert this_bill["without_heading"] > heading
 
@@ -181,11 +182,9 @@ async def test_each_meter_not_chosen_yet_is_named_with_the_sensors_that_fit(
     }
 
 
-async def test_a_price_feed_with_a_meter_has_prices_and_no_bill(
+async def test_a_price_feed_with_a_meter_has_its_bills_and_what_today_cost(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
 ) -> None:
-    """The history holds no half-hourly price, so nothing on the feed can be billed. That must not
-    take the prices or the other tariffs away."""
     feed.publish(date(2026, 10, 1), date(2026, 11, 15))
     freezer.move_to(NOON)
     set_meter(hass, METER, 100.0)
@@ -193,15 +192,15 @@ async def test_a_price_feed_with_a_meter_has_prices_and_no_bill(
     coordinator = coordinator_of(entry)
     fill_october(coordinator)
     book_import(coordinator.accountant, 1.0, 9)
-    coordinator.async_update_listeners()
+    await coordinator.async_read_bill_prices()  # those of October, as a backfill asks
     await hass.async_block_till_done()
 
     assert hass.states.get("sensor.electricity_tariff_import_price").state == "0.25"
-    assert hass.states.get("sensor.electricity_tariff_bill_so_far").state == "unknown"
+    assert hass.states.get("sensor.electricity_tariff_bill_so_far").state == "7.25"
     [tile] = (await build_tiles(hass))["tiles"]
-    assert tile["cost_today"] is None
+    assert tile["cost_today"] > 0
     board = await board_of(hass, coordinator, BillBook())
-    assert (board["bills"], board["this_bill"]) == ([], None)
+    assert (len(board["bills"]), board["this_bill"]["waiting"]) == (1, 0)
 
 
 async def _ranked(coordinator: Any, first: date) -> None:

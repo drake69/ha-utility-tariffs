@@ -10,9 +10,12 @@ Each release has a section here. The release workflow publishes the section for 
 - **Choose the look of the bundled dashboard without YAML.** **Edit dashboard** now opens a form with **New look** and **Classic look**. Before, it only offered to take control, which stops the dashboard following your tariffs. **Take control** is still there, under the three dots of the form.
 - **Every chart shows its values.** Point at a bar or tap it to see its day or hour and the amount, on the bundled dashboard and in the tile's breakdown. The arrow keys work too. The charts of days and hours have a scale beside them.
 - **Saved each day marks the best and the worst day**, each with its amount.
+- **A bill for plans on a half-hourly price feed**, such as Agile Octopus. **Bill so far**, **Last bill**, the savings and today's cost are priced half hour by half hour from the published prices, and the dashboard shows the bill pages for these plans. Energy whose price is not published yet is left out and counted in the new `half_hours_waiting` attribute, and `complete` says whether any is waiting. The bill is unknown while more than 48 half hours wait. A repair tells you when prices are more than an hour late.
 
 **Fixes**
 
+- **A price that steps with the units used is right day by day.** Each day was priced as if the bill started again that morning, so every day cost the first step's price, and the forecast stayed on the step reached. A day now costs what it added to the bill, and the forecast goes through the steps still to come. The dashboard and the tile show the forecast and the days of such a bill again.
+- **A price change inside a bill counts from its own day in the savings, in the cheap electricity used this bill period and in `check_bill`.** They priced the whole period at the latest prices, while the bill did not.
 - **Today, hour by hour names whole hours.** A bar said 10:01 to 11:01.
 - **The tile draws the last bill once.** Its bar was there twice among the earlier bills.
 

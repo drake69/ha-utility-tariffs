@@ -2093,6 +2093,10 @@
       "title": "De prijzen van morgen zijn nog niet gepubliceerd",
       "description": "{tariff} leest prijzen per half uur, en die van morgen ontbreken laat in de avond nog. De prijzen die al zijn opgeslagen blijven werken. De volgende lezing is vannacht, elk half uur, of na middernacht. Als dit aanhoudt, ligt de prijsfeed mogelijk plat."
     },
+    "prices_waiting": {
+      "title": "De prijzen per half uur zijn te laat",
+      "description": "Voor {tariff} ontbreekt de gepubliceerde prijs van een half uur dat meer dan een uur geleden is. De rekening tot nu toe laat die energie weg tot de prijs er is, en de feed wordt elk half uur opnieuw gelezen. Dit verdwijnt vanzelf. Als dit aanhoudt, ligt de prijsfeed mogelijk plat."
+    },
     "meter_readings_left_out": {
       "title": "Meterstanden zijn buiten de rekening gelaten",
       "description": "{meter} gaf een stand die niet kon worden meegeteld ({reason}, om {when}). Hij is buiten de rekening gelaten, zodat je niet betaalt voor verbruik dat je niet hebt gehad. Controleer de metersensor. Als de stand echt was, verhoog dan de grootste stijging in de opties."

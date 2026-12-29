@@ -6,6 +6,7 @@ from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 
+from .bill import waiting_attributes
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .priced import cost_window_now, saving_window_now
@@ -50,7 +51,7 @@ class _WindowSensor(TariffEntity, SensorEntity):
         if figure.without is not None:
             attributes["bill_without_system"] = float(figure.without)
             attributes["share"] = figure.share
-        return attributes
+        return attributes | waiting_attributes(self.coordinator.data, figure.waiting)
 
 
 class CostWindowSensor(_WindowSensor):

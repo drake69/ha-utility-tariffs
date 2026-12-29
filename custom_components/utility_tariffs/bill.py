@@ -24,7 +24,7 @@ from utility_tariffs_lib.tariff import (
     start_month_of,
 )
 
-from .bill_period import period_rules
+from .bill_period import plan_rules
 from .const import CONF_BILL_MONTHS, CONF_BILL_START_DAY, CONF_BILL_START_MONTH
 from .coordinator import TariffData
 from .plan_memory import plans_between
@@ -33,6 +33,19 @@ from .plan_memory import plans_between
 PRICE_PLACES = 6
 # Enough for a year of monthly bills. The history holds a little over a year.
 MAX_EARLIER_BILLS = 12
+# A half hour with no published price yet is left out of a bill and counted. A bill that lacks
+# more than a day of them says too little to be shown.
+MAX_WAITING = 48
+
+
+def is_priced(bill: PeriodBill | RevisedBill) -> bool:
+    """Whether enough of a bill has a price for its total to be worth showing."""
+    return len(bill.unpriced) <= MAX_WAITING
+
+
+def waiting_attributes(data: TariffData, waiting: int) -> dict[str, Any]:
+    """Whether every half hour of a figure has its price, for a plan on a price feed."""
+    return {"complete": waiting == 0, "half_hours_waiting": waiting} if data.series else {}
 
 
 def supply_view(data: TariffData) -> TariffData:
@@ -42,6 +55,7 @@ def supply_view(data: TariffData) -> TariffData:
     return replace(
         data, definition=pair.definition, revisions=pair.revisions,
         period_revisions=pair.period_revisions, past_plans=(), pair=None, own_revisions=(),
+        history=pair.history,
     )
 
 
@@ -67,17 +81,22 @@ def add_bills(network: PeriodBill, supply: PeriodBill) -> PeriodBill:
     plan's."""
     total = network.priced.total + supply.priced.total
     parts = {"network": network.priced.root, "supply": supply.priced.root}
-    return replace(network, priced=PricedBill(total, Line("sum", total, children=parts)))
+    return replace(
+        network, priced=PricedBill(total, Line("sum", total, children=parts)),
+        unpriced=tuple(sorted({*network.unpriced, *supply.unpriced})),
+    )
 
 
-def _joined(network: RevisedBill | None, supply: RevisedBill | None) -> RevisedBill | None:
+def _both(network: RevisedBill | None, supply: RevisedBill | None) -> RevisedBill | None:
+    return None if network is None or supply is None else joined(network, supply)
+
+
+def joined(network: RevisedBill, supply: RevisedBill) -> RevisedBill:
     """The two plans' bills for the same days as one, in a single piece.
 
     Its lines are the lines of every piece of both plans, so they add up to the total. The
     piece is under the network plan's newest revision and holds the network plan's kWh.
     """
-    if network is None or supply is None:
-        return None
     parts = {
         **{f"network {i}": bill.priced.root for i, (_, bill) in enumerate(network.pieces)},
         **{f"supply {i}": bill.priced.root for i, (_, bill) in enumerate(supply.pieces)},
@@ -90,6 +109,7 @@ def _joined(network: RevisedBill | None, supply: RevisedBill | None) -> RevisedB
         days=sum(bill.days for _, bill in network.pieces),
         data_from=first.data_from, days_recorded=sum(b.days_recorded for _, b in network.pieces),
         priced=PricedBill(total, Line("sum", total, children=parts)),
+        unpriced=tuple(sorted({*network.unpriced, *supply.unpriced})),
     )
     return RevisedBill(((revision, piece),))
 
@@ -108,7 +128,7 @@ def bill_so_far(
         supply = bill_so_far(history, supply_view(data), shared, now)
         return None if network is None or supply is None else add_bills(network, supply)
     today = now.astimezone(data.definition.timezone).date()
-    rules = period_rules(options, data.is_holiday)
+    rules = plan_rules(options, data)
     try:
         return price_period(history, data.definition, today, rules)
     except MissingLoad:
@@ -122,7 +142,7 @@ def next_kwh_price_now(
 
     None for a tariff with a connected load charge until the load is set, as for the bill.
     """
-    rules = period_rules(options, data.is_holiday)
+    rules = plan_rules(options, data)
     try:
         return round(next_kwh_price(history, data.definition, now, rules), PRICE_PLACES)
     except MissingLoad:
@@ -140,7 +160,7 @@ def revised_bill_so_far(
     """
     if data.paired:
         shared = in_step(data, options)
-        return _joined(
+        return _both(
             revised_bill_so_far(history, network_view(data), shared, now),
             revised_bill_so_far(history, supply_view(data), shared, now),
         )
@@ -152,7 +172,7 @@ def revised_bill_so_far(
         if bill is None:
             return None
         return RevisedBill(((Revision(bill.first_day, data.definition), bill),))
-    rules = period_rules(options, data.is_holiday)
+    rules = plan_rules(options, data)
     try:
         return price_period_revised(history, data.period_revisions, today, rules)
     except MissingLoad:
@@ -173,14 +193,14 @@ def _across_plans(
     through, current = priced
     if data.pair is not None:
         shared = in_step(data, options)
-        return _joined(
+        return _both(
             _across_plans(history, network_view(data), shared, priced),
             _across_plans(
                 history, supply_view(data), shared,
                 (through, data.pair.period_revisions if current else ()),
             ),
         )
-    rules = period_rules(options, data.is_holiday)
+    rules = plan_rules(options, data)
     try:
         first = price_period(history, data.definition, through, rules).first_day
         plans = plans_between(
@@ -207,13 +227,15 @@ def switch_saving(
     first, latest = bill.pieces[0][1], bill.latest
     if not (first.priced_from or first.first_day) < since <= latest.through:
         return None
-    rules = replace(period_rules(options, data.is_holiday), since=since)
+    rules = replace(plan_rules(options, data), since=since)
     try:
-        old = price_period(history, before.definition, latest.through, rules).priced.total
+        old = price_period(history, before.definition, latest.through, rules)
     except MissingLoad:
         return None
+    if old.unpriced or bill.unpriced:
+        return None  # a plan on a price feed has no prices held for the days after it was left
     new = sum((b.priced.total for r, b in bill.pieces if r.first_day >= since), Decimal(0))
-    return float(old - new)
+    return float(old.priced.total - new)
 
 
 def last_bill(
@@ -230,7 +252,8 @@ def last_bill(
         return None
     last_day = current.first_day - timedelta(days=1)
     previous = _across_plans(history, data, options, (last_day, ()))
-    return previous if previous is not None and previous.coverage > 0 else None
+    held = previous is not None and previous.coverage > 0 and is_priced(previous)
+    return previous if held else None
 
 
 def earlier_bills(
@@ -251,6 +274,7 @@ def earlier_bills(
         bill = _across_plans(history, data, options, (last_day, ()))
         if bill is None or bill.coverage <= 0:
             break
-        found.append(bill)
+        if is_priced(bill):
+            found.append(bill)
         last_day = bill.pieces[0][1].first_day - timedelta(days=1)
     return found

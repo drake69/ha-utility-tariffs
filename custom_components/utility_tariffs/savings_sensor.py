@@ -6,18 +6,19 @@ from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
 from homeassistant.const import PERCENTAGE
-from utility_tariffs_lib.tariff import DefinitionSavings
 
-from .bill_lines import compared_lines, daily_series, saving_rows
+from .bill import waiting_attributes
+from .bill_lines import compared_lines, pieces_of, saving_rows
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
-from .priced import battery_saving_now, saving_now
+from .priced import battery_saving_now, daily_saving_now, saving_now
+from .savings import Savings
 
 
 class _SavingsEntity(TariffEntity, SensorEntity):
     """A figure worked out from the saving this bill period."""
 
-    def _saving(self) -> DefinitionSavings | None:
+    def _saving(self) -> Savings | None:
         return saving_now(self.coordinator)
 
 
@@ -44,26 +45,17 @@ class SavingsSensor(_SavingsEntity):
         if saving is None:
             return None
         return {
-            "bill_without_system": float(saving.without_system.priced.total),
-            "bill_so_far": float(saving.actual.priced.total),
+            "bill_without_system": float(saving.without_system.total),
+            "bill_so_far": float(saving.actual.total),
             "bill_difference": float(saving.bill_difference),
             "stored_energy_value": float(saving.stored_energy_value),
             "battery_wear": float(saving.battery_wear),
             "coverage": round(saving.coverage, 3),
             "lines": compared_lines(saving),
             "rows": saving_rows(saving, self.coordinator.labels),
-            "daily": self._daily(saving),
+            "daily": daily_saving_now(self.coordinator),
+            **waiting_attributes(self.coordinator.data, len(saving.actual.unpriced)),
         }
-
-    def _daily(self, saving: DefinitionSavings) -> list[dict[str, Any]]:
-        accountant = self.coordinator.accountant
-        if accountant is None:
-            return []
-        history, data = accountant.store.history, self.coordinator.data
-        options = self.coordinator.fuel.options
-        return self.coordinator.once(
-            "saving_daily", lambda: daily_series(history, data, options, saving)
-        )
 
 
 class SavingsShareSensor(_SavingsEntity):
@@ -82,7 +74,7 @@ class SavingsShareSensor(_SavingsEntity):
         saving = self._saving()
         if saving is None:
             return None
-        without = saving.without_system.priced.total
+        without = saving.without_system.total
         return round(float(100 * saving.total / without), 1) if without > 0 else None
 
     @property
@@ -91,8 +83,8 @@ class SavingsShareSensor(_SavingsEntity):
         if saving is None:
             return None
         return {
-            "days_covered": saving.actual.days_recorded,
-            "days_in_period": saving.actual.period_days,
+            "days_covered": sum(piece.days_recorded for piece in pieces_of(saving.actual)),
+            "days_in_period": saving.actual.latest.period_days,
             "coverage": round(saving.coverage, 3),
         }
 

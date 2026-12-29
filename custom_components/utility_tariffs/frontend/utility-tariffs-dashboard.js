@@ -63,7 +63,8 @@ Object.assign(WORDS.en, {
   estimate_title: "What a bill would be", estimate_note: "An estimate for a typical use of {amount}, not from a meter.",
   unset_title: "More you can turn on", unset_intro: "Choose a sensor for each meter and more of this dashboard fills in.", unset_export: "Energy exported to the grid shows what selling paid you.", unset_house: "Energy used by the whole home shows what solar and a battery saved.",
   unset_battery_discharge: "Energy taken out of the battery splits the saving between solar and the battery.", unset_battery_charge: "Energy put into the battery makes that split exact.", unset_fits: "This looks right: {sensors}.", unset_none: "No sensor here looks right.", open_settings: "Open the settings",
-  bill_feed: "The bill of a tariff whose price changes through the day is not worked out yet.",
+  bill_feed: "Too many of the prices for this bill are not published yet. It appears here when they are.",
+  bill_waiting: "Half hours still waiting for their published price, and not in this bill yet: {n}.",
   bill_wait: "The bill appears here after the first whole day.",
   look: "Look", look_new: "New look", look_new_note: "One card for each tariff, with its pages in a row of buttons.",
   look_classic: "Classic look", look_classic_note: "The earlier dashboard, made of standard cards.",
@@ -259,7 +260,7 @@ function billSoFarCard(view) {
   const so = view.value("bill_so_far");
   if (!view.st.known) return "";
   if (so === null) return card(view.say("this_bill"), view.note(view.tile.dynamic ? "bill_feed" : "bill_wait"));
-  return card(billTitle(view.st, view.of("bill_so_far")), `${billBars(view.st, so)}${billNote(view.st)}`, { more: view.say("see_bill"), page: "bills" });
+  return card(billTitle(view.st, view.of("bill_so_far")), `${billBars(view.st, so)}${billNote(view.st)}${waitNote(view, view.of("bill_so_far").half_hours_waiting)}`, { more: view.say("see_bill"), page: "bills" });
 }
 
 function estimateCard(view) {
@@ -419,14 +420,17 @@ function linesCard(view) {
 
 function thisBillCard(view) {
   const { st, voice } = view, so = view.value("bill_so_far"), a = view.of("bill_so_far");
-  if (so === null) return card(view.say("this_bill"), view.note("bill_wait"), { aside: stepper(view) });
+  if (so === null) return card(view.say("this_bill"), view.note(view.tile.dynamic ? "bill_feed" : "bill_wait"), { aside: stepper(view) });
   const money = (v) => (v === null || v === undefined ? "–" : voice.money(v)), rows = (a.rows || []).filter((row) => row.total || [row.paid, row.projected, row.last].some((v) => v && !near(v))).map((row) => [view.line(row.line), money(row.paid), money(row.projected), money(row.last)]), foot = rows.pop();
   if (foot) foot[0] = view.say("total");
   const heads = [view.say("line"), view.say("so_far_label"), view.say("heading_head"), view.say("last_head")];
   const seen = view.st.last !== null, ahead = st.heading !== null, keep = (row) => row.filter((_, i) => (i !== 2 || ahead) && (i !== 3 || seen));
   const plans = (a.plans || []).length > 1 ? `<h3>${view.text("two_plans")}</h3>${rowsOf(a.plans.map((plan) => [plan.plan, view.say("plan_days", { n: plan.days }), voice.money(plan.paid)]))}` : "";
-  return card(view.say("this_lines"), `${billBars(st, so)}${billNote(st)}${foot ? table(view.say("this_lines"), keep(heads), rows.map(keep), keep(foot)) : ""}${tierNote(view)}${plans}${esc(savedNote(st, view.hass)) && `<p class="note">${esc(savedNote(st, view.hass))}</p>`}`, { aside: stepper(view) });
+  return card(view.say("this_lines"), `${billBars(st, so)}${billNote(st)}${foot ? table(view.say("this_lines"), keep(heads), rows.map(keep), keep(foot)) : ""}${waitNote(view, a.half_hours_waiting)}${tierNote(view)}${plans}${esc(savedNote(st, view.hass)) && `<p class="note">${esc(savedNote(st, view.hass))}</p>`}`, { aside: stepper(view) });
 }
+
+/* Energy whose price is not published yet is in no total, so the bill says how much waits. */
+const waitNote = (view, count) => (count > 0 ? `<p class="note warn">${view.text("bill_waiting", { n: count })}</p>` : "");
 
 const partNote = (view, bill) => (bill.whole ? "" : `<p class="note warn">${view.text("part_note", { share: `${Math.round(bill.coverage * 100)}%` })}</p>`);
 
@@ -440,7 +444,7 @@ function oldBillCard(view, bill) {
   const gap = before && before.whole && bill.whole ? bill.total - before.total : null;
   const day = `${view.say("days_note", { n: bill.days, amount: voice.money(bill.total / Math.max(bill.days, 1)) })} ${!before ? view.say("first_held") : gap === null || near(gap) ? "" : view.say(gap > 0 ? "more_than" : "less_than", { amount: voice.money(Math.abs(gap)) })}`;
   const plan = bill.plan && bill.plan !== view.tile.title ? view.note("plan_then", { plan: bill.plan }) : "";
-  return card(view.say("bill_for", { span: view.span(bill.start, bill.end) }), `<p class="note">${esc(day)}</p>${partNote(view, bill)}${table(view.say("bill_for", { span: view.span(bill.start, bill.end) }), heads, rows, [view.say("total"), voice.amount(bill.kwh, view.unit), voice.money(bill.total), before && voice.money(before.total)].filter((cell) => cell !== null))}${bill.price_changed ? view.note("changed_note") : ""}${plan}`, { aside: stepper(view) });
+  return card(view.say("bill_for", { span: view.span(bill.start, bill.end) }), `<p class="note">${esc(day)}</p>${partNote(view, bill)}${waitNote(view, bill.waiting)}${table(view.say("bill_for", { span: view.span(bill.start, bill.end) }), heads, rows, [view.say("total"), voice.amount(bill.kwh, view.unit), voice.money(bill.total), before && voice.money(before.total)].filter((cell) => cell !== null))}${bill.price_changed ? view.note("changed_note") : ""}${plan}`, { aside: stepper(view) });
 }
 
 /* Up from the line is what each day cost, down from it what selling paid that day. */
@@ -448,7 +452,6 @@ function daysCard(view) {
   const { voice, st } = view, open = openBill(view), a = view.of("bill_so_far"), now = view.board?.this_bill;
   const title = open ? view.say("day_title_old", { span: view.span(open.start, open.end) }) : view.say("day_title");
   const days = open ? boards.daysOf(view.hass, view.tile.key, open.end) : now?.days;
-  if (a.tier) return ""; // a day priced alone starts at the first step again
   if (!days) return open || !view.board ? card(title, view.note("days_read")) : "";
   if (!days.length) return card(title, view.note("no_days"));
   const first = open ? open.start : a.period_start ?? days[0].date, count = open ? Math.round((dateMs(open.end) - dateMs(open.start)) / DAY) + 1 : a.days_in_period ?? days.length;
@@ -814,7 +817,7 @@ class TariffDashboard extends HTMLElement {
     }
     const back = this.read.keep();
     const st = story(tile, hass, this.at), view = new View(this, tile, st), phone = (this.width || 1200) < 700;
-    const pages = !st.electricity ? [] : st.metered && !(tile.dynamic && view.value("bill_so_far") === null) ? PAGES : ["overview", "prices"], page = pages.includes(this.page) ? this.page : "overview";
+    const pages = !st.electricity ? [] : st.metered ? PAGES : ["overview", "prices"], page = pages.includes(this.page) ? this.page : "overview";
     const stops = page === "overview" && st.known && st.electricity && st.hours.some((v) => v !== null) ? stopsOf(hass) : [], top = banner(view, page, phone ? this.width || 390 : Math.min((this.width || 1200) - 48, 1152), stops.length);
     const needs = page === "overview" ? this.needs(view) : "", body = `${needs}${DRAW[st.electricity ? page : "one"](view)}`;
     if (keepSlider && root.querySelector(".view")) {
