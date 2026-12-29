@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import voluptuous as vol
 from homeassistant.helpers.selector import (
@@ -35,6 +35,7 @@ from .const import (
     CONF_HISTORY_START,
     CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
+    CONF_KWH_PER_M3,
     CONF_MAX_METER_KW,
     CONF_SIGNED_UP_ON,
     CONF_TYPICAL_AMOUNT,
@@ -45,6 +46,10 @@ from .const import (
     SERVICE_WATER,
     TYPICAL_PER,
 )
+from .units import GAS_VOLUME_UNITS, meter_factor
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
 
 _METERS = (
     CONF_IMPORT_ENERGY,
@@ -62,22 +67,55 @@ _NUMBERS = {
 
 
 # What the meter of a one-meter service is, and what a typical use of it is counted in.
-_ONE_METER = {SERVICE_GAS: ("energy", "kWh"), SERVICE_WATER: ("water", "m\u00b3")}
+_ONE_METER: dict[str, tuple[str | list[str], str]] = {
+    SERVICE_GAS: (["energy", "gas"], "kWh"),
+    SERVICE_WATER: ("water", "m\u00b3"),
+}
 
 
-def _one_meter_fields(options: Any, service: str) -> dict[Any, Any]:
+def _one_meter_fields(options: Any, service: str, priced: str = "kWh") -> dict[Any, Any]:
     """Gas and water have one meter, what the home used, and no battery."""
     device_class, unit = _ONE_METER[service]
+    if service == SERVICE_GAS and priced == "m3":  # own rates per m3: the meter is read as it is
+        device_class, unit = "gas", "m\u00b3"
     meter = EntitySelector(EntitySelectorConfig(domain="sensor", device_class=device_class))
+    conversion: dict[Any, Any] = {}
+    if service == SERVICE_GAS and priced == "kWh":
+        conversion[
+            vol.Optional(
+                CONF_KWH_PER_M3, description={"suggested_value": options.get(CONF_KWH_PER_M3)}
+            )
+        ] = NumberSelector(
+            NumberSelectorConfig(
+                min=0, step="any", mode=NumberSelectorMode.BOX, unit_of_measurement="kWh/m\u00b3"
+            )
+        )
     return {
         vol.Optional(
             CONF_IMPORT_ENERGY, description={"suggested_value": options.get(CONF_IMPORT_ENERGY)}
         ): meter,
+        **conversion,
         vol.Optional(
             CONF_HISTORY_START, description={"suggested_value": options.get(CONF_HISTORY_START)}
         ): DateSelector(),
         **typical_fields(options, unit),
     }
+
+
+def gas_meter_errors(
+    hass: HomeAssistant, user_input: dict[str, Any], priced: str
+) -> dict[str, str]:
+    """Why the gas meter chosen cannot be read as what a price is for, or nothing."""
+    entity = user_input.get(CONF_IMPORT_ENERGY)
+    state = hass.states.get(entity) if entity else None
+    if state is None:  # none chosen, or one with no state yet, which is trusted
+        return {}
+    measured = state.attributes.get("unit_of_measurement")
+    if priced == "m3":
+        return {} if meter_factor(priced, measured) else {"base": "gas_needs_volume"}
+    if measured in GAS_VOLUME_UNITS and not user_input.get(CONF_KWH_PER_M3):
+        return {"base": "gas_needs_factor"}
+    return {}
 
 
 def typical_fields(options: Any, unit: str) -> dict[Any, Any]:
@@ -168,6 +206,8 @@ def _saved_setup(user_input: dict[str, Any]) -> dict[str, Any]:
     data: dict[str, Any] = {}
     meters = (*_METERS, CONF_BATTERY_SOC, CONF_HISTORY_START, CONF_SIGNED_UP_ON)
     data.update({k: user_input[k] for k in meters if user_input.get(k)})
+    if user_input.get(CONF_KWH_PER_M3):
+        data[CONF_KWH_PER_M3] = float(user_input[CONF_KWH_PER_M3])
     bills = (CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH)
     data.update({k: int(user_input[k]) for k in bills if user_input.get(k)})
     if user_input.get(CONF_CONDITIONS):

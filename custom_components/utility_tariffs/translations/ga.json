@@ -75,10 +75,12 @@
         "title": "Do phraghsanna féin: tosaigh ó phatrún",
         "description": "Roghnaigh an patrún is gaire do do tharaif. Líonann sé ainmneacha agus uaireanta na rátaí ar an gcéad leathanach eile, agus clóscríobhann tú na praghsanna. Roghnaigh an rogha dheireanach chun tosú ó rud ar bith.",
         "data": {
-          "template": "Patrún na taraife"
+          "template": "Patrún na taraife",
+          "price_unit": "Is in aghaidh an méid seo é do phraghas"
         },
         "data_description": {
-          "template": "Ní líontar ach ainmneacha agus uaireanta. Is féidir leat níos mó rátaí ama a chur leis ina dhiaidh."
+          "template": "Ní líontar ach ainmneacha agus uaireanta. Is féidir leat níos mó rátaí ama a chur leis ina dhiaidh.",
+          "price_unit": "An t-aonad lena mbaineann praghas do sholáthraí. Roghnaigh méadar ciúbach má ghearrann an bille in aghaidh an m³."
         }
       },
       "manual": {
@@ -176,9 +178,10 @@
       },
       "options_gas": {
         "title": "Do mhéadar gáis agus do bhille",
-        "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí sna roghanna. Is éard is méadar ann braiteoir i kWh nach dtéann ach i méid, mar shampla iomlán gáis do mhéadair chliste. Moltar méadar gáis ó do dheais Fuinnimh nuair a chomhaireamh sé i kWh. Gan méadar, ní fheiceann tú ach praghsanna.",
+        "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí sna roghanna. Is braiteoir é méadar nach dtéann ach in airde, amhail iomlán gáis do mhéadair chliste, i kWh nó i m³. Moltar méadar gáis ó do dheais Fuinnimh nuair a chomhaireamh sé i kWh nó i m³. Gan méadar, ní fheiceann tú ach praghsanna.",
         "data": {
           "import_energy_entity": "Gás a úsáideadh",
+          "kwh_per_m3": "Fuinneamh in 1 m³ de ghás",
           "history_start": "Tús na staire",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
@@ -189,14 +192,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh / m³ nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "kwh_per_m3": "Do mhéadar a chomhaireann toirt amháin (m³, ft³ nó CCF). Gearrtar gás in aghaidh an kWh, mar sin iolraítear gach léamh faoin bhfigiúr seo. Chun é a fháil, roinn an kWh ar bhille ar an m³ a gearradh ort. Is minic thart ar 11 é. I gcás gás cathrach sa tSeapáin, a dhíoltar in aghaidh an m³, úsáid 12.5.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
           "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Roghnach. Úsáidtear é le haghaidh bille measta nuair nach bhfuil méadar ann. In kWh, mar atá ar do bhille.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -275,10 +279,12 @@
       },
       "utility_more": {
         "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
+          "utility_tier": "Add a price step",
+          "utility_tier_clear": "Remove the price steps",
           "utility_usage": "Continue",
           "rate_add": "Cuir athrú praghais níos déanaí leis"
         }
@@ -290,6 +296,14 @@
           "rate": "Price for one unit",
           "start": "Starts",
           "end": "Ends"
+        }
+      },
+      "utility_tier": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
         }
       },
       "utility_usage": {
@@ -325,7 +339,8 @@
           "levy": "Muirear míosúil",
           "vat_rate": "CBL nó cáin dhíolacháin, faoin gcéad",
           "vat_included": "Tá an cháin san áireamh sna praghsanna cheana",
-          "edit_timed": "Athraigh ráta ama an athraithe praghais seo"
+          "edit_timed": "Athraigh ráta ama an athraithe praghais seo",
+          "edit_tiers": "Athraigh céimeanna praghais an athraithe praghais seo"
         }
       },
       "rate_pick": {
@@ -346,7 +361,8 @@
           "vat_rate": "CBL nó cáin dhíolacháin, faoin gcéad",
           "vat_included": "Tá an cháin san áireamh sna praghsanna cheana",
           "remove": "Bain an t-athrú praghais seo",
-          "edit_timed": "Athraigh ráta ama an athraithe praghais seo"
+          "edit_timed": "Athraigh ráta ama an athraithe praghais seo",
+          "edit_tiers": "Athraigh céimeanna praghais an athraithe praghais seo"
         }
       },
       "rate_check": {
@@ -372,6 +388,23 @@
           "days": "Laethanta",
           "holidays": "Laethanta saoire poiblí"
         }
+      },
+      "rate_tiers": {
+        "title": "Céimeanna praghais an athraithe praghais seo",
+        "description": "{tiers}\n\nCuirtear céim phraghais in ionad an phraghais bhunúsaigh nuair a úsáidtear an méid sin sa bhille.",
+        "menu_options": {
+          "rate_tier_add": "Cuir céim phraghais leis",
+          "rate_tier_clear": "Bain na céimeanna praghais",
+          "rate_tier_done": "Lean ar aghaidh"
+        }
+      },
+      "rate_tier_add": {
+        "title": "Céim phraghais",
+        "description": "Clúdaíonn an praghas bunúsach an úsáid roimh an gcéad chéim. Tugann céim an praghas ina dhiaidh sin.",
+        "data": {
+          "after": "Tosaíonn sí tar éis an méid seo a úsáid sa bhille",
+          "rate": "Praghas an aonaid"
+        }
       }
     },
     "abort": {
@@ -386,12 +419,15 @@
     "error": {
       "invalid_tariff": "Ní féidir na rátaí seo a úsáid. Seiceáil na luachanna.",
       "empty_period": "Caithfidh an ráta tosú agus deireadh a chur ag amanna éagsúla.",
+      "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Roghnaigh plean ón liosta.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Tosaíonn athrú praghais cheana féin ar an lá seo. Cuir an ceann sin in eagar, nó roghnaigh lá eile.",
-      "too_many": "Tá teorainn 100 athrú praghais bainte amach agat. Bain cinn d'aois ar dtús."
+      "too_many": "Tá teorainn 100 athrú praghais bainte amach agat. Bain cinn d'aois ar dtús.",
+      "gas_needs_factor": "Comhaireann an méadar seo gás de réir toirte. Líon isteach an fuinneamh in 1 m³ de ghás, ó do bhille.",
+      "gas_needs_volume": "Is in aghaidh an m³ é do phraghas, mar sin roghnaigh méadar a chomhaireann gás de réir toirte."
     }
   },
   "entity": {
@@ -922,19 +958,21 @@
       },
       "meters_gas": {
         "title": "Méadar gáis",
-        "description": "Is éard is méadar ann braiteoir i kWh nach dtéann ach i méid, mar shampla iomlán gáis do mhéadair chliste. Fág folamh é chun praghsanna amháin a thaispeáint.",
+        "description": "Is braiteoir é méadar nach dtéann ach in airde, amhail iomlán gáis do mhéadair chliste, i kWh nó i m³. Fág folamh é chun praghsanna amháin a thaispeáint.",
         "data": {
           "import_energy_entity": "Gás a úsáideadh",
+          "kwh_per_m3": "Fuinneamh in 1 m³ de ghás",
           "history_start": "Tús na staire",
           "backfill_now": "Líon an stair anois",
           "typical_amount": "Typical use",
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh / m³ nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "kwh_per_m3": "Do mhéadar a chomhaireann toirt amháin (m³, ft³ nó CCF). Gearrtar gás in aghaidh an kWh, mar sin iolraítear gach léamh faoin bhfigiúr seo. Chun é a fháil, roinn an kWh ar bhille ar an m³ a gearradh ort. Is minic thart ar 11 é. I gcás gás cathrach sa tSeapáin, a dhíoltar in aghaidh an m³, úsáid 12.5.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Roghnach. Úsáidtear é le haghaidh bille measta nuair nach bhfuil méadar ann. In kWh, mar atá ar do bhille.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1081,10 +1119,12 @@
         "title": "Do phraghsanna féin: tosaigh ó phatrún",
         "description": "Roghnaigh an patrún is gaire do do tharaif. Líonann sé ainmneacha agus uaireanta na rátaí ar an gcéad leathanach eile, agus clóscríobhann tú na praghsanna. Roghnaigh an rogha dheireanach chun tosú ó rud ar bith.",
         "data": {
-          "template": "Patrún na taraife"
+          "template": "Patrún na taraife",
+          "price_unit": "Is in aghaidh an méid seo é do phraghas"
         },
         "data_description": {
-          "template": "Ní líontar ach ainmneacha agus uaireanta. Is féidir leat níos mó rátaí ama a chur leis ina dhiaidh."
+          "template": "Ní líontar ach ainmneacha agus uaireanta. Is féidir leat níos mó rátaí ama a chur leis ina dhiaidh.",
+          "price_unit": "An t-aonad lena mbaineann praghas do sholáthraí. Roghnaigh méadar ciúbach má ghearrann an bille in aghaidh an m³."
         }
       },
       "manual": {
@@ -1182,9 +1222,10 @@
       },
       "new_options_gas": {
         "title": "Méadar gáis agus bille don taraif nua",
-        "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí. Moltar méadar gáis ó do dheais Fuinnimh nuair a chomhaireamh sé i kWh.",
+        "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí. Moltar méadar gáis ó do dheais Fuinnimh nuair a chomhaireamh sé i kWh nó i m³.",
         "data": {
           "import_energy_entity": "Gás a úsáideadh",
+          "kwh_per_m3": "Fuinneamh in 1 m³ de ghás",
           "history_start": "Tús na staire",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
@@ -1195,14 +1236,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh / m³ nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "kwh_per_m3": "Do mhéadar a chomhaireann toirt amháin (m³, ft³ nó CCF). Gearrtar gás in aghaidh an kWh, mar sin iolraítear gach léamh faoin bhfigiúr seo. Chun é a fháil, roinn an kWh ar bhille ar an m³ a gearradh ort. Is minic thart ar 11 é. I gcás gás cathrach sa tSeapáin, a dhíoltar in aghaidh an m³, úsáid 12.5.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
           "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Roghnach. Úsáidtear é le haghaidh bille measta nuair nach bhfuil méadar ann. In kWh, mar atá ar do bhille.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1270,7 +1312,9 @@
       "empty_period": "Caithfidh an ráta tosú agus críochnú ag amanna difriúla.",
       "unknown_plan": "Roghnaigh plean ón liosta.",
       "backfill_needs_meter": "Roghnaigh an méadar allmhairiúcháin ar dtús. Léann an líonadh a staitisticí.",
-      "meter_reused": "Roghnaíodh {entity} do níos mó ná méadar amháin. Tabhair braiteoir ar leith do gach méadar. Caithfidh méadar an tí iomláin an fhuinneamh go léir a d'úsáid an teach a chomhaireamh, solas na gréine agus ceallra san áireamh, ní hamháin an méid a tháinig ón ngreille."
+      "meter_reused": "Roghnaíodh {entity} do níos mó ná méadar amháin. Tabhair braiteoir ar leith do gach méadar. Caithfidh méadar an tí iomláin an fhuinneamh go léir a d'úsáid an teach a chomhaireamh, solas na gréine agus ceallra san áireamh, ní hamháin an méid a tháinig ón ngreille.",
+      "gas_needs_factor": "Comhaireann an méadar seo gás de réir toirte. Líon isteach an fuinneamh in 1 m³ de ghás, ó do bhille.",
+      "gas_needs_volume": "Is in aghaidh an m³ é do phraghas, mar sin roghnaigh méadar a chomhaireann gás de réir toirte."
     },
     "abort": {
       "cannot_connect": "Níorbh fhéidir an stór taraifí a léamh. Seiceáil an nasc agus bain triail eile as.",
@@ -1586,6 +1630,10 @@
         "periods": {
           "name": "Rátaí ama",
           "description": "Liosta de rátaí ama a chuireann ionad rátaí ama an athraithe praghais seo. Tá ainm, praghas, am tosaigh agus am deiridh ag gach ceann, agus roghnach laethanta agus riail laethanta saoire poiblí. Fág ar lár chun na cinn atá i bhfeidhm a choinneáil, tabhair liosta folamh chun iad a ghlanadh."
+        },
+        "tiers": {
+          "name": "Céimeanna praghais",
+          "description": "Liosta de chéimeanna praghais a chuireann ionad chéimeanna praghais an athraithe praghais seo, an ceann is ísle ar dtús. Tá praghas (rate) ag gach ceann agus, seachas an ceann deireanach, upto: an méid a úsáidtear sa bhille sula dtosaíonn an chéad cheann eile. Is é an chéad phraghas an praghas bunúsach. Fág ar lár chun na cinn atá i bhfeidhm a choinneáil, tabhair liosta folamh chun iad a ghlanadh."
         }
       }
     },
@@ -1739,6 +1787,12 @@
         "separate": "Sliotáin ar leith",
         "continuous": "Bloc amháin"
       }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "kWh amháin",
+        "m3": "Méadar ciúbach amháin (m³)"
+      }
     }
   },
   "exceptions": {
@@ -1884,10 +1938,12 @@
         },
         "utility_more": {
           "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
+            "utility_tier": "Add a price step",
+            "utility_tier_clear": "Remove the price steps",
             "utility_usage": "Continue",
             "rate_add": "Cuir athrú praghais níos déanaí leis"
           }
@@ -1899,6 +1955,14 @@
             "rate": "Price for one unit",
             "start": "Starts",
             "end": "Ends"
+          }
+        },
+        "utility_tier": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
           }
         },
         "utility_usage": {
@@ -1934,7 +1998,8 @@
             "levy": "Muirear míosúil",
             "vat_rate": "CBL nó cáin dhíolacháin, faoin gcéad",
             "vat_included": "Tá an cháin san áireamh sna praghsanna cheana",
-            "edit_timed": "Athraigh ráta ama an athraithe praghais seo"
+            "edit_timed": "Athraigh ráta ama an athraithe praghais seo",
+            "edit_tiers": "Athraigh céimeanna praghais an athraithe praghais seo"
           }
         },
         "rate_pick": {
@@ -1955,7 +2020,8 @@
             "vat_rate": "CBL nó cáin dhíolacháin, faoin gcéad",
             "vat_included": "Tá an cháin san áireamh sna praghsanna cheana",
             "remove": "Bain an t-athrú praghais seo",
-            "edit_timed": "Athraigh ráta ama an athraithe praghais seo"
+            "edit_timed": "Athraigh ráta ama an athraithe praghais seo",
+            "edit_tiers": "Athraigh céimeanna praghais an athraithe praghais seo"
           }
         },
         "rate_check": {
@@ -1988,11 +2054,29 @@
             "days": "Laethanta",
             "holidays": "Laethanta saoire poiblí"
           }
+        },
+        "rate_tiers": {
+          "title": "Céimeanna praghais an athraithe praghais seo",
+          "description": "{tiers}\n\nCuirtear céim phraghais in ionad an phraghais bhunúsaigh nuair a úsáidtear an méid sin sa bhille.",
+          "menu_options": {
+            "rate_tier_add": "Cuir céim phraghais leis",
+            "rate_tier_clear": "Bain na céimeanna praghais",
+            "rate_tier_done": "Lean ar aghaidh"
+          }
+        },
+        "rate_tier_add": {
+          "title": "Céim phraghais",
+          "description": "Clúdaíonn an praghas bunúsach an úsáid roimh an gcéad chéim. Tugann céim an praghas ina dhiaidh sin.",
+          "data": {
+            "after": "Tosaíonn sí tar éis an méid seo a úsáid sa bhille",
+            "rate": "Praghas an aonaid"
+          }
         }
       },
       "error": {
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
+        "timed_or_tiers": "A price has timed rates or price steps, not both.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",

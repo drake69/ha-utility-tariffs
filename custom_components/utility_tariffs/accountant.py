@@ -54,6 +54,7 @@ class MeterSetup:
     history_start: date | None = None  # the first day to fill from statistics
     unit: str = "kWh"  # what the tariff counts in, so what the meters are read as
     fuel_id: str = ""  # names the repair about the home meter, so each fuel has its own
+    kwh_per_m3: float | None = None  # reads a gas meter that counts volume as energy
 
 
 _REASONS = {
@@ -83,6 +84,7 @@ class EnergyAccountant:
         self._history_start = meters.history_start
         self._unit = meters.unit
         self._fuel_id = meters.fuel_id
+        self._kwh_per_m3 = meters.kwh_per_m3
         self._lagging = False
         self.last_backfill = BackfillResult()
 
@@ -110,7 +112,9 @@ class EnergyAccountant:
         end = dt_util.utcnow().replace(minute=0, second=0, microsecond=0)
         if start >= end:
             return BackfillResult()
-        hours = await async_read_hours(self._hass, self._meters, (start, end), self._unit)
+        hours = await async_read_hours(
+            self._hass, self._meters, (start, end), (self._unit, self._kwh_per_m3)
+        )
         totals = slot_totals(hours, tz, self._max_kw)
         history = self.store.history
         filler = Filler(history, self.store.backfilled, METER_TARGETS, CONF_IMPORT_ENERGY)
@@ -125,7 +129,9 @@ class EnergyAccountant:
         """Read every meter once and book what each counted since its last reading."""
         booked = False
         for key, entity_id in self._meters.items():
-            reading = quantity_of(self._hass.states.get(entity_id), self._unit)
+            reading = quantity_of(
+                self._hass.states.get(entity_id), self._unit, self._kwh_per_m3
+            )
             rise = self._trackers[key].update(reading, now)
             if rise is not None:
                 group, name = METER_TARGETS[key]

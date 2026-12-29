@@ -21,6 +21,7 @@ from .const import (
     CONF_BATTERY_SOC,
     CONF_HISTORY_START,
     CONF_IMPORT_ENERGY,
+    CONF_KWH_PER_M3,
     CONF_MAX_METER_KW,
     CONF_MOVED_TO,
     DOMAIN,
@@ -28,6 +29,7 @@ from .const import (
     METER_TARGETS,
     SERVICE_CUSTOM,
     SERVICE_FILES_URL,
+    SERVICE_GAS,
     SERVICE_URL,
     SERVICE_WATER,
     hub_identifier,
@@ -49,6 +51,7 @@ if TYPE_CHECKING:
     from homeassistant.helpers.typing import ConfigType
 
 _LOGGER = logging.getLogger(__name__)
+_M3_HISTORY = "_m3"
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.NUMBER, Platform.SENSOR]
 
 
@@ -114,7 +117,7 @@ async def _async_fuels_changed(hass: HomeAssistant, entry: TariffConfigEntry) ->
     ]
     await hass.config_entries.async_reload(entry.entry_id)
     for key in gone:  # after the reload, which saves the history once more as it unloads
-        await EnergyStore(hass, key, dt_util.get_default_time_zone()).async_remove()
+        await _async_remove_history(hass, key)
 
 
 async def _async_start_accounting(
@@ -130,7 +133,9 @@ async def _async_start_accounting(
     if CONF_IMPORT_ENERGY not in meters:
         return
     unit = coordinator.data.definition.unit
-    store = EnergyStore(hass, fuel.store_key, coordinator.data.definition.timezone)
+    # Gas counted in m3 keeps its own history, so it is never mixed with kWh.
+    key = f"{fuel.store_key}{_M3_HISTORY}" if _gas_by_volume(fuel, unit) else fuel.store_key
+    store = EnergyStore(hass, key, coordinator.data.definition.timezone)
     accountant = EnergyAccountant(
         hass,
         store,
@@ -140,6 +145,7 @@ async def _async_start_accounting(
             _history_start(fuel),
             unit,
             fuel.subentry_id,
+            fuel.options.get(CONF_KWH_PER_M3),
         ),
         coordinator.async_update_listeners,
     )
@@ -162,11 +168,22 @@ def _async_keep_comparisons(
 
     Water is not ranked: a home cannot choose who supplies it.
     """
-    if coordinator.service != SERVICE_WATER:
+    fuel, unit = coordinator.fuel, coordinator.data.definition.unit
+    if coordinator.service != SERVICE_WATER and not _gas_by_volume(fuel, unit):
         coordinator.ranker = PlanRanker(coordinator)
         coordinator.ranker.async_start()
     coordinator.cost_stats = CostStatistics(hass, coordinator)
     entry.async_on_unload(_async_keep_cost_statistics(hass, coordinator.cost_stats))
+
+
+async def _async_remove_history(hass: HomeAssistant, key: str) -> None:
+    for name in (key, f"{key}{_M3_HISTORY}"):
+        await EnergyStore(hass, name, dt_util.get_default_time_zone()).async_remove()
+
+
+def _gas_by_volume(fuel: Fuel, unit: str) -> bool:
+    """Gas priced and counted per m3, which the store's kWh plans cannot be set against."""
+    return fuel.service == SERVICE_GAS and unit != "kWh"
 
 
 def _history_start(fuel: Fuel) -> date | None:
@@ -207,7 +224,6 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry[Any]) -> No
         await async_remove_resource(hass)
     if entry.data.get(CONF_MOVED_TO):
         return
-    zone = dt_util.get_default_time_zone()
     keys = [Fuel(entry, subentry_id).store_key for subentry_id in entry.subentries]
     for key in keys or [entry.entry_id]:  # an entry from before fuels were subentries
-        await EnergyStore(hass, key, zone).async_remove()
+        await _async_remove_history(hass, key)
