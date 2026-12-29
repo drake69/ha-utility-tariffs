@@ -254,6 +254,13 @@ motor de facturación, que calcula una factura como lo hace un proveedor. Este r
 de Home Assistant que lleva los resultados a tu casa. Cuando vi los datos que había reunido, los
 puse en [powercompare.org](https://powercompare.org) para que puedas consultar allí los mismos datos.
 
+## Gracias
+
+Gracias a [@drake69](https://github.com/drake69), que pidió tarifas para cualquier suministro, no
+solo electricidad y gas ([#153](https://github.com/macuistin/ha-utility-tariffs/issues/153)), y
+después escribió los tramos de precio para ellas: un precio para las primeras unidades de una factura
+y otro a partir de ahí ([#331](https://github.com/macuistin/ha-utility-tariffs/pull/331)).
+
 ## Licencia
 
 MIT. Consulta `LICENSE`.
