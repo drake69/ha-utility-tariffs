@@ -188,6 +188,7 @@
   "paid": "Pago",
   "saved_days": "Poupança de cada dia",
   "saved_days_note": "O melhor dia foi {day}, {amount}.",
+  "saved_days_low": "O pior foi {day}, {amount}.",
   "from_title": "De onde veio a sua energia",
   "grid_cheap": "Rede, tarifas mais baratas",
   "grid_dear": "Rede, tarifas mais caras",

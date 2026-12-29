@@ -8,7 +8,7 @@
 
 import {
   WORDS, ICONS, LEVELS, NAVY, HOUR, story, store, nextChange, esc, num, r1, go, scene, flowRow, pillOf,
-  statsOf, stopsOf, chart, priceChart, sourcesBar, bestTimes, todayTab, billBars, billNote, billTitle, savedNote, cheaperText, Voice,
+  statsOf, stopsOf, chart, scale, moneyScale, READ_CSS, Readout, priceChart, sourcesBar, bestTimes, todayTab, billBars, billNote, billTitle, savedNote, cheaperText, Voice,
 } from "./utility-tariffs-tile.js";
 
 const CARD = "utility-tariffs-dashboard";
@@ -36,7 +36,7 @@ Object.assign(WORDS.en, {
   uses_lead: "Your home uses", a_day_unit: "a day", over_days: "Over the last {n} days", used_a_day: "Used a day", always_on: "Always on", each_cost: "Each {unit} used cost",
   saved_title: "What solar and the battery saved", saved_title_solar: "What solar saved", without_them: "Without them", solar: "Solar", battery: "Battery", saved_word: "Saved", held_wear: "Still held, less wear", you_pay: "You pay",
   saved_note: "{amount} saved on this bill so far.", saved_lines: "Line by line", would_pay: "Without", paid: "Paid",
-  saved_days: "Saved each day", saved_days_note: "The best day was {day}, {amount}.", from_title: "Where your energy came from", grid_cheap: "Grid, cheaper rates", grid_dear: "Grid, dearer rates", grid_only: "Grid", from_note: "Of {amount} a day over the last {n} days.",
+  saved_days: "Saved each day", saved_days_note: "The best day was {day}, {amount}.", saved_days_low: "The worst was {day}, {amount}.", from_title: "Where your energy came from", grid_cheap: "Grid, cheaper rates", grid_dear: "Grid, dearer rates", grid_only: "Grid", from_note: "Of {amount} a day over the last {n} days.",
   use_title: "How much your home uses", always_cost: "Always on costs", month: "{amount} a month", always_hours: "Always on, hour by hour", always_note: "What the home stays above nine tenths of the time.",
   heat_title: "What you buy, by day and hour", heat_note: "{amount} of electricity bought in a usual week. The dearest hour is {weekday} from {time}, {top}.", heat_up: "up to {amount}", heat_cell: "{weekday}, {from} to {to}: {amount}",
   later_week: "This shows once a week of energy is recorded.", later_house: "This shows once the meter for the whole home is set.",
@@ -357,10 +357,12 @@ function savedDaysCard(view) {
   // Today is left out: what the battery took in and has not given back yet reads as a loss.
   const { voice, st } = view, days = (view.of("savings_this_period").daily || []).filter((day) => day.date !== voice.local(st.now).day);
   if (days.length < 2) return "";
-  const top = Math.max(0.01, ...days.map((day) => day.saved)), best = days.reduce((a, b) => (b.saved > a.saved ? b : a));
-  const bars = columns(days.map((day) => ({ v: day.saved, tip: view.say("day_cost", { day: voice.day(day.date), amount: voice.money(day.saved) }) })), { top, base: 112, tall: 90 });
-  const note = view.say("saved_days_note", { day: voice.day(best.date), amount: voice.money(best.saved) });
-  return card(view.say("saved_days"), `${chart("0 0 400 134", note, `${bars.map((b) => `<path d="${b.d}" fill="var(--utt-earn)"><title>${esc(b.tip)}</title></path>`).join("")}<path d="M40 112H392" class="axis"/><text x="40" y="130" class="soft">${esc(voice.day(days[0].date))}</text><text x="392" y="130" text-anchor="end" class="soft">${esc(voice.day(days.at(-1).date))}</text>`)}<p class="note">${esc(note)}</p>`);
+  const top = Math.max(0.01, ...days.map((day) => day.saved)), best = days.reduce((a, b) => (b.saved > a.saved ? b : a)), worst = days.reduce((a, b) => (b.saved < a.saved ? b : a));
+  const told = near(best.saved - worst.saved) ? [best] : [best, worst], colour = (day) => (!told.includes(day) ? "earnpale" : day === best ? "sold" : "worst");
+  const bars = columns(days.map((day) => ({ day, v: day.saved, tip: view.say("day_cost", { day: voice.day(day.date), amount: voice.money(day.saved) }) })), { top, base: 112, tall: 90 });
+  const note = told.map((day, i) => view.say(i ? "saved_days_low" : "saved_days_note", { day: voice.day(day.date), amount: voice.money(day.saved) })).join(" ");
+  const labels = bars.filter((b) => told.includes(b.day)).map((b) => `<text x="${Math.min(Math.max(b.x, 60), 372)}" y="${b.y}" text-anchor="middle" class="ink b">${esc(voice.money(b.v))}</text>`).join("");
+  return card(view.say("saved_days"), `${chart("0 0 400 134", note, `${scale(top, (v) => 112 - (v / top) * 90, moneyScale(voice))}${bars.map((b) => `<path d="${b.d}" class="${colour(b.day)}" data-tip="${esc(b.tip)}"/>`).join("")}${labels}<path d="M40 112H392" class="axis"/><text x="40" y="130" class="soft">${esc(voice.day(days[0].date))}</text><text x="392" y="130" text-anchor="end" class="soft">${esc(voice.day(days.at(-1).date))}</text>`)}<p class="note">${esc(note)}</p>`);
 }
 
 function sourcesCard(view) {
@@ -378,7 +380,7 @@ function useCard(view) {
   if (each !== null) rows.push([view.say("each_cost", { unit: "kWh" }), "", voice.price(each)]);
   const hours = a.always_on_hours || [], top = Math.max(1, ...hours), bars = columns(hours.map((v, h) => ({ v, tip: `${String(h).padStart(2, "0")}:00, ${v} W` })), { top, base: 92, tall: 70 });
   const most = hours.indexOf(Math.max(...hours));
-  const drawn = hours.length ? `<h3>${view.text("always_hours")}</h3>${chart("0 0 400 114", view.say("always_hours"), `${bars.map((b) => `<path d="${b.d}" class="barfill"><title>${esc(b.tip)}</title></path>`).join("")}<path d="M40 92H392" class="axis"/><text x="${bars[most].x}" y="${bars[most].y}" text-anchor="middle" class="ink b">${hours[most]} W</text>${hourTicks(110)}`)}${view.note("always_note")}` : "";
+  const drawn = hours.length ? `<h3>${view.text("always_hours")}</h3>${chart("0 0 400 114", view.say("always_hours"), `${scale(top, (v) => 92 - (v / top) * 70, (v) => String(v))}${bars.map((b) => `<path d="${b.d}" class="barfill" data-tip="${esc(b.tip)}"/>`).join("")}<path d="M40 92H392" class="axis"/><text x="${bars[most].x}" y="${bars[most].y}" text-anchor="middle" class="ink b">${hours[most]} W</text>${hourTicks(110)}`)}${view.note("always_note")}` : "";
   return card(view.say("use_title"), `<div>${rowsOf(rows)}</div>${drawn}`);
 }
 
@@ -393,9 +395,9 @@ function heatCard(view) {
   const name = (day, form) => new Intl.DateTimeFormat(voice.lang, { weekday: form, timeZone: "UTC" }).format(Date.UTC(2024, 0, 1 + day)); // a Monday
   const clock = (hour) => view.clockAt(hour * 60), worst = cells.reduce((a, b) => (b.v > a.v ? b : a));
   const level = (v) => (v <= 0 ? 0 : Math.max(1, Math.ceil((v / top) * 4 - 1e-9)));
-  const rows = week.map((row, day) => `<div class="heat"><span class="soft">${esc(name(day, "short"))}</span>${row.map((v, hour) => `<i class="h${level(v)}" title="${view.text("heat_cell", { weekday: name(day, "long"), from: clock(hour), to: clock(hour + 1), amount: voice.money(v) })}"></i>`).join("")}</div>`).join("");
+  const rows = week.map((row, day) => `<div class="heat"><span class="soft">${esc(name(day, "short"))}</span>${row.map((v, hour) => `<i class="h${level(v)}" data-tip="${view.text("heat_cell", { weekday: name(day, "long"), from: clock(hour), to: clock(hour + 1), amount: voice.money(v) })}"></i>`).join("")}</div>`).join("");
   const note = view.say("heat_note", { amount: voice.money(sum(cells.map((cell) => cell.v))), weekday: name(worst.day, "long"), time: clock(worst.hour), top: voice.money(worst.v) });
-  return card(title, `<div role="img" aria-label="${esc(note)}" class="heats">${rows}<div class="heat axis6"><span></span>${["00", "06", "12", "18"].map((h) => `<span class="soft">${h}</span>`).join("")}</div></div><div class="keys">${[1, 2, 3, 4].map((step) => `<span><i class="h${step}"></i>${view.text("heat_up", { amount: voice.money((top * step) / 4) })}</span>`).join("")}</div><p class="note">${esc(note)}</p>`);
+  return card(title, `<div class="read" tabindex="0" role="group" aria-label="${esc(title)}"><div role="img" aria-label="${esc(note)}" class="heats">${rows}<div class="heat axis6"><span></span>${["00", "06", "12", "18"].map((h) => `<span class="soft">${h}</span>`).join("")}</div></div></div><div class="keys">${[1, 2, 3, 4].map((step) => `<span><i class="h${step}"></i>${view.text("heat_up", { amount: voice.money((top * step) / 4) })}</span>`).join("")}</div><p class="note">${esc(note)}</p>`);
 }
 
 /* ---- Bills ---- */
@@ -460,12 +462,12 @@ function daysCard(view) {
   const before = open ? view.bills[view.bills.indexOf(open) - 1] : view.bills.at(-1), usual = before?.whole ? (before.total + before.sold) / before.days : null;
   const top = Math.max(0.01, usual ?? 0, ...list.map((day) => day.v)), up = columns(list, { top, base: 122, tall: 84, r: 2 }), done = up.filter((day) => !day.ahead), most = done.reduce((m, day) => (day.v > m.v ? day : m));
   const depth = Math.max(...list.map((day) => day.sold)), low = Math.min((depth / top) * 84, 40), floor = 122 + (depth > 0 ? low : 0);
-  const down = up.map((day) => (day.sold > 0 ? `<path d="M${day.a} 123h${day.w}v${r1(Math.max((day.sold / depth) * low, 1.5))}h-${day.w}Z" fill="var(--utt-earn)"><title>${esc(day.tip)}</title></path>` : "")).join("");
+  const down = up.map((day) => (day.sold > 0 ? `<path d="M${day.a} 123h${day.w}v${r1(Math.max((day.sold / depth) * low, 1.5))}h-${day.w}Z" fill="var(--utt-earn)" data-tip="${esc(day.tip)}"/>` : "")).join("");
   const line = usual === null ? "" : `<path d="M40 ${r1(122 - (usual / top) * 84)}H392" class="usual"/><path d="M40 8H62" class="usual"/><text x="68" y="12" class="ink">${view.text(before.sold > 0.005 ? "day_line" : "day_line_plain", { name: open ? view.say("bill_to_head", { day: voice.day(before.end) }) : view.say("last_bill"), amount: voice.money(usual) })}</text>`;
   const sold = open ? open.sold : now.sold;
   const note = [sold > 0.005 ? view.say("day_both", { amount: voice.money(sold) }) : view.say("day_blue"), view.say("day_most", { day: voice.day(most.date), amount: voice.money(most.v) }), !open && left > 0 && pace > 0 ? view.say("day_ahead") : ""].filter(Boolean).join(" ");
-  const bars = up.map((day) => `<path d="${day.d}" class="${day.ahead ? "palefill" : "barfill"}"><title>${esc(day.tip)}</title></path>`).join("");
-  return card(title, `${chart(`0 0 400 ${r1(floor + 24)}`, note, `${bars}${down}${line}<text x="${Math.min(Math.max(most.x, 60), 372)}" y="${most.y}" text-anchor="middle" class="ink b">${esc(voice.money(most.v))}</text><path d="M40 122.5H392" class="axis"/><text x="40" y="${r1(floor + 18)}" class="soft">${esc(voice.day(first))}</text><text x="392" y="${r1(floor + 18)}" text-anchor="end" class="soft">${esc(voice.day(list.at(-1).date))}</text>`)}<p class="note">${esc(note)}</p>`);
+  const bars = up.map((day) => `<path d="${day.d}" class="${day.ahead ? "palefill" : "barfill"}" data-tip="${esc(day.tip)}"/>`).join("");
+  return card(title, `${chart(`0 0 400 ${r1(floor + 24)}`, note, `${scale(top, (v) => 122 - (v / top) * 84, moneyScale(voice))}${bars}${down}${line}<text x="${Math.min(Math.max(most.x, 60), 372)}" y="${most.y}" text-anchor="middle" class="ink b">${esc(voice.money(most.v))}</text><path d="M40 122.5H392" class="axis"/><text x="40" y="${r1(floor + 18)}" class="soft">${esc(voice.day(first))}</text><text x="392" y="${r1(floor + 18)}" text-anchor="end" class="soft">${esc(voice.day(list.at(-1).date))}</text>`)}<p class="note">${esc(note)}</p>`);
 }
 
 /* Each bill as a stack: what was paid, what selling paid, and what the home's own energy saved.
@@ -490,11 +492,12 @@ function stackCard(view) {
     const paid = credit ? words(part.paid, y(part.paid) + 14, "ink") : inside ? words(part.paid, y(part.paid) + 17, on && !part.now ? "oninkt" : "ink") : part.own <= 0.005 ? words(part.paid, y(all) - 6, "ink") : "";
     return `${box(sold, all, "own")}${box(0, part.paid, part.now ? "coming" : on ? "barfill" : "palefill")}${box(part.paid, sold, "sold")}${part.own > 0.005 ? words(part.without, y(all) - 6, "soft") : ""}${paid}<text x="${mid}" y="${r1(end + 18)}" text-anchor="middle" class="soft${on ? " strong" : ""}">${esc(part.name)}</text>`;
   }).join("");
-  const picks = parts.length < 2 ? "" : `<div class="picks" style="grid-template-columns:repeat(${parts.length},minmax(0,1fr))">${parts.map((part) => `<button type="button" data-do="bill" data-v="${esc(part.id)}" aria-pressed="${part === chosen}" aria-label="${esc(part.tip)}" title="${esc(part.tip)}"></button>`).join("")}</div>`;
+  const split = (part) => [part.name, `${view.say(part.now ? "heading" : "you_paid")}: ${voice.money(part.paid)}`, part.sold > 0.005 && `${view.say("selling_paid")}: ${voice.money(part.sold)}`, part.own > 0.005 && `${view.say(view.kit("saved_by", "saved_by_solar"))}: ${voice.money(part.own)}`].filter(Boolean).join("\n");
+  const picks = parts.length < 2 ? "" : `<div class="picks" style="grid-template-columns:repeat(${parts.length},minmax(0,1fr))">${parts.map((part) => `<button type="button" data-do="bill" data-v="${esc(part.id)}" aria-pressed="${part === chosen}" aria-label="${esc(part.tip)}" data-tip="${esc(split(part))}"></button>`).join("")}</div>`;
   const keys = anySold || anyOwn ? `<div class="keys">${[["barfill", "you_paid", true], ["sold", "selling_paid", anySold], ["own", view.kit("saved_by", "saved_by_solar"), anyOwn]].filter((key) => key[2]).map(([cls, key]) => `<span><svg width="14" height="14" aria-hidden="true"><path d="M1 1h12v12H1z" class="${cls}"/></svg>${view.text(key)}</span>`).join("")}</div>` : "";
   const values = chosen && chosen.without !== null && chosen.without - chosen.paid > 0.005 ? { without: voice.money(chosen.without), paid: voice.money(chosen.paid), credit: voice.money(Math.abs(chosen.paid)), own: voice.money(chosen.own), sold: voice.money(chosen.sold) } : null;
   const notes = [values && view.say(chosen.now ? "stack_now" : chosen.paid < 0 ? "stack_credit" : "stack_old", values), view.bills.length ? (open ? "" : view.say("stack_tap")) : view.say("one_bill")].filter(Boolean).join(" ");
-  return card(view.say("bills_title"), `${keys}<div class="stack">${chart(`0 0 400 ${r1(end + 24)}`, view.say("bills_title"), `${bars}<path d="M40 ${r1(base)}H392" class="axis"/>`)}${picks}</div>${notes ? `<p class="note">${esc(notes)}</p>` : ""}`);
+  return card(view.say("bills_title"), `${keys}<div class="stack read" data-read="bills">${chart(`0 0 400 ${r1(end + 24)}`, view.say("bills_title"), `${bars}<path d="M40 ${r1(base)}H392" class="axis"/>`)}${picks}</div>${notes ? `<p class="note">${esc(notes)}</p>` : ""}`);
 }
 
 /* ---- Plan ---- */
@@ -635,7 +638,7 @@ h2{margin:0;font-size:20px;line-height:26px;font-weight:700}h3{margin:0;font-siz
 .chart .ink{fill:var(--primary-text-color,#16202b)}.chart .b{font-weight:700;paint-order:stroke;stroke:var(--utt-card);stroke-width:4px;stroke-linejoin:round}.chart .soft{fill:var(--utt-soft)}.chart .oninkt{fill:#fff}:host(.dark) .chart .oninkt{fill:#0a1a2c}
 .chart .line{stroke:var(--utt-line);stroke-width:1;fill:none}.chart .dash{stroke-dasharray:3 4}.chart .axis{stroke:var(--utt-soft);stroke-width:1;fill:none}.chart .usual{stroke:var(--primary-text-color,#16202b);stroke-width:1.5;stroke-dasharray:4 3;fill:none}
 .chart .now{stroke:var(--primary-text-color,#16202b);stroke-width:1.5}.chart .dot{fill:var(--utt-card);stroke:var(--primary-text-color,#16202b);stroke-width:2.5}
-.barfill{fill:var(--utt-bar)}.palefill{fill:var(--utt-pale)}.sold{fill:var(--utt-earn)}.own{fill:var(--utt-track);stroke:var(--utt-soft);stroke-width:1}.coming{fill:none;stroke:var(--utt-bar);stroke-width:1.5;stroke-dasharray:4 4}
+.barfill{fill:var(--utt-bar)}.palefill{fill:var(--utt-pale)}.sold{fill:var(--utt-earn)}.earnpale{fill:var(--utt-earn);fill-opacity:.4}.worst{fill:#e0a526}.own{fill:var(--utt-track);stroke:var(--utt-soft);stroke-width:1}.coming{fill:none;stroke:var(--utt-bar);stroke-width:1.5;stroke-dasharray:4 4}
 .bars{display:flex;flex-direction:column;gap:4px}.track{position:relative;height:16px;border-radius:8px;background:var(--utt-track);overflow:hidden}.track.thin{height:8px;border-radius:4px}.track i{position:absolute;left:0;top:0;bottom:0;border-radius:inherit}.track .bar{background:var(--utt-bar)}.track .pale{background:var(--utt-pale)}
 .falls{display:flex;flex-direction:column;gap:10px}.fall{display:grid;grid-template-columns:minmax(90px,auto) 1fr 84px;gap:10px;align-items:center}.fall .v{text-align:right;white-space:nowrap}.falls .fall>span:first-child{width:112px}.lane{position:relative;height:22px}.lane i{position:absolute;top:0;bottom:0;border-radius:5px}
 .heats{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:18px}.heat{display:grid;grid-template-columns:38px repeat(24,minmax(0,1fr));gap:2px;align-items:center}.heat.axis6{grid-template-columns:38px repeat(4,1fr)}.heat i{aspect-ratio:1/1.5;border-radius:3px}
@@ -655,7 +658,7 @@ details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-wei
 .phone nav{gap:5px}.phone nav button{padding:0 4px;font-size:15px}.phone .card{padding:16px 16px 18px}.phone .chart{font-size:14.5px}.phone table{font-size:15px}.phone .falls .fall>span:first-child{width:96px}
 .flow{animation:flow 1.6s linear infinite}.flow.out{animation-direction:reverse}
 @keyframes flow{to{stroke-dashoffset:-10}}
-@media (prefers-reduced-motion:reduce){.flow{animation:none}}`;
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}${READ_CSS}`;
 
 class TariffDashboard extends HTMLElement {
   constructor() {
@@ -695,6 +698,7 @@ class TariffDashboard extends HTMLElement {
       this.shadowRoot.addEventListener("click", (event) => this.clicked(event));
       this.shadowRoot.addEventListener("input", (event) => this.dragged(event));
       this.shadowRoot.addEventListener("toggle", (event) => this.folded(event), true);
+      this.read = new Readout(this.shadowRoot);
     }
     this.unwatch = store.watch(() => { const tile = this.tile(); if (tile && this._hass) boards.refresh(this._hass, tile.key); this.draw(); });
     this.moved = () => { const page = this.pageAsked(); if (page !== this.page) { this.page = page; this.draw(); } };
@@ -739,6 +743,7 @@ class TariffDashboard extends HTMLElement {
     const button = event.target.closest?.("[data-do]");
     if (!button || button.disabled) return;
     const { do: what, v, to } = button.dataset;
+    if (what !== "bill") this.read.clear();
     if (what === "page") this.open(v);
     if (what === "settings") go(SETTINGS);
     if (what === "repairs") go(REPAIRS);
@@ -807,6 +812,7 @@ class TariffDashboard extends HTMLElement {
       root.innerHTML = `<style>${CSS}</style><p class="plain">${esc(words.say(key))}</p>`;
       return;
     }
+    const back = this.read.keep();
     const st = story(tile, hass, this.at), view = new View(this, tile, st), phone = (this.width || 1200) < 700;
     const pages = !st.electricity ? [] : st.metered && !(tile.dynamic && view.value("bill_so_far") === null) ? PAGES : ["overview", "prices"], page = pages.includes(this.page) ? this.page : "overview";
     const stops = page === "overview" && st.known && st.electricity && st.hours.some((v) => v !== null) ? stopsOf(hass) : [], top = banner(view, page, phone ? this.width || 390 : Math.min((this.width || 1200) - 48, 1152), stops.length);
@@ -815,6 +821,7 @@ class TariffDashboard extends HTMLElement {
       root.querySelector(".view").innerHTML = top.top;
       root.querySelector(".stats").innerHTML = top.stats;
       root.querySelector(".pages").innerHTML = body;
+      back();
       return;
     }
     const index = this.at === null ? stops.length : stops.indexOf(this.at);
@@ -824,6 +831,7 @@ class TariffDashboard extends HTMLElement {
     root.innerHTML = `<style>${CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="height:${top.h}px">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
     for (const key of this.folds) root.querySelector(`details[data-key="${key}"]`)?.setAttribute("open", "");
     if (mark) root.querySelector(mark)?.focus({ preventScroll: true });
+    back();
   }
 }
 

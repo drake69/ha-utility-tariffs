@@ -58,6 +58,8 @@ the bill is heading, because a day on its own does not say which step of the pri
 | Bills | **Line by line**, **day by day** and **bill by bill**. The arrows, or a tap on a bar, open an earlier bill, and its lines and days follow. The bars show what each bill would have been without solar and a battery, with what selling paid you on top |
 | Plan | Your plan among the others, with the range to compare over, ways to pay less, and the same bills line by line on the cheapest other plan |
 
+Point at a bar in a chart, or tap it, to see what it stands for.
+
 ![The Prices, Your home, Bills and Plan pages on a phone](../images/bill-dashboard-pages.png)
 
 <p align="center">

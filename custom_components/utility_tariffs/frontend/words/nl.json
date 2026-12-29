@@ -188,6 +188,7 @@
   "paid": "Betaald",
   "saved_days": "Besparing per dag",
   "saved_days_note": "De beste dag was {day}, {amount}.",
+  "saved_days_low": "De slechtste was {day}, {amount}.",
   "from_title": "Waar uw energie vandaan kwam",
   "grid_cheap": "Net, goedkopere tarieven",
   "grid_dear": "Net, duurdere tarieven",

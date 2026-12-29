@@ -188,6 +188,7 @@
   "paid": "Betalt",
   "saved_days": "Sparet hver dag",
   "saved_days_note": "Den bedste dag var {day}, {amount}.",
+  "saved_days_low": "Den dårligste var {day}, {amount}.",
   "from_title": "Hvor din energi kom fra",
   "grid_cheap": "Net, billigere satser",
   "grid_dear": "Net, dyrere satser",

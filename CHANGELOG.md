@@ -8,6 +8,13 @@ Each release has a section here. The release workflow publishes the section for 
 **Added**
 
 - **Choose the look of the bundled dashboard without YAML.** **Edit dashboard** now opens a form with **New look** and **Classic look**. Before, it only offered to take control, which stops the dashboard following your tariffs. **Take control** is still there, under the three dots of the form.
+- **Every chart shows its values.** Point at a bar or tap it to see its day or hour and the amount, on the bundled dashboard and in the tile's breakdown. The arrow keys work too. The charts of days and hours have a scale beside them.
+- **Saved each day marks the best and the worst day**, each with its amount.
+
+**Fixes**
+
+- **Today, hour by hour names whole hours.** A bar said 10:01 to 11:01.
+- **The tile draws the last bill once.** Its bar was there twice among the earlier bills.
 
 ## 1.11.0b7
 

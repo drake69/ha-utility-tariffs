@@ -188,6 +188,7 @@
   "paid": "Íoctha",
   "saved_days": "Sábháilte gach lá",
   "saved_days_note": "Ba é {day} an lá ab fhearr, {amount}.",
+  "saved_days_low": "Ba é {day} an lá ba mheasa, {amount}.",
   "from_title": "Cárbh as do chuid fuinnimh",
   "grid_cheap": "Eangach, rátaí níos saoire",
   "grid_dear": "Eangach, rátaí níos daoire",

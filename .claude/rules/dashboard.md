@@ -22,6 +22,8 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
   `board` or `board_days` answer. Say so on the page when there is none.
 - A bill whose price goes by steps (`tier` on Bill so far) gets no figure made from days priced
   alone, such as the heading and the day chart: each day would start at the first step again.
+- Every mark in a chart carries its value in a `data-tip`, and `Readout` shows it on a point, a tap or
+  an arrow key. Never a `<title>`: a phone cannot show one.
 - A word goes in `WORDS.en` in the script and in every `frontend/words/<language>.json`, with the
   same `{values}`. `tests/test_dashboard_card.py` checks that and draws every page in every language.
 - Text from Home Assistant goes through `esc`. No wildlife in a picture.
