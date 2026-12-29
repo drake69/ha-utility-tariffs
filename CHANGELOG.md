@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+## 1.11.0b7
+
+This beta gives the bundled dashboard a new look, compares plans over up to a year, and brings back the prices and tiles of a half-hourly tariff with a meter. Tell us if a figure on the new dashboard looks wrong, or if a translation reads badly.
+
 **Added**
 
 - **A new look for the bundled dashboard.** It matches the tariff tile: what you are paying right now on top, then pages for prices, your home, your bills and your plan. Every earlier bill opens line by line and day by day, and the bill by bill chart shows what each would have cost without solar and a battery, with what selling paid you. You get it after updating and reloading the page. Page addresses you saved still work. To keep the earlier look, add `look: classic` under `type` in the dashboard's YAML. A copy you pasted does not change. See [the dashboard page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/examples/README.md).
