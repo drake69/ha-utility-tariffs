@@ -129,7 +129,7 @@ change and how many of the 100 changes a utility can hold are used.
 
 To change the timed rates of a change, switch on **Change the timed rates of this price change** on its page. A menu then lists them, and offers to add one or remove them all, before the check page.
 
-**Change the price steps of this price change** does the same for its price steps. Each change carries its own steps, which start from the ones in force. A new base price on the page becomes the price before the first step. If the price changes part way through a bill, the count of the steps starts again from that day.
+**Change the price steps of this price change** does the same for its price steps. Each change carries its own steps, which start from the latest ones, as its prices do. A new base price on the page becomes the price before the first step. If the price changes part way through a bill, the count of the steps starts again from that day.
 
 At setup, the **Timed rates** menu also offers **Add a later price change**.
 

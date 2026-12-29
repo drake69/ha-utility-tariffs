@@ -341,3 +341,23 @@ async def test_a_price_change_moved_past_a_later_one_keeps_its_own_steps(
     middle, last = _changes(hass)
     assert (middle["from"], last["from"]) == ("2026-12-10", "2026-12-15")
     assert last["rates"]["tiers"] == own
+
+
+@pytest.mark.parametrize("open_steps", [False, True])
+async def test_a_change_added_before_a_later_one_saves_the_steps_its_page_started_from(
+    hass: HomeAssistant, open_steps: bool
+) -> None:
+    await add_first(hass, "Tank", "m3", TYPICAL, SECOND)
+    own = [{"rate": 5.0, "upto": 3.0}, {"rate": 4.0}]
+    await _call(hass, "set_rates", **{"from": "2027-01-01", "tiers": own})
+    flows, result = await _open_changes(hass)
+
+    result = await flows.async_configure(result["flow_id"], {"next_step_id": "rate_add"})
+    form = {**FORM, "start": "2026-12-01", "base_rate": 5.0, "edit_tiers": open_steps}
+    result = await flows.async_configure(result["flow_id"], form)
+    if open_steps:
+        result = await flows.async_configure(result["flow_id"], {"next_step_id": "rate_tier_done"})
+    await flows.async_configure(result["flow_id"], {})
+
+    assert _changes(hass)[0]["from"] == "2026-12-01"
+    assert _changes(hass)[0]["rates"]["tiers"] == own
