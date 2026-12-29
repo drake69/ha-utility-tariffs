@@ -172,27 +172,58 @@ async def test_unplugging_the_car_turns_the_charger_off(
     await _pass(hass, freezer, "2026-11-14T23:30:00+00:00")
 
     await _turn(hass, PLUG, "off")
+    assert switched[-1] == ("14 23:00", "on")
+    await _pass(hass, freezer, "2026-11-14T23:45:00+00:00")
 
-    assert switched[-1] == ("14 23:30", "off")
+    assert switched[-1] == ("14 23:40", "off")
 
+
+async def test_a_car_that_was_away_is_charged_again_the_next_night(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, switched: list[tuple[str, str]]
+) -> None:
+    await _use(hass, freezer, "charge_car.yaml", plug=PLUG, switch=SWITCH, hours=2)
+    await _turn(hass, PLUG, "on")
+    await _pass(hass, freezer, "2026-11-15T08:00:00+00:00")
+    await _turn(hass, PLUG, "off")
+    await _pass(hass, freezer, "2026-11-15T08:15:00+00:00")
+    await _turn(hass, PLUG, "on")
+
+    await _pass(hass, freezer, "2026-11-16T07:30:00+00:00")
+
+    assert switched[1:] == [
+        ("14 23:00", "on"), ("15 01:00", "off"), ("15 23:00", "on"), ("16 01:00", "off"),
+    ]
+
+
+async def test_a_charger_that_reads_unplugged_for_a_moment_is_still_one_charge(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, switched: list[tuple[str, str]]
+) -> None:
+    await _use(hass, freezer, "charge_car.yaml", plug=PLUG, switch=SWITCH, hours=2)
+    await _turn(hass, PLUG, "on")
+    for moment in ("2026-11-14T23:30:00+00:00", "2026-11-15T03:00:00+00:00"):
+        await _pass(hass, freezer, moment)
+        await _turn(hass, PLUG, "off")
+        await _pass(hass, freezer, f"{moment[:14]}{int(moment[14:16]) + 5:02}:00+00:00")
+        await _turn(hass, PLUG, "on")
+
+    await _pass(hass, freezer, "2026-11-15T07:30:00+00:00")
+
+    assert switched == [("14 12:00", "off"), ("14 23:00", "on"), ("15 01:00", "off")]
 
 async def test_a_charger_that_reports_words_and_drops_out_is_still_one_charge(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, switched: list[tuple[str, str]]
 ) -> None:
     plug = "sensor.charger"
-    hass.states.async_set(plug, "Ready")
-    await _use(
-        hass, freezer, "charge_car.yaml", plug=plug, switch=SWITCH, hours=2,
-        plugged_states=["Connected", "Charging"],
-    )
-    hass.states.async_set(plug, "Connected")
+    hass.states.async_set(plug, "EV Disconnected")
+    await _use(hass, freezer, "charge_car.yaml", plug=plug, switch=SWITCH, hours=2)
+    hass.states.async_set(plug, "EV Connected")
     await _settle(hass)
     await _pass(hass, freezer, "2026-11-14T23:30:00+00:00")
     for state in ("Charging", "unavailable", "Charging"):
         hass.states.async_set(plug, state)
         await _settle(hass)
     await _pass(hass, freezer, "2026-11-15T02:00:00+00:00")
-    for state in ("unavailable", "Connected"):
+    for state in ("unavailable", "EV Connected"):
         hass.states.async_set(plug, state)
         await _settle(hass)
     await _pass(hass, freezer, "2026-11-15T07:30:00+00:00")
@@ -229,20 +260,69 @@ async def test_with_no_prices_the_car_charges_at_the_last_moment_that_fits(
     assert switched == [("14 12:00", "off"), ("15 05:00", "on"), ("15 07:00", "off")]
 
 
-async def test_a_switch_that_was_offline_gets_the_command_again(
-    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+@pytest.mark.parametrize("state", ["unavailable", "on"])
+async def test_a_switch_that_did_not_take_the_command_gets_it_again(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, state: str
 ) -> None:
     switch = "switch.charger"
-    hass.states.async_set(switch, "unavailable")
-    await _use(hass, freezer, "charge_car.yaml", plug=PLUG, switch=switch, hours=2)
+    hass.states.async_set(switch, state)
+    told = async_mock_service(hass, "test", "halt")
+    await _use(
+        hass, freezer, "charge_car.yaml", plug=PLUG, switch=switch, hours=2,
+        stop_actions=[{"action": "test.halt"}],
+    )
     calls = async_mock_service(hass, "homeassistant", "turn_off")
     await _turn(hass, PLUG, "on")
     assert len(calls) == 1
 
-    hass.states.async_set(switch, "on")
+    await _pass(hass, freezer, "2026-11-14T12:20:00+00:00")
+    assert len(calls) > 1
+    hass.states.async_set(switch, "off")
+    await _pass(hass, freezer, "2026-11-14T12:30:00+00:00")
+    sent = len(calls)
     await _pass(hass, freezer, "2026-11-14T13:00:00+00:00")
 
-    assert len(calls) == 2
+    assert len(calls) == sent
+    assert len(told) == 1
+
+
+async def test_a_switch_that_will_not_turn_off_at_the_end_is_told_again(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    switch = "switch.charger"
+    hass.states.async_set(switch, "on")
+    await _use(
+        hass, freezer, "charge_car.yaml", plug=PLUG, switch=switch, hours=1, ready_by="13:00:00"
+    )
+    async_mock_service(hass, "homeassistant", "turn_on")
+    calls = async_mock_service(hass, "homeassistant", "turn_off")
+    await _turn(hass, PLUG, "on")
+
+    await _pass(hass, freezer, "2026-11-14T15:00:00+00:00")
+
+    assert len(calls) == 12
+
+
+@pytest.mark.parametrize(
+    ("car_done", "expected"),
+    [
+        ("2026-11-15T01:00:00+00:00", [("15 01:00", "on"), ("15 02:00", "off")]),
+        (None, [("15 06:00", "on"), ("15 07:00", "off")]),
+    ],
+)
+async def test_the_water_waits_for_the_car_until_the_last_moment_that_fits(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, switched: list[tuple[str, str]],
+    car_done: str | None, expected: list[tuple[str, str]],
+) -> None:
+    await _use(hass, freezer, "heat_water.yaml", switch=SWITCH, hours=1, busy=[PLUG])
+    await _turn(hass, PLUG, "on")
+    if car_done:
+        await _pass(hass, freezer, car_done)
+        await _turn(hass, PLUG, "off")
+
+    await _pass(hass, freezer, "2026-11-15T07:30:00+00:00")
+
+    assert switched == [("14 21:00", "off"), *expected]
 
 
 async def test_the_water_is_heated_every_night_in_the_cheap_hours(

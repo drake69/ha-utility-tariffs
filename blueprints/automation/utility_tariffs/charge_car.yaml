@@ -78,19 +78,45 @@ blueprint:
         plugged_states:
           name: States that mean plugged in
           description: >-
-            Change this if your charger reports words, such as Connected and Charging,
-            and not on and off.
-          default: ["on"]
+            The words your charger uses, in small or capital letters. The ones listed cover
+            on and off sensors and many common chargers.
+          default:
+            - "on"
+            - connected
+            - plugged in
+            - charging
+            - paused
+            - completed
+            - ev connected
+            - waiting for ev
+            - ev ready to charge
+            - diverting
+            - boosting
+            - charging complete
+            - stopped
+            - waiting
+            - locked
+            - preparing
+            - suspendedev
+            - suspendedevse
+            - finishing
+            - finished
+            - awaiting start
+            - ready to charge
           selector:
             text:
               multiple: true
 
-# A trigger during a run is ignored. The run follows the plug and the prices itself.
+# A trigger during a run is ignored. The run follows the plug and the prices itself, and it lasts
+# until the car is unplugged.
 mode: single
 max_exceeded: silent
 variables:
   plug: !input plug
-  plugged_states: !input plugged_states
+  plugged_input: !input plugged_states
+  plugged_states: "{{ plugged_input | map('lower') | list }}"
+  # A charger can read unplugged for a moment while the car is still connected.
+  unplugged_seconds: 600
   hours: !input hours
   ready_by: !input ready_by
   switch: !input switch
@@ -108,9 +134,9 @@ triggers:
 conditions:
   - condition: template
     value_template: >-
-      {{ states(plug) in plugged_states and (trigger.id != 'plug'
+      {{ states(plug) | lower in plugged_states and (trigger.id != 'plug'
          or trigger.from_state is none
-         or trigger.from_state.state not in plugged_states + ['unavailable', 'unknown']) }}
+         or trigger.from_state.state | lower not in plugged_states + ['unavailable', 'unknown']) }}
 actions:
   - variables:
       ready: >-
@@ -118,6 +144,7 @@ actions:
         {{ as_timestamp(at if at > now() else at + timedelta(days=1)) }}
       left: "{{ hours | float * 3600 }}"
       power: unknown
+      told: unknown
       plan: {}
   # Each pass plans the time still needed again, so prices published later are used.
   - repeat:
@@ -125,7 +152,10 @@ actions:
         - condition: template
           value_template: "{{ left >= 60 and as_timestamp(now()) < ready }}"
         - condition: template
-          value_template: "{{ states(plug) in plugged_states + ['unavailable', 'unknown'] }}"
+          value_template: >-
+            {{ states(plug) | lower in plugged_states + ['unavailable', 'unknown']
+               or as_timestamp(now()) - as_timestamp(states[plug].last_changed)
+                  < unplugged_seconds }}
       sequence:
         - variables:
             plan: {}
@@ -158,22 +188,34 @@ actions:
                   target:
                     entity_id: !input switch
                   continue_on_error: true
+                - wait_template: "{{ is_state(switch, wanted) }}"
+                  timeout:
+                    seconds: 10
+            # A switch that did not take the command is sent it again on the next pass.
+            - variables:
+                power: "{{ wanted if switch | length == 0 or is_state(switch, wanted) else 'unknown' }}"
+        - if:
+            - condition: template
+              value_template: "{{ wanted != told }}"
+          then:
+            - variables:
+                told: "{{ wanted }}"
             - choose:
                 - conditions:
                     - condition: template
                       value_template: "{{ wanted == 'on' }}"
                   sequence: !input start_actions
               default: !input stop_actions
-            # A switch that is offline has not heard the command, so the next pass sends it again.
-            - variables:
-                power: >-
-                  {{ 'unknown' if switch | length > 0 and not has_value(switch) else wanted }}
         - variables:
             pause: >-
               {% set change = [run_end, moment + left] | min if wanted == 'on'
                  else [run_start, ready - left] | min %}
               {% set change = change if change > moment else moment + 300 %}
-              {{ [1, [change, moment + 300, ready] | min - as_timestamp(now())] | max }}
+              {% set gone = 0 if states(plug) | lower in plugged_states + ['unavailable', 'unknown']
+                 else unplugged_seconds - as_timestamp(now())
+                      + as_timestamp(states[plug].last_changed) %}
+              {% set pause = [change, moment + 300, ready] | min - as_timestamp(now()) %}
+              {{ [1, [pause, gone] | min if gone > 0 else pause] | max }}
         - wait_for_trigger:
             - trigger: state
               entity_id: !input plug
@@ -184,18 +226,47 @@ actions:
             left: "{{ left - (as_timestamp(now()) - moment if power == 'on' else 0) }}"
   - if:
       - condition: template
-        value_template: "{{ power != 'off' }}"
+        value_template: "{{ power != 'off' and switch | length > 0 }}"
     then:
-      - if:
-          - condition: template
-            value_template: "{{ switch | length > 0 }}"
-        then:
-          - wait_template: "{{ has_value(switch) }}"
-            timeout:
-              minutes: 30
-          - action: homeassistant.turn_off
-            target:
-              entity_id: !input switch
-            continue_on_error: true
-      - choose: []
-        default: !input stop_actions
+      # A device left on costs the most, so it is told to stop for up to an hour.
+      - repeat:
+          until:
+            - condition: template
+              value_template: "{{ is_state(switch, 'off') or repeat.index >= 12 }}"
+          sequence:
+            - if:
+                - condition: template
+                  value_template: "{{ repeat.index > 1 }}"
+              then:
+                - delay:
+                    minutes: 5
+            - action: homeassistant.turn_off
+              target:
+                entity_id: !input switch
+              continue_on_error: true
+            - wait_template: "{{ is_state(switch, 'off') }}"
+              timeout:
+                seconds: 10
+  - if:
+      - condition: template
+        value_template: "{{ told != 'off' }}"
+    then: !input stop_actions
+  # The run lasts until the car is unplugged, so a reading that drops out starts no second charge.
+  - repeat:
+      while:
+        - condition: template
+          value_template: >-
+            {{ states(plug) | lower in plugged_states + ['unavailable', 'unknown']
+               or as_timestamp(now()) - as_timestamp(states[plug].last_changed)
+                  < unplugged_seconds }}
+      sequence:
+        - wait_for_trigger:
+            - trigger: state
+              entity_id: !input plug
+              to:
+          timeout:
+            seconds: >-
+              {% set gone = 0 if states(plug) | lower in plugged_states + ['unavailable', 'unknown']
+                 else unplugged_seconds - as_timestamp(now())
+                      + as_timestamp(states[plug].last_changed) %}
+              {{ [1, gone] | max if gone > 0 else 3600 }}

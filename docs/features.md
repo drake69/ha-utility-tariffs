@@ -312,6 +312,13 @@ with **Settings > Automations & scenes > Blueprints > Import blueprint** and pas
 How they behave:
 
 - They plan again every five minutes, so prices published later in the day are used.
+- A car counts as unplugged after 10 minutes, so a charger that drops its reading for a moment does
+  not end the charge or start a second one. The usual words of common chargers for plugged in are
+  known, and you can change them under **More options**.
+- A switch that does not take a command is sent it again every five minutes.
+- The car and the heater often want the same cheap hours. To keep them apart, pick the charger switch
+  under **Wait while these are on** in the water blueprint. The water then heats after the car, or at
+  the last moment that still fits.
 - With no prices, or too little time left, they run at the last moment that still fits. The car and
   the water stop at the time you set, even if they had less than the hours you asked for.
 - The car and water blueprints turn the switch off while they wait and when they finish. To take
@@ -321,7 +328,8 @@ How they behave:
 - If Home Assistant stops while a device is on, the device stays on until Home Assistant is back.
 - They need an electricity plan. The car and water ones use the cheapest hours wherever they fall.
   Under **More options** you can keep to one unbroken stretch, or run your own actions for a device
-  that has no switch.
+  that has no switch, such as a charger whose charge mode is a list: choose its fast mode to start
+  and its stopped mode to stop.
 
 ## Price alert blueprints
 

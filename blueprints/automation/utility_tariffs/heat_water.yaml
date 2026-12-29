@@ -60,6 +60,17 @@ blueprint:
           default: false
           selector:
             boolean: {}
+        busy:
+          name: Wait while these are on
+          description: >-
+            Such as the charger switch, so that the heater and the car do not draw at the same
+            time. It heats anyway at the last moment that still fits.
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: [switch, input_boolean, binary_sensor]
         start_actions:
           name: Extra actions to start
           description: Run when it turns on, for a device that has no switch or for a notification.
@@ -80,6 +91,7 @@ mode: single
 max_exceeded: silent
 variables:
   not_before: !input not_before
+  busy: !input busy
   hours: !input hours
   ready_by: !input ready_by
   switch: !input switch
@@ -104,6 +116,7 @@ actions:
         {{ as_timestamp(at if at > now() else at + timedelta(days=1)) }}
       left: "{{ hours | float * 3600 }}"
       power: unknown
+      told: unknown
       plan: {}
   # Each pass plans the time still needed again, so prices published later are used.
   - repeat:
@@ -128,8 +141,9 @@ actions:
             run_end: "{{ as_timestamp(plan.runs[0].end) if plan.get('found') else ready }}"
             # With no plan, or too little time for one, it runs at the last moment that still fits.
             wanted: >-
-              {{ 'on' if run_start <= moment or moment >= ready - left
-                 or (one_stretch and power == 'on') else 'off' }}
+              {% set waits = expand(busy) | selectattr('state', 'eq', 'on') | list | length > 0 %}
+              {{ 'on' if moment >= ready - left or (not waits
+                 and (run_start <= moment or (one_stretch and power == 'on'))) else 'off' }}
         - if:
             - condition: template
               value_template: "{{ wanted != power }}"
@@ -142,40 +156,62 @@ actions:
                   target:
                     entity_id: !input switch
                   continue_on_error: true
+                - wait_template: "{{ is_state(switch, wanted) }}"
+                  timeout:
+                    seconds: 10
+            # A switch that did not take the command is sent it again on the next pass.
+            - variables:
+                power: "{{ wanted if switch | length == 0 or is_state(switch, wanted) else 'unknown' }}"
+        - if:
+            - condition: template
+              value_template: "{{ wanted != told }}"
+          then:
+            - variables:
+                told: "{{ wanted }}"
             - choose:
                 - conditions:
                     - condition: template
                       value_template: "{{ wanted == 'on' }}"
                   sequence: !input start_actions
               default: !input stop_actions
-            # A switch that is offline has not heard the command, so the next pass sends it again.
-            - variables:
-                power: >-
-                  {{ 'unknown' if switch | length > 0 and not has_value(switch) else wanted }}
         - variables:
             pause: >-
               {% set change = [run_end, moment + left] | min if wanted == 'on'
                  else [run_start, ready - left] | min %}
               {% set change = change if change > moment else moment + 300 %}
               {{ [1, [change, moment + 300, ready] | min - as_timestamp(now())] | max }}
-        - delay:
+        - wait_for_trigger:
+            - trigger: state
+              entity_id: !input busy
+              to:
+          timeout:
             seconds: "{{ pause }}"
         - variables:
             left: "{{ left - (as_timestamp(now()) - moment if power == 'on' else 0) }}"
   - if:
       - condition: template
-        value_template: "{{ power != 'off' }}"
+        value_template: "{{ power != 'off' and switch | length > 0 }}"
     then:
-      - if:
-          - condition: template
-            value_template: "{{ switch | length > 0 }}"
-        then:
-          - wait_template: "{{ has_value(switch) }}"
-            timeout:
-              minutes: 30
-          - action: homeassistant.turn_off
-            target:
-              entity_id: !input switch
-            continue_on_error: true
-      - choose: []
-        default: !input stop_actions
+      # A device left on costs the most, so it is told to stop for up to an hour.
+      - repeat:
+          until:
+            - condition: template
+              value_template: "{{ is_state(switch, 'off') or repeat.index >= 12 }}"
+          sequence:
+            - if:
+                - condition: template
+                  value_template: "{{ repeat.index > 1 }}"
+              then:
+                - delay:
+                    minutes: 5
+            - action: homeassistant.turn_off
+              target:
+                entity_id: !input switch
+              continue_on_error: true
+            - wait_template: "{{ is_state(switch, 'off') }}"
+              timeout:
+                seconds: 10
+  - if:
+      - condition: template
+        value_template: "{{ told != 'off' }}"
+    then: !input stop_actions
