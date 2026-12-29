@@ -13,8 +13,9 @@ page served before the integration was ready still has it: Home Assistant adds i
 and it is kept as a Lovelace resource, which the page reads over the websocket on each load.
 Where the resource list is written by hand (YAML mode) nothing is added to it.
 
-The same script loads the tariff tile card (`tile.py`, `frontend/utility-tariffs-tile.js`), so a
-page that has the one has the other.
+The same script loads the tariff tile card (`tile.py`, `frontend/utility-tariffs-tile.js`) and the
+card the dashboard is drawn with (`board.py`, `frontend/utility-tariffs-dashboard.js`), so a page
+that has the one has the others. Their words in each language are the files in `frontend/words/`.
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ from typing import TYPE_CHECKING, Any
 from homeassistant.core import HomeAssistant
 from homeassistant.loader import async_get_integration
 
+from .board import register_commands as register_board_commands
 from .const import DOMAIN
 from .dashboard import build_dashboard
 from .tile import register_command as register_tile_command
@@ -42,6 +44,11 @@ SCRIPT_PATH = f"/{DOMAIN}/utility-tariffs-strategy.js"
 SCRIPT_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-strategy.js"
 TILE_PATH = f"/{DOMAIN}/utility-tariffs-tile.js"
 TILE_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-tile.js"
+BOARD_PATH = f"/{DOMAIN}/utility-tariffs-dashboard.js"
+BOARD_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-dashboard.js"
+WORDS_PATH = f"/{DOMAIN}/words"
+WORDS_FOLDER = Path(__file__).parent / "frontend" / "words"
+WORD_LANGUAGES = ("da", "de", "es", "fr", "ga", "it", "nl", "pl", "pt")  # English is in the script
 _REGISTERED_KEY = f"{DOMAIN}_strategy_registered"
 
 
@@ -58,11 +65,12 @@ async def async_register_strategy(hass: HomeAssistant) -> None:
     version = str((await async_get_integration(hass, DOMAIN)).version)
     _register_command(hass)
     register_tile_command(hass)
+    register_board_commands(hass)
     if getattr(hass, "http", None) is None:
         return
     try:
-        hass.http.register_view(_script_view(SCRIPT_PATH, SCRIPT_FILE, "strategy_script"))
-        hass.http.register_view(_script_view(TILE_PATH, TILE_FILE, "tile_script"))
+        for path, file, label in _served():
+            hass.http.register_view(_script_view(path, file, label))
     except RuntimeError as err:
         _LOGGER.warning("Could not serve the dashboard script: %s", err)
         return
@@ -73,6 +81,20 @@ async def async_register_strategy(hass: HomeAssistant) -> None:
     await async_sync_resource(hass, version)
 
 
+def _served() -> list[tuple[str, Path, str]]:
+    """Every file the page loads: its address, where it is and a name for the route."""
+    words = [
+        (f"{WORDS_PATH}/{language}.json", WORDS_FOLDER / f"{language}.json", f"words_{language}")
+        for language in WORD_LANGUAGES
+    ]
+    return [
+        (SCRIPT_PATH, SCRIPT_FILE, "strategy_script"),
+        (TILE_PATH, TILE_FILE, "tile_script"),
+        (BOARD_PATH, BOARD_FILE, "dashboard_script"),
+        *words,
+    ]
+
+
 def _register_command(hass: HomeAssistant) -> None:
     import voluptuous as vol  # noqa: PLC0415
     from homeassistant.components import websocket_api  # noqa: PLC0415
@@ -81,14 +103,18 @@ def _register_command(hass: HomeAssistant) -> None:
         websocket_command,
     )
 
-    schema: dict[Any, Any] = {vol.Required("type"): WS_TYPE, vol.Optional("dark"): bool}
+    schema: dict[Any, Any] = {
+        vol.Required("type"): WS_TYPE,
+        vol.Optional("dark"): bool,
+        vol.Optional("look"): str,  # a script from before the dashboard card sends none
+    }
 
     @websocket_command(schema)
     @async_response
     async def ws_dashboard(
         hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
     ) -> None:
-        config = await build_dashboard(hass, dark=msg.get("dark"))
+        config = await build_dashboard(hass, dark=msg.get("dark"), look=msg.get("look"))
         if config is None:
             connection.send_error(msg["id"], "not_found", "Utility Tariffs is not set up")
             return

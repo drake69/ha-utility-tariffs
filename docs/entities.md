@@ -35,6 +35,7 @@ Each followed tariff is one device. Prices are in the tariff's currency per kWh.
 | Next low price, Next high price | When the price next falls to the low percentile of the prices known ahead, or rises to the high one, with when that stretch ends |
 | Price level (tariffs on a half-hourly price feed only) | Low, mid or high for the price now, compared with this time of day over the last 28 days, or with the prices ahead until a week of history is held. The `basis` attribute says which. Attributes: `low_at_or_below` and `high_at_or_above` (the prices known ahead that count as low and high), and `periods`: today's and tomorrow's runs of low, mid and high with their `start`, `end`, `lowest`, `highest` and time-weighted `average`. The runs are rated against the prices known ahead, so they show where the cheap and dear stretches lie |
 | Low price percentile, High price percentile | Numbers that set what counts as low (1 to 49, default 10) and high (51 to 99, default 90). A change applies at once |
+| Compare plans over | A choice of how far back plans are compared: the longest range held, the last bill, or 3, 6 or 12 bills. The dashboard, the tile and the repair about a cheaper plan use it. **Plan rank** and **Cheapest plan saving** stay on the last bill. Needs an import meter |
 
 A fixed tariff is priced two weeks ahead, over every revision the store already holds. A tariff
 on a price feed such as Agile Octopus is priced from the published half-hourly prices and stops

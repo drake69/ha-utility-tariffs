@@ -35,21 +35,23 @@ labels use the low and high percentiles set in the options.
 
 A gas, water or custom tile leads with what today has cost and how much was used.
 
-With no meter chosen, a tile shows the price of a unit and asks for a meter. When the prices held
+Until a meter has moved once after a restart, the tile shows the price and says it is waiting. With no
+meter chosen, a tile shows the price of a unit and asks for a meter. When the prices held
 are out of date the tile turns grey and the money figures are paused.
 
 ## What a tap opens
 
 | Tab | What it shows |
 | --- | --- |
-| Now | Where the home's power comes from, the prices of today and tomorrow, and the best time to run a dishwasher, a car charge and a washing machine, with the saving against starting now |
+| Now | Where the home's power comes from, the prices of today and tomorrow, and the best time to run a dishwasher, a car charge, a washing machine, a tumble dryer and the hot water, with the saving against starting now |
 | Today | The cost of each hour, the total, the same weekday over the last four weeks once three are recorded, and what solar and the battery saved |
 | This bill | The bill so far against where it is heading and the last bill, line by line |
 | Last bill | The last bill, the bills before it and the one to come |
 
 The bar under the picture replays today hour by hour. **All tariffs** lists every tariff and opens
 any of them. **Dashboard** opens the tariff's tab. A line marked **Needs you** appears when the
-cheapest plan would have cost less on the last whole bill.
+cheapest plan would have cost less over the range set by **Compare plans over**, which is the longest
+your history holds unless you change it.
 
 ## Where the figures come from
 

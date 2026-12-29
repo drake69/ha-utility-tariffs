@@ -3,8 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date, timedelta
-from pathlib import Path
+from datetime import date
 
 import pytest
 from freezegun.api import FrozenDateTimeFactory
@@ -15,81 +14,15 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 from utility_tariffs_lib.tariffstore import (
-    AsyncMemoryCache,
-    AsyncPriceStore,
-    AsyncStore,
-    folder_reader,
     prices,
 )
 
-from custom_components.utility_tariffs import coordinator
 from custom_components.utility_tariffs.const import DOMAIN
-from custom_components.utility_tariffs.helper.store_access import PriceStoreAccess
-from tests.helpers import async_reader
-from tests.support.building import build_store
-from tests.support.fixtures import flat, write_store
+from tests.support.feed import FEED, Feed, day_prices
 from tests.support.fuel import DATA, NOON, options_of, setup_fuel, state_of, subentry_id
 
-AGILE_BILL = {"total": {
-    "kind": "tax", "name": "VAT", "mode": "included", "percent": "$country.vat_percent",
-    "of": {"kind": "sum", "of": {
-        "energy": {"kind": "series_energy", "series": "octopus_agile"},
-        "standing": {"kind": "per_day"}}}}}
-FEED = {**DATA, "tariff": "agile", "area": "all", "name": "P Agile"}
 EVENING = "2026-11-14 17:30:00+00:00"
 FIRST_DAY = date(2026, 10, 17)  # 28 days before the 14th
-
-
-def day_prices(day: date) -> list[str]:
-    """0.10 from 00:00 to 06:00, 0.40 from 16:00 to 19:00, else 0.25. The day the clocks go back
-    (25 October) has two more half hours, as a real feed would."""
-    extra = ["0.25"] * 2 if day == date(2026, 10, 25) else []
-    return ["0.10"] * 12 + ["0.25"] * 20 + ["0.40"] * 6 + ["0.25"] * 10 + extra
-
-
-def day_file(day: date) -> bytes:
-    return prices.dumps_day({
-        "schema": 1, "feed": "octopus-agile", "area": "all", "date": day.isoformat(),
-        "timezone": "Europe/Dublin", "interval_minutes": 30, "prices": day_prices(day)}).encode()
-
-
-class Feed:
-    """The day files a price feed holds, which a test can add to as time passes."""
-
-    def __init__(self, hass: HomeAssistant, monkeypatch: pytest.MonkeyPatch) -> None:
-        self.days: dict[str, bytes] = {}
-
-        def read(path: str) -> bytes:
-            try:
-                return self.days[path]
-            except KeyError:
-                raise OSError("404") from None
-
-        access = PriceStoreAccess(hass, AsyncPriceStore(async_reader(read), AsyncMemoryCache()))
-        monkeypatch.setattr(coordinator, "price_access", lambda _hass, _service="electricity": access)
-
-    def publish(self, first: date, last: date) -> None:
-        day = first
-        while day <= last:
-            self.days[prices.day_path("IE", "octopus-agile", "all", day)] = day_file(day)
-            day += timedelta(days=1)
-
-
-@pytest.fixture
-def feed(hass: HomeAssistant, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Feed:
-    files = {"p/flat/1.json": flat(), "p/flat/2.json": flat("0.3", "2026-11-20"),
-             "p/agile/1.json": flat("1", bill=AGILE_BILL)}
-    folder = write_store(tmp_path, files)
-    build_store(folder)
-    store = AsyncStore(async_reader(folder_reader(folder)), AsyncMemoryCache())
-    from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
-
-    access = TariffStoreAccess(hass, store)
-    monkeypatch.setattr(coordinator, "store_access", lambda _hass, _service="electricity": access)
-    from custom_components.utility_tariffs import plan_steps
-
-    monkeypatch.setattr(plan_steps, "store_access", lambda _hass, _service="electricity": access)
-    return Feed(hass, monkeypatch)
 
 
 def attributes(hass: HomeAssistant, key: str) -> dict:
@@ -438,7 +371,7 @@ async def test_a_price_at_least_twice_the_usual_for_the_hour_is_a_spike(
         prices = usual(day)
         return [*prices[:35], "0.90", *prices[36:]] if day == date(2026, 11, 14) else prices
 
-    monkeypatch.setattr("tests.test_forecast.day_prices", today_runs_away)
+    monkeypatch.setattr("tests.support.feed.day_prices", today_runs_away)
     feed.publish(FIRST_DAY, date(2026, 11, 15))
     freezer.move_to(EVENING)  # 17:30, slot 35: usually 0.40, today 0.90
 

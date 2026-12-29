@@ -995,6 +995,18 @@
       "high_percentile": {
         "name": "Percentil de precio alto"
       }
+    },
+    "select": {
+      "compare_bills": {
+        "name": "Comparar planes sobre",
+        "state": {
+          "longest": "El periodo más largo guardado",
+          "1": "Última factura",
+          "3": "3 facturas",
+          "6": "6 facturas",
+          "12": "12 facturas"
+        }
+      }
     }
   },
   "options": {
@@ -2075,7 +2087,7 @@
     },
     "cheaper_plan": {
       "title": "Hay un plan más barato disponible",
-      "description": "Calculado sobre tu última factura completa (de {first} a {last}, {days} días de consumo registrado), {plan} habría costado {saving} menos que tu plan. Es una comparación con el consumo pasado, no una previsión. Consulta las condiciones vigentes del plan con el proveedor antes de cambiar y luego usa Reconfigurar para seguirlo."
+      "description": "Calculado sobre tu consumo registrado del {first} al {last} ({days} días), {plan} habría costado {saving} menos que tu plan. Es una comparación con el consumo pasado, no una previsión. Consulta las condiciones vigentes del plan con el proveedor antes de cambiar y luego usa Reconfigurar para seguirlo."
     },
     "prices_not_published": {
       "title": "Los precios de mañana aún no se han publicado",

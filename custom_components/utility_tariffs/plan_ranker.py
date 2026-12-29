@@ -2,14 +2,18 @@
 
 Once at start-up and once a day, shortly after the day's usage is final, every plan of the
 tariff's country and area is priced over the last whole bill and the ranking is kept for the
-sensors. It re-prices measured usage and writes nothing, and it never changes the tariff. A store
-that cannot be read, or too little history, leaves the last ranking in place.
+sensors. The same is done over the last 3, 6 and 12 bills while the history holds them, because
+one bill cannot tell a summer plan from a winter one. The dashboard and the suggestion of a
+cheaper plan use the range the household chose, or the longest one held. It re-prices measured
+usage and writes nothing, and it never changes the tariff. A store that cannot be read leaves
+the last ranking in place.
 """
 
 from __future__ import annotations
 
 import logging
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
@@ -28,20 +32,33 @@ from utility_tariffs_lib.tariff import (
 )
 from utility_tariffs_lib.tariffranking import (
     Candidate,
+    DayRange,
     SearchResult,
+    Unit,
     Usage,
+    Window,
     ranges,
     search,
     with_export_rate,
 )
 
 from .bill_period import period_dates, period_rules
-from .const import CONF_AREA, CONF_MANUAL, CONF_PROVIDER, CONF_REGION, CONF_TARIFF, DOMAIN
+from .const import (
+    COMPARE_BILLS,
+    COMPARE_LONGEST,
+    CONF_AREA,
+    CONF_COMPARE_BILLS,
+    CONF_MANUAL,
+    CONF_PROVIDER,
+    CONF_REGION,
+    CONF_TARIFF,
+    DOMAIN,
+)
 from .discounts import conditions_of
 from .plan_search import (
     CURRENT,
     READ_ERRORS,
-    WINDOW,
+    Gathered,
     PlanRanking,
     Where,
     gather,
@@ -57,6 +74,18 @@ _LOG = logging.getLogger(__name__)
 RANK_HOUR = 0
 RANK_MINUTE = 30  # after the day's slots are final
 ISSUE_ID = "cheaper_plan"
+BILLS_IN_A_YEAR = 12  # plans are compared over a year at most, so each season counts once
+WHOLE_BILL = 0.95  # the share of a period's half hours a bill needs to count as a whole bill
+
+
+@dataclass(frozen=True)
+class _Comparison:
+    """The plans to price, the followed one first, and how."""
+
+    candidates: list[Candidate]
+    plans: dict[str, list[Stage]]
+    rules: PeriodRules
+    left_out: tuple[int, int]
 
 
 class PlanRanker:
@@ -64,71 +93,138 @@ class PlanRanker:
 
     def __init__(self, coordinator: TariffCoordinator) -> None:
         self._coordinator = coordinator
-        self.ranking: PlanRanking | None = None
-        # The last whole bill line by line on each plan the ranking lists, by plan name.
-        self.lines: dict[str, list[dict[str, Any]]] = {}
+        # The ranking over each range held, by its number of whole bills.
+        self.rankings: dict[int, PlanRanking] = {}
+        # Each range line by line on each plan its ranking lists, by plan name.
+        self.range_lines: dict[int, dict[str, list[dict[str, Any]]]] = {}
+        self.months = 1  # in one bill, so that a reader can tell a year of bills
+
+    @property
+    def ranking(self) -> PlanRanking | None:
+        """The ranking over the last whole bill, which the sensors show."""
+        return self.rankings.get(1)
+
+    @property
+    def lines(self) -> dict[str, list[dict[str, Any]]]:
+        """The last whole bill line by line on each plan the ranking lists, by plan name."""
+        return self.range_lines.get(1, {})
+
+    @property
+    def compared_over(self) -> int:
+        """The bills the suggestion rests on: the range chosen, else the longest held."""
+        chosen = str(self._coordinator.fuel.options.get(CONF_COMPARE_BILLS, COMPARE_LONGEST))
+        if chosen != COMPARE_LONGEST and int(chosen) in self.rankings:
+            return int(chosen)
+        return max(self.rankings, default=1)
+
+    @property
+    def compared(self) -> PlanRanking | None:
+        """The ranking over the range the household compares plans over."""
+        return self.rankings.get(self.compared_over)
+
+    @callback
+    def async_range_changed(self) -> None:
+        """Suggest again, or not, once another range was chosen."""
+        if self.compared is not None:
+            self._report(self.compared)
 
     async def async_refresh(self, today: date) -> PlanRanking | None:
         """Price every plan again. Returns the new ranking, or None when none could be made."""
         coordinator = self._coordinator
-        accountant = coordinator.accountant
-        if accountant is None:
+        if coordinator.accountant is None:
             return None
-        data = coordinator.data
-        definition = data.definition
-        entry = coordinator.fuel
         through = today - timedelta(days=1)
+        found = await self._find(through)
+        if found is None:
+            return None
+        compared = self._comparison(found, today)
+        history, year = coordinator.accountant.store.history, self._year(through, compared.rules)
+        rankings: dict[int, PlanRanking] = {}
+        lines: dict[int, dict[str, list[dict[str, Any]]]] = {}
+        for count in ranges_held(history, year):
+            spans = year[-count:]
+            ranking = await self._rank(compared, spans)
+            if ranking is None:
+                return self.ranking
+            rankings[count] = ranking
+            ends = tuple(span.last for span in spans)
+            lines[count] = await self._price_lines(ranking, compared, ends)
+        self.rankings, self.range_lines = rankings, lines
+        self.async_range_changed()
+        return self.ranking
+
+    async def _find(self, through: date) -> Gathered | None:
+        """The plans of the store that fit, or None when it could not be read."""
+        coordinator = self._coordinator
+        held = coordinator.fuel.data
         try:
             await coordinator.access.async_refresh()
             where = Where(
-                definition.country, through, entry.data.get(CONF_AREA), _current_key(entry.data),
-                entry.data.get(CONF_REGION),
+                coordinator.data.definition.country, through, held.get(CONF_AREA),
+                _current_key(held), held.get(CONF_REGION),
             )
-            found = await gather(coordinator.access, where)
+            return await gather(coordinator.access, where)
         except READ_ERRORS as err:
             _LOG.debug("The plan ranking could not read the store: %s", err)
             return None
-        rules = period_rules(entry.options, data.is_holiday)
-        start_day, months, _month = period_dates(definition, rules)
-        spans = ranges(WINDOW, through, start_day, months)
-        export = definition.export_prices.base.price
-        current = Candidate(CURRENT, "Your plan", definition)
-        others = [
-            Candidate(c.key, c.label, c.definition, Decimal(export)) for c in found.candidates
-        ]
-        usage = Usage(accountant.store.history, spans, data.is_holiday, rules.load_kw)
-        held = conditions_of(entry.options)
+
+    def _comparison(self, found: Gathered, today: date) -> _Comparison:
+        """The followed plan and the plans found, each with the price stages of a year ahead."""
+        data, options = self._coordinator.data, self._coordinator.fuel.options
+        definition = data.definition
+        export = Decimal(definition.export_prices.base.price)
+        others = [Candidate(c.key, c.label, c.definition, export) for c in found.candidates]
+        held = conditions_of(options)
         plans = {CURRENT: stages(data.revisions or (Revision(today, definition),), today)}
-        for c in others:
-            plans[c.key] = new_plan_stages(c.definition, today, held)
+        for other in others:
+            plans[other.key] = new_plan_stages(other.definition, today, held)
+        return _Comparison(
+            [Candidate(CURRENT, "Your plan", definition), *others],
+            plans,
+            period_rules(options, data.is_holiday),
+            (found.other_area + found.unreadable, found.other_kind),
+        )
+
+    def _year(self, through: date, rules: PeriodRules) -> Sequence[DayRange]:
+        """The whole bills of the last year, the oldest first."""
+        start_day, months, _month = period_dates(self._coordinator.data.definition, rules)
+        self.months = months
+        window = Window(Unit.BILLS, BILLS_IN_A_YEAR // months)
+        return ranges(window, through, start_day, months)
+
+    async def _rank(
+        self, compared: _Comparison, spans: Sequence[DayRange]
+    ) -> PlanRanking | None:
+        """The ranking over some whole bills, or None when nothing was recorded in them."""
+        coordinator = self._coordinator
+        if coordinator.accountant is None:
+            return None
+        history, is_holiday = coordinator.accountant.store.history, coordinator.data.is_holiday
+        usage = Usage(history, spans, is_holiday, compared.rules.load_kw)
         results = await coordinator.hass.async_add_executor_job(
-            _search, usage, [current, *others], plans
+            _search, usage, compared.candidates, compared.plans
         )
-        result = results[0] if len(results) == 1 else blend(results, plans, CURRENT)
+        result = results[0] if len(results) == 1 else blend(results, compared.plans, CURRENT)
         if result.days_recorded == 0:
-            return self.ranking
-        self.ranking = summarise(
-            result, found.other_area + found.unreadable, found.other_kind,
-            after=_after_label(results),
-        )
-        self.lines = await self._price_lines(self.ranking, others, rules)
-        self._report(self.ranking)
-        return self.ranking
+            return None
+        return summarise(result, *compared.left_out, after=_after_label(results))
 
     async def _price_lines(
-        self, ranking: PlanRanking, others: list[Candidate], rules: PeriodRules
+        self, ranking: PlanRanking, compared: _Comparison, ends: tuple[date, ...]
     ) -> dict[str, list[dict[str, Any]]]:
-        """The last whole bill line by line on each plan the ranking lists."""
+        """The bills that end on some days, line by line on each plan the ranking lists."""
         coordinator = self._coordinator
-        accountant = coordinator.accountant
-        if accountant is None:
+        if coordinator.accountant is None:
             return {}
-        priced = {"Your plan": coordinator.data.definition} | {
-            c.label: with_export_rate(c.definition, c.export_rate or Decimal(0)) for c in others
+        priced = {
+            c.label: c.definition
+            if c.key == CURRENT
+            else with_export_rate(c.definition, c.export_rate or Decimal(0))
+            for c in compared.candidates
         }
         listed = {p.name: priced[p.name] for p in ranking.plans if p.name in priced}
         return await coordinator.hass.async_add_executor_job(
-            _lines, accountant.store.history, listed, (ranking.last_day, rules)
+            _lines, coordinator.accountant.store.history, listed, (ends, compared.rules)
         )
 
     def _report(self, ranking: PlanRanking) -> None:
@@ -177,6 +273,21 @@ class PlanRanker:
         entry.async_on_unload(lambda: ir.async_delete_issue(hass, DOMAIN, ISSUE_ID))
 
 
+def ranges_held(history: SlotHistory, year: Sequence[DayRange]) -> list[int]:
+    """The numbers of bills plans can be compared over: 1, 3, 6 and 12, and every bill held.
+
+    *year* is the whole bills of the last year, the oldest first. A bill counts as held when
+    nearly all of it was recorded. The last one is always compared, as a part of a bill too.
+    """
+    held = 0
+    for span in reversed(year):
+        days = history.between(span.first, span.last)
+        if sum(day.coverage for day in days) < WHOLE_BILL * span.period_days:
+            break
+        held += 1
+    return sorted({1, max(held, 1), *(count for count in COMPARE_BILLS if count <= held)})
+
+
 def _search(
     usage: Usage, candidates: list[Candidate], plans: dict[str, list[Stage]]
 ) -> list[SearchResult]:
@@ -191,22 +302,22 @@ def _search(
 def _lines(
     history: SlotHistory,
     plans: Mapping[str, TariffDefinition],
-    priced: tuple[date, PeriodRules],
+    priced: tuple[tuple[date, ...], PeriodRules],
 ) -> dict[str, list[dict[str, Any]]]:
-    """The bill period ending on a day, line by line on each plan. A plan that cannot be priced
-    is left out."""
-    from .bill_lines import paid_lines  # noqa: PLC0415 - it imports the coordinator, which imports this
+    """The bill periods ending on some days, their lines added by name, on each plan. A plan that
+    cannot be priced is left out."""
+    from .bill_lines import revised_lines  # noqa: PLC0415 - it imports the coordinator, which imports this
 
-    last_day, rules = priced
+    last_days, rules = priced
     found: dict[str, list[dict[str, Any]]] = {}
     for name, definition in plans.items():
         try:
-            bill = price_period(history, definition, last_day, rules)
+            bills = [price_period(history, definition, day, rules) for day in last_days]
         except (MissingLoad, ValueError, KeyError):
             continue
         found[name] = [
             {"line": line["line"], "paid": round(line["paid"], 2)}
-            for line in paid_lines(bill)
+            for line in revised_lines(bills)
             if not line["included"]
         ]
     return found

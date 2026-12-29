@@ -995,6 +995,18 @@
       "high_percentile": {
         "name": "Percentyl wysokiej ceny"
       }
+    },
+    "select": {
+      "compare_bills": {
+        "name": "Porównaj plany za okres",
+        "state": {
+          "longest": "Najdłuższy zapisany okres",
+          "1": "Ostatni rachunek",
+          "3": "Rachunki: 3",
+          "6": "Rachunki: 6",
+          "12": "Rachunki: 12"
+        }
+      }
     }
   },
   "options": {
@@ -2075,7 +2087,7 @@
     },
     "cheaper_plan": {
       "title": "Dostępny jest tańszy plan",
-      "description": "Wyceniony na podstawie Twojego ostatniego pełnego rachunku ({first} do {last}, dni zapisanego zużycia: {days}), plan {plan} kosztowałby o {saving} mniej niż Twój plan. To porównanie przeszłego zużycia, a nie prognoza. Przed zmianą sprawdź u dostawcy aktualne warunki planu, a następnie użyj Zmień konfigurację, aby go śledzić."
+      "description": "Wyceniony na podstawie zapisanego zużycia od {first} do {last} (dni: {days}), plan {plan} kosztowałby o {saving} mniej niż Twój plan. To porównanie przeszłego zużycia, a nie prognoza. Przed zmianą sprawdź u dostawcy aktualne warunki planu, a następnie użyj Zmień konfigurację, aby go śledzić."
     },
     "prices_not_published": {
       "title": "Ceny na jutro nie są jeszcze opublikowane",

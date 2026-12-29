@@ -995,6 +995,18 @@
       "high_percentile": {
         "name": "Percentiel hoge prijs"
       }
+    },
+    "select": {
+      "compare_bills": {
+        "name": "Contracten vergelijken over",
+        "state": {
+          "longest": "Langste bewaarde periode",
+          "1": "Laatste rekening",
+          "3": "3 rekeningen",
+          "6": "6 rekeningen",
+          "12": "12 rekeningen"
+        }
+      }
     }
   },
   "options": {
@@ -2075,7 +2087,7 @@
     },
     "cheaper_plan": {
       "title": "Er is een goedkoper contract beschikbaar",
-      "description": "Berekend over je laatste volledige rekening ({first} tot {last}, {days} dagen geregistreerd verbruik), zou {plan} {saving} minder hebben gekost dan je contract. Dit is een vergelijking met eerder verbruik, geen voorspelling. Controleer de actuele voorwaarden van het contract bij de leverancier voordat je overstapt, en gebruik dan Opnieuw configureren om het te volgen."
+      "description": "Berekend over je geregistreerde verbruik van {first} tot {last} ({days} dagen), zou {plan} {saving} minder hebben gekost dan je contract. Dit is een vergelijking met eerder verbruik, geen voorspelling. Controleer de actuele voorwaarden van het contract bij de leverancier voordat je overstapt, en gebruik dan Opnieuw configureren om het te volgen."
     },
     "prices_not_published": {
       "title": "De prijzen van morgen zijn nog niet gepubliceerd",

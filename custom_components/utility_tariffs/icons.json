@@ -128,6 +128,11 @@
       "high_percentile": {
         "default": "mdi:percent"
       }
+    },
+    "select": {
+      "compare_bills": {
+        "default": "mdi:calendar-range"
+      }
     }
   }
 }

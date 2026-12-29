@@ -995,6 +995,18 @@
       "high_percentile": {
         "name": "Perzentil für hohe Preise"
       }
+    },
+    "select": {
+      "compare_bills": {
+        "name": "Tarife vergleichen über",
+        "state": {
+          "longest": "Längster erfasster Zeitraum",
+          "1": "Letzte Abrechnung",
+          "3": "3 Abrechnungen",
+          "6": "6 Abrechnungen",
+          "12": "12 Abrechnungen"
+        }
+      }
     }
   },
   "options": {
@@ -2075,7 +2087,7 @@
     },
     "cheaper_plan": {
       "title": "Ein günstigerer Tarif ist verfügbar",
-      "description": "Auf deine letzte vollständige Abrechnung ({first} bis {last}, {days} Tage erfasster Verbrauch) angewendet, hätte {plan} {saving} weniger gekostet als dein Tarif. Das ist ein Vergleich mit dem vergangenen Verbrauch, keine Prognose. Prüfe vor einem Wechsel die aktuellen Bedingungen des Tarifs beim Anbieter und verwende dann Neu konfigurieren, um ihm zu folgen."
+      "description": "Auf deinen erfassten Verbrauch vom {first} bis {last} ({days} Tage) angewendet, hätte {plan} {saving} weniger gekostet als dein Tarif. Das ist ein Vergleich mit dem vergangenen Verbrauch, keine Prognose. Prüfe vor einem Wechsel die aktuellen Bedingungen des Tarifs beim Anbieter und verwende dann Neu konfigurieren, um ihm zu folgen."
     },
     "prices_not_published": {
       "title": "Die Preise für morgen sind noch nicht veröffentlicht",

@@ -995,6 +995,18 @@
       "high_percentile": {
         "name": "Percentile di prezzo alto"
       }
+    },
+    "select": {
+      "compare_bills": {
+        "name": "Confronta le offerte su",
+        "state": {
+          "longest": "Il periodo più lungo registrato",
+          "1": "Ultima bolletta",
+          "3": "3 bollette",
+          "6": "6 bollette",
+          "12": "12 bollette"
+        }
+      }
     }
   },
   "options": {
@@ -2075,7 +2087,7 @@
     },
     "cheaper_plan": {
       "title": "È disponibile un'offerta più economica",
-      "description": "Calcolata sulla tua ultima bolletta completa (dal {first} al {last}, {days} giorni di consumo registrato), {plan} sarebbe costata {saving} in meno della tua offerta. È un confronto con il consumo passato, non una previsione. Verifica le condizioni attuali dell'offerta con il fornitore prima di cambiare, poi usa Riconfigura per seguirla."
+      "description": "Calcolata sul tuo consumo registrato dal {first} al {last} ({days} giorni), {plan} sarebbe costata {saving} in meno della tua offerta. È un confronto con il consumo passato, non una previsione. Verifica le condizioni attuali dell'offerta con il fornitore prima di cambiare, poi usa Riconfigura per seguirla."
     },
     "prices_not_published": {
       "title": "I prezzi di domani non sono ancora pubblicati",

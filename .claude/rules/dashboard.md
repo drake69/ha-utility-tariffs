@@ -9,6 +9,24 @@ paths:
 
 # The bill dashboard
 
+There are two looks. A page with this version's script asks for `look: cards` and gets the card in
+`frontend/utility-tariffs-dashboard.js`. An older script, or `look: classic`, gets the examples below.
+
+## The card
+
+- `dashboard.py` keeps the views, titles and paths of the examples and puts one card in each
+  (`CARD_PAGES` says which page), so a saved address still opens. A new path needs a row there.
+- It works nothing out about a tariff. A figure is an entity's, or part of the `utility_tariffs/tiles`,
+  `board` or `board_days` answer. Say so on the page when there is none.
+- A bill whose price goes by steps (`tier` on Bill so far) gets no figure made from days priced
+  alone, such as the heading and the day chart: each day would start at the first step again.
+- A word goes in `WORDS.en` in the script and in every `frontend/words/<language>.json`, with the
+  same `{values}`. `tests/test_dashboard_card.py` checks that and draws every page in every language.
+- Text from Home Assistant goes through `esc`. No wildlife in a picture.
+- Look at a change at 390 and 1280 wide, in both themes, and at German, Polish and Irish on a phone.
+
+## The classic look
+
 - Each kind of tariff has an example: `docs/examples/bill-dashboard.yaml` (electricity),
   `gas-dashboard.yaml` and `custom-dashboard.yaml`. `dashboard_bill.yaml`, `dashboard_gas.yaml` and
   `dashboard_custom.yaml` are byte copies (a test compares them), so edit the example and copy it.
@@ -40,10 +58,10 @@ paths:
 - The tariff tile (`frontend/utility-tariffs-tile.js`, `tile.py`, `docs/tile.md`) is plain
   JavaScript with no build step. It works nothing out about a tariff: a figure is an entity's, a
   cost statistic's or part of the `utility_tariffs/tiles` answer. Its words are in the `WORDS`
-  table in the script, not in `strings.json`. Text from Home Assistant goes through `esc`.
+  table in the script and in `frontend/words/`, not in `strings.json`. Text from Home Assistant goes through `esc`.
 - A table is a picture too. Keep a picture 400 units wide, so it reads on a phone, and work out
   its height from the rows it draws.
-- The dashboard is written in English. `dashboard_text/<language>.json` maps each English phrase of
+- The classic look is written in English. `dashboard_text/<language>.json` maps each English phrase of
   the examples and notes to that language, and `dashboard_text.py` swaps them in when the dashboard is built. A
   key is the exact text in the YAML, so changing a phrase means changing its key in every file
   (`tests/test_dashboard_text.py` fails on a key the YAML lacks). A plain word under 12 characters

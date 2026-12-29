@@ -5,6 +5,19 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **A new look for the bundled dashboard.** It matches the tariff tile: what you are paying right now on top, then pages for prices, your home, your bills and your plan. Every earlier bill opens line by line and day by day, and the bill by bill chart shows what each would have cost without solar and a battery, with what selling paid you. You get it after updating and reloading the page. Page addresses you saved still work. To keep the earlier look, add `look: classic` under `type` in the dashboard's YAML. A copy you pasted does not change. See [the dashboard page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/examples/README.md).
+- **Plans compared over up to a year.** Plans are now priced over your last 3, 6 and 12 bills too, as your history holds them. **Compare plans over** sets which range the dashboard, the tile and the repair about a cheaper plan use. It starts on the longest one, so the repair may name another plan than before. **Plan rank** and **Cheapest plan saving** still use the last bill.
+- **The tile and the dashboard speak ten languages.** Danish, Dutch, French, German, Irish, Italian, Polish, Portuguese and Spanish join English. They follow the language of the user. The translations were not written by native speakers, so tell us about a wrong one.
+
+**Fixes**
+
+- **A tariff with half-hourly prices and a meter works again.** The price sensors were missing and no tariff tile was shown when an import meter was set on such a tariff. The prices and tiles are back. Its bill is not worked out yet, so those sensors are unknown.
+- **The tile waits for the meter.** After a restart it said nothing was being used until the meter moved. It now shows the price and says it is waiting.
+- **The tile no longer guesses where a bill with price steps is heading.** The figure was too high, because each day was priced from the first step.
+- **The lowest and highest price are marked on the right hour** in the tile's price chart when they fall late in the day.
+
 ## 1.11.0b6
 
 This beta adds a tariff tile for your dashboard, price steps for your own utilities, own rates you can edit, gas and water priced per m³, a warning before a peak raises your bill, and blueprints that run things in the cheapest hours. Tell us if the tile shows a figure that looks wrong, or if a bill looks wrong after changing your own rates or their unit.
