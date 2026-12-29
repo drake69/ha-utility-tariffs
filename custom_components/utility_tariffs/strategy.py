@@ -12,6 +12,9 @@ The browser loads a small script from this integration. It reaches the page in t
 page served before the integration was ready still has it: Home Assistant adds it to every page,
 and it is kept as a Lovelace resource, which the page reads over the websocket on each load.
 Where the resource list is written by hand (YAML mode) nothing is added to it.
+
+The same script loads the tariff tile card (`tile.py`, `frontend/utility-tariffs-tile.js`), so a
+page that has the one has the other.
 """
 
 from __future__ import annotations
@@ -25,6 +28,7 @@ from homeassistant.loader import async_get_integration
 
 from .const import DOMAIN
 from .dashboard import build_dashboard
+from .tile import register_command as register_tile_command
 
 if TYPE_CHECKING:
     from homeassistant.components.websocket_api.connection import ActiveConnection
@@ -36,6 +40,8 @@ WS_TYPE = f"{DOMAIN}/dashboard"
 STRATEGY_TYPE = "custom:utility-tariffs"
 SCRIPT_PATH = f"/{DOMAIN}/utility-tariffs-strategy.js"
 SCRIPT_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-strategy.js"
+TILE_PATH = f"/{DOMAIN}/utility-tariffs-tile.js"
+TILE_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-tile.js"
 _REGISTERED_KEY = f"{DOMAIN}_strategy_registered"
 
 
@@ -51,10 +57,12 @@ async def async_register_strategy(hass: HomeAssistant) -> None:
     hass.data[_REGISTERED_KEY] = True
     version = str((await async_get_integration(hass, DOMAIN)).version)
     _register_command(hass)
+    register_tile_command(hass)
     if getattr(hass, "http", None) is None:
         return
     try:
-        hass.http.register_view(_script_view())
+        hass.http.register_view(_script_view(SCRIPT_PATH, SCRIPT_FILE, "strategy_script"))
+        hass.http.register_view(_script_view(TILE_PATH, TILE_FILE, "tile_script"))
     except RuntimeError as err:
         _LOGGER.warning("Could not serve the dashboard script: %s", err)
         return
@@ -89,19 +97,19 @@ def _register_command(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_dashboard)
 
 
-def _script_view() -> HomeAssistantView:
+def _script_view(path: str, file: Path, label: str) -> HomeAssistantView:
     from aiohttp import web  # noqa: PLC0415
     from homeassistant.helpers.http import HomeAssistantView  # noqa: PLC0415
 
     class ScriptView(HomeAssistantView):
-        """The strategy script. The browser checks its copy on each load."""
+        """One of the scripts. The browser checks its copy on each load."""
 
-        url = SCRIPT_PATH
-        name = f"{DOMAIN}:strategy_script"
+        url = path
+        name = f"{DOMAIN}:{label}"
         requires_auth = False
 
         async def get(self, request: web.Request) -> web.StreamResponse:
-            return web.FileResponse(SCRIPT_FILE, headers={"Cache-Control": "no-cache"})
+            return web.FileResponse(file, headers={"Cache-Control": "no-cache"})
 
     return ScriptView()
 
