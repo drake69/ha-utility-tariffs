@@ -267,6 +267,21 @@ and then contributed the code for price steps: one price for the first units in 
 after that. The same change fixed a price change losing its own prices when its day moved
 ([#331](https://github.com/macuistin/ha-utility-tariffs/pull/331)).
 
+Thank you to [@lordwizzard](https://github.com/lordwizzard), who asked for plans in Michigan and
+shared a real bill to check them against
+([#315](https://github.com/macuistin/ha-utility-tariffs/issues/315)).
+
+Thank you to [@BluThunder2k](https://github.com/BluThunder2k), who asked for tiered pricing and Duke
+Energy Florida, then checked it against real bills, which led to a fix for how its season is chosen
+([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237)).
+
+Thank you to [@LKay](https://github.com/LKay), who sent the sources and working for electricity,
+gas, water and solar selling prices in Japan, and compared the results with real bills ([on the
+forum](https://community.home-assistant.io/t/1037730/12)).
+
+Thank you to BJReplay, who reported the gaps in
+typed-in rates ([on the forum](https://community.home-assistant.io/t/1037730/13)).
+
 ## Licence
 
 MIT. See `LICENSE`.

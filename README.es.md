@@ -262,6 +262,21 @@ después aportó el código de los tramos de precio: un precio para las primeras
 y otro a partir de ahí. El mismo cambio corrigió que un cambio de precio perdiera sus propios precios
 al mover su día ([#331](https://github.com/macuistin/ha-utility-tariffs/pull/331)).
 
+Gracias a [@lordwizzard](https://github.com/lordwizzard), que pidió planes de Michigan y compartió
+una factura real para comprobarlos
+([#315](https://github.com/macuistin/ha-utility-tariffs/issues/315)).
+
+Gracias a [@BluThunder2k](https://github.com/BluThunder2k), que pidió precios por tramos y Duke
+Energy Florida, y después lo comprobó con facturas reales, lo que llevó a corregir cómo se elige la
+temporada ([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237)).
+
+Gracias a [@LKay](https://github.com/LKay), que envió las fuentes y los cálculos de electricidad,
+gas, agua y venta de energía solar en Japón, y comparó los resultados con facturas reales ([en el
+foro](https://community.home-assistant.io/t/1037730/12)).
+
+Gracias a BJReplay, que señaló lo que faltaba en
+las tarifas escritas a mano ([en el foro](https://community.home-assistant.io/t/1037730/13)).
+
 ## Licencia
 
 MIT. Consulta `LICENSE`.
