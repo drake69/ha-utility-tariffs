@@ -269,6 +269,21 @@ Preisstufen: ein Preis für die ersten Einheiten einer Rechnung und danach ein a
 Änderung behebt, dass eine Preisänderung ihre eigenen Preise verlor, wenn ihr Tag verschoben wurde
 ([#331](https://github.com/macuistin/ha-utility-tariffs/pull/331)).
 
+Danke an [@lordwizzard](https://github.com/lordwizzard). Von dort kam der Wunsch nach Tarifen in
+Michigan und dazu eine echte Rechnung, um sie zu prüfen
+([#315](https://github.com/macuistin/ha-utility-tariffs/issues/315)).
+
+Danke an [@BluThunder2k](https://github.com/BluThunder2k). Von dort kam der Wunsch nach Preisstufen
+und nach Duke Energy Florida, danach die Prüfung mit echten Rechnungen, die zu einer Korrektur bei
+der Wahl der Saison führte ([#237](https://github.com/macuistin/ha-utility-tariffs/issues/237)).
+
+Danke an [@LKay](https://github.com/LKay). Von dort kamen die Quellen und Rechenwege für Strom, Gas,
+Wasser und Solar-Verkaufspreise in Japan, samt dem Vergleich mit echten Rechnungen ([im
+Forum](https://community.home-assistant.io/t/1037730/12)).
+
+Danke an BJReplay für den Hinweis auf die Lücken
+bei selbst eingegebenen Preisen ([im Forum](https://community.home-assistant.io/t/1037730/13)).
+
 ## Lizenz
 
 MIT. Siehe `LICENSE`.

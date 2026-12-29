@@ -15,8 +15,9 @@ tariff. They never mention the maintainer, one household's bill, personal device
 serial numbers, URLs or avatars. Describe a setting by its meaning and unit, with a labelled round
 number example.
 
-The Thanks section of the README is the exception. It names a contributor by GitHub handle and links
-their merged work. Keep it the same in `README.de.md` and `README.es.md`.
+The Thanks section of the README is the exception. It names a contributor by GitHub handle, or forum name
+where that is all we know, and links what they did: a pull request, issue or forum post. Keep it the
+same in `README.de.md` and `README.es.md`.
 
 ## Commits and pull requests
 
