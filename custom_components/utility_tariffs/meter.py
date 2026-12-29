@@ -12,6 +12,7 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from itertools import pairwise
 
 from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT
 from homeassistant.core import State
@@ -110,6 +111,15 @@ class RiseTracker:
         (first_at, first), (last_at, last) = self._window[0], self._window[-1]
         hours = (last_at - first_at).total_seconds() / 3600
         return (last - first) / hours if hours > 0 else None
+
+    def steady_power_kw(self) -> float | None:
+        """The same power, or None when the meter moved fewer than twice in that time.
+
+        A meter that reports every half hour books all of it in one minute, which reads as a
+        short burst of very high power. A forecast made from that would be wrong."""
+        values = [value for _, value in self._window]
+        moves = sum(later != earlier for earlier, later in pairwise(values))
+        return self.power_kw() if moves >= 2 else None
 
     def _note_reading(self, value_kwh: float | None, now: datetime, *, restart: bool) -> None:
         """Keep the readings that power is averaged over. A step left out starts them afresh."""

@@ -472,6 +472,9 @@
   },
   "entity": {
     "sensor": {
+      "peak_demand": {
+        "name": "Piekvermogen deze factuurperiode"
+      },
       "valid_from": {
         "name": "Prijzen geldig vanaf"
       },
@@ -897,6 +900,9 @@
       }
     },
     "binary_sensor": {
+      "peak_demand_warning": {
+        "name": "Waarschuwing piekvermogen"
+      },
       "tomorrow_prices_available": {
         "name": "Prijzen van morgen beschikbaar"
       },
@@ -920,6 +926,9 @@
       }
     },
     "number": {
+      "peak_limit_kw": {
+        "name": "Grens piekvermogen"
+      },
       "low_percentile": {
         "name": "Percentiel lage prijs"
       },
