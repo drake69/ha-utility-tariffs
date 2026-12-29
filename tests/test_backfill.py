@@ -31,10 +31,15 @@ from custom_components.utility_tariffs.const import (
     CONF_EXPORT_ENERGY,
     CONF_HISTORY_START,
     CONF_IMPORT_ENERGY,
+    CONF_KWH_PER_M3,
+    CONF_MANUAL,
+    CONF_PAST_PLANS,
+    CONF_SWITCH_DAY,
     DOMAIN,
     METER_TARGETS,
 )
 from tests.support.fuel import NOON, coordinator_of, options_of, setup_fuel
+from tests.support.manual import BASE
 
 DUBLIN = ZoneInfo("Europe/Dublin")
 METER = "sensor.meter_in"
@@ -329,7 +334,8 @@ async def test_what_was_filled_is_kept_across_a_restart(
     assert day.flows["import"][12] == pytest.approx(1.0)
 
 
-async def test_gas_volume_statistics_are_read_as_kwh(hass: HomeAssistant) -> None:
+async def _import_volume(hass: HomeAssistant) -> None:
+    """Two cubic metres used in the second hour."""
     about = StatisticMetaData(
         has_sum=True,
         mean_type=StatisticMeanType.NONE,
@@ -343,8 +349,50 @@ async def test_gas_volume_statistics_are_read_as_kwh(hass: HomeAssistant) -> Non
     async_import_statistics(hass, about, rows)
     await async_wait_recording_done(hass)
 
+
+async def test_gas_volume_statistics_are_read_as_kwh(hass: HomeAssistant) -> None:
+    await _import_volume(hass)
+
     hours = await async_read_hours(
         hass, {CONF_IMPORT_ENERGY: METER}, (FIRST, FIRST + timedelta(hours=2)), ("kWh", 11.0)
     )
 
     assert [hour.kwh for hour in hours[CONF_IMPORT_ENERGY]][-1] == pytest.approx(22.0)
+
+
+@pytest.mark.parametrize(
+    ("service", "before", "now", "filled"),
+    [
+        ("gas", {}, {"quantity_unit": "m3"}, False),
+        ("gas", {"quantity_unit": "m3"}, {}, False),
+        ("gas", {"quantity_unit": "m3"}, {"quantity_unit": "m3"}, True),
+        ("water", {}, {"quantity_unit": "m3"}, True),  # saved before own water kept its unit
+    ],
+)
+async def test_days_on_a_plan_in_another_unit_are_not_filled(  # noqa: PLR0913
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+    use_store: Callable[..., Path],
+    service: str,
+    before: dict[str, str],
+    now: dict[str, str],
+    filled: bool,
+) -> None:
+    """Else a plan per kWh would price cubic metres, or the other way round."""
+    freezer.move_to(NOON)
+    await _import_volume(hass)
+    hass.states.async_set(METER, "3", {"unit_of_measurement": "m\u00b3"})
+    rates = {**BASE, "timezone": "Europe/Dublin", "periods": []}
+    plan = {"country": "IE", "provider": "manual", "tariff": "manual", "area": "all"}
+    data = {
+        **plan, "name": "New", "service": service, CONF_MANUAL: {**rates, **now},
+        CONF_PAST_PLANS: [{
+            **plan, "name": "Old", CONF_MANUAL: {**rates, **before}, CONF_SWITCH_DAY: "2026-11-14",
+        }],
+    }
+
+    entry = await setup_fuel(hass, data, options={CONF_IMPORT_ENERGY: METER, CONF_KWH_PER_M3: 11.0})
+    await hass.async_block_till_done()
+
+    history = coordinator_of(entry, service).accountant.store.history
+    assert (history.get(DAY) is not None) is filled
