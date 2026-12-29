@@ -203,4 +203,7 @@ async def test_a_price_over_an_hour_late_opens_a_repair_that_clears_when_it_arri
     feed.publish(date(2026, 11, 15), date(2026, 11, 15))
     await at(_utc(11, 15, 1) + timedelta(minutes=32))  # read again with no one asking
     assert issues.async_get_issue(DOMAIN, issue) is None
-    assert await hass.config_entries.async_unload(entry.entry_id)  # ends the timer of the refresh
+    # Two reads asked for at once leave a debounce timer that unloading does not know of, so it is
+    # run out, with nothing loaded to start another.
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await at(_utc(11, 15, 1) + timedelta(minutes=33))
