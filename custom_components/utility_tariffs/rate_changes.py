@@ -70,12 +70,16 @@ async def async_set(  # noqa: PLR0913
     *,
     replace_day: bool = False,
     moved_from: date | None = None,
+    held: dict[str, Any] | None = None,
 ) -> Applied:
-    """Add or replace the rates starting on *day*. *moved_from* is the old day of one moved."""
+    """Add or replace the rates starting on *day*. *moved_from* is the old day of one moved.
+
+    *changes* go over *held*, the rates a page showed. Without it they go over the change's own
+    rates when it is moved, or the ones in force on *day*."""
     check_custom(coordinator)
     data = coordinator.fuel.data
     first = min(day, moved_from) if moved_from else day
-    held = rates_to_change(data, day, moved_from)
+    held = held or rates_to_change(data, day, moved_from)
     if moved_from is not None and moved_from != day:
         data = {**data, CONF_RATE_CHANGES: without_change(data, moved_from)}
     rows = with_change(

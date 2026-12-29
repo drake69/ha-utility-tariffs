@@ -117,6 +117,14 @@ class RateChangeSteps(RateTierSteps, FlowHandler[Any, Any, Any]):
         rows = changes_of(self._data_so_far())
         return dict(rows[-1][1]) if rows else dict(self._data_so_far()[CONF_MANUAL])
 
+    def _held(self, moved_from: date | None) -> dict[str, Any]:
+        """The rates a page fills its fields from, so what it does not show is kept from them too.
+
+        A change being edited has its own. A new one starts from the latest, whatever its day."""
+        if moved_from is None:
+            return self._latest()
+        return rates_to_change(self._data_so_far(), moved_from, moved_from)
+
     def _fields(self, given: dict[str, Any], *, remove: bool = False) -> Any:
         def field(key: str, default: Any) -> Any:
             return vol.Required(key, default=given.get(key, default))
@@ -233,7 +241,7 @@ class RateChangeSteps(RateTierSteps, FlowHandler[Any, Any, Any]):
             period = {k: v for k, v in user_input.items() if v not in ("", [], None)}
             ask = self._timed_ask
             rates = with_changes(
-                rates_to_change(self._data_so_far(), ask["day"], ask["old"]),
+                self._held(ask["old"]),
                 {**self._changed(ask["given"]), "periods": [*self._timed, period]},
             )
             if user_input["start"] == user_input["end"]:
@@ -266,8 +274,7 @@ class RateChangeSteps(RateTierSteps, FlowHandler[Any, Any, Any]):
             return {"base": "too_many"}
         if given.get("edit_timed") and given.get("edit_tiers"):
             return {"base": "timed_or_tiers"}
-        start = rates_to_change(self._data_so_far(), day, moved_from)
-        rates = with_changes(start, self._changed(given))
+        rates = with_changes(self._held(moved_from), self._changed(given))
         if problem_with(rates, "check", self.hass.config.currency):
             return {"base": "invalid_tariff"}
         return {}
@@ -312,11 +319,12 @@ class RateChangeSteps(RateTierSteps, FlowHandler[Any, Any, Any]):
                 await rate_changes.async_remove(coordinator, day)
             else:
                 await rate_changes.async_set(
-                    coordinator, day, self._changed(change["given"]), moved_from=old
+                    coordinator, day, self._changed(change["given"]),
+                    moved_from=old, held=self._held(old),
                 )
             return
         data = self._data_so_far()
-        rates = with_changes(rates_to_change(data, day, old), self._changed(change["given"]))
+        rates = with_changes(self._held(old), self._changed(change["given"]))
         self._changes = (
             without_change(data, day) if remove else with_change(data, day, rates)
         )

@@ -142,3 +142,16 @@ async def test_a_change_moved_to_an_earlier_day_keeps_its_own_timed_rates(
     listed = await _call(hass, "get_rates")
     assert listed["rates"][1]["from"] == "2026-11-20"
     assert [p["rate"] for p in await _periods(hass, 1)] == [0.4]
+
+
+async def test_a_change_added_before_a_later_one_keeps_the_timed_rates_its_page_started_from(
+    hass: HomeAssistant,
+) -> None:
+    await _call(hass, "set_rates", **{"from": "2027-01-01", "periods": [TIMED]})
+    flows, result = await _open(hass)
+
+    result = await flows.async_configure(result["flow_id"], {"next_step_id": "rate_add"})
+    result = await flows.async_configure(result["flow_id"], {**FORM, "start": "2026-12-20"})
+    await flows.async_configure(result["flow_id"], {})
+
+    assert [p["rate"] for p in await _periods(hass, 1)] == [0.4]
