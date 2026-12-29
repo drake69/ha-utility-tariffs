@@ -3,6 +3,12 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## Unreleased
+
+**Fixes**
+
+- **An update that needs a newer tariff library asks for one more restart.** When another integration already uses the library, such as GivEnergy Inverter Manager, the older version can still be in memory on the first restart. Utility Tariffs then failed to load with `cannot import name` in the log. A repair now says to restart Home Assistant once more, and the second restart loads it.
+
 ## 1.11.0b8
 
 This beta gives plans on a half-hourly price feed a bill, puts right the daily costs and the forecast of a price with steps, and shows the value of every bar on the dashboard. If you are on such a plan, compare the last bill with your supplier's and say if a figure looks wrong.

@@ -2065,6 +2065,10 @@
     }
   },
   "issues": {
+    "restart_needed": {
+      "title": "Redémarrez Home Assistant encore une fois",
+      "description": "Cette mise à jour a besoin d'une version plus récente de la bibliothèque de tarifs. Elle est installée, mais une version plus ancienne était déjà en mémoire, donc Utility Tariffs n'a pas démarré. Redémarrez Home Assistant encore une fois pour la charger. Vos réglages et votre historique sont conservés. Si ce message est toujours là après le redémarrage, consultez la page de dépannage."
+    },
     "plan_ending": {
       "title": "Les prix de votre offre prennent fin",
       "description": "La base indique que les prix de {tariff} prennent fin le {date} et ne contient aucun prix ultérieur. Vérifiez les conditions actuelles de l'offre auprès de votre fournisseur. Si l'offre a changé, utilisez Reconfigurer pour suivre la nouvelle."
