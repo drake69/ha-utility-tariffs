@@ -125,8 +125,8 @@ async def test_the_card_and_its_words_are_served(
 HARNESS = """
 globalThis.HTMLElement = class {};
 const [, , tileFile, boardFile, words] = process.argv;
-const { WORDS, story, nearest, scale } = await import(tileFile);
-const { DRAW, View, bannerWords, boards, DashboardEditor } = await import(boardFile);
+const { WORDS, story, store, nearest, scale } = await import(tileFile);
+const { DRAW, View, bannerWords, boards, devices, freshDevices, DashboardEditor, TariffDashboard } = await import(boardFile);
 const fs = await import("node:fs");
 const english = { ...WORDS.en };
 for (const file of fs.readdirSync(words)) WORDS[file.split(".")[0]] = JSON.parse(fs.readFileSync(`${words}/${file}`, "utf8"));
@@ -170,11 +170,55 @@ boards.held.e = {
   unset: [{ meter: "battery_charge", candidates: [] }],
 };
 const plain = (html) => html.replace(/<(style|svg)[\\s\\S]*?<\\/\\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ");
-const drawn = (language, page, { over = {}, card = {}, one = tile } = {}) => {
+const drawn = (language, page, { over = {}, card = {}, one = tile, user = {} } = {}) => {
   const hass = { locale: { language, time_format: "24" }, config: { time_zone: "UTC" }, states: { ...states, ...over }, callWS: async () => ({ days }) };
-  const view = new View({ _hass: hass, config: {}, bill: null, ...card }, one, story(one, hass));
+  Object.assign(hass, { user: { is_admin: true } }, user);
+  const view = new View({ _hass: hass, config: {}, bill: null, dev: freshDevices(), ...card }, one, story(one, hass));
   const b = bannerWords(view, page === "one" ? "overview" : page);
   return { body: plain(DRAW[page](view)), raw: DRAW[page](view), banner: [b.lead, b.big, b.unit, plain(b.flow), b.until].join(" | ") };
+};
+// Made-up devices. The figures add up: 6 + 3 + 1 for the devices, 10 for the rest, 40 for the bill.
+const used = (id, name, cost, kwh, sources) => ({ id, name, cost, kwh, without: cost + 1, sources, hours: Array.from({ length: 24 }, (_, h) => (h === 7 ? kwh / 12 : 0)) });
+const part = (from, kwh, cost) => ({ from, kwh, cost });
+const oven = used("sensor.oven", "Oven <b>", 6, 30, [part("solar", 5, 0), part("battery", 5, 1), part("grid_cheap", 10, 1.5), part("grid_dear", 10, 3.5)]);
+const costsOf = (range, more = {}) => ({
+  range, first: "2026-11-01", last: "2026-11-12", slots: 30, days: 12, house: true, one_rate: false, cost: 20, kwh: 100, without: 32, bills: ["2026-10-31"],
+  devices: [used("sensor.fridge", "Fridge", 1, 5, [part("grid_dear", 5, 1)]), oven, used("sensor.car", "Car", 3, 15, [part("grid_cheap", 15, 3)]), used("sensor.idle", "Idle", 0, 0, [])],
+  rest: used(undefined, undefined, 10, 50, [part("grid_dear", 50, 10)]),
+  bars: [{ name: "2026-11-01", at: 0, cost: 15, devices: { "sensor.oven": 6, "sensor.car": 3 } }, { name: "2026-11-03", at: 2, cost: 5, devices: { "sensor.fridge": 1 } }],
+  bill: { total: 40, sold: 4, stored: 1.5, battery_sold: 0.5, other: 22 }, ...more,
+});
+const say = (range, costs, end = "", listed = 4) => { const id = `e ${range} ${end}`; devices.asked[id] = Date.now(); devices.held[id] = { listed, costs }; };
+const hourBars = [{ name: "7", at: 7, cost: 20, devices: { "sensor.oven": 6 } }], billBars = [{ name: "2026-09-30", at: 0, cost: 12, devices: {} }, { name: "2026-10-31", at: 1, cost: 8, devices: { "sensor.car": 3 } }];
+say("bill", costsOf("bill"));
+say("bill", costsOf("bill", { one_rate: true, bill: null }), "2026-10-31");
+say("today", costsOf("today", { slots: 24, days: 1, bars: hourBars }));
+say("year", costsOf("year", { slots: 2, bars: billBars }));
+say("week", costsOf("week", { house: false, rest: null, bill: null, cost: 10 }));
+const dev = (language, change, more = {}) => drawn(language, "home", { card: { dev: { ...freshDevices(), ...change } }, ...more });
+const listOf = (costs) => ({ devices: [{ id: "sensor.oven", name: "Oven <b>", own_name: "Oven plug", inside: null, hidden: false }, { id: "sensor.grill", name: "Grill", own_name: "Grill", inside: "sensor.oven", hidden: true }], found: [{ id: "sensor.lamp", name: "Lamp" }], costs });
+const showing = (language) => {
+  devices.lists.e = listOf({ ours: false, replaces: ["My price"] });
+  const found = {
+    open: dev(language, { open: "sensor.oven" }), rest: dev(language, { open: "rest", range: "year" }), today: dev(language, { range: "today", open: "sensor.car" }),
+    old: dev(language, { end: "2026-10-31", open: "sensor.oven" }), bare: dev(language, { range: "week", open: "sensor.oven" }), unread: dev(language, { end: "2026-09-30" }),
+    list: dev(language, { choosing: true }), naming: dev(language, { choosing: true, asking: { what: "name", id: "sensor.oven" }, typed: "Big" }),
+    adding: dev(language, { choosing: true, asking: { what: "add", id: "sensor.lamp" }, inside: "sensor.oven", failed: true }), replacing: dev(language, { choosing: true, asking: { what: "costs" } }),
+  };
+  devices.lists.e = listOf({ ours: false, replaces: ["0.3"] });
+  found.fixed = dev(language, { choosing: true, asking: { what: "costs" } });
+  devices.lists.e = { devices: [], found: [], costs: { ours: true, replaces: [] } };
+  found.settled = dev(language, { choosing: true });
+  devices.lists.e = null;
+  found.waiting = dev(language, { choosing: true });
+  const kept = devices.held["e bill "];
+  devices.held["e bill "] = { listed: 0, costs: null };
+  found.none = dev(language, {});
+  found.visitor = dev(language, {}, { user: { user: { is_admin: false } } });
+  devices.held["e bill "] = { listed: 2, costs: null };
+  found.empty = dev(language, {});
+  devices.held["e bill "] = kept;
+  return found;
 };
 const r2 = (v) => Math.round(v * 1000) / 1000;
 const pages = {};
@@ -193,11 +237,26 @@ const picked = (config, look) => {
 };
 const type = "custom:utility-tariffs";
 const looks = { classic: picked({ type }, "classic"), back: picked({ type, look: "classic" }, "new") };
+const shownDevices = Object.fromEntries(Object.keys(WORDS).map((language) => [language, showing(language)]));
+const sent = [], element = new TariffDashboard();
+store.tiles = [tile];
+Object.assign(element, { config: { tariff: "e", page: "home" }, page: "home", draw() {}, shadowRoot: { querySelector: () => ({ value: " Lamp ", select() {}, getBoundingClientRect: () => ({ top: 0 }) }) } });
+element._hass = { callWS: async ({ type, key, ...rest }) => { sent.push({ type, ...rest }); if (rest.name === "refused") throw new Error("no"); return listOf({ ours: false, replaces: ["My price"] }); } };
+console.error = () => {};
+const settle = () => new Promise((done) => setTimeout(done));
+for (const [what, v] of [["devchoose", ""], ["devask", "sensor.lamp"], ["devsave", "sensor.lamp"], ["devname", "sensor.oven"], ["devsave", "sensor.oven"], ["devhide", "sensor.oven"], ["devhide", "sensor.grill"], ["devcosts", ""], ["devcosts", "replace"]]) {
+  element.devClicked(what, v);
+  if (what === "devask") element.dev.inside = "sensor.oven";
+  await settle();
+}
+const left = Object.keys(devices.held);
+await element.changeDevice({ change: "name", device: "sensor.oven", name: "refused" });
+const changes = { sent, left, failed: element.dev.failed };
 const box = (left, right, top, bottom) => ({ left, right, top, bottom, width: right - left });
 const boxes = [["up", box(0, 10, 50, 100)], ["down", box(0, 10, 100, 120)], ["short", box(12, 22, 99, 100)]];
 const hits = { above: nearest(boxes, 5, 10), below: nearest(boxes, 5, 130), short: nearest(boxes, 17, 10), gap: nearest(boxes, 11.8, 60), far: nearest(boxes, 90, 60) };
 const lines = [0.05, 5.03, 1758].map((top) => scale(top, (v) => v, (v) => `<${r2(v)}>`).match(/&lt;[^&]+/g).map((word) => Number(word.slice(4))));
-console.log(JSON.stringify({ english, pages, stepped, looks, hits, lines }));
+console.log(JSON.stringify({ english, pages, stepped, looks, hits, lines, devices: shownDevices, changes }));
 """
 
 
@@ -258,6 +317,107 @@ def test_every_page_is_drawn_whole_in_every_language(card_run: dict[str, Any]) -
             for fault in ("undefined", "NaN", "null", "[object"):
                 assert fault not in text, (language, page, fault)
             assert not GAP.search(text), (language, page)
+
+
+def test_the_devices_are_drawn_whole_in_every_language(card_run: dict[str, Any]) -> None:
+    for language, states in card_run["devices"].items():
+        for name, drawn in states.items():
+            for fault in (r"undefined", r"NaN", r"\bnull\b", r"\[object", r"Oven <b>"):
+                assert not re.search(fault, drawn["raw"]), (language, name, fault)
+            assert not GAP.search(drawn["body"]), (language, name)
+
+
+def test_devices_are_listed_by_cost_and_add_up_to_the_bill(card_run: dict[str, Any]) -> None:
+    drawn = card_run["devices"]["en"]["open"]
+    body, raw = drawn["body"], drawn["raw"]
+
+    assert body.index("Oven") < body.index("Car") < body.index("Fridge") < body.index("Choose dev")
+    assert "Idle" not in body
+    assert "€20.00 100 kWh used" in body
+    assert "It would have been €32.00 without solar and the battery." in body
+    assert (
+        "How this adds up to €40.00 Your devices €10.00 Rest of the home €10.00 "
+        "Put into the battery and still there €1.50 Battery energy you sold €0.50 "
+        "Standing charge and other charges €22.00 Selling paid you −€4.00 "
+        "This bill so far €40.00"
+    ) in body
+    assert (
+        "What powered it Solar 5 kWh Free Battery 5 kWh €1.00 Grid, cheaper rates 10 kWh €1.50 "
+        "Grid, dearer rates 10 kWh €3.50"
+    ) in body
+    assert "A day 2.5 kWh, €0.50" in body
+    assert "€15.00\nOven &lt;b&gt; €6.00" in raw  # the bar says what the open device cost
+
+
+def test_each_range_names_its_bars_and_its_total(card_run: dict[str, Any]) -> None:
+    states = card_run["devices"]["en"]
+
+    assert "07:00 – 08:00: €20.00\nCar €0.00" in states["today"]["raw"]
+    assert "Hour by hour" in states["today"]["body"]
+    assert "Spent today €40.00" in states["today"]["body"]
+    assert "Your last 2 bills €40.00" in states["rest"]["body"]
+    assert "\nRest of the home €5.00" in states["rest"]["raw"]
+    old = states["old"]["body"]
+    assert "Some of these days still wait for a price" in old
+    assert "Grid 10 kWh" in old  # a plan with one rate has no cheaper and dearer one
+    assert "Reading what each device used" in states["unread"]["body"]
+
+
+def test_with_no_meter_for_the_home_only_the_devices_are_shown(card_run: dict[str, Any]) -> None:
+    body = card_run["devices"]["en"]["bare"]["body"]
+
+    assert "€10.00 50 kWh used by your devices" in body
+    assert "Priced as if every kWh came from the grid." in body
+    for absent in ("Rest of the home", "What powered it", "How this adds up", "would have been"):
+        assert absent not in body
+
+
+def test_the_overview_shows_the_three_that_cost_most_today(card_run: dict[str, Any]) -> None:
+    body = card_run["pages"]["en"]["overview"]["body"]
+
+    top = body[body.index("Costing most today"):]
+    assert "30 kWh €6.00 Car 15 kWh €3.00 Fridge 5 kWh €1.00 See what each device cost" in top
+
+
+def test_only_an_administrator_is_offered_the_list(card_run: dict[str, Any]) -> None:
+    states = card_run["devices"]["en"]
+
+    assert "Choose your devices" in states["none"]["body"]
+    assert "What each device cost" not in states["visitor"]["body"]
+    assert "Nothing is recorded for this range yet." in states["empty"]["body"]
+
+
+def test_the_list_names_hides_and_adds_devices(card_run: dict[str, Any]) -> None:
+    states = card_run["devices"]["en"]
+
+    assert "sensor.grill. Inside Oven" in states["list"]["body"]
+    assert states["list"]["raw"].count('aria-checked="false"') == 1
+    assert "Use my plan’s costs" in states["list"]["body"]
+    assert 'value="Big" placeholder="Oven plug"' in states["naming"]["raw"]
+    assert '<option value="sensor.oven" selected>' in states["adding"]["raw"]
+    assert "That was not saved. Try again." in states["adding"]["body"]
+    assert "This replaces the cost chosen there now: My price." in states["replacing"]["body"]
+    assert "chosen there now: €0.300 per kWh." in states["fixed"]["body"]
+    assert "The Energy dashboard uses your plan’s costs." in states["settled"]["body"]
+    assert "None yet. Add the ones you want to see." in states["settled"]["body"]
+
+
+def test_each_press_sends_its_change(card_run: dict[str, Any]) -> None:
+    sent = [
+        {k: v for k, v in row.items() if k != "type"}
+        for row in card_run["changes"]["sent"] if row["type"].endswith("_change")
+    ]
+
+    assert sent == [
+        {"change": "add", "device": "sensor.lamp", "name": "Lamp", "inside": "sensor.oven"},
+        {"change": "name", "device": "sensor.oven", "name": "Lamp"},
+        {"change": "hide", "device": "sensor.oven"},
+        {"change": "show", "device": "sensor.grill"},
+        {"change": "costs", "replace": True},  # asked for once more, as a cost was chosen there
+        {"change": "name", "device": "sensor.oven", "name": "refused"},
+    ]
+    assert card_run["changes"]["left"] == []  # every range is read again
+    assert card_run["changes"]["failed"] is True
 
 
 def test_every_bar_has_a_value_to_show(card_run: dict[str, Any]) -> None:

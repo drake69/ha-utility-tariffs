@@ -19,13 +19,16 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
 - `dashboard.py` keeps the views, titles and paths of the examples and puts one card in each
   (`CARD_PAGES` says which page), so a saved address still opens. A new path needs a row there.
 - It works nothing out about a tariff. A figure is an entity's, or part of the `utility_tariffs/tiles`,
-  `board` or `board_days` answer. Say so on the page when there is none.
+  `board`, `board_days` or `devices` answer. Say so on the page when there is none.
 - A bill on a price feed can wait for published prices (`half_hours_waiting`). Show the count beside
   its total, and never fill the gap with a guess.
 - Every mark in a chart carries its value in a `data-tip`, and `Readout` shows it on a point, a tap or
   an arrow key. Never a `<title>`: a phone cannot show one.
 - A word goes in `WORDS.en` in the script and in every `frontend/words/<language>.json`, with the
   same `{values}`. `tests/test_dashboard_card.py` checks that and draws every page in every language.
+- The one thing the card writes is the list of devices, through `utility_tariffs/devices_change`. It
+  is for administrators, and the Energy dashboard's own settings change with it, so keep every field
+  you do not set. News from Home Assistant must not redraw the card under someone typing (`redraw`).
 - Text from Home Assistant goes through `esc`. No wildlife in a picture.
 - Look at a change at 390 and 1280 wide, in both themes, and at German, Polish and Irish on a phone.
 

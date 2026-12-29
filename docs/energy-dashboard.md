@@ -4,6 +4,13 @@ The Energy dashboard needs a running total for the cost of your grid energy. Thi
 writes one for you, with the standing charge in it. It is a long-term statistic, not a sensor, so
 you find it by name in the picker.
 
+## The quick way
+
+On the bundled dashboard, open **Your home**, press **Choose devices**, then **Use my plan's costs**.
+It fills in the cost and the compensation below, and asks before it replaces one you chose. The button
+is there when the Energy dashboard has a grid connection on the import meter you gave this
+integration. An administrator can use it.
+
 ## What to pick
 
 Open **Settings, Dashboards, Energy**, then edit **Electricity grid** (or add a grid connection).

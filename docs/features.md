@@ -278,6 +278,47 @@ the house meter. Its attributes describe the last four weeks, once a week is rec
   as 0, `hour` and what it cost, `top`). It sums the spend at the dear rate when there was any
   (`by_rate` true) and all of the grid spend otherwise.
 
+## What each device cost
+
+The bundled dashboard's **Your home** page starts with what each smart plug or other device meter
+cost: today, over 7 days, over any bill, or over your last 12 bills. The Overview page names the
+three that cost most today. It needs an import meter.
+
+![What each device cost, with one device opened](images/device-costs.png)
+
+Tap a device to see what powered it, when it ran, and what it would have cost without solar and the
+battery. **How this adds up** goes from the devices to the bill, line by line.
+
+### Choose the devices
+
+Press **Choose devices** on the card. The page lists the sensors in Home Assistant that count
+energy. Add one, give it a name, and say if it is measured inside another device, such as a plug
+behind a circuit meter, so that its energy is counted once. Only an administrator can do this.
+
+The list is the Energy dashboard's own list of individual devices. A device added or renamed in one
+place is there in the other, and one you already set up is there from the start. Turning a device off
+hides it from this card alone, and its cost then counts in the rest of the home. Remove a device in
+the Energy dashboard's settings.
+
+The page also has **Use my plan's costs**, when the Energy dashboard's grid connection reads the same
+import meter. It picks the [cost statistics](#cost-and-compensation-statistics) there for you, and
+asks before it replaces a cost you chose.
+
+### How the cost is worked out
+
+- Each hour, every device gets the same mix of solar, battery and grid as the whole home had.
+- Energy from the grid costs the plan's price at that time. Solar is free. Energy from the
+  battery costs what filling it cost, on average, losses included.
+- What no device counted is the **Rest of the home**.
+- The standing charge and other fixed charges are not shared out between devices. They have their own
+  line under **How this adds up**.
+- With no meter for the whole home, each device is priced as if all its energy came from the grid,
+  and there is no rest of the home.
+
+Costs go back as far as both your meters' history and the device's long-term statistics do. Home
+Assistant keeps those by the hour, so where a price changes on the half hour, a device's hour is
+shared between the two prices as the home's was.
+
 ## Energy dashboard
 
 The import price and export price sensors can be used as the "entity with the current price" for

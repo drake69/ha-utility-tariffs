@@ -3,8 +3,8 @@
 // The dashboard strategy puts one of these cards on each tab. It shares the tile's drawing and its
 // reading of Home Assistant (`utility-tariffs-tile.js`), and asks `utility_tariffs/board` for what
 // no entity holds: the plans compared over each range, every bill line by line and the split of
-// this bill. It works nothing out about a tariff itself. Every price and total is the
-// integration's: the card only adds, subtracts and draws them.
+// this bill. `utility_tariffs/devices` gives what each device cost. It works nothing out about a tariff
+// itself. Every price and total is the integration's: the card only adds, subtracts and draws them.
 
 import {
   WORDS, ICONS, LEVELS, NAVY, HOUR, story, store, nextChange, esc, num, r1, go, scene, flowRow, pillOf,
@@ -15,6 +15,7 @@ const CARD = "utility-tariffs-dashboard";
 const EDITOR = "utility-tariffs-dashboard-editor";
 const SETTINGS = "/config/integrations/integration/utility_tariffs";
 const REPAIRS = "/config/repairs";
+const ENERGY = "/config/energy"; // where Home Assistant keeps the list of devices
 const PAGES = ["overview", "prices", "home", "bills", "plan"];
 const RANGES = [1, 3, 6, 12]; // whole bills, as the "Compare plans over" setting offers
 const BARS = 6; // earlier bills drawn beside this one
@@ -66,6 +67,20 @@ Object.assign(WORDS.en, {
   bill_feed: "Too many of the prices for this bill are not published yet. It appears here when they are.",
   bill_waiting: "Half hours still waiting for their published price, and not in this bill yet: {n}.",
   bill_wait: "The bill appears here after the first whole day.",
+  dev_title: "What each device cost", dev_top: "Costing most today", dev_see: "See what each device cost", dev_reading: "Reading what each device used", dev_failed: "This could not be read. It is tried again in a minute.",
+  dev_intro: "Choose your smart plugs and other device meters, and each one gets its own cost here, as far back as its readings go.", dev_choose_yours: "Choose your devices", dev_choose: "Choose devices",
+  dev_empty: "Nothing is recorded for this range yet.", dev_unused: "None of your devices used energy in this range.", dev_back: "How far back", dev_used: "{amount} used", dev_used_by: "{amount} used by your devices",
+  dev_without: "It would have been {amount} without solar and the battery.", dev_without_solar: "It would have been {amount} without solar.", dev_row_without: "Without solar and the battery", dev_row_without_solar: "Without solar",
+  dev_note: "Each kWh is priced when it was used.", dev_note_solar: "Each kWh is priced when it was used. Solar is free.", dev_note_both: "Each kWh is priced when it was used. Solar is free, and battery energy costs what filling the battery cost.",
+  dev_note_plain: "Priced as if every kWh came from the grid. Choose a meter for the whole home to add the rest of the home, solar and the battery.", dev_waiting: "Some of these days still wait for a price and are left out.",
+  dev_hours: "Hour by hour", dev_days: "Day by day", dev_bills: "Bill by bill", dev_yours: "Your devices", dev_rest: "Rest of the home", dev_others: "Everything else",
+  dev_powered: "What powered it", dev_ran: "When it ran", dev_ran_note: "An average day, hour by hour.", dev_free: "Free", dev_more: "Show {n} more", dev_fewer: "Show fewer",
+  dev_sums: "How this adds up to {amount}", dev_stored: "Put into the battery and still there", dev_taken: "Came out of the battery from before", dev_battery_sold: "Battery energy you sold", dev_other: "Standing charge and other charges",
+  dev_sum_week: "Spent in the last 7 days", dev_sum_year: "Your last {n} bills",
+  dev_done: "Done", dev_shared: "This list is shared with Home Assistant’s Energy dashboard, so you don’t need to set anything up there. Turn one off to hide it here, and its cost counts in the rest of the home.", dev_none: "None yet. Add the ones you want to see.",
+  dev_found: "Also found in your home", dev_found_note: "Sensors in Home Assistant that count energy, such as smart plugs.", dev_found_none: "Every energy sensor in your home is already in the list.", dev_same: "Adding or renaming one here does the same in the Energy dashboard. To remove one, open its settings.", dev_energy: "Open Energy settings",
+  dev_name: "Name", dev_save: "Save name", dev_cancel: "Cancel", dev_add: "Add", dev_add_one: "Add {name}", dev_add_device: "Add device", dev_rename: "Rename {name}", dev_show: "Show {name}", dev_inside_ask: "Is it measured inside another device?", dev_alone: "No, on its own", dev_inside: "Inside {name}",
+  dev_costs: "Costs in the Energy dashboard", dev_costs_note: "Have the Energy dashboard show your plan’s costs for the grid too.", dev_costs_use: "Use my plan’s costs", dev_costs_ours: "The Energy dashboard uses your plan’s costs.", dev_costs_ask: "This replaces the cost chosen there now: {what}.", dev_replace: "Replace", dev_not_saved: "That was not saved. Try again.",
   look: "Look", look_new: "New look", look_new_note: "One card for each tariff, with its pages in a row of buttons.",
   look_classic: "Classic look", look_classic_note: "The earlier dashboard, made of standard cards.",
 });
@@ -104,6 +119,38 @@ const boards = {
         .finally(() => store.tell());
     }
     return this.days[id];
+  },
+};
+
+/* What `utility_tariffs/devices` said about each range, and the list to choose devices from. */
+const devices = {
+  held: {}, asked: {}, lists: {},
+
+  /* The costs over a range: undefined while they are read, null when that failed. */
+  costs(hass, key, range, end = null) {
+    const id = [key, range, end ?? ""].join(" "), now = Date.now();
+    if (now - (this.asked[id] ?? 0) >= 290000) {
+      this.asked[id] = now;
+      hass.callWS({ type: "utility_tariffs/devices", key, range, ...(end ? { end } : {}) })
+        .then((found) => { if (this.asked[id] === now) this.held[id] = found; })
+        .catch((err) => {
+          console.error("Utility Tariffs: could not read what each device cost", err);
+          this.held[id] ??= null;
+          this.asked[id] = now - 230000; // ask again in a minute
+        })
+        .finally(() => store.tell());
+    }
+    return this.held[id];
+  },
+
+  async list(hass, key) {
+    this.lists[key] = await hass.callWS({ type: "utility_tariffs/devices_list", key });
+  },
+
+  /* Make one change. Every range is read again, as a change moves money between the rows. */
+  async change(hass, key, change) {
+    this.lists[key] = await hass.callWS({ type: "utility_tariffs/devices_change", key, ...change });
+    for (const id of Object.keys(this.asked)) if (id.startsWith(`${key} `)) { delete this.asked[id]; delete this.held[id]; }
   },
 };
 
@@ -401,6 +448,134 @@ function heatCard(view) {
   return card(title, `<div class="read" tabindex="0" role="group" aria-label="${esc(title)}"><div role="img" aria-label="${esc(note)}" class="heats">${rows}<div class="heat axis6"><span></span>${["00", "06", "12", "18"].map((h) => `<span class="soft">${h}</span>`).join("")}</div></div></div><div class="keys">${[1, 2, 3, 4].map((step) => `<span><i class="h${step}"></i>${view.text("heat_up", { amount: voice.money((top * step) / 4) })}</span>`).join("")}</div><p class="note">${esc(note)}</p>`);
 }
 
+/* ---- What each device cost ---- */
+
+const REST = "rest"; // the row for what no device counted, beside rows named by their sensor
+const FIRST_ROWS = 6; // rows shown before "Show more"
+const PEN = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 15l.8-3.4L12 3.4a1.4 1.4 0 0 1 2 0l.6.6a1.4 1.4 0 0 1 0 2L6.4 14.2zM10.6 4.8l2.6 2.6"/></svg>';
+
+/* What is open on the card of devices. `end` is the last day of an earlier bill. */
+const freshDevices = () => ({ range: "bill", end: null, open: null, all: false, choosing: false, asking: null, typed: null, inside: "", failed: false });
+const devOf = (view) => (view.card.dev ??= freshDevices());
+const isAdmin = (view) => !!view.hass.user?.is_admin;
+const button = (what, v, words, cls = "", more = "") => `<button type="button" class="${cls}" data-do="${what}" data-v="${esc(v)}" ${more}>${words}</button>`;
+const wide = (what, words) => button(what, "", `<span>${esc(words)}</span>${CHEVRON}`, "more");
+const devCard = (title, aside, body) => `<section class="card devs"><div class="top"><h2>${esc(title)}</h2>${aside}</div>${body}</section>`;
+
+/* The devices that used something, the dearest first. */
+const usedDevices = (costs) => costs.devices.filter((d) => d.kwh > 0.004).sort((a, b) => b.cost - a.cost || b.kwh - a.kwh);
+
+/* What a bar is called: an hour, a day or a whole bill. */
+function barName(view, costs, bar, amount) {
+  if (costs.range === "year") return view.say("bill_to", { day: view.voice.day(bar.name), amount });
+  const day = costs.range === "today" ? `${view.clockAt(bar.at * 60)} – ${view.clockAt((bar.at + 1) * 60)}` : view.voice.day(bar.name);
+  return view.say("day_cost", { day, amount });
+}
+
+function devChart(view, costs, picked) {
+  const { voice } = view, names = Object.fromEntries(costs.devices.map((d) => [d.id, d.name])), named = (bar) => sum(Object.values(bar.devices));
+  const held = new Map(costs.bars.map((bar) => [bar.at, bar])), slots = Array.from({ length: costs.slots }, (_, at) => held.get(at));
+  const top = Math.max(0.01, ...costs.bars.map((bar) => bar.cost));
+  const bars = columns(slots.map((bar) => ({ bar, v: bar?.cost ?? 0 })), { top, base: 136, tall: 112, r: 2 }).filter((b) => b.bar);
+  const most = bars.reduce((a, b) => (b.v > a.v ? b : a));
+  const marks = bars.map((b) => {
+    const part = !picked ? named(b.bar) : picked.id === REST ? b.v - named(b.bar) : b.bar.devices[picked.id] ?? 0, tall = Math.min(Math.max(part, 0) / top, 1) * 112;
+    const best = Object.entries(b.bar.devices).filter(([, cost]) => cost >= 0.005).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([id, cost]) => `${names[id]} ${voice.money(cost)}`);
+    const tip = [barName(view, costs, b.bar, voice.money(b.v)), ...(picked ? [`${picked.name} ${voice.money(part)}`] : best)].join("\n");
+    return `<path d="${b.d}" class="palefill" data-tip="${esc(tip)}"/>${tall > 0.4 ? `<path d="M${b.a} 136h${b.w}v-${r1(tall)}h-${b.w}Z" class="barfill" pointer-events="none"/>` : ""}`;
+  }).join("");
+  const last = costs.range === "year" ? costs.bars.at(-1).name : dateMs(costs.first) + (costs.slots - 1) * DAY;
+  const ends = costs.range === "today" ? hourTicks(154) : `<text x="40" y="154" class="soft">${esc(voice.day(costs.range === "year" ? costs.bars[0].name : costs.first))}</text><text x="392" y="154" text-anchor="end" class="soft">${esc(voice.day(last))}</text>`;
+  const label = most.v > 0 ? `<text x="${Math.min(Math.max(most.x, 60), 372)}" y="${most.y}" text-anchor="middle" class="ink b">${esc(voice.money(most.v))}</text>` : "";
+  const keys = [["bar", picked ? picked.name : view.say("dev_yours")], picked ? ["pale", view.say(picked.id === REST ? "dev_yours" : "dev_others")] : costs.house && ["pale", view.say("dev_rest")]].filter(Boolean);
+  const title = view.say({ today: "dev_hours", year: "dev_bills" }[costs.range] ?? "dev_days");
+  return `<h3>${esc(title)}</h3>${chart("0 0 400 160", `${title}, ${keys[0][1]}`, `${scale(top, (v) => 136 - (v / top) * 112, moneyScale(voice))}${marks}${label}<path d="M40 136.5H392" class="axis"/>${ends}`)}<div class="keys">${keys.map(([tone, word]) => `<span><i style="background:var(--utt-${tone})"></i>${esc(word)}</span>`).join("")}</div>`;
+}
+
+/* What opens under a device: what powered it, and when it ran. */
+function devMore(view, costs, d) {
+  const { voice } = view, grid = (key) => (costs.one_rate && key.startsWith("grid") ? "grid_only" : key);
+  const parts = d.sources.filter((part) => part.kwh >= d.kwh * 0.005 || !near(part.cost));
+  const mix = !costs.house ? "" : `<h3>${view.text("dev_powered")}</h3><div class="src tall">${parts.map((part) => `<i style="flex:${part.kwh} 1 0;background:${SOURCES[part.from]}"></i>`).join("")}</div><div>${parts.map((part) => `<div class="row"><span><i class="dot" style="background:${SOURCES[part.from]}"></i>${view.text(grid(part.from))} <span class="soft">${esc(voice.amount(part.kwh, "kWh"))}</span></span><b class="v">${part.from === "solar" ? view.text("dev_free") : esc(voice.money(part.cost))}</b></div>`).join("")}</div>`;
+  const bars = columns(d.hours.map((v, h) => ({ v, tip: `${view.clockAt(h * 60)} – ${view.clockAt((h + 1) * 60)}: ${voice.amount(v, "kWh")}` })), { top: Math.max(0.001, ...d.hours), base: 64, tall: 52 });
+  const when = `<h3>${view.text("dev_ran")}</h3>${chart("0 0 400 84", `${view.say("dev_ran")}, ${d.name}`, `${bars.map((b) => `<path d="${b.d}" class="barfill" data-tip="${esc(b.tip)}"/>`).join("")}<path d="M40 64.5H392" class="axis"/>${hourTicks(81)}`)}${costs.days > 1 ? view.note("dev_ran_note") : ""}`;
+  const facts = [[view.say("each_cost", { unit: "kWh" }), "", voice.price(d.cost / d.kwh)]];
+  if (costs.days > 1) facts.unshift([view.say("a_day"), "", `${voice.amount(d.kwh / costs.days, "kWh")}, ${voice.money(d.cost / costs.days)}`]);
+  if (d.without - d.cost >= 0.005) facts.push([view.say(view.kit("dev_row_without", "dev_row_without_solar")), "", voice.money(d.without)]);
+  return `<div class="devmore">${mix}${when}<div>${rowsOf(facts)}</div></div>`;
+}
+
+function devRow(view, costs, d, most) {
+  const open = devOf(view).open === d.id, bar = d.id === REST ? "" : `<span class="track thin"><i class="bar" style="width:${r1(Math.max((d.cost / most) * 100, 0.6))}%"></i></span>`;
+  return `<div class="dev ${open ? "on" : ""}">${button("dev", d.id, `<span class="dname"><b>${esc(d.name)}</b> <span class="soft">${esc(view.voice.amount(d.kwh, "kWh"))}</span></span><b class="v">${esc(view.voice.money(d.cost))}</b>${bar}<span class="chev">${CHEVRON}</span>`, "", `aria-expanded="${open}"`)}${open ? devMore(view, costs, d) : ""}</div>`;
+}
+
+/* How the devices and the rest of the home become the bill. */
+function devSums(view, costs) {
+  if (!costs.bill) return costs.house ? view.note("dev_waiting") : "";
+  const { voice } = view, { total, sold, stored, battery_sold: out, other } = costs.bill, n = costs.bars.length;
+  const what = { today: ["spent_today"], week: ["dev_sum_week"], year: ["dev_sum_year", { n }] }[costs.range] ?? (devOf(view).end ? ["bill_to_head", { day: voice.day(devOf(view).end) }] : ["bill_lead_so"]);
+  const rows = [["dev_yours", costs.cost - costs.rest.cost], ["dev_rest", costs.rest.cost], !near(stored) && [stored > 0 ? "dev_stored" : "dev_taken", stored], !near(out) && ["dev_battery_sold", out], !near(other) && ["dev_other", other], !near(sold) && ["selling_paid", -sold]].filter(Boolean);
+  return `<details data-key="devsums"><summary>${view.text("dev_sums", { amount: voice.money(total) })}</summary><div>${rowsOf(rows.map(([key, value]) => [view.say(key), "", voice.money(value)]))}<div class="row total"><b>${view.text(...what)}</b><b class="v">${esc(voice.money(total))}</b></div></div></details>`;
+}
+
+/* The range buttons, with arrows to the earlier bills where a bill is shown. */
+function devRanges(view) {
+  const dev = devOf(view), ends = view.bills.map((bill) => bill.end), i = dev.end ? ends.indexOf(dev.end) : ends.length;
+  const step = (key, to, off, icon) => button("devend", to ?? "", icon, "step", `${off ? "disabled" : ""} aria-label="${view.text(key)}"`);
+  const steps = dev.range !== "bill" || !ends.length ? "" : `<span class="steps">${step("bill_before", ends[i - 1], i <= 0, BACK)}${step("bill_next", ends[i + 1], !dev.end, CHEVRON)}</span>`;
+  const names = { today: view.say("tab_today"), week: view.say("days", { n: 7 }), bill: dev.end ? view.say("bill_to_head", { day: view.voice.day(dev.end) }) : view.say("this_bill"), year: view.say("over_year") };
+  return { steps, buttons: `<div role="group" aria-label="${view.text("dev_back")}" class="overs">${Object.entries(names).map(([key, word]) => button("devrange", key, esc(word), "", `aria-pressed="${dev.range === key}"`)).join("")}</div>` };
+}
+
+function devicesCard(view) {
+  const dev = devOf(view);
+  if (dev.choosing && isAdmin(view)) return chooserCard(view);
+  const found = devices.costs(view.hass, view.tile.key, dev.range, dev.end), title = view.say("dev_title"), choose = isAdmin(view) ? wide("devchoose", view.say("dev_choose")) : "";
+  if (found && !found.listed) return isAdmin(view) ? devCard(title, "", `${view.note("dev_intro")}${wide("devchoose", view.say("dev_choose_yours"))}`) : "";
+  const { steps, buttons } = devRanges(view), costs = found?.costs;
+  if (!costs?.bars.length) return devCard(title, steps, `${buttons}${view.note(found === undefined ? "dev_reading" : found === null ? "dev_failed" : "dev_empty")}${found ? choose : ""}`);
+  const { voice } = view, used = usedDevices(costs), most = Math.max(0.01, ...used.map((d) => d.cost)), rest = costs.house && costs.rest.kwh > 0.004 ? { ...costs.rest, id: REST, name: view.say("dev_rest") } : null;
+  const shown = dev.all || used.length <= FIRST_ROWS + 1 ? used : used.slice(0, FIRST_ROWS), left = used.length - shown.length;
+  const picked = [...shown, rest].find((d) => d && d.id === dev.open) ?? null, amount = voice.amount(costs.house ? costs.kwh : sum(used.map((d) => d.kwh)), "kWh");
+  const solar = costs.house && [...used, rest].some((d) => d?.sources.some((part) => part.from === "solar")), note = !costs.house ? "dev_note_plain" : view.st.battery ? "dev_note_both" : solar ? "dev_note_solar" : "dev_note";
+  const without = costs.house && costs.without - costs.cost >= 0.005 ? view.note(view.kit("dev_without", "dev_without_solar"), { amount: voice.money(costs.without) }) : "";
+  const side = `${buttons}<div><span class="devbig">${esc(voice.money(costs.cost))}</span><span class="soft">${view.text(costs.house ? "dev_used" : "dev_used_by", { amount })}</span></div>${without}${devChart(view, costs, picked)}${devSums(view, costs)}${view.note(note)}`;
+  const more = used.length > FIRST_ROWS + 1 ? wide("devall", left ? view.say("dev_more", { n: left }) : view.say("dev_fewer")) : "";
+  return devCard(title, steps, `<div class="devgrid"><div class="devside">${side}</div><div class="devlist">${used.length ? shown.map((d) => devRow(view, costs, d, most)).join("") : view.note("dev_unused")}${more}${rest ? devRow(view, costs, rest, most) : ""}${choose}</div></div>`);
+}
+
+/* The overview: the three that cost most today. */
+function topDevicesCard(view) {
+  if (!view.st.metered) return "";
+  const costs = devices.costs(view.hass, view.tile.key, "today")?.costs, top = costs ? usedDevices(costs).slice(0, 3) : [], { voice } = view;
+  if (!top.length) return "";
+  const most = Math.max(top[0].cost, 0.01);
+  return card(view.say("dev_top"), `<div class="devtop">${top.map((d) => `<div><div class="row"><span>${esc(d.name)} <span class="soft">${esc(voice.amount(d.kwh, "kWh"))}</span></span><b class="v">${esc(voice.money(d.cost))}</b></div><div class="track thin"><i class="bar" style="width:${r1(Math.max((d.cost / most) * 100, 0.6))}%"></i></div></div>`).join("")}</div>`, { more: view.say("dev_see"), page: "home" });
+}
+
+/* Choosing devices without leaving the page. Only an administrator sees the way in. */
+function chooserCard(view) {
+  const dev = devOf(view), list = devices.lists[view.tile.key], done = button("devchoose", "", view.text("dev_done"), "plainb");
+  const failed = dev.failed ? `<p class="note warn" role="alert">${view.text("dev_not_saved")}</p>` : "";
+  if (!list) return devCard(view.say("dev_choose"), done, view.note(dev.failed ? "dev_failed" : "dev_reading"));
+  const names = Object.fromEntries(list.devices.map((d) => [d.id, d.name])), asked = (what, id) => dev.asking?.what === what && dev.asking.id === id;
+  const line = (d, end = "") => `<div class="pick"><span><b>${esc(d.name)}</b><span class="soft">${esc(d.id)}${d.inside ? `. ${view.text("dev_inside", { name: names[d.inside] ?? d.inside })}` : ""}</span></span>${end}</div>`;
+  const form = (d, own, extra, yes) => `<div class="asking">${line(d)}<label for="dev-name">${view.text("dev_name")}</label><input type="text" id="dev-name" maxlength="80" autocomplete="off" value="${esc(dev.typed ?? d.name)}" placeholder="${esc(own)}">${extra}<div class="two">${button("devsave", d.id, view.text(yes), "yes")}${button("devask", "", view.text("dev_cancel"))}</div></div>`;
+  const yours = list.devices.map((d) => (asked("name", d.id) ? form(d, d.own_name, "", "dev_save") : line(d, `<span class="ends">${button("devname", d.id, PEN, "pen", `aria-label="${view.text("dev_rename", { name: d.name })}"`)}${button("devhide", d.id, "<i></i>", "sw", `role="switch" aria-checked="${!d.hidden}" aria-label="${view.text("dev_show", { name: d.name })}"`)}</span>`))).join("");
+  const inside = list.devices.length ? `<label for="dev-inside">${view.text("dev_inside_ask")}</label><select id="dev-inside"><option value="">${view.text("dev_alone")}</option>${list.devices.map((d) => `<option value="${esc(d.id)}" ${dev.inside === d.id ? "selected" : ""}>${view.text("dev_inside", { name: d.name })}</option>`).join("")}</select>` : "";
+  const more = list.found.map((d) => (asked("add", d.id) ? form(d, d.name, inside, "dev_add_device") : line(d, button("devask", d.id, view.text("dev_add"), "plainb", `aria-label="${view.text("dev_add_one", { name: d.name })}"`)))).join("");
+  return devCard(view.say("dev_choose"), done, `${failed}<div class="devgrid"><div><h3>${view.text("dev_yours")}</h3>${yours}${view.note(yours ? "dev_shared" : "dev_none")}</div><div><h3>${view.text("dev_found")}</h3>${view.note(more ? "dev_found_note" : "dev_found_none")}${more}${view.note("dev_same")}${wide("energy", view.say("dev_energy"))}${costsChoice(view, list.costs)}</div></div>`);
+}
+
+/* The Energy dashboard's own grid costs: use this plan's, asking before one is replaced. */
+function costsChoice(view, costs) {
+  if (!costs) return "";
+  const asking = devOf(view).asking?.what === "costs", what = costs.replaces.map((cost) => (Number.isFinite(Number(cost)) ? `${view.voice.price(Number(cost))} ${view.say("per", { unit: "kWh" })}` : cost)).join(", ");
+  const body = costs.ours ? view.note("dev_costs_ours") : asking ? `<div class="asking">${view.note("dev_costs_ask", { what })}<div class="two">${button("devcosts", "replace", view.text("dev_replace"), "yes")}${button("devask", "", view.text("dev_cancel"))}</div></div>` : `${view.note("dev_costs_note")}<div class="two">${button("devcosts", "", view.text("dev_costs_use"))}</div>`;
+  return `<h3 class="apart">${view.text("dev_costs")}</h3>${body}`;
+}
+
 /* ---- Bills ---- */
 
 /* The bill that is open: null for the one that is running. */
@@ -579,9 +754,9 @@ const loose = (...cards) => grid(...cards).replace('class="grid"', 'class="grid 
 const stackOf = (...cards) => { const kept = cards.filter(Boolean); return kept.length ? `<div class="col">${kept.join("")}</div>` : ""; };
 
 const DRAW = {
-  overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), bestCard(view, 3, true)) + unsetCard(view),
+  overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), bestCard(view, 3, true), topDevicesCard(view)) + unsetCard(view),
   prices: (view) => grid(priceCard(view, true), bestCard(view, 5, false), ratesCard(view), changesCard(view)),
-  home: (view) => grid(savedCard(view), sourcesCard(view), savedDaysCard(view), useCard(view), todayCard(view, false), heatCard(view)) + unsetCard(view),
+  home: (view) => grid(devicesCard(view), savedCard(view), sourcesCard(view), savedDaysCard(view), useCard(view), todayCard(view, false), heatCard(view)) + unsetCard(view),
   bills: (view) => loose(linesCard(view), stackOf(daysCard(view), stackCard(view))),
   plan: (view) => loose(stackOf(ranksCard(view), waysCard(view)), switchCard(view)),
   // Gas, water and a utility of your own have one meter, so everything fits one page.
@@ -591,12 +766,12 @@ const DRAW = {
 };
 
 const CSS = `
-:host{display:block;color:var(--primary-text-color,#16202b);--utt-cost:#d9583a;--utt-earn:#12806b;--utt-bar:#2f78ad;--utt-pale:#bcd6e8;--utt-good:#0b7a55;--utt-soft:var(--secondary-text-color,#55616e);--utt-line:var(--divider-color,#dfe4e9);--utt-track:var(--secondary-background-color,#edf1f4);--utt-card:var(--ha-card-background,var(--card-background-color,#fff));--h1:#fbe3dc;--h2:#f3ac98;--h3:#d9583a;--h4:#8c2c15}
-:host(.dark){--utt-cost:#ff8a6b;--utt-earn:#4fdcc0;--utt-bar:#5b9fd4;--utt-pale:#34506a;--utt-good:#4fdcc0;--h1:#3a2b2b;--h2:#7d4538;--h3:#d06a50;--h4:#ffb29c}
+:host{display:block;color:var(--primary-text-color,#16202b);--utt-cost:#d9583a;--utt-earn:#12806b;--utt-bar:#2f78ad;--utt-pale:#bcd6e8;--utt-good:#0b7a55;--utt-soft:var(--secondary-text-color,#55616e);--utt-line:var(--divider-color,#dfe4e9);--utt-track:var(--secondary-background-color,#edf1f4);--utt-card:var(--ha-card-background,var(--card-background-color,#fff));--h1:#fbe3dc;--h2:#f3ac98;--h3:#d9583a;--h4:#8c2c15;--utt-inset:#f3f5f7}
+:host(.dark){--utt-cost:#ff8a6b;--utt-earn:#4fdcc0;--utt-bar:#5b9fd4;--utt-pale:#34506a;--utt-good:#4fdcc0;--h1:#3a2b2b;--h2:#7d4538;--h3:#d06a50;--h4:#ffb29c;--utt-inset:#262626}
 *{box-sizing:border-box}
 .wrap{max-width:1200px;margin:0 auto;padding:16px 24px 32px;display:flex;flex-direction:column;gap:16px;font-size:16px;line-height:22px;font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
-button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2f8fd6;outline-offset:2px}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2f8fd6;outline-offset:2px}
 .banner{border-radius:16px;overflow:hidden;background:${NAVY};color:#fff}
 .view{position:relative;overflow:hidden}
 .pic{position:absolute;left:0;top:0;display:block}.pic.old{filter:grayscale(1) brightness(.92)}
@@ -654,6 +829,18 @@ tfoot th:first-child,tfoot td{font-weight:700;border-top:2px solid var(--utt-sof
 .ranks{display:flex;flex-direction:column;gap:12px}.rank .row{padding:0 0 5px}.yours{font-weight:700}.gap{display:inline-block;min-width:72px;margin-left:8px;font-weight:600}
 .way{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--utt-line)}.way .soft{display:block;font-weight:500}.way .v{text-align:right;white-space:nowrap}
 details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}details summary::before{content:"▸";color:var(--utt-soft)}details[open] summary::before{content:"▾"}.fold ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.fold{gap:0}.fold[open]{gap:12px}.fold{padding:8px 20px}
+.devs{grid-column:1/-1;scroll-margin-top:72px}.devgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;align-items:start}.phone .devgrid{grid-template-columns:minmax(0,1fr)}
+.devside{display:flex;flex-direction:column;gap:14px;min-width:0}.devbig{font-size:34px;line-height:40px;font-weight:700;margin-right:12px}
+.devlist{display:flex;flex-direction:column;min-width:0}.devlist .more{margin:12px 0}.devlist .more:last-child{margin-bottom:0}.devtop{display:flex;flex-direction:column;gap:12px}.devtop .row{padding:0 0 5px}
+.dev{border-top:1px solid var(--utt-line)}.dev:first-child{border-top:0}.dev>button{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:6px 10px;align-items:center;width:100%;min-height:58px;padding:9px 0;border:0;background:transparent;text-align:left}
+.dname{overflow-wrap:anywhere}.dname b{font-weight:600}.dname .soft{white-space:nowrap}.dev .track{grid-column:1/3;grid-row:2}.chev{grid-column:3;grid-row:1/3;display:grid;place-items:center;color:var(--utt-soft)}.dev.on .chev svg{transform:rotate(90deg)}.dev>button:hover .dname b{text-decoration:underline;text-underline-offset:3px}
+.devmore,.asking{display:flex;flex-direction:column;gap:10px;margin:2px 0 14px;padding:14px 16px;border-radius:12px;background:var(--utt-inset)}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 0;border-top:1px solid var(--utt-line)}h3+.pick,.note+.pick,.asking .pick{border-top:0}.pick>span:first-child{min-width:0}.pick b{display:block;font-weight:600;overflow-wrap:anywhere}.pick .soft{display:block;font-size:14px;line-height:19px;overflow-wrap:anywhere}
+.pick+.note,.asking+.note,.devgrid .note+.note{margin-top:12px}.devside .note+.note{margin-top:0}.note+.more{width:100%;margin-top:12px}.apart{margin-top:24px}.apart+.note{margin:4px 0 10px}.asking .pick{min-height:0;padding:0}.devmore .row .soft{white-space:nowrap}
+.ends{display:flex;align-items:center;gap:6px;flex:none}.pen{width:44px;height:44px;border:0;border-radius:10px;background:transparent;display:grid;place-items:center;color:var(--utt-soft)}.pen:hover,.plainb:hover{background:rgba(127,140,155,.14)}
+.sw{position:relative;width:52px;height:44px;flex:none;border:0;background:transparent}.sw::before{content:"";position:absolute;inset:8px 0;border-radius:14px;background:var(--utt-soft);opacity:.55}.sw i{position:absolute;left:4px;top:12px;width:20px;height:20px;border-radius:10px;background:#fff}.sw[aria-checked=true]::before{background:var(--utt-bar);opacity:1}.sw[aria-checked=true] i{left:28px}
+.plainb,.two button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--utt-line);border-radius:10px;background:transparent;font-weight:600}.two .yes{border-color:transparent;background:var(--primary-text-color,#16202b);color:var(--utt-card)}.two{display:flex;flex-wrap:wrap;gap:8px}
+.asking input,.asking select{width:100%;font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--utt-line);border-radius:10px;background:var(--utt-card);color:inherit}
 .plain{padding:40px 24px;text-align:center;color:var(--utt-soft)}
 .phone .wrap{padding:0 0 28px}.phone .banner{border-radius:0}.phone .wrap>.body{padding:0 16px}.body{display:flex;flex-direction:column;gap:16px}
 .phone .words{left:20px;top:12px}.phone .lead{font-size:17px;line-height:22px}.phone .big{font-size:42px}.phone .unit{font-size:18px}.phone .flowrow{font-size:16px;line-height:23px;max-width:74%}.phone .until{font-size:15px}
@@ -666,7 +853,7 @@ details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-wei
 class TariffDashboard extends HTMLElement {
   constructor() {
     super();
-    Object.assign(this, { bill: null, at: null, playing: null, page: null, folds: new Set() });
+    Object.assign(this, { bill: null, at: null, playing: null, page: null, folds: new Set(), dev: freshDevices() });
   }
 
   static getStubConfig() { return { tariff: "electricity" }; }
@@ -690,7 +877,7 @@ class TariffDashboard extends HTMLElement {
     store.refresh(hass);
     if (tile) boards.refresh(hass, tile.key);
     const ids = tile ? [...Object.values(tile.entities), tile.battery_soc, this.select()] : [];
-    if (!before || before.themes?.darkMode !== hass.themes?.darkMode || ids.some((id) => id && before.states[id] !== hass.states[id])) this.draw();
+    if (!before || before.themes?.darkMode !== hass.themes?.darkMode || ids.some((id) => id && before.states[id] !== hass.states[id])) this.redraw();
   }
 
   getCardSize() { return 20; }
@@ -700,10 +887,11 @@ class TariffDashboard extends HTMLElement {
       this.attachShadow({ mode: "open" });
       this.shadowRoot.addEventListener("click", (event) => this.clicked(event));
       this.shadowRoot.addEventListener("input", (event) => this.dragged(event));
+      this.shadowRoot.addEventListener("keydown", (event) => this.typedKey(event));
       this.shadowRoot.addEventListener("toggle", (event) => this.folded(event), true);
       this.read = new Readout(this.shadowRoot);
     }
-    this.unwatch = store.watch(() => { const tile = this.tile(); if (tile && this._hass) boards.refresh(this._hass, tile.key); this.draw(); });
+    this.unwatch = store.watch(() => { const tile = this.tile(); if (tile && this._hass) boards.refresh(this._hass, tile.key); this.redraw(); });
     this.moved = () => { const page = this.pageAsked(); if (page !== this.page) { this.page = page; this.draw(); } };
     window.addEventListener("popstate", this.moved);
     window.addEventListener("hashchange", this.moved);
@@ -754,6 +942,84 @@ class TariffDashboard extends HTMLElement {
     if (what === "step") { this.bill = to || null; this.draw(); }
     if (what === "over") this.compare(Number(v));
     if (what === "play") this.play();
+    if (what === "energy") go(ENERGY);
+    if (what.startsWith("dev")) this.devClicked(what, v);
+  }
+
+  /* Draw for news from Home Assistant, but not under someone typing or with a choice open. */
+  redraw() {
+    if (this.dev.choosing && this.dev.asking && this.page === "home") return;
+    this.draw();
+  }
+
+  devClicked(what, v) {
+    const { dev } = this;
+    if (what === "dev") dev.open = dev.open === v ? null : v;
+    if (what === "devrange") Object.assign(dev, { range: v, end: null });
+    if (what === "devend") dev.end = v || null;
+    if (what === "devall") dev.all = !dev.all;
+    if (what === "devask" || what === "devname") Object.assign(dev, { asking: v ? { what: what === "devname" ? "name" : "add", id: v } : null, typed: null, inside: "", failed: false });
+    if (what === "devchoose") return this.choose();
+    if (what === "devhide") {
+      const row = devices.lists[this.tile().key].devices.find((d) => d.id === v);
+      row.hidden = !row.hidden; // shown at once: the answer brings the same
+      this.changeDevice({ change: row.hidden ? "hide" : "show", device: v });
+    }
+    if (what === "devsave") this.saveDevice(v);
+    if (what === "devcosts") this.useCosts(v === "replace");
+    this.draw();
+    if (what === "devask" || what === "devname") this.shadowRoot.querySelector("#dev-name")?.select();
+    return undefined;
+  }
+
+  /* Open or close the page that chooses devices, and stay with the card, which changes height. */
+  async choose() {
+    const key = this.tile().key, opening = !this.dev.choosing;
+    Object.assign(this.dev, { choosing: opening, asking: null, open: null, failed: false });
+    if (opening) delete devices.lists[key];
+    this.draw();
+    const top = this.shadowRoot.querySelector(".devs");
+    if (top?.getBoundingClientRect().top < 0) top.scrollIntoView({ block: "start" });
+    if (!opening) return;
+    try {
+      await devices.list(this._hass, key);
+    } catch (err) {
+      console.error("Utility Tariffs: could not read the devices", err);
+      this.dev.failed = true;
+    }
+    this.draw();
+  }
+
+  saveDevice(device) {
+    const { asking, inside } = this.dev, name = this.shadowRoot.querySelector("#dev-name").value.trim();
+    this.changeDevice({ change: asking.what, device, name, ...(asking.what === "add" && inside ? { inside } : {}) });
+  }
+
+  /* A cost someone chose in the Energy dashboard is replaced only after they are asked. */
+  useCosts(replace) {
+    if (!replace && devices.lists[this.tile().key].costs.replaces.length) this.dev.asking = { what: "costs" };
+    else this.changeDevice({ change: "costs", replace });
+  }
+
+  /* What was typed stays on the page when it could not be saved. */
+  async changeDevice(change) {
+    const key = this.tile().key;
+    this.dev.failed = false;
+    try {
+      await devices.change(this._hass, key, change);
+      if (change.change !== "hide" && change.change !== "show") this.dev.asking = null;
+    } catch (err) {
+      console.error("Utility Tariffs: could not change the devices", err);
+      this.dev.failed = true;
+      await devices.list(this._hass, key).catch(() => {});
+    }
+    this.draw();
+  }
+
+  typedKey(event) {
+    if (event.target.id !== "dev-name") return;
+    if (event.key === "Enter") this.shadowRoot.querySelector('[data-do="devsave"]').click();
+    if (event.key === "Escape") this.shadowRoot.querySelector('.asking [data-do="devask"]').click();
   }
 
   /* Save how far back plans are compared. The longest range follows the history as it grows. */
@@ -771,6 +1037,8 @@ class TariffDashboard extends HTMLElement {
   }
 
   dragged(event) {
+    if (event.target.id === "dev-name") this.dev.typed = event.target.value;
+    if (event.target.id === "dev-inside") this.dev.inside = event.target.value;
     if (event.target.dataset.do !== "slide") return;
     const stops = stopsOf(this._hass), i = Number(event.target.value);
     this.stop();
@@ -830,7 +1098,7 @@ class TariffDashboard extends HTMLElement {
     const index = this.at === null ? stops.length : stops.indexOf(this.at);
     const replay = stops.length ? `<div class="replay"><button type="button" data-do="play" aria-label="${view.text(this.playing ? "pause" : "replay")}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="${this.playing ? "M6 4h4v14H6zM13 4h4v14h-4z" : "M6 3l12 8-12 8z"}"/></svg></button><span>${esc(st.voice.clock(stops[0] - HOUR))}</span><input type="range" data-do="slide" min="0" max="${stops.length}" step="1" value="${index}" aria-label="${view.text("replay")}" aria-valuetext="${esc(`${st.voice.clock(st.shown)}, ${st.big} ${st.unit}`)}"><span>${view.text("now")}</span></div>` : "";
     const nav = pages.length > 1 ? `<nav aria-label="${view.text("pages")}">${pages.map((key) => `<button type="button" data-do="page" data-v="${key}" ${key === page ? 'aria-current="page"' : ""}>${view.text(phone && key === "home" ? "page_home_short" : `page_${key}`)}</button>`).join("")}</nav>` : "";
-    const held = root.activeElement, mark = held?.dataset.do ? `[data-do="${held.dataset.do}"]${held.dataset.v === undefined ? "" : `[data-v="${CSS_.escape(held.dataset.v)}"]`}` : held?.matches?.("summary") ? `[data-key="${held.parentElement.dataset.key}"] > summary` : null;
+    const held = root.activeElement, mark = held?.id ? `#${held.id}` : held?.dataset.do ? `[data-do="${held.dataset.do}"]${held.dataset.v === undefined ? "" : `[data-v="${CSS_.escape(held.dataset.v)}"]`}` : held?.matches?.("summary") ? `[data-key="${held.parentElement.dataset.key}"] > summary` : null;
     root.innerHTML = `<style>${CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="height:${top.h}px">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
     for (const key of this.folds) root.querySelector(`details[data-key="${key}"]`)?.setAttribute("open", "");
     if (mark) root.querySelector(mark)?.focus({ preventScroll: true });
@@ -890,4 +1158,4 @@ if (typeof document !== "undefined") {
   const again = setInterval(() => { define(); if (++tries > 300) clearInterval(again); }, 100);
 }
 
-export { View, DRAW, boards, bannerWords, rangeOf, rangeNote, TariffDashboard, DashboardEditor };
+export { View, DRAW, boards, devices, freshDevices, bannerWords, rangeOf, rangeNote, TariffDashboard, DashboardEditor };

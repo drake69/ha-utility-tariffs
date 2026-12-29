@@ -96,9 +96,13 @@ def day_rows(home: Home, bill: RevisedBill, kept: DayCache | None = None) -> lis
     The days add up to the bill. A day that waits for a published price is left out. *kept* holds
     the rows already priced, as only today's energy still moves.
     """
-    cache = DayCache() if kept is None else kept
-    return cache.rows(
-        home.history, (home.data, home.options), span_of(bill), lambda day: _day_row(home, day)
+    return rows_in(home, span_of(bill), DayCache() if kept is None else kept)
+
+
+def rows_in(home: Home, span: tuple[date, date], kept: DayCache) -> list[dict[str, Any]]:
+    """What each recorded day from the first to the last added to the bill it falls in."""
+    return kept.rows(
+        home.history, (home.data, home.options), span, lambda day: _day_row(home, day)
     )
 
 

@@ -30,6 +30,7 @@ from homeassistant.loader import async_get_integration
 from .board import register_commands as register_board_commands
 from .const import DOMAIN
 from .dashboard import build_dashboard
+from .device_commands import register_commands as register_device_commands
 from .tile import register_command as register_tile_command
 
 if TYPE_CHECKING:
@@ -66,6 +67,7 @@ async def async_register_strategy(hass: HomeAssistant) -> None:
     _register_command(hass)
     register_tile_command(hass)
     register_board_commands(hass)
+    register_device_commands(hass)
     if getattr(hass, "http", None) is None:
         return
     try:

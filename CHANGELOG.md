@@ -3,6 +3,23 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b1
+
+This beta shows what each device in your home cost. Tell us if a cost looks wrong, or if the devices and the rest of the home do not add up to your bill.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Added**
+
+- **What each device cost.** The dashboard's **Your home** page now starts with the cost of each smart plug or other device meter: today, over 7 days, over any bill, or over your last 12 bills. Each kWh is priced when it was used, with solar free and battery energy at what filling the battery cost. Tap a device to see what powered it and when it ran. The devices, the rest of the home and the fixed charges add up to your bill. Past costs are there at once, as far back as your meters and the device's statistics go. It needs an import meter, and a meter for the whole home adds the rest of the home, solar and the battery. The classic look does not have it. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#what-each-device-cost).
+- **Choose, name and hide devices on the dashboard.** **Choose devices** lists the energy sensors in your home. The list is shared with the Energy dashboard, so what you add or rename here changes there too, and devices you set up there are already here. Only an administrator can change it.
+- **Use my plan's costs in the Energy dashboard.** One button on the same page picks this integration's cost and compensation statistics for your grid connection. It asks before it replaces a cost you chose.
+- **Costing most today.** The Overview page names the three devices that cost most today.
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+
 ## 1.11.0
 
 This release adds a tariff tile and a new look for the bundled dashboard, a bill for plans on a half-hourly price feed, water tariffs, price steps for your own utilities and a warning before a peak raises your bill. Tell us if a price, a bill or a translation looks wrong.
