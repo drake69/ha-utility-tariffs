@@ -114,6 +114,17 @@ async def test_a_meter_gives_the_power_and_what_today_has_cost(
     assert tile["statistics"]["export"].endswith("_export_compensation")
 
 
+async def test_a_meter_that_has_not_risen_yet_is_still_a_meter(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    await import_meter_setup(hass, freezer)
+
+    tile = await _tile(hass)
+
+    assert tile["powers"] == {}  # no power to show yet, and not the None of a tariff with no meter
+    assert tile["cost_today"] is not None
+
+
 async def test_a_house_meter_adds_its_power(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:

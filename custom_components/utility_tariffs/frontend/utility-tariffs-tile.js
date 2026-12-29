@@ -237,7 +237,7 @@ function story(tile, hass, at = null) {
   const today = voice.local(now);
   const hours = days[today.day] || Array(24).fill(null);
   const old = state("import_price")?.attributes?.out_of_date === true || !!tile.out_of_date;
-  const metered = tile.powers !== null && tile.cost_today !== null;
+  const metered = tile.powers !== null;
   const base = { voice, tile, name, slots, slot, price, per: unit, days, hours, now, shown, at, electricity, old, metered, hod: voice.local(shown).hod,
     heading: num(state("bill_so_far")?.attributes?.projected_bill), last: value("last_bill"), spent: tile.cost_today,
     solar: electricity && !!tile.meters.house, battery: electricity && !!tile.meters.battery_discharge, charge: num(hass.states[tile.battery_soc]?.state),
@@ -292,7 +292,7 @@ function other(base, say) {
   const meterUnit = store.hass?.states[tile.meters.import]?.attributes?.unit_of_measurement || unit;
   const amount = rows.length ? voice.amount(used, meterUnit) : null;
   const colour = (SERVICES[tile.service] || SERVICES.custom).colour;
-  return { ...base, lead: say(tile.cost_today < 0 ? "has_made" : "has_cost", { name }), big: voice.money(Math.abs(tile.cost_today)), unit: say("today"),
+  return { ...base, lead: say(tile.cost_today < 0 ? "has_made" : "has_cost", { name }), big: voice.money(Math.abs(tile.cost_today ?? 0)), unit: say("today"),
     flow: { long: amount === null ? "" : price === null ? say("used", { amount }) : say("used_at", { amount, price: voice.price(price), unit }), short: amount === null ? "" : say("used", { amount }), d: "", colour } };
 }
 
