@@ -36,7 +36,7 @@ Every feature below that uses energy needs an import meter set in the
 
 ## Bill so far
 
-![The bill dashboard: the bill so far, the price right now and a tile for each page](images/bill-dashboard.png)
+![The Overview page of the bill dashboard](images/bill-dashboard.png)
 
 The picture is the [bill dashboard](examples/README.md) that comes with the integration, with
 sample meter readings.
@@ -150,10 +150,9 @@ rank) are in the language Home Assistant is set to, where the integration has th
 in English otherwise. The `summary` sentence of **Plan rank** follows it too. The lines of a bill keep
 the names the supplier's tariff gives them.
 
-The bundled bill dashboard shows its own words in that language as well: headings, tiles, the
-text in the pictures and the messages. The translations are in `dashboard_text/`, one file a
-language, each English phrase beside its translation, and a phrase a language lacks stays
-English. Dates, the lines of a bill, plan names and the note about meters to choose stay as they
+The bundled bill dashboard and the tariff tile show their words in the language each user has chosen.
+Those translations are in `frontend/words/`, one file a language. The classic look has its own in
+`dashboard_text/`, each English phrase beside its translation, and follows Home Assistant's language. Dates, the lines of a bill, plan names and the note about meters to choose stay as they
 are. The translations were not written by native speakers, so a correction is welcome.
 
 - A line with `included: true` is a tax already in the prices. It is part of the other lines, so
@@ -216,8 +215,13 @@ to new customers is not compared, unless it is the one you follow. A plan that l
 is priced with your plan's export rate. Plans that hold only other areas, or cannot be read, are
 left out and counted. To follow a plan, use Reconfigure.
 
+The dashboard also compares plans over your last 3, 6 and 12 bills, as each is recorded, because one
+bill cannot tell a summer plan from a winter one. **Compare plans over** is the range that the
+dashboard, the tile and the repair about a cheaper plan use. It starts on the longest range held, and
+a range longer than the history falls back to the longest one. The sensors keep to the last bill.
+
 **Plan rank** also has `plan_lines`: the last whole bill line by line on each plan the ranking
-lists, by plan name, with the followed plan under `Your plan`. The bill dashboard's **What if you
+lists, by plan name, with the followed plan under `Your plan`. The classic dashboard's **What if you
 switched** table reads it.
 
 ## Ways to pay less

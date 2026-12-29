@@ -39,7 +39,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/images/bill-dashboard-light.png">
-  <img src="docs/images/bill-dashboard.png" alt="The bill dashboard: the bill so far, the price right now and a tile for each page" width="640">
+  <img src="docs/images/bill-dashboard.png" alt="The Overview page of the bill dashboard: the price now, today, this bill and the best time to run something" width="640">
 </picture>
 
 This is the [bill dashboard](#the-bill-dashboard) that comes with the integration. The pictures on
@@ -64,36 +64,35 @@ this page show sample meter readings priced on published tariffs.
 
 Add a dashboard, choose **Utility Tariffs** under Community dashboards, and it is there. Nothing is
 pasted and no card needs installing. There is a tab for each tariff you add.
-A tab shows the bill so far with where it is heading, the price right now, and a tile for each page
-behind it. The pages below are the electricity ones; the gas tab has those that apply to gas.
+A tab says what the tariff is costing you right now, and the pages under it hold the detail. Gas,
+water and a utility of your own have everything on one page.
 
 | Page | What it answers |
 | --- | --- |
-| This bill | What has each line of the bill cost, where is it heading, and how does it compare with the last bill, day by day and bill by bill? |
-| Save money | What could I do to pay less, and what is each change worth a month? |
-| Savings | What did solar and the battery take off the bill? |
-| Best time | When is electricity cheapest today, and what does a wash or a charge cost now and then? |
-| Tariff history | How have my rates changed, and when is the next change? |
-| Efficiency | What does a unit really cost me, where did the energy come from, and what is always on? |
-| Plan | Where does my plan stand, and what would my last bill have been on the next one? |
+| Overview | What am I paying now, what has today cost, where is the bill heading, and is there anything I should do? |
+| Prices | What are the prices today and tomorrow, when is the best time to run something, and how have my rates changed? |
+| Your home | What did solar and the battery save, where did the energy come from, and what is always on? |
+| Bills | What has each line cost, day by day, on this bill and on every earlier one? What would each have been without solar and a battery? |
+| Plan | Where does my plan stand over my last bill or up to a year of bills, and what else would pay less? |
 
-![The Save money, Savings, Best time, Tariff history and Efficiency pages](docs/images/bill-dashboard-pages.png)
+![The Prices, Your home, Bills and Plan pages on a phone](docs/images/bill-dashboard-pages.png)
 
 <p align="center">
-  <img src="docs/images/bill-dashboard-this-bill.png" alt="The This bill page, line by line, day by day and bill by bill, and the Plan page" width="640">
+  <img src="docs/images/bill-dashboard-this-bill.png" alt="The Bills page: this bill line by line, day by day and bill by bill" width="640">
 </p>
 
-It follows a light or a dark theme, stacks into one column on a phone, and shows its words in
-Danish, Dutch, English, French, German, Irish, Italian, Polish, Portuguese or Spanish, whichever Home
-Assistant is set to. A page that needs a meter you have not set, or more history, says so. The
-[dashboard page](docs/examples/README.md) has the detail and a copy you can paste and change.
+It follows a light or a dark theme, fits a phone, and shows its words in
+Danish, Dutch, English, French, German, Irish, Italian, Polish, Portuguese or Spanish. A page that needs a meter you have not set, or more history, says so. The
+[dashboard page](docs/examples/README.md) has the detail, and a version made of
+standard cards you can paste and change.
 
 ![The same pages in a light theme](docs/images/bill-dashboard-pages-light.png)
 
 ## Are you on the right plan?
 
 Each night your last whole bill is priced again under every other plan in your country and area,
-from the energy your own meters recorded. **Plan rank** says where your plan stands and
+from the energy your own meters recorded. The same is done over your last 3, 6 and 12 bills as they
+are recorded, because the cheapest plan in winter may not be the cheapest over a year. **Plan rank** says where your plan stands and
 **Cheapest plan saving** says what the cheapest would have saved.
 
 <p align="center">
