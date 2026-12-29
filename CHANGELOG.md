@@ -3,7 +3,9 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## Unreleased
+## 1.11.0b8
+
+This beta gives plans on a half-hourly price feed a bill, puts right the daily costs and the forecast of a price with steps, and shows the value of every bar on the dashboard. If you are on such a plan, compare the last bill with your supplier's and say if a figure looks wrong.
 
 **Added**
 
