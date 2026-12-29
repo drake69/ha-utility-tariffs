@@ -108,6 +108,12 @@ and dearest windows, the price rating and the low and high price alerts work on 
 
 ![Today's half-hourly import price on a dynamic tariff, with the price now, its rating and the cheapest window](docs/images/dynamic-prices.png)
 
+## A tile for your own dashboard
+
+The **Utility Tariffs tile** card says what a tariff is costing right now, and a tap opens today,
+this bill, the last bill and the best time to run something. It comes with the integration. The
+[tile page](docs/tile.md) has its options.
+
 ## Real costs in the Energy dashboard
 
 The import and export price sensors work as the price entities of the Energy dashboard. With an

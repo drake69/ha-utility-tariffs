@@ -35,7 +35,12 @@ paths:
   put an example number on a page.
 - Check a change on a real Home Assistant at phone and laptop width, in both themes, before
   replacing the pictures in `docs/images/`.
-- Every card is a standard one. Do not add a card that needs installing: draw it as a picture.
+- Every card is a standard one or a card this integration ships (`frontend/`, served by
+  `strategy.py`). Do not add a card that needs installing: draw it as a picture.
+- The tariff tile (`frontend/utility-tariffs-tile.js`, `tile.py`, `docs/tile.md`) is plain
+  JavaScript with no build step. It works nothing out about a tariff: a figure is an entity's, a
+  cost statistic's or part of the `utility_tariffs/tiles` answer. Its words are in the `WORDS`
+  table in the script, not in `strings.json`. Text from Home Assistant goes through `esc`.
 - A table is a picture too. Keep a picture 400 units wide, so it reads on a phone, and work out
   its height from the rows it draws.
 - The dashboard is written in English. `dashboard_text/<language>.json` maps each English phrase of
