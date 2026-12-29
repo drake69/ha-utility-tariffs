@@ -5,6 +5,11 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Fixes**
+
+- **The region list only offers regions with a plan.** In a country sold by region, such as Japan, choosing a region with no plan used to end the setup. Those regions are no longer listed, for water, gas and electricity. A country with no plan at all is not listed either. A plan you already follow is not changed.
+- **Plans closed to new customers are no longer suggested.** A plan the supplier has stopped selling is left out of **Plan rank**, **Cheapest plan saving** and the repair that names a cheaper plan. If you are on such a plan you keep it, with its prices and its place in the ranking, and you can still choose it in setup.
+
 **Added**
 
 - **A warning before a peak raises your bill.** On a plan that charges for your highest power, **Peak demand warning** turns on while the half hour or hour in progress is heading for a new peak that costs money. It says how much, and what power to stay under until when. **Peak demand this bill period** shows the peak so far, and **Peak demand limit** sets a peak you accept. There is a blueprint that sends the warning. It needs an import meter that updates every minute or so. A plan with no such charge gets none of this.
@@ -12,11 +17,6 @@ Each release has a section here. The release workflow publishes the section for 
 **Changed**
 
 - **Needs the tariff library 0.20.0**, which Home Assistant installs on the next restart.
-
-**Fixes**
-
-- **The region list only offers regions with a plan.** In a country sold by region, such as Japan, choosing a region with no plan used to end the setup. Those regions are no longer listed, for water, gas and electricity. A country with no plan at all is not listed either. A plan you already follow is not changed.
-- **Plans closed to new customers are no longer suggested.** A plan the supplier has stopped selling is left out of **Plan rank**, **Cheapest plan saving** and the repair that names a cheaper plan. If you are on such a plan you keep it, with its prices and its place in the ranking, and you can still choose it in setup.
 
 ## 1.11.0b5
 
