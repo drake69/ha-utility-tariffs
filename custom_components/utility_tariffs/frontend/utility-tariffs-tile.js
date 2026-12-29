@@ -589,7 +589,7 @@ function billTab(st, hass) {
   const note = gap === null ? "" : `<p class="note">${esc(say(gap >= 0 ? "bill_less" : "bill_more", { amount: voice.money(st.heading, 0), gap: voice.money(Math.abs(gap), 0) }))}</p>`;
   const solar = num(hass.states[tile.entities.solar_savings_this_period]?.state), battery = num(hass.states[tile.entities.battery_savings_this_period]?.state), all = num(hass.states[tile.entities.savings_this_period]?.state);
   const saved = solar !== null && battery !== null && solar + battery > 0.005 ? say("period_split", { solar: voice.money(solar), battery: voice.money(battery) }) : all !== null && all > 0.005 ? say("period_saved", { amount: voice.money(all) }) : "";
-  const title = a.days_in_period ? say("bill_day", { day: Math.min((a.days_priced ?? 0) + 1, a.days_in_period), days: a.days_in_period }) : say("this_bill");
+  const title = a.days_in_period ? say("bill_day", { day: Math.min(Math.max(a.days_priced ?? 1, 1), a.days_in_period), days: a.days_in_period }) : say("this_bill");
   return `<h3>${esc(title)}</h3>${bars}${rows}${note}${saved ? `<p class="note">${esc(saved)}</p>` : ""}`;
 }
 
