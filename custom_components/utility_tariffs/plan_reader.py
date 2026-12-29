@@ -21,6 +21,8 @@ from .const import (
     CONF_NAME,
     CONF_PAST_PLANS,
     CONF_PROVIDER,
+    CONF_QUANTITY_UNIT,
+    CONF_SERVICE,
     CONF_SUPPLY_AREA,
     CONF_SUPPLY_PROVIDER,
     CONF_SUPPLY_TARIFF,
@@ -28,7 +30,7 @@ from .const import (
     CONF_TARIFF,
 )
 from .country_reason import reason_for
-from .manual import definition_from
+from .manual import definition_from, priced_in
 from .plan_memory import PastPlan
 
 if TYPE_CHECKING:
@@ -71,7 +73,9 @@ class PlanReader:
         self, row: Mapping[str, Any], until: date, currency: str
     ) -> TariffDefinition:
         if CONF_MANUAL in row:
-            return definition_from(row[CONF_MANUAL], row[CONF_NAME], currency)
+            unit = priced_in({**row, CONF_SERVICE: self._fuel.service})
+            rates = {**row[CONF_MANUAL], CONF_QUANTITY_UNIT: unit}
+            return definition_from(rates, row[CONF_NAME], currency)
         return await self._access.async_definition(
             row[CONF_COUNTRY], row[CONF_PROVIDER], row[CONF_TARIFF], until - timedelta(days=1),
             area=row[CONF_AREA],

@@ -18,7 +18,7 @@ Each release has a section here. The release workflow publishes the section for 
 **Fixes**
 
 - **A gas meter in cubic metres can be used.** The gas meter pages only took a sensor in kWh, so a meter that counts m³ (or ft³ or CCF) could not be picked. Choose it now and fill in the energy in 1 m³ of gas, from your bill, or 12.5 for Japanese city gas. Gas prices stay per kWh. A meter already in kWh needs no change.
-- **Typed-in gas and water rates can be priced per m³.** Gas asks whether your price is per kWh or per m³. Water is per m³, where it used to be taken as per kWh and could not read a water meter. Own water rates saved earlier are now read as per m³.
+- **Typed-in gas and water rates can be priced per m³.** Gas asks whether your price is per kWh or per m³. Water is per m³, where it used to be taken as per kWh and could not read a water meter. Own water rates saved earlier are now read as per m³. If you change between a price per kWh and one per m³, energy used before the change is left out of the bill so far, because it was counted in the other unit.
 - **Meters in ft³, CCF, gallons, MJ and GJ are read.** Volumes are converted to the m³ or litres of the price, and MJ and GJ to kWh.
 - **The cost of each unit used says m³ for water.** It was labelled per kWh. Home Assistant may ask you to confirm the changed unit in its statistics.
 - **A moved price change keeps its own prices.** Changing the start day of a price change of a utility of your own used to replace its timed rates and price steps with those in force on the new day. It now keeps its own and only the day moves.

@@ -40,6 +40,7 @@ from .energy_store import EnergyStore
 from .fuel import Fuel
 from .helper.service_access import async_prepare
 from .migrate import async_merge_entries
+from .plan_memory import counted_since
 from .plan_ranker import PlanRanker
 from .services import async_register_services
 from .strategy import async_register_strategy, async_remove_resource
@@ -143,6 +144,7 @@ async def _async_start_accounting(
             meters,
             float(fuel.options.get(CONF_MAX_METER_KW, MAX_RISE_PER_HOUR[unit])),
             _history_start(fuel),
+            counted_since(coordinator.data.past_plans, unit),
             unit,
             fuel.subentry_id,
             fuel.options.get(CONF_KWH_PER_M3),
