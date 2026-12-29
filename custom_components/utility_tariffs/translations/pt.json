@@ -279,10 +279,12 @@
       },
       "utility_more": {
         "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
+          "utility_tier": "Add a price step",
+          "utility_tier_clear": "Remove the price steps",
           "utility_usage": "Continue",
           "rate_add": "Adicionar uma alteração de preço posterior"
         }
@@ -294,6 +296,14 @@
           "rate": "Price for one unit",
           "start": "Starts",
           "end": "Ends"
+        }
+      },
+      "utility_tier": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
         }
       },
       "utility_usage": {
@@ -329,7 +339,8 @@
           "levy": "Encargo mensal",
           "vat_rate": "IVA ou imposto sobre vendas, em percentagem",
           "vat_included": "Os preços já incluem o imposto",
-          "edit_timed": "Alterar as tarifas por período desta alteração de preço"
+          "edit_timed": "Alterar as tarifas por período desta alteração de preço",
+          "edit_tiers": "Alterar os escalões de preço desta alteração de preço"
         }
       },
       "rate_pick": {
@@ -350,7 +361,8 @@
           "vat_rate": "IVA ou imposto sobre vendas, em percentagem",
           "vat_included": "Os preços já incluem o imposto",
           "remove": "Remover esta alteração de preço",
-          "edit_timed": "Alterar as tarifas por período desta alteração de preço"
+          "edit_timed": "Alterar as tarifas por período desta alteração de preço",
+          "edit_tiers": "Alterar os escalões de preço desta alteração de preço"
         }
       },
       "rate_check": {
@@ -376,6 +388,23 @@
           "days": "Dias",
           "holidays": "Feriados"
         }
+      },
+      "rate_tiers": {
+        "title": "Escalões de preço desta alteração de preço",
+        "description": "{tiers}\n\nUm escalão de preço substitui o preço base quando essa quantidade foi consumida na fatura.",
+        "menu_options": {
+          "rate_tier_add": "Adicionar um escalão de preço",
+          "rate_tier_clear": "Remover os escalões de preço",
+          "rate_tier_done": "Continuar"
+        }
+      },
+      "rate_tier_add": {
+        "title": "Escalão de preço",
+        "description": "O preço base cobre o consumo antes do primeiro escalão. Um escalão dá o preço a partir daí.",
+        "data": {
+          "after": "Começa depois deste consumo na fatura",
+          "rate": "Preço por unidade"
+        }
       }
     },
     "abort": {
@@ -390,6 +419,7 @@
     "error": {
       "invalid_tariff": "Estes preços não podem ser usados. Verifique os valores.",
       "empty_period": "O preço tem de começar e terminar a horas diferentes.",
+      "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Escolha um plano da lista.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
@@ -1591,6 +1621,10 @@
         "periods": {
           "name": "Tarifas por período",
           "description": "Uma lista de tarifas por período que substitui as desta alteração de preço. Cada uma tem um nome, um preço, uma hora de início e de fim e, opcionalmente, dias e uma regra para feriados. Omita para manter as em vigor, ou indique uma lista vazia para as apagar."
+        },
+        "tiers": {
+          "name": "Escalões de preço",
+          "description": "Uma lista de escalões de preço que substitui os desta alteração de preço, o mais baixo primeiro. Cada um tem um preço (rate) e, exceto o último, upto: quanto se consome na fatura antes de começar o seguinte. O primeiro preço passa a ser o preço base. Omita para manter os em vigor, ou indique uma lista vazia para os apagar."
         }
       }
     },
@@ -1895,10 +1929,12 @@
         },
         "utility_more": {
           "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
+            "utility_tier": "Add a price step",
+            "utility_tier_clear": "Remove the price steps",
             "utility_usage": "Continue",
             "rate_add": "Adicionar uma alteração de preço posterior"
           }
@@ -1910,6 +1946,14 @@
             "rate": "Price for one unit",
             "start": "Starts",
             "end": "Ends"
+          }
+        },
+        "utility_tier": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
           }
         },
         "utility_usage": {
@@ -1945,7 +1989,8 @@
             "levy": "Encargo mensal",
             "vat_rate": "IVA ou imposto sobre vendas, em percentagem",
             "vat_included": "Os preços já incluem o imposto",
-            "edit_timed": "Alterar as tarifas por período desta alteração de preço"
+            "edit_timed": "Alterar as tarifas por período desta alteração de preço",
+            "edit_tiers": "Alterar os escalões de preço desta alteração de preço"
           }
         },
         "rate_pick": {
@@ -1966,7 +2011,8 @@
             "vat_rate": "IVA ou imposto sobre vendas, em percentagem",
             "vat_included": "Os preços já incluem o imposto",
             "remove": "Remover esta alteração de preço",
-            "edit_timed": "Alterar as tarifas por período desta alteração de preço"
+            "edit_timed": "Alterar as tarifas por período desta alteração de preço",
+            "edit_tiers": "Alterar os escalões de preço desta alteração de preço"
           }
         },
         "rate_check": {
@@ -1999,11 +2045,29 @@
             "days": "Dias",
             "holidays": "Feriados"
           }
+        },
+        "rate_tiers": {
+          "title": "Escalões de preço desta alteração de preço",
+          "description": "{tiers}\n\nUm escalão de preço substitui o preço base quando essa quantidade foi consumida na fatura.",
+          "menu_options": {
+            "rate_tier_add": "Adicionar um escalão de preço",
+            "rate_tier_clear": "Remover os escalões de preço",
+            "rate_tier_done": "Continuar"
+          }
+        },
+        "rate_tier_add": {
+          "title": "Escalão de preço",
+          "description": "O preço base cobre o consumo antes do primeiro escalão. Um escalão dá o preço a partir daí.",
+          "data": {
+            "after": "Começa depois deste consumo na fatura",
+            "rate": "Preço por unidade"
+          }
         }
       },
       "error": {
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
+        "timed_or_tiers": "A price has timed rates or price steps, not both.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",

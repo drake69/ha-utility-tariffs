@@ -279,10 +279,12 @@
       },
       "utility_more": {
         "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
+          "utility_tier": "Add a price step",
+          "utility_tier_clear": "Remove the price steps",
           "utility_usage": "Continue",
           "rate_add": "Cuir athrú praghais níos déanaí leis"
         }
@@ -294,6 +296,14 @@
           "rate": "Price for one unit",
           "start": "Starts",
           "end": "Ends"
+        }
+      },
+      "utility_tier": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
         }
       },
       "utility_usage": {
@@ -329,7 +339,8 @@
           "levy": "Muirear míosúil",
           "vat_rate": "CBL nó cáin dhíolacháin, faoin gcéad",
           "vat_included": "Tá an cháin san áireamh sna praghsanna cheana",
-          "edit_timed": "Athraigh ráta ama an athraithe praghais seo"
+          "edit_timed": "Athraigh ráta ama an athraithe praghais seo",
+          "edit_tiers": "Athraigh céimeanna praghais an athraithe praghais seo"
         }
       },
       "rate_pick": {
@@ -350,7 +361,8 @@
           "vat_rate": "CBL nó cáin dhíolacháin, faoin gcéad",
           "vat_included": "Tá an cháin san áireamh sna praghsanna cheana",
           "remove": "Bain an t-athrú praghais seo",
-          "edit_timed": "Athraigh ráta ama an athraithe praghais seo"
+          "edit_timed": "Athraigh ráta ama an athraithe praghais seo",
+          "edit_tiers": "Athraigh céimeanna praghais an athraithe praghais seo"
         }
       },
       "rate_check": {
@@ -376,6 +388,23 @@
           "days": "Laethanta",
           "holidays": "Laethanta saoire poiblí"
         }
+      },
+      "rate_tiers": {
+        "title": "Céimeanna praghais an athraithe praghais seo",
+        "description": "{tiers}\n\nCuirtear céim phraghais in ionad an phraghais bhunúsaigh nuair a úsáidtear an méid sin sa bhille.",
+        "menu_options": {
+          "rate_tier_add": "Cuir céim phraghais leis",
+          "rate_tier_clear": "Bain na céimeanna praghais",
+          "rate_tier_done": "Lean ar aghaidh"
+        }
+      },
+      "rate_tier_add": {
+        "title": "Céim phraghais",
+        "description": "Clúdaíonn an praghas bunúsach an úsáid roimh an gcéad chéim. Tugann céim an praghas ina dhiaidh sin.",
+        "data": {
+          "after": "Tosaíonn sí tar éis an méid seo a úsáid sa bhille",
+          "rate": "Praghas an aonaid"
+        }
       }
     },
     "abort": {
@@ -390,6 +419,7 @@
     "error": {
       "invalid_tariff": "Ní féidir na rátaí seo a úsáid. Seiceáil na luachanna.",
       "empty_period": "Caithfidh an ráta tosú agus deireadh a chur ag amanna éagsúla.",
+      "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Roghnaigh plean ón liosta.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
@@ -1591,6 +1621,10 @@
         "periods": {
           "name": "Rátaí ama",
           "description": "Liosta de rátaí ama a chuireann ionad rátaí ama an athraithe praghais seo. Tá ainm, praghas, am tosaigh agus am deiridh ag gach ceann, agus roghnach laethanta agus riail laethanta saoire poiblí. Fág ar lár chun na cinn atá i bhfeidhm a choinneáil, tabhair liosta folamh chun iad a ghlanadh."
+        },
+        "tiers": {
+          "name": "Céimeanna praghais",
+          "description": "Liosta de chéimeanna praghais a chuireann ionad chéimeanna praghais an athraithe praghais seo, an ceann is ísle ar dtús. Tá praghas (rate) ag gach ceann agus, seachas an ceann deireanach, upto: an méid a úsáidtear sa bhille sula dtosaíonn an chéad cheann eile. Is é an chéad phraghas an praghas bunúsach. Fág ar lár chun na cinn atá i bhfeidhm a choinneáil, tabhair liosta folamh chun iad a ghlanadh."
         }
       }
     },
@@ -1895,10 +1929,12 @@
         },
         "utility_more": {
           "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
+            "utility_tier": "Add a price step",
+            "utility_tier_clear": "Remove the price steps",
             "utility_usage": "Continue",
             "rate_add": "Cuir athrú praghais níos déanaí leis"
           }
@@ -1910,6 +1946,14 @@
             "rate": "Price for one unit",
             "start": "Starts",
             "end": "Ends"
+          }
+        },
+        "utility_tier": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
           }
         },
         "utility_usage": {
@@ -1945,7 +1989,8 @@
             "levy": "Muirear míosúil",
             "vat_rate": "CBL nó cáin dhíolacháin, faoin gcéad",
             "vat_included": "Tá an cháin san áireamh sna praghsanna cheana",
-            "edit_timed": "Athraigh ráta ama an athraithe praghais seo"
+            "edit_timed": "Athraigh ráta ama an athraithe praghais seo",
+            "edit_tiers": "Athraigh céimeanna praghais an athraithe praghais seo"
           }
         },
         "rate_pick": {
@@ -1966,7 +2011,8 @@
             "vat_rate": "CBL nó cáin dhíolacháin, faoin gcéad",
             "vat_included": "Tá an cháin san áireamh sna praghsanna cheana",
             "remove": "Bain an t-athrú praghais seo",
-            "edit_timed": "Athraigh ráta ama an athraithe praghais seo"
+            "edit_timed": "Athraigh ráta ama an athraithe praghais seo",
+            "edit_tiers": "Athraigh céimeanna praghais an athraithe praghais seo"
           }
         },
         "rate_check": {
@@ -1999,11 +2045,29 @@
             "days": "Laethanta",
             "holidays": "Laethanta saoire poiblí"
           }
+        },
+        "rate_tiers": {
+          "title": "Céimeanna praghais an athraithe praghais seo",
+          "description": "{tiers}\n\nCuirtear céim phraghais in ionad an phraghais bhunúsaigh nuair a úsáidtear an méid sin sa bhille.",
+          "menu_options": {
+            "rate_tier_add": "Cuir céim phraghais leis",
+            "rate_tier_clear": "Bain na céimeanna praghais",
+            "rate_tier_done": "Lean ar aghaidh"
+          }
+        },
+        "rate_tier_add": {
+          "title": "Céim phraghais",
+          "description": "Clúdaíonn an praghas bunúsach an úsáid roimh an gcéad chéim. Tugann céim an praghas ina dhiaidh sin.",
+          "data": {
+            "after": "Tosaíonn sí tar éis an méid seo a úsáid sa bhille",
+            "rate": "Praghas an aonaid"
+          }
         }
       },
       "error": {
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
+        "timed_or_tiers": "A price has timed rates or price steps, not both.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",

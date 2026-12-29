@@ -46,6 +46,8 @@ class StoreReader(Protocol):
         on: date,
         component: str | None = None,
         region: str | None = None,
+        *,
+        open_to_new: bool = False,
     ) -> dict[str, str]: ...
 
     async def async_areas(
@@ -92,13 +94,14 @@ async def gather(store: StoreReader, where: Where) -> Gathered:
     """Every plan in force on *on* in *country* that fits *area*, bar the current plan.
 
     A plan with no areas fits. A plan that holds only other areas, or cannot be read, is counted
-    and left out, never guessed.
+    and left out, never guessed. A plan closed to new customers is never listed, because nobody can
+    switch to it. The followed plan may be closed: it is ranked from its own definition.
     """
     found = Gathered()
     mine = await _current_kind(store, where)
     for provider in await store.async_providers(where.country):
         tariffs = await store.async_tariffs(
-            where.country, provider, where.on, region=where.region
+            where.country, provider, where.on, region=where.region, open_to_new=True
         )
         parts = await _parts(store, where, provider)
         for tariff in tariffs:

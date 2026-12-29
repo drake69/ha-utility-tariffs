@@ -24,7 +24,10 @@ NIGHT = {"name": "Night", "rate": 0.5, "start": "23:00:00", "end": "08:00:00"}
 async def add_first(
     hass: HomeAssistant, name: str, unit: str, usage: dict[str, Any], *periods: dict[str, Any]
 ) -> Any:
-    """Set the integration up with a custom utility as its first tariff."""
+    """Set the integration up with a custom utility as its first tariff.
+
+    Each of *periods* is a timed rate, or a price step when it says the use it starts `after`.
+    """
     flows = hass.config_entries.flow
     result = await flows.async_init(DOMAIN, context={"source": SOURCE_USER})
     result = await flows.async_configure(result["flow_id"], {"service": "custom"})
@@ -61,7 +64,8 @@ async def _pages(
         return result
     result = await flows.async_configure(result["flow_id"], RATES)
     for period in periods:
-        result = await flows.async_configure(result["flow_id"], {"next_step_id": "utility_period"})
+        page = "utility_tier" if "after" in period else "utility_period"
+        result = await flows.async_configure(result["flow_id"], {"next_step_id": page})
         result = await flows.async_configure(result["flow_id"], period)
     result = await flows.async_configure(result["flow_id"], {"next_step_id": "utility_usage"})
     result = await flows.async_configure(result["flow_id"], usage)

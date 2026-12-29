@@ -279,10 +279,12 @@
       },
       "utility_more": {
         "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
+          "utility_tier": "Add a price step",
+          "utility_tier_clear": "Remove the price steps",
           "utility_usage": "Continue",
           "rate_add": "Tilføj en senere prisændring"
         }
@@ -294,6 +296,14 @@
           "rate": "Price for one unit",
           "start": "Starts",
           "end": "Ends"
+        }
+      },
+      "utility_tier": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
         }
       },
       "utility_usage": {
@@ -329,7 +339,8 @@
           "levy": "Månedligt gebyr",
           "vat_rate": "Moms eller salgsafgift, i procent",
           "vat_included": "Priserne indeholder allerede afgiften",
-          "edit_timed": "Ændr de tidsbestemte takster for denne prisændring"
+          "edit_timed": "Ændr de tidsbestemte takster for denne prisændring",
+          "edit_tiers": "Ændr pristrinene for denne prisændring"
         }
       },
       "rate_pick": {
@@ -350,7 +361,8 @@
           "vat_rate": "Moms eller salgsafgift, i procent",
           "vat_included": "Priserne indeholder allerede afgiften",
           "remove": "Fjern denne prisændring",
-          "edit_timed": "Ændr de tidsbestemte takster for denne prisændring"
+          "edit_timed": "Ændr de tidsbestemte takster for denne prisændring",
+          "edit_tiers": "Ændr pristrinene for denne prisændring"
         }
       },
       "rate_check": {
@@ -376,6 +388,23 @@
           "days": "Dage",
           "holidays": "Helligdage"
         }
+      },
+      "rate_tiers": {
+        "title": "Pristrin for denne prisændring",
+        "description": "{tiers}\n\nEt pristrin erstatter grundprisen, når så meget er brugt på regningen.",
+        "menu_options": {
+          "rate_tier_add": "Tilføj et pristrin",
+          "rate_tier_clear": "Fjern pristrinene",
+          "rate_tier_done": "Fortsæt"
+        }
+      },
+      "rate_tier_add": {
+        "title": "Pristrin",
+        "description": "Grundprisen dækker forbruget før det første trin. Et trin giver prisen derefter.",
+        "data": {
+          "after": "Starter efter så stort et forbrug på regningen",
+          "rate": "Pris pr. enhed"
+        }
       }
     },
     "abort": {
@@ -390,6 +419,7 @@
     "error": {
       "invalid_tariff": "Disse priser kan ikke bruges. Tjek værdierne.",
       "empty_period": "Prisen skal starte og slutte på forskellige tidspunkter.",
+      "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Vælg en plan fra listen.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
@@ -1591,6 +1621,10 @@
         "periods": {
           "name": "Tidsbestemte takster",
           "description": "En liste over tidsbestemte takster, der erstatter de tidsbestemte takster for denne prisændring. Hver har et navn, en pris, et start- og et sluttidspunkt og eventuelt dage og en regel for helligdage. Udelad for at beholde de gældende, giv en tom liste for at rydde dem."
+        },
+        "tiers": {
+          "name": "Pristrin",
+          "description": "En liste over pristrin, der erstatter pristrinene for denne prisændring, det laveste først. Hvert har en pris (rate) og, undtagen det sidste, upto: hvor meget der bruges på regningen, før det næste begynder. Den første pris bliver grundprisen. Udelad for at beholde de gældende, giv en tom liste for at rydde dem."
         }
       }
     },
@@ -1895,10 +1929,12 @@
         },
         "utility_more": {
           "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
+            "utility_tier": "Add a price step",
+            "utility_tier_clear": "Remove the price steps",
             "utility_usage": "Continue",
             "rate_add": "Tilføj en senere prisændring"
           }
@@ -1910,6 +1946,14 @@
             "rate": "Price for one unit",
             "start": "Starts",
             "end": "Ends"
+          }
+        },
+        "utility_tier": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
           }
         },
         "utility_usage": {
@@ -1945,7 +1989,8 @@
             "levy": "Månedligt gebyr",
             "vat_rate": "Moms eller salgsafgift, i procent",
             "vat_included": "Priserne indeholder allerede afgiften",
-            "edit_timed": "Ændr de tidsbestemte takster for denne prisændring"
+            "edit_timed": "Ændr de tidsbestemte takster for denne prisændring",
+            "edit_tiers": "Ændr pristrinene for denne prisændring"
           }
         },
         "rate_pick": {
@@ -1966,7 +2011,8 @@
             "vat_rate": "Moms eller salgsafgift, i procent",
             "vat_included": "Priserne indeholder allerede afgiften",
             "remove": "Fjern denne prisændring",
-            "edit_timed": "Ændr de tidsbestemte takster for denne prisændring"
+            "edit_timed": "Ændr de tidsbestemte takster for denne prisændring",
+            "edit_tiers": "Ændr pristrinene for denne prisændring"
           }
         },
         "rate_check": {
@@ -1999,11 +2045,29 @@
             "days": "Dage",
             "holidays": "Helligdage"
           }
+        },
+        "rate_tiers": {
+          "title": "Pristrin for denne prisændring",
+          "description": "{tiers}\n\nEt pristrin erstatter grundprisen, når så meget er brugt på regningen.",
+          "menu_options": {
+            "rate_tier_add": "Tilføj et pristrin",
+            "rate_tier_clear": "Fjern pristrinene",
+            "rate_tier_done": "Fortsæt"
+          }
+        },
+        "rate_tier_add": {
+          "title": "Pristrin",
+          "description": "Grundprisen dækker forbruget før det første trin. Et trin giver prisen derefter.",
+          "data": {
+            "after": "Starter efter så stort et forbrug på regningen",
+            "rate": "Pris pr. enhed"
+          }
         }
       },
       "error": {
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
+        "timed_or_tiers": "A price has timed rates or price steps, not both.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",

@@ -164,12 +164,16 @@ class TariffStoreAccess:
         on: date,
         component: str | None = None,
         region: str | None = None,
+        *,
+        open_to_new: bool = False,
     ) -> dict[str, str]:
         """The tariffs in force on a day. A `component` ("network" or "supply") keeps those only,
-        and a `region` (ISO 3166-2) keeps those sold there and those sold everywhere."""
+        and a `region` (ISO 3166-2) keeps those sold there and those sold everywhere.
+        `open_to_new` drops the plans closed to new customers."""
         return await self._run(
             lambda: self._store.tariffs(
-                country, provider, on=on, component=component, region=region
+                country, provider, on=on, component=component, region=region,
+                open_to_new=open_to_new,
             )
         )
 

@@ -279,10 +279,12 @@
       },
       "utility_more": {
         "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
+          "utility_tier": "Add a price step",
+          "utility_tier_clear": "Remove the price steps",
           "utility_usage": "Continue",
           "rate_add": "Aggiungi una variazione di prezzo successiva"
         }
@@ -294,6 +296,14 @@
           "rate": "Price for one unit",
           "start": "Starts",
           "end": "Ends"
+        }
+      },
+      "utility_tier": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
         }
       },
       "utility_usage": {
@@ -329,7 +339,8 @@
           "levy": "Costo mensile",
           "vat_rate": "IVA o imposta sulle vendite, in percentuale",
           "vat_included": "I prezzi includono già l'imposta",
-          "edit_timed": "Cambia le tariffe a fasce di questa variazione di prezzo"
+          "edit_timed": "Cambia le tariffe a fasce di questa variazione di prezzo",
+          "edit_tiers": "Cambia gli scaglioni di prezzo di questa variazione di prezzo"
         }
       },
       "rate_pick": {
@@ -350,7 +361,8 @@
           "vat_rate": "IVA o imposta sulle vendite, in percentuale",
           "vat_included": "I prezzi includono già l'imposta",
           "remove": "Rimuovi questa variazione di prezzo",
-          "edit_timed": "Cambia le tariffe a fasce di questa variazione di prezzo"
+          "edit_timed": "Cambia le tariffe a fasce di questa variazione di prezzo",
+          "edit_tiers": "Cambia gli scaglioni di prezzo di questa variazione di prezzo"
         }
       },
       "rate_check": {
@@ -376,6 +388,23 @@
           "days": "Giorni",
           "holidays": "Festivi"
         }
+      },
+      "rate_tiers": {
+        "title": "Scaglioni di prezzo di questa variazione di prezzo",
+        "description": "{tiers}\n\nUno scaglione di prezzo sostituisce il prezzo base quando in bolletta si è consumata quella quantità.",
+        "menu_options": {
+          "rate_tier_add": "Aggiungi uno scaglione di prezzo",
+          "rate_tier_clear": "Rimuovi gli scaglioni di prezzo",
+          "rate_tier_done": "Continua"
+        }
+      },
+      "rate_tier_add": {
+        "title": "Scaglione di prezzo",
+        "description": "Il prezzo base copre il consumo prima del primo scaglione. Uno scaglione dà il prezzo da lì in poi.",
+        "data": {
+          "after": "Inizia dopo questo consumo in bolletta",
+          "rate": "Prezzo per unità"
+        }
       }
     },
     "abort": {
@@ -390,6 +419,7 @@
     "error": {
       "invalid_tariff": "Questi prezzi non possono essere usati. Controlla i valori.",
       "empty_period": "Il prezzo deve iniziare e finire in orari diversi.",
+      "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Scegli un'offerta dall'elenco.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
@@ -1591,6 +1621,10 @@
         "periods": {
           "name": "Tariffe a fasce",
           "description": "Un elenco di tariffe a fasce che sostituisce quelle di questa variazione di prezzo. Ognuna ha un nome, un prezzo, un orario di inizio e di fine e, facoltativamente, giorni e una regola per i festivi. Omettilo per mantenere quelle in vigore, oppure dai un elenco vuoto per cancellarle."
+        },
+        "tiers": {
+          "name": "Scaglioni di prezzo",
+          "description": "Un elenco di scaglioni di prezzo che sostituisce quelli di questa variazione di prezzo, dal più basso. Ognuno ha un prezzo e, tranne l'ultimo, il consumo in bolletta oltre il quale inizia il successivo. Il primo prezzo diventa il prezzo base. Omettilo per mantenere quelli in vigore, oppure dai un elenco vuoto per cancellarli."
         }
       }
     },
@@ -1895,10 +1929,12 @@
         },
         "utility_more": {
           "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
+            "utility_tier": "Add a price step",
+            "utility_tier_clear": "Remove the price steps",
             "utility_usage": "Continue",
             "rate_add": "Aggiungi una variazione di prezzo successiva"
           }
@@ -1910,6 +1946,14 @@
             "rate": "Price for one unit",
             "start": "Starts",
             "end": "Ends"
+          }
+        },
+        "utility_tier": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
           }
         },
         "utility_usage": {
@@ -1945,7 +1989,8 @@
             "levy": "Costo mensile",
             "vat_rate": "IVA o imposta sulle vendite, in percentuale",
             "vat_included": "I prezzi includono già l'imposta",
-            "edit_timed": "Cambia le tariffe a fasce di questa variazione di prezzo"
+            "edit_timed": "Cambia le tariffe a fasce di questa variazione di prezzo",
+            "edit_tiers": "Cambia gli scaglioni di prezzo di questa variazione di prezzo"
           }
         },
         "rate_pick": {
@@ -1966,7 +2011,8 @@
             "vat_rate": "IVA o imposta sulle vendite, in percentuale",
             "vat_included": "I prezzi includono già l'imposta",
             "remove": "Rimuovi questa variazione di prezzo",
-            "edit_timed": "Cambia le tariffe a fasce di questa variazione di prezzo"
+            "edit_timed": "Cambia le tariffe a fasce di questa variazione di prezzo",
+            "edit_tiers": "Cambia gli scaglioni di prezzo di questa variazione di prezzo"
           }
         },
         "rate_check": {
@@ -1999,11 +2045,29 @@
             "days": "Giorni",
             "holidays": "Festivi"
           }
+        },
+        "rate_tiers": {
+          "title": "Scaglioni di prezzo di questa variazione di prezzo",
+          "description": "{tiers}\n\nUno scaglione di prezzo sostituisce il prezzo base quando in bolletta si è consumata quella quantità.",
+          "menu_options": {
+            "rate_tier_add": "Aggiungi uno scaglione di prezzo",
+            "rate_tier_clear": "Rimuovi gli scaglioni di prezzo",
+            "rate_tier_done": "Continua"
+          }
+        },
+        "rate_tier_add": {
+          "title": "Scaglione di prezzo",
+          "description": "Il prezzo base copre il consumo prima del primo scaglione. Uno scaglione dà il prezzo da lì in poi.",
+          "data": {
+            "after": "Inizia dopo questo consumo in bolletta",
+            "rate": "Prezzo per unità"
+          }
         }
       },
       "error": {
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
+        "timed_or_tiers": "A price has timed rates or price steps, not both.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",

@@ -279,10 +279,12 @@
       },
       "utility_more": {
         "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
+          "utility_tier": "Add a price step",
+          "utility_tier_clear": "Remove the price steps",
           "utility_usage": "Continue",
           "rate_add": "Spätere Preisänderung hinzufügen"
         }
@@ -294,6 +296,14 @@
           "rate": "Price for one unit",
           "start": "Starts",
           "end": "Ends"
+        }
+      },
+      "utility_tier": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
         }
       },
       "utility_usage": {
@@ -329,7 +339,8 @@
           "levy": "Monatliche Gebühr",
           "vat_rate": "Mehrwert- oder Verkaufssteuer in Prozent",
           "vat_included": "Die Preise enthalten bereits die Steuer",
-          "edit_timed": "Zeitabhängige Tarife dieser Preisänderung ändern"
+          "edit_timed": "Zeitabhängige Tarife dieser Preisänderung ändern",
+          "edit_tiers": "Preisstufen dieser Preisänderung ändern"
         }
       },
       "rate_pick": {
@@ -350,7 +361,8 @@
           "vat_rate": "Mehrwert- oder Verkaufssteuer in Prozent",
           "vat_included": "Die Preise enthalten bereits die Steuer",
           "remove": "Diese Preisänderung entfernen",
-          "edit_timed": "Zeitabhängige Tarife dieser Preisänderung ändern"
+          "edit_timed": "Zeitabhängige Tarife dieser Preisänderung ändern",
+          "edit_tiers": "Preisstufen dieser Preisänderung ändern"
         }
       },
       "rate_check": {
@@ -376,6 +388,23 @@
           "days": "Tage",
           "holidays": "Feiertage"
         }
+      },
+      "rate_tiers": {
+        "title": "Preisstufen dieser Preisänderung",
+        "description": "{tiers}\n\nEine Preisstufe ersetzt den Grundpreis, sobald so viel in der Rechnung verbraucht ist.",
+        "menu_options": {
+          "rate_tier_add": "Preisstufe hinzufügen",
+          "rate_tier_clear": "Preisstufen entfernen",
+          "rate_tier_done": "Weiter"
+        }
+      },
+      "rate_tier_add": {
+        "title": "Preisstufe",
+        "description": "Der Grundpreis gilt für den Verbrauch vor der ersten Stufe. Eine Stufe gibt den Preis danach an.",
+        "data": {
+          "after": "Beginnt nach diesem Verbrauch in der Rechnung",
+          "rate": "Preis pro Einheit"
+        }
       }
     },
     "abort": {
@@ -390,6 +419,7 @@
     "error": {
       "invalid_tariff": "Diese Preise können nicht verwendet werden. Prüfe die Werte.",
       "empty_period": "Der Preis muss zu unterschiedlichen Zeiten beginnen und enden.",
+      "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Wähle einen Tarif aus der Liste.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
@@ -1591,6 +1621,10 @@
         "periods": {
           "name": "Zeitabhängige Tarife",
           "description": "Eine Liste zeitabhängiger Tarife, die die zeitabhängigen Tarife dieser Preisänderung ersetzt. Jeder hat einen Namen, einen Preis, eine Start- und eine Endzeit und optional Tage und eine Feiertagsregel. Weglassen, um die geltenden zu behalten, eine leere Liste, um sie zu löschen."
+        },
+        "tiers": {
+          "name": "Preisstufen",
+          "description": "Eine Liste von Preisstufen, die die Preisstufen dieser Preisänderung ersetzt, die niedrigste zuerst. Jede hat einen Preis (rate) und, außer der letzten, upto: wie viel in der Rechnung verbraucht wird, bevor die nächste beginnt. Der erste Preis wird der Grundpreis. Weglassen, um die geltenden zu behalten, eine leere Liste, um sie zu löschen."
         }
       }
     },
@@ -1895,10 +1929,12 @@
         },
         "utility_more": {
           "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
+            "utility_tier": "Add a price step",
+            "utility_tier_clear": "Remove the price steps",
             "utility_usage": "Continue",
             "rate_add": "Spätere Preisänderung hinzufügen"
           }
@@ -1910,6 +1946,14 @@
             "rate": "Price for one unit",
             "start": "Starts",
             "end": "Ends"
+          }
+        },
+        "utility_tier": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
           }
         },
         "utility_usage": {
@@ -1945,7 +1989,8 @@
             "levy": "Monatliche Gebühr",
             "vat_rate": "Mehrwert- oder Verkaufssteuer in Prozent",
             "vat_included": "Die Preise enthalten bereits die Steuer",
-            "edit_timed": "Zeitabhängige Tarife dieser Preisänderung ändern"
+            "edit_timed": "Zeitabhängige Tarife dieser Preisänderung ändern",
+            "edit_tiers": "Preisstufen dieser Preisänderung ändern"
           }
         },
         "rate_pick": {
@@ -1966,7 +2011,8 @@
             "vat_rate": "Mehrwert- oder Verkaufssteuer in Prozent",
             "vat_included": "Die Preise enthalten bereits die Steuer",
             "remove": "Diese Preisänderung entfernen",
-            "edit_timed": "Zeitabhängige Tarife dieser Preisänderung ändern"
+            "edit_timed": "Zeitabhängige Tarife dieser Preisänderung ändern",
+            "edit_tiers": "Preisstufen dieser Preisänderung ändern"
           }
         },
         "rate_check": {
@@ -1999,11 +2045,29 @@
             "days": "Tage",
             "holidays": "Feiertage"
           }
+        },
+        "rate_tiers": {
+          "title": "Preisstufen dieser Preisänderung",
+          "description": "{tiers}\n\nEine Preisstufe ersetzt den Grundpreis, sobald so viel in der Rechnung verbraucht ist.",
+          "menu_options": {
+            "rate_tier_add": "Preisstufe hinzufügen",
+            "rate_tier_clear": "Preisstufen entfernen",
+            "rate_tier_done": "Weiter"
+          }
+        },
+        "rate_tier_add": {
+          "title": "Preisstufe",
+          "description": "Der Grundpreis gilt für den Verbrauch vor der ersten Stufe. Eine Stufe gibt den Preis danach an.",
+          "data": {
+            "after": "Beginnt nach diesem Verbrauch in der Rechnung",
+            "rate": "Preis pro Einheit"
+          }
         }
       },
       "error": {
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
+        "timed_or_tiers": "A price has timed rates or price steps, not both.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",
