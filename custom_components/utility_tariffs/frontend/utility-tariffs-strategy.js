@@ -3,7 +3,8 @@
 // whose whole configuration is:
 //   strategy:
 //     type: custom:utility-tariffs
-// The integration builds the cards from the entities this install has, so nothing is renamed.
+// The integration builds the tabs for the tariffs this install has, so nothing is renamed. Add
+// `look: classic` under the type for the dashboard as it was before the redesign.
 const WS_TYPE = "utility_tariffs/dashboard";
 const NAME = "utility-tariffs";
 const NOT_READY = ["unknown_command", "not_found"];
@@ -56,13 +57,14 @@ class UtilityTariffsStrategy extends HTMLElement {
   static retryEveryMs = 2000;
   static retryForMs = 60000;
 
-  static async generate(_config, hass) {
+  static async generate(config, hass) {
     const started = Date.now();
     for (;;) {
       try {
         // The pictures are images and cannot read the theme, so the page says which it uses.
         const dark = Boolean(hass && hass.themes && hass.themes.darkMode);
-        return await hass.callWS({ type: WS_TYPE, dark });
+        const look = config?.look === "classic" ? {} : { look: "cards" };
+        return await hass.callWS({ type: WS_TYPE, dark, ...look });
       } catch (err) {
         if (err && NOT_READY.includes(err.code) && Date.now() - started < this.retryForMs) {
           await new Promise((resolve) => setTimeout(resolve, this.retryEveryMs));
@@ -131,11 +133,13 @@ if (typeof document !== "undefined" && typeof window.setTimeout === "function") 
   }
 }
 
-// The tariff tile card ships beside this script. It is loaded from here so the page needs only
-// the one resource. A page with no module support for it simply has no tile.
+// The tariff tile and the card the dashboard is drawn with ship beside this script. They are loaded
+// from here so the page needs only the one resource.
 if (typeof document !== "undefined") {
-  import("/utility_tariffs/utility-tariffs-tile.js").catch((err) => {
-    trace.errors.push(String(err));
-    console.error("Utility Tariffs: could not load the tile card", err);
-  });
+  for (const file of ["utility-tariffs-tile.js", "utility-tariffs-dashboard.js"]) {
+    import(`/utility_tariffs/${file}`).catch((err) => {
+      trace.errors.push(String(err));
+      console.error(`Utility Tariffs: could not load ${file}`, err);
+    });
+  }
 }

@@ -20,7 +20,8 @@ const SERVICES = {
   custom: { colour: "#c9b6f5", d: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2" },
 };
 
-// Every word the card shows. Another language is a second table with the same keys.
+// Every word the tile shows. The other languages are the files in words/, read for the user's
+// language when the page opens. A word one of them lacks is shown in English.
 const WORDS = {
   en: {
     electricity: "Electricity", gas: "Gas", water: "Water",
@@ -42,16 +43,17 @@ const WORDS = {
     about: "About these figures", replay: "Replay today", pause: "Pause", now: "Now",
     tab_now: "Now", tab_today: "Today", tab_bill: "This bill", tab_last: "Last bill",
     info: "{plan}. Costs come from your own meters at the price in force, so your supplier’s bill can differ a little.",
-    needs: "Needs you", cheaper: "{plan} would have saved you {amount} on your last bill",
-    cheaper_any: "A cheaper plan would have saved you {amount} on your last bill",
+    needs: "Needs you", cheaper: "{plan} would have saved you {amount} on your last bill", cheaper_bills: "{plan} would have saved you {amount} over your last {n} bills",
+    cheaper_year: "{plan} would cost {amount} less over the next 12 months",
     home_using: "Home using {kw}", from_solar: "{kw} from solar", from_battery: "{kw} from the battery",
     from_grid: "{kw} from the grid", selling_rest: "Selling the other {kw}", money_hour: "{amount} an hour",
-    buying_grid: "Buying from the grid", selling_grid: "Selling to the grid", own_power: "the home is running on its own power",
+    buying_grid: "Buying from the grid", selling_grid: "Selling to the grid",
     kw_at: "{kw} at {price} per kWh",
     prices_two: "Prices today and tomorrow, per {unit}", prices_one: "Prices today, per {unit}",
     tomorrow: "Tomorrow", tomorrow_later: "Tomorrow’s prices are not published yet.",
     best: "Best time to run something", best_note: "Saving compared with starting now.",
     dishwasher: "Dishwasher", car: "Car", washing_machine: "Washing machine",
+    dryer: "Tumble dryer", hot_water: "Hot water",
     when_now: "now", when_today: "today {time}", when_tonight: "tonight {time}", when_tomorrow: "tomorrow {time}",
     job_costs: "costs {amount}", job_earns: "earns {amount}", job_saves: ", saves {amount}",
     hours_so_far: "Today so far, hour by hour", hours_to: "Today up to {time}, hour by hour",
@@ -69,7 +71,7 @@ const WORDS = {
     last_title: "Last bill, {from} to {to}", a_day: "A day", days: "{n} days", bought: "Bought",
     bill_to: "Bill to {day}: {amount}", coming: "This bill, heading for {amount}",
     no_bill: "The bill appears here after the first whole day.", no_last: "The last bill appears here after the first whole bill period.",
-    list_today: "Each line shows today, hour by hour.", no_meter: "No meter yet",
+    list_today: "Each line shows today, hour by hour.", no_meter: "No meter yet", reading: "Waiting for your meter to move",
     spent_sub: "Spent today {amount}", made_sub: "Made today {amount}",
     loading: "Reading your tariff", none: "Add a tariff in Utility Tariffs to see it here.",
     missing: "This tariff is no longer set up.",
@@ -98,7 +100,7 @@ class Voice {
 
   money(amount, digits = 2) {
     try {
-      return new Intl.NumberFormat(this.lang, { style: "currency", currency: this.currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount);
+      return new Intl.NumberFormat(this.lang, { style: "currency", currency: this.currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount).replace("-", "−");
     } catch {
       return `${amount.toFixed(digits)} ${this.currency}`;
     }
@@ -109,7 +111,9 @@ class Voice {
 
   kw(power) { return `${new Intl.NumberFormat(this.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(power)} kW`; }
 
-  amount(value, unit) { return `${new Intl.NumberFormat(this.lang, { maximumFractionDigits: value < 10 ? 2 : 1 }).format(value)} ${unit}`; }
+  number(value) { return new Intl.NumberFormat(this.lang, { maximumFractionDigits: value < 10 ? 2 : 1 }).format(value); }
+
+  amount(value, unit) { return `${this.number(value)} ${unit}`; }
 
   clock(ms) {
     return new Intl.DateTimeFormat(this.lang, { timeZone: this.zone, hour: "2-digit", minute: "2-digit", hourCycle: this.twelve ? "h12" : "h23" }).format(ms);
@@ -137,8 +141,24 @@ const store = {
 
   tell() { for (const listener of this.listeners) listener(); },
 
+  /* The words of the user's language, asked for once. */
+  async readWords(hass) {
+    const wanted = (hass.locale?.language || hass.language || "en").split("-")[0];
+    if (wanted === "en" || WORDS[wanted] || this.wanted === wanted) return;
+    this.wanted = wanted;
+    try {
+      const found = await fetch(`/utility_tariffs/words/${wanted}.json`);
+      if (!found.ok) return;
+      WORDS[wanted] = await found.json();
+      this.tell();
+    } catch (err) {
+      console.error("Utility Tariffs: could not read the words of this language", err);
+    }
+  },
+
   async refresh(hass, force = false) {
     this.hass = hass;
+    this.readWords(hass);
     const now = Date.now();
     if (!force && now - this.asked < 55000) return;
     this.asked = now;
@@ -239,7 +259,8 @@ function story(tile, hass, at = null) {
   const old = state("import_price")?.attributes?.out_of_date === true || !!tile.out_of_date;
   const metered = tile.powers !== null;
   const base = { voice, tile, name, slots, slot, price, per: unit, days, hours, now, shown, at, electricity, old, metered, hod: voice.local(shown).hod,
-    heading: num(state("bill_so_far")?.attributes?.projected_bill), last: value("last_bill"), spent: tile.cost_today,
+    // A price in steps is left without a heading: a day priced alone starts at the first step again.
+    heading: state("bill_so_far")?.attributes?.tier ? null : num(state("bill_so_far")?.attributes?.projected_bill), last: value("last_bill"), spent: tile.cost_today,
     solar: electricity && !!tile.meters.house, battery: electricity && !!tile.meters.battery_discharge, charge: num(hass.states[tile.battery_soc]?.state),
     buy: 0, sell: 0, rate: null, pill: null, known: metered && !old };
   if (old) {
@@ -257,6 +278,9 @@ function story(tile, hass, at = null) {
     return { ...base, lead: say("costs", { name }), big: price === null ? "" : voice.price(price), unit: say("per", { unit }), flow: { long: until, short: slot && !base.pill ? say("rate", { band: slot.band }) : untilShort, d: "", colour: LEVELS[slot?.level] || "#dcebf2" }, until: say("add_meter"), untilShort: say("add_meter") };
   }
   if (at !== null) return replayed({ ...base, until, untilShort }, say);
+  if (value("cost_rate") === null && tile.powers.import === undefined) { // just started: no power yet
+    return { ...base, waiting: true, lead: say("costs", { name }), big: price === null ? "" : voice.price(price), unit: say("per", { unit }), flow: { long: until || say("reading"), short: say("reading"), d: "", colour: LEVELS[slot?.level] || "#dcebf2" }, until: say("reading"), untilShort: say("reading") };
+  }
   const buy = num(state("cost_rate")?.attributes?.import_power_kw) ?? tile.powers.import ?? 0;
   const sell = num(state("cost_rate")?.attributes?.export_power_kw) ?? tile.powers.export ?? 0;
   const sold = slot?.x ?? value("export_price") ?? 0;
@@ -298,7 +322,7 @@ function other(base, say) {
 
 let pictures = 0;
 /* The picture: the sky of the hour, the home with what it has, and the way energy is moving. */
-function scene(st, { w, h, s, low = 0 }) {
+function scene(st, { w, h, s, low = 0, east = 0.52 }) {
   const t = st.hod, ground = h - 6, id = `utt${++pictures}`;
   const phase = t < 7 || t >= 18 ? "night" : t < 9 ? "dawn" : t >= 16 ? "dusk" : "day";
   const sky = { night: ["#071426", "#14324f"], dawn: ["#15385f", "#5d7399"], dusk: ["#15385f", "#5d7399"], day: ["#114672", "#3a8dbd"] }[phase];
@@ -317,7 +341,7 @@ function scene(st, { w, h, s, low = 0 }) {
   const light = Math.min(Math.max((t - 7) / 11, 0), 1), sunR = Math.max(8, 11 * s);
   const charge = Math.min(Math.max((st.charge ?? 50) / 100, 0), 1);
   const service = SERVICES[st.tile.service] || SERVICES.custom;
-  const sun = phase === "night" || w < 340 ? "" : `<circle cx="${r1(w * (0.52 + 0.4 * light))}" cy="${r1(Math.min(low + sunR + 10 + (1 - Math.sin(Math.PI * light)) * (h - low) * 0.45, top - sunR - 10))}" r="${r1(sunR)}" fill="#ffe9ad"/>`;
+  const sun = phase === "night" || w < 340 ? "" : `<circle cx="${r1(w * (east + (0.92 - east) * light))}" cy="${r1(Math.min(low + sunR + 10 + (1 - Math.sin(Math.PI * light)) * (h - low) * 0.45, top - sunR - 10))}" r="${r1(sunR)}" fill="#ffe9ad"/>`;
   const moon = phase === "night" && w >= 340 ? `<g transform="translate(${r1(w * 0.78)} ${r1(low + sunR + 12)}) scale(${(sunR / 10).toFixed(2)})"><path d="M2-9.5A9.5 9.5 0 1 0 9.5 3 7.5 7.5 0 0 1 2-9.5z" fill="#e8eef5"/></g>` : "";
   const glow = phase === "dawn" || phase === "dusk" ? `<circle cx="${r1(w * 0.8)}" cy="${ground}" r="${r1(h * 0.7)}" fill="url(#${id}g)"/>` : "";
   const cw = r1(Math.max(1.4, 1.5 * s));
@@ -477,7 +501,8 @@ function go(path) {
 /* Charts for the breakdown, each drawn 400 units wide. */
 const chart = (box, alt, body) => `<svg viewBox="${box}" width="100%" role="img" aria-label="${esc(alt)}" class="chart">${body}</svg>`;
 
-function priceChart(st) {
+/* With `bare` the caller draws the title. */
+function priceChart(st, bare = false) {
   const { voice, slots, shown } = st, say = (key, values) => voice.say(key, values);
   if (!slots.length) return "";
   const first = slots[0].s, two = slots.at(-1).e - first > 30 * HOUR, span = (two ? 48 : 24) * HOUR;
@@ -491,7 +516,7 @@ function priceChart(st) {
     const label = st.tile.dynamic ? say(q.p < 0 ? "below_zero" : `level_${q.level}`) : q.band;
     return `<path d="${d}" fill="${q.p < 0 ? EARN : LEVELS[q.level] || LEVELS.mid}" opacity="${q.e <= shown ? 0.35 : 1}"><title>${esc(`${label}, ${voice.clock(q.s)} – ${voice.clock(q.e)}, ${voice.price(q.p)}`)}</title></path>`;
   }).join("");
-  const ahead = seen.filter((q) => q.s > shown + span / 12 && q.e < first + span - span / 16);
+  const ahead = seen.filter((q) => q.s > shown + span / 12);
   const labels = [];
   const put = (q) => labels.push(`<text x="${r1(Math.min(Math.max((x(q.s) + x(q.e)) / 2, 62), 370))}" y="${r1(q.p < 0 ? y(q.p) + 13 : y(q.p) - 6)}" text-anchor="middle" class="ink b">${esc(voice.price(q.p))}</text>`);
   if (ahead.length) {
@@ -507,11 +532,12 @@ function priceChart(st) {
   const divider = two ? `<path d="M${r1(x(first + 24 * HOUR))} 22V${r1(zero + 4)}" class="line dash"/><text x="${r1(x(first + 24 * HOUR) + 6)}" y="30" class="soft">${esc(say("tomorrow"))}</text>` : "";
   const height = r1(Math.max(zero, y(low)) + (low < 0 ? 42 : 28));
   const alt = now ? `${say(two ? "prices_two" : "prices_one", { unit: st.per })}. ${voice.clock(shown)}, ${voice.price(now.p)}` : say("prices_one", { unit: st.per });
-  return `<h3>${esc(say(two ? "prices_two" : "prices_one", { unit: st.per }))}</h3>${chart(`0 0 400 ${height}`, alt, `${grid}<path d="M40 ${r1(zero)}H392" class="axis"/>${divider}${bars}${labels.join("")}${marker}${ticks}`)}${!two && st.tile.dynamic ? `<p class="note">${esc(say("tomorrow_later"))}</p>` : ""}`;
+  return `${bare ? "" : `<h3>${esc(say(two ? "prices_two" : "prices_one", { unit: st.per }))}</h3>`}${chart(`0 0 400 ${height}`, alt, `${grid}<path d="M40 ${r1(zero)}H392" class="axis"/>${divider}${bars}${labels.join("")}${marker}${ticks}`)}${!two && st.tile.dynamic ? `<p class="note">${esc(say("tomorrow_later"))}</p>` : ""}`;
 }
 
 function sourcesBar(st) {
   const { voice, tile } = st, say = (key, values) => voice.say(key, values);
+  if (st.waiting) return "";
   const p = tile.powers || {};
   const rate = st.rate === null ? "" : `<span class="v">${esc(say("money_hour", { amount: voice.money(Math.abs(st.rate)) }))}</span>`;
   if (p.house === undefined) {
@@ -524,7 +550,7 @@ function sourcesBar(st) {
   return `<div class="row"><h3>${esc(say("home_using", { kw: voice.kw(p.house) }))}</h3>${rate}</div><div class="src">${parts.map(([, v, colour]) => `<i style="flex:${v} 1 0;background:${colour}"></i>`).join("")}</div><div class="srcwords">${parts.map(([key, v, colour]) => `<span><i style="background:${colour}"></i>${esc(say(key, { kw: voice.kw(v) }))}</span>`).join("")}</div>${st.sell > 0 ? `<p class="note">${esc(say("selling_rest", { kw: voice.kw(st.sell) }))}</p>` : ""}`;
 }
 
-function bestTimes(st) {
+function bestTimes(st, count = 3, bare = false) {
   const { voice, tile, now } = st, say = (key, values) => voice.say(key, values);
   if (!tile.best_times?.length) return "";
   const today = voice.local(now).day;
@@ -534,14 +560,14 @@ function bestTimes(st) {
     if (at.day !== today) return say(at.hod < 6 ? "when_tonight" : "when_tomorrow", { time });
     return say(at.hod >= 18 ? "when_tonight" : "when_today", { time });
   };
-  const rows = tile.best_times.map((job) => {
+  const rows = tile.best_times.slice(0, count).map((job) => {
     const saves = job.saving !== null && job.saving > 0.005 ? say("job_saves", { amount: voice.money(job.saving) }) : "";
-    return `<div class="row"><span><b>${esc(say(job.job))}</b><span class="soft"> ${esc(voice.amount(job.kwh, "kWh"))}</span></span><span class="v"><b class="good">${esc(when(Date.parse(job.start)))}</b> ${esc(say(job.cost < 0 ? "job_earns" : "job_costs", { amount: voice.money(Math.abs(job.cost)) }) + saves)}</span></div>`;
+    return `<div class="row job"><span><b>${esc(say(job.job))}</b><span class="soft"> ${esc(voice.amount(job.kwh, "kWh"))}</span></span><span class="v"><b class="good">${esc(when(Date.parse(job.start)))}</b> ${esc(say(job.cost < 0 ? "job_earns" : "job_costs", { amount: voice.money(Math.abs(job.cost)) }) + saves)}</span></div>`;
   }).join("");
-  return `<h3>${esc(say("best"))}</h3>${rows}<p class="note">${esc(say("best_note"))}</p>`;
+  return `${bare ? "" : `<h3>${esc(say("best"))}</h3>`}${rows}<p class="note">${esc(say("best_note"))}</p>`;
 }
 
-function dayChart(st) {
+function dayChart(st, bare = false) {
   const { voice, hours, shown, now } = st, say = (key, values) => voice.say(key, values);
   const upTo = st.at === null ? 24 : voice.local(shown).hour;
   const seen = hours.map((v, h) => (h < upTo ? v : null));
@@ -561,10 +587,11 @@ function dayChart(st) {
   const floor = Math.max(zero, y(low));
   const ticks = [0, 6, 12, 18, 24].map((h) => `<text x="${r1(x(h))}" y="${r1(floor + 34)}" text-anchor="middle" class="soft">${String(h % 24).padStart(2, "0")}</text>`).join("");
   const title = st.at === null ? say("hours_so_far") : say("hours_to", { time: voice.clock(shown) });
-  return `<h3>${esc(title)}</h3>${chart(`0 0 400 ${r1(floor + 42)}`, title, `<path d="M40 ${r1(zero)}H392" class="axis"/>${bars}${labels}${ticks}`)}`;
+  return `${bare ? "" : `<h3>${esc(title)}</h3>`}${chart(`0 0 400 ${r1(floor + 42)}`, title, `<path d="M40 ${r1(zero)}H392" class="axis"/>${bars}${labels}${ticks}`)}`;
 }
 
-function todayTab(st) {
+/* `rows` go between the chart and the total: the lines of the day, where the caller has them. */
+function todayTab(st, rows = "", bare = false) {
   const { voice, tile } = st, say = (key, values) => voice.say(key, values);
   const spent = st.spent ?? 0;
   const usual = st.at === null ? usualDay(st.days, st.now, voice) : null;
@@ -575,22 +602,38 @@ function todayTab(st) {
   }
   const saved = st.at === null && tile.saved_today > 0.005 ? `<p class="note">${esc(say(st.battery ? "saved_both" : "saved_solar", { amount: voice.money(tile.saved_today) }))}</p>` : "";
   const label = st.at !== null ? say(spent < 0 ? "made_by" : "spent_by", { time: voice.clock(st.shown) }) : say(spent < 0 ? "made_today" : "spent_today");
-  return `${dayChart(st)}<div class="row total"><b>${esc(label)}</b><b class="v">${esc(voice.money(Math.abs(spent)))}</b></div>${usualLine}${saved}`;
+  return `${dayChart(st, bare)}${rows}<div class="row total"><b>${esc(label)}</b><b class="v">${esc(voice.money(Math.abs(spent)))}</b></div>${usualLine}${saved}`;
 }
+
+/* The bill so far against the one it is heading for, with the last bill under it. */
+function billBars(st, so) {
+  const { voice } = st, say = (key, values) => voice.say(key, values);
+  const most = Math.max(so, st.heading ?? 0, st.last ?? 0, 0.01) * 1.04, pc = (v) => r1((Math.max(v, 0) / most) * 100);
+  return `<div class="bars"><div class="track"><i class="pale" style="width:${pc(st.heading ?? so)}%"></i><i class="bar" style="width:${pc(so)}%"></i></div><div class="row"><b>${esc(say("so_far", { amount: voice.money(so) }))}</b>${st.heading === null ? "" : `<span class="soft">${esc(say("heading_for", { amount: voice.money(st.heading, 0) }))}</span>`}</div>${st.last === null ? "" : `<div class="track"><i class="pale" style="width:${pc(st.last)}%"></i></div><div class="row"><span class="soft">${esc(say("last_was", { amount: voice.money(st.last) }))}</span></div>`}</div>`;
+}
+
+function billNote(st) {
+  const { voice } = st, gap = st.heading !== null && st.last !== null ? st.last - st.heading : null;
+  return gap === null ? "" : `<p class="note">${esc(voice.say(gap >= 0 ? "bill_less" : "bill_more", { amount: voice.money(st.heading, 0), gap: voice.money(Math.abs(gap), 0) }))}</p>`;
+}
+
+/* What solar and the battery have taken off the bill so far, in a sentence. */
+function savedNote(st, hass) {
+  const { voice, tile } = st, of = (key) => num(hass.states[tile.entities[key]]?.state);
+  const solar = of("solar_savings_this_period"), battery = of("battery_savings_this_period"), all = of("savings_this_period");
+  if (solar !== null && battery !== null && solar + battery > 0.005) return voice.say("period_split", { solar: voice.money(solar), battery: voice.money(battery) });
+  return all !== null && all > 0.005 ? voice.say("period_saved", { amount: voice.money(all) }) : "";
+}
+
+const billTitle = (st, a) => (a.days_in_period ? st.voice.say("bill_day", { day: Math.min(Math.max(a.days_priced ?? 1, 1), a.days_in_period), days: a.days_in_period }) : st.voice.say("this_bill"));
 
 function billTab(st, hass) {
   const { voice, tile } = st, say = (key, values) => voice.say(key, values);
   const bill = hass.states[tile.entities.bill_so_far], so = num(bill?.state), a = bill?.attributes || {};
   if (so === null) return `<p class="note">${esc(say("no_bill"))}</p>`;
-  const most = Math.max(so, st.heading ?? 0, st.last ?? 0, 0.01) * 1.04, pc = (v) => r1((Math.max(v, 0) / most) * 100);
-  const bars = `<div class="bars"><div class="track"><i class="pale" style="width:${pc(st.heading ?? so)}%"></i><i class="bar" style="width:${pc(so)}%"></i></div><div class="row"><b>${esc(say("so_far", { amount: voice.money(so) }))}</b>${st.heading === null ? "" : `<span class="soft">${esc(say("heading_for", { amount: voice.money(st.heading, 0) }))}</span>`}</div>${st.last === null ? "" : `<div class="track"><i class="pale" style="width:${pc(st.last)}%"></i></div><div class="row"><span class="soft">${esc(say("last_was", { amount: voice.money(st.last) }))}</span></div>`}</div>`;
   const rows = (a.rows || []).map((row) => `<div class="row${row.total ? " total" : ""}"><span>${row.total ? `<b>${esc(say("total"))}</b>` : esc(row.line)}</span><span class="v">${row.total ? "<b>" : ""}${esc(voice.money(row.paid))}${row.total ? "</b>" : ""}</span></div>`).join("");
-  const gap = st.heading !== null && st.last !== null ? st.last - st.heading : null;
-  const note = gap === null ? "" : `<p class="note">${esc(say(gap >= 0 ? "bill_less" : "bill_more", { amount: voice.money(st.heading, 0), gap: voice.money(Math.abs(gap), 0) }))}</p>`;
-  const solar = num(hass.states[tile.entities.solar_savings_this_period]?.state), battery = num(hass.states[tile.entities.battery_savings_this_period]?.state), all = num(hass.states[tile.entities.savings_this_period]?.state);
-  const saved = solar !== null && battery !== null && solar + battery > 0.005 ? say("period_split", { solar: voice.money(solar), battery: voice.money(battery) }) : all !== null && all > 0.005 ? say("period_saved", { amount: voice.money(all) }) : "";
-  const title = a.days_in_period ? say("bill_day", { day: Math.min(Math.max(a.days_priced ?? 1, 1), a.days_in_period), days: a.days_in_period }) : say("this_bill");
-  return `<h3>${esc(title)}</h3>${bars}${rows}${note}${saved ? `<p class="note">${esc(saved)}</p>` : ""}`;
+  const saved = savedNote(st, hass);
+  return `<h3>${esc(billTitle(st, a))}</h3>${billBars(st, so)}${rows}${billNote(st)}${saved ? `<p class="note">${esc(saved)}</p>` : ""}`;
 }
 
 function lastTab(st, hass) {
@@ -610,6 +653,12 @@ function lastTab(st, hass) {
   const bought = a.import_kwh ? `<div class="row"><span>${esc(say("bought"))}</span><span class="v">${esc(voice.amount(a.import_kwh, st.electricity ? "kWh" : st.per))}</span></div>` : "";
   const title = a.period_start ? say("last_title", { from: voice.day(a.period_start), to: voice.day(a.period_end) }) : say("last_bill");
   return `<h3>${esc(title)}</h3>${chart("0 0 400 174", title, `<path d="M40 150H392" class="axis"/>${bars}`)}${lines}<div class="row total"><b>${esc(say("total"))}</b><b class="v">${esc(voice.money(st.last))}</b></div>${perDay}${bought}`;
+}
+
+/* The plan worth moving to, over the range the household compares plans over. */
+function cheaperText({ voice, tile }) {
+  const { plan, saving, bills, year_ahead: ahead } = tile.cheaper;
+  return voice.say(ahead ? "cheaper_year" : bills > 1 ? "cheaper_bills" : "cheaper", { plan, amount: voice.money(saving), n: bills });
 }
 
 function spark(hours) {
@@ -684,6 +733,13 @@ const ICONS = {
   warn: '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="#e0a526" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3 20 19H2zM11 9v5M11 16.5v.01"/></svg>',
 };
 
+/* The start of each whole hour of today that has passed: the stops of the replay. */
+function stopsOf(hass) {
+  const voice = new Voice(hass, null), now = Date.now(), at = voice.local(now);
+  const start = now - (at.hod % 1) * HOUR;
+  return Array.from({ length: at.hour }, (_, i) => start - (at.hour - 1 - i) * HOUR);
+}
+
 /* The breakdown a tap opens: the picture and its replay on one side, the tabs on the other. */
 class TariffSheet extends HTMLElement {
   setup(config, key, hass, closed) {
@@ -725,12 +781,7 @@ class TariffSheet extends HTMLElement {
     this.closed?.();
   }
 
-  /* The start of each whole hour of today that has passed: the stops of the replay. */
-  stops() {
-    const voice = new Voice(this._hass, null), now = Date.now(), at = voice.local(now);
-    const start = now - (at.hod % 1) * HOUR;
-    return Array.from({ length: at.hour }, (_, i) => start - (at.hour - 1 - i) * HOUR);
-  }
+  stops() { return stopsOf(this._hass); }
 
   clicked(event) {
     const button = event.target.closest?.("[data-do]");
@@ -743,7 +794,7 @@ class TariffSheet extends HTMLElement {
     if (what === "pick") Object.assign(this, { key: button.dataset.key, list: false, tab: null, at: null, info: false });
     if (what === "board" || what === "needs") {
       const board = dashboardOf(this.config, tile);
-      if (board) { this.close(); go(board); }
+      if (board) { this.close(); go(what === "needs" && !this.config.dashboard ? `${board}#plan` : board); }
       return null;
     }
     if (what === "play") this.play();
@@ -807,8 +858,7 @@ class TariffSheet extends HTMLElement {
     const say = (key, values) => st.voice.say(key, values);
     const tabs = [["now", st.electricity], ["today", st.known], ["bill", st.known], ["last", st.known]].filter((tab) => tab[1]).map((tab) => tab[0]);
     const tab = tabs.includes(this.tab) ? this.tab : tabs[0];
-    const cheaper = hass.states[tile.entities.cheapest_plan_saving], saving = num(cheaper?.state);
-    const needs = st.known && saving !== null && saving >= 1 ? `<${board ? 'button type="button" data-do="needs"' : "div"} class="needs">${ICONS.warn}<span><b>${esc(say("needs"))}</b> ${esc(cheaper.attributes?.cheapest_plan ? say("cheaper", { plan: cheaper.attributes.cheapest_plan, amount: st.voice.money(saving) }) : say("cheaper_any", { amount: st.voice.money(saving) }))}</span></${board ? "button" : "div"}>` : "";
+    const needs = st.known && tile.cheaper ? `<${board ? 'button type="button" data-do="needs"' : "div"} class="needs">${ICONS.warn}<span><b>${esc(say("needs"))}</b> ${esc(cheaperText(st))}</span></${board ? "button" : "div"}>` : "";
     const info = this.info ? `<p class="info">${esc(say("info", { plan: tile.title }))}</p>` : "";
     const bar = tabs.length > 1 ? `<div class="tabs">${tabs.map((key) => `<button type="button" data-do="tab" data-tab="${key}" aria-pressed="${key === tab}">${esc(say(`tab_${key}`))}</button>`).join("")}</div>` : "";
     const live = st.at === null && st.known;
@@ -846,4 +896,8 @@ if (typeof document !== "undefined") {
   }
 }
 
-export { story, hoursByDay, usualDay, nextChange, slotsOf, store, TariffTile, TariffSheet };
+export {
+  story, hoursByDay, usualDay, nextChange, slotsOf, store, TariffTile, TariffSheet,
+  WORDS, Voice, SERVICES, ICONS, LEVELS, NAVY, HOUR, esc, num, r1, go, scene, flowRow, pillOf, statsOf, stopsOf, chart, priceChart,
+  dayChart, sourcesBar, bestTimes, todayTab, billBars, billNote, billTitle, savedNote, cheaperText,
+};
