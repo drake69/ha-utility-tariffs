@@ -1,0 +1,181 @@
+blueprint:
+  name: "Utility Tariffs: heat water in the cheapest hours"
+  description: >-
+    Heats your hot water every day in the cheapest hours between two times.
+  domain: automation
+  source_url: https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/heat_water.yaml
+  homeassistant:
+    min_version: 2026.5.0
+  input:
+    tariff:
+      name: Utility Tariffs
+      description: The Utility Tariffs entry that holds your electricity plan.
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    switch:
+      name: Water heater switch
+      description: >-
+        The switch of the immersion heater or water heater. Leave it empty if you
+        use the actions under More options instead.
+      default: []
+      selector:
+        entity:
+          filter:
+            - domain: [switch, input_boolean]
+    hours:
+      name: Hours of heating
+      description: >-
+        How long it needs in a day. The thermostat still stops it when the water is hot.
+      default: 2
+      selector:
+        number:
+          min: 0.5
+          max: 24
+          step: 0.5
+          unit_of_measurement: h
+          mode: box
+    not_before:
+      name: Not before
+      description: The earliest time it may heat.
+      default: "21:00:00"
+      selector:
+        time: {}
+    ready_by:
+      name: Hot by
+      description: The time the water must be hot. It can be on the next day.
+      default: "07:00:00"
+      selector:
+        time: {}
+    more:
+      name: More options
+      icon: mdi:tune
+      collapsed: true
+      input:
+        one_stretch:
+          name: Keep to one stretch
+          description: >-
+            Use the cheapest unbroken stretch. When off, the cheapest hours are used
+            wherever they fall, which costs less when prices change often.
+          default: false
+          selector:
+            boolean: {}
+        start_actions:
+          name: Extra actions to start
+          description: Run when it turns on, for a device that has no switch or for a notification.
+          default: []
+          selector:
+            action: {}
+        stop_actions:
+          name: Extra actions to stop
+          description: >-
+            Run when it turns off. Also run once at the beginning if it has to wait for a
+            cheaper hour.
+          default: []
+          selector:
+            action: {}
+
+# A trigger during a run is ignored. The run follows the plug and the prices itself.
+mode: single
+max_exceeded: silent
+variables:
+  not_before: !input not_before
+  hours: !input hours
+  ready_by: !input ready_by
+  switch: !input switch
+  one_stretch: !input one_stretch
+triggers:
+  - trigger: time
+    at: !input not_before
+  # A restart or an edit ends a run, so it plans again.
+  - trigger: homeassistant
+    event: start
+  - trigger: event
+    event_type: automation_reloaded
+conditions:
+  - condition: template
+    value_template: >-
+      {% set from, to, clock = today_at(not_before), today_at(ready_by), now() %}
+      {{ from <= clock < to if from < to else clock >= from or clock < to }}
+actions:
+  - variables:
+      ready: >-
+        {% set at = today_at(ready_by) %}
+        {{ as_timestamp(at if at > now() else at + timedelta(days=1)) }}
+      left: "{{ hours | float * 3600 }}"
+      power: unknown
+      plan: {}
+  # Each pass plans the time still needed again, so prices published later are used.
+  - repeat:
+      while:
+        - condition: template
+          value_template: "{{ left >= 60 and as_timestamp(now()) < ready }}"
+      sequence:
+        - variables:
+            plan: {}
+        - action: utility_tariffs.find_cheapest_slots
+          data:
+            config_entry_id: !input tariff
+            duration:
+              seconds: "{{ left | int }}"
+            mode: "{{ 'continuous' if one_stretch else 'separate' }}"
+            latest_end: "{{ ready | timestamp_local }}"
+          response_variable: plan
+          continue_on_error: true
+        - variables:
+            moment: "{{ as_timestamp(now()) }}"
+            run_start: "{{ as_timestamp(plan.runs[0].start) if plan.get('found') else ready }}"
+            run_end: "{{ as_timestamp(plan.runs[0].end) if plan.get('found') else ready }}"
+            # With no plan, or too little time for one, it runs at the last moment that still fits.
+            wanted: >-
+              {{ 'on' if run_start <= moment or moment >= ready - left
+                 or (one_stretch and power == 'on') else 'off' }}
+        - if:
+            - condition: template
+              value_template: "{{ wanted != power }}"
+          then:
+            - if:
+                - condition: template
+                  value_template: "{{ switch | length > 0 }}"
+              then:
+                - action: "homeassistant.turn_{{ wanted }}"
+                  target:
+                    entity_id: !input switch
+                  continue_on_error: true
+            - choose:
+                - conditions:
+                    - condition: template
+                      value_template: "{{ wanted == 'on' }}"
+                  sequence: !input start_actions
+              default: !input stop_actions
+            # A switch that is offline has not heard the command, so the next pass sends it again.
+            - variables:
+                power: >-
+                  {{ 'unknown' if switch | length > 0 and not has_value(switch) else wanted }}
+        - variables:
+            pause: >-
+              {% set change = [run_end, moment + left] | min if wanted == 'on'
+                 else [run_start, ready - left] | min %}
+              {% set change = change if change > moment else moment + 300 %}
+              {{ [1, [change, moment + 300, ready] | min - as_timestamp(now())] | max }}
+        - delay:
+            seconds: "{{ pause }}"
+        - variables:
+            left: "{{ left - (as_timestamp(now()) - moment if power == 'on' else 0) }}"
+  - if:
+      - condition: template
+        value_template: "{{ power != 'off' }}"
+    then:
+      - if:
+          - condition: template
+            value_template: "{{ switch | length > 0 }}"
+        then:
+          - wait_template: "{{ has_value(switch) }}"
+            timeout:
+              minutes: 30
+          - action: homeassistant.turn_off
+            target:
+              entity_id: !input switch
+            continue_on_error: true
+      - choose: []
+        default: !input stop_actions
