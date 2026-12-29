@@ -75,10 +75,12 @@
         "title": "Eigen tarieven: begin met een sjabloon",
         "description": "Kies het sjabloon dat het dichtst bij je tarief ligt. Het vult op de volgende pagina de tariefnamen en uren in, en jij typt de prijzen. Kies de laatste optie om vanaf nul te beginnen.",
         "data": {
-          "template": "Sjabloon van het tarief"
+          "template": "Sjabloon van het tarief",
+          "price_unit": "Je prijs geldt per"
         },
         "data_description": {
-          "template": "Alleen de namen en uren worden ingevuld. Je kunt daarna meer tijdgebonden tarieven toevoegen."
+          "template": "Alleen de namen en uren worden ingevuld. Je kunt daarna meer tijdgebonden tarieven toevoegen.",
+          "price_unit": "De eenheid waarop de prijs van je leverancier slaat. Kies kubieke meter als de rekening per m³ rekent."
         }
       },
       "manual": {
@@ -176,9 +178,10 @@
       },
       "options_gas": {
         "title": "Je gasmeter en rekening",
-        "description": "Beide zijn optioneel en kunnen later in de opties worden gewijzigd. Een meter is een sensor in kWh die alleen maar oploopt, zoals het gastotaal van je slimme meter. Een gasmeter uit je Energiedashboard wordt voorgesteld als hij in kWh telt. Zonder meter zie je alleen prijzen.",
+        "description": "Beide zijn optioneel en kunnen later in de opties worden gewijzigd. Een meter is een sensor die alleen oploopt, zoals het gastotaal van je slimme meter, in kWh of in m³. Een gasmeter uit je Energiedashboard wordt voorgesteld als hij in kWh of m³ telt. Zonder meter zie je alleen prijzen.",
         "data": {
           "import_energy_entity": "Verbruikt gas",
+          "kwh_per_m3": "Energie in 1 m³ gas",
           "history_start": "Begin van de geschiedenis",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
@@ -189,14 +192,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh / m³ die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "kwh_per_m3": "Alleen voor een meter die volume telt (m³, ft³ of CCF). Gas wordt per kWh geprijsd, dus elke stand wordt hiermee vermenigvuldigd. Deel hiervoor de kWh op een rekening door de berekende m³. Vaak is het ongeveer 11. Gebruik 12,5 voor stadsgas in Japan, dat per m³ wordt verkocht.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Optioneel. Wordt gebruikt voor een geschatte rekening als er geen meter is. In kWh, zoals op je rekening.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -421,7 +425,9 @@
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Er begint al een prijswijziging op deze dag. Bewerk die of kies een andere dag.",
-      "too_many": "Je hebt de limiet van 100 prijswijzigingen bereikt. Verwijder eerst oude."
+      "too_many": "Je hebt de limiet van 100 prijswijzigingen bereikt. Verwijder eerst oude.",
+      "gas_needs_factor": "Deze meter telt gas in volume. Vul de energie in 1 m³ gas in, van je rekening.",
+      "gas_needs_volume": "Je prijs is per m³, kies dus een meter die gas in volume telt."
     }
   },
   "entity": {
@@ -943,19 +949,21 @@
       },
       "meters_gas": {
         "title": "Gasmeter",
-        "description": "Een meter is een sensor in kWh die alleen maar oploopt, zoals het gastotaal van je slimme meter. Laat hem leeg om alleen prijzen te tonen.",
+        "description": "Een meter is een sensor die alleen oploopt, zoals het gastotaal van je slimme meter, in kWh of in m³. Laat hem leeg om alleen prijzen te tonen.",
         "data": {
           "import_energy_entity": "Verbruikt gas",
+          "kwh_per_m3": "Energie in 1 m³ gas",
           "history_start": "Begin van de geschiedenis",
           "backfill_now": "Geschiedenis nu vullen",
           "typical_amount": "Typical use",
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh / m³ die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "kwh_per_m3": "Alleen voor een meter die volume telt (m³, ft³ of CCF). Gas wordt per kWh geprijsd, dus elke stand wordt hiermee vermenigvuldigd. Deel hiervoor de kWh op een rekening door de berekende m³. Vaak is het ongeveer 11. Gebruik 12,5 voor stadsgas in Japan, dat per m³ wordt verkocht.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
           "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Optioneel. Wordt gebruikt voor een geschatte rekening als er geen meter is. In kWh, zoals op je rekening.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1102,10 +1110,12 @@
         "title": "Eigen tarieven: begin met een sjabloon",
         "description": "Kies het sjabloon dat het dichtst bij je tarief ligt. Het vult op de volgende pagina de tariefnamen en uren in, en jij typt de prijzen. Kies de laatste optie om vanaf nul te beginnen.",
         "data": {
-          "template": "Sjabloon van het tarief"
+          "template": "Sjabloon van het tarief",
+          "price_unit": "Je prijs geldt per"
         },
         "data_description": {
-          "template": "Alleen de namen en uren worden ingevuld. Je kunt daarna meer tijdgebonden tarieven toevoegen."
+          "template": "Alleen de namen en uren worden ingevuld. Je kunt daarna meer tijdgebonden tarieven toevoegen.",
+          "price_unit": "De eenheid waarop de prijs van je leverancier slaat. Kies kubieke meter als de rekening per m³ rekent."
         }
       },
       "manual": {
@@ -1203,9 +1213,10 @@
       },
       "new_options_gas": {
         "title": "Gasmeter en rekening voor het nieuwe tarief",
-        "description": "Beide zijn optioneel en kunnen later worden gewijzigd. Een gasmeter uit je Energiedashboard wordt voorgesteld als hij in kWh telt.",
+        "description": "Beide zijn optioneel en kunnen later worden gewijzigd. Een gasmeter uit je Energiedashboard wordt voorgesteld als hij in kWh of m³ telt.",
         "data": {
           "import_energy_entity": "Verbruikt gas",
+          "kwh_per_m3": "Energie in 1 m³ gas",
           "history_start": "Begin van de geschiedenis",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
@@ -1216,14 +1227,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh / m³ die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "kwh_per_m3": "Alleen voor een meter die volume telt (m³, ft³ of CCF). Gas wordt per kWh geprijsd, dus elke stand wordt hiermee vermenigvuldigd. Deel hiervoor de kWh op een rekening door de berekende m³. Vaak is het ongeveer 11. Gebruik 12,5 voor stadsgas in Japan, dat per m³ wordt verkocht.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Optioneel. Wordt gebruikt voor een geschatte rekening als er geen meter is. In kWh, zoals op je rekening.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1291,7 +1303,9 @@
       "empty_period": "Het tarief moet op een ander tijdstip beginnen dan eindigen.",
       "unknown_plan": "Kies een contract uit de lijst.",
       "backfill_needs_meter": "Kies eerst de afnamemeter. Het vullen leest de statistieken ervan.",
-      "meter_reused": "{entity} is voor meer dan één meter gekozen. Geef elke meter zijn eigen sensor. De meter voor het hele huis moet alle energie tellen die het huis gebruikte, ook van zon en batterij, niet alleen wat van het net kwam."
+      "meter_reused": "{entity} is voor meer dan één meter gekozen. Geef elke meter zijn eigen sensor. De meter voor het hele huis moet alle energie tellen die het huis gebruikte, ook van zon en batterij, niet alleen wat van het net kwam.",
+      "gas_needs_factor": "Deze meter telt gas in volume. Vul de energie in 1 m³ gas in, van je rekening.",
+      "gas_needs_volume": "Je prijs is per m³, kies dus een meter die gas in volume telt."
     },
     "abort": {
       "cannot_connect": "Het tarievenarchief kon niet worden gelezen. Controleer de verbinding en probeer het opnieuw.",
@@ -1763,6 +1777,12 @@
       "options": {
         "separate": "Losse tijdsloten",
         "continuous": "Eén blok"
+      }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "Eén kWh",
+        "m3": "Eén kubieke meter (m³)"
       }
     }
   },

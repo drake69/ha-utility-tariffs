@@ -254,7 +254,9 @@ class RateChangeSteps(RateTierSteps, FlowHandler[Any, Any, Any]):
                 self._timed = [*self._timed, period]
                 return await self.async_step_rate_timed()
         return self.async_show_form(
-            step_id="rate_timed_add", data_schema=_period_schema(user_input), errors=errors,
+            step_id="rate_timed_add",
+            data_schema=_period_schema(user_input, self._unit()),
+            errors=errors,
             last_step=False,
         )
 

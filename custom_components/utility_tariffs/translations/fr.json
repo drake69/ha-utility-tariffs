@@ -75,10 +75,12 @@
         "title": "Vos propres tarifs : partir d'un modèle",
         "description": "Choisissez le modèle le plus proche de votre tarif. Il remplit les noms et les heures des tarifs sur la page suivante, et vous saisissez les prix. Choisissez la dernière option pour partir de zéro.",
         "data": {
-          "template": "Modèle de tarif"
+          "template": "Modèle de tarif",
+          "price_unit": "Votre prix est au"
         },
         "data_description": {
-          "template": "Seuls les noms et les heures sont remplis. Vous pourrez ajouter d'autres tarifs horaires ensuite."
+          "template": "Seuls les noms et les heures sont remplis. Vous pourrez ajouter d'autres tarifs horaires ensuite.",
+          "price_unit": "L'unité à laquelle se rapporte le prix de votre fournisseur. Choisissez le mètre cube si la facture compte au m³."
         }
       },
       "manual": {
@@ -176,9 +178,10 @@
       },
       "options_gas": {
         "title": "Votre compteur de gaz et votre facture",
-        "description": "Les deux sont facultatifs et peuvent être modifiés plus tard dans les options. Un compteur est un capteur en kWh qui ne fait qu'augmenter, par exemple le total de gaz de votre compteur intelligent. Un compteur de gaz de votre tableau de bord Énergie est proposé lorsqu'il compte en kWh. Sans compteur, vous ne voyez que les prix.",
+        "description": "Les deux sont facultatifs et peuvent être modifiés plus tard dans les options. Un compteur est un capteur qui ne fait qu'augmenter, comme le total de gaz de votre compteur communicant, en kWh ou en m³. Un compteur de gaz de votre tableau de bord Énergie est proposé lorsqu'il compte en kWh ou en m³. Sans compteur, vous ne voyez que les prix.",
         "data": {
           "import_energy_entity": "Gaz consommé",
+          "kwh_per_m3": "Énergie dans 1 m³ de gaz",
           "history_start": "Début de l'historique",
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
@@ -189,14 +192,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh qui ne fait qu'augmenter. Lu chaque minute.",
+          "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh / m³ qui ne fait qu'augmenter. Lu chaque minute.",
+          "kwh_per_m3": "Uniquement pour un compteur qui mesure un volume (m³, ft³ ou CCF). Le gaz est facturé au kWh, chaque relevé est donc multiplié par cette valeur. Pour la trouver, divisez les kWh d'une facture par les m³ facturés. Elle est souvent proche de 11. Pour le gaz de ville au Japon, vendu au m³, mettez 12,5.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques du compteur au démarrage de l'offre. Laissez vide pour la dernière année.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
           "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Facultatif. Sert à une facture estimée quand il n'y a pas de compteur. En kWh, comme sur votre facture.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -421,7 +425,9 @@
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Un changement de prix commence déjà ce jour-là. Modifiez celui-là ou choisissez un autre jour.",
-      "too_many": "Vous avez atteint la limite de 100 changements de prix. Supprimez d'abord les anciens."
+      "too_many": "Vous avez atteint la limite de 100 changements de prix. Supprimez d'abord les anciens.",
+      "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz, d'après votre facture.",
+      "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume."
     }
   },
   "entity": {
@@ -943,19 +949,21 @@
       },
       "meters_gas": {
         "title": "Compteur de gaz",
-        "description": "Un compteur est un capteur en kWh qui ne fait qu'augmenter, par exemple le total de gaz de votre compteur intelligent. Laissez-le vide pour n'afficher que les prix.",
+        "description": "Un compteur est un capteur qui ne fait qu'augmenter, comme le total de gaz de votre compteur communicant, en kWh ou en m³. Laissez-le vide pour n'afficher que les prix.",
         "data": {
           "import_energy_entity": "Gaz consommé",
+          "kwh_per_m3": "Énergie dans 1 m³ de gaz",
           "history_start": "Début de l'historique",
           "backfill_now": "Remplir l'historique maintenant",
           "typical_amount": "Typical use",
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh qui ne fait qu'augmenter. Lu chaque minute.",
+          "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh / m³ qui ne fait qu'augmenter. Lu chaque minute.",
+          "kwh_per_m3": "Uniquement pour un compteur qui mesure un volume (m³, ft³ ou CCF). Le gaz est facturé au kWh, chaque relevé est donc multiplié par cette valeur. Pour la trouver, divisez les kWh d'une facture par les m³ facturés. Elle est souvent proche de 11. Pour le gaz de ville au Japon, vendu au m³, mettez 12,5.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques de vos compteurs au démarrage de l'offre. Laissez vide pour la dernière année.",
           "backfill_now": "Lit les statistiques de vos compteurs et remplit les demi-heures pour lesquelles rien n'a été enregistré, depuis le début de l'historique ou sinon la dernière année. Cela se fait à l'enregistrement. Nécessite le compteur d'achat.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Facultatif. Sert à une facture estimée quand il n'y a pas de compteur. En kWh, comme sur votre facture.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1102,10 +1110,12 @@
         "title": "Vos propres tarifs : partir d'un modèle",
         "description": "Choisissez le modèle le plus proche de votre tarif. Il remplit les noms et les heures des tarifs sur la page suivante, et vous saisissez les prix. Choisissez la dernière option pour partir de zéro.",
         "data": {
-          "template": "Modèle de tarif"
+          "template": "Modèle de tarif",
+          "price_unit": "Votre prix est au"
         },
         "data_description": {
-          "template": "Seuls les noms et les heures sont remplis. Vous pourrez ajouter d'autres tarifs horaires ensuite."
+          "template": "Seuls les noms et les heures sont remplis. Vous pourrez ajouter d'autres tarifs horaires ensuite.",
+          "price_unit": "L'unité à laquelle se rapporte le prix de votre fournisseur. Choisissez le mètre cube si la facture compte au m³."
         }
       },
       "manual": {
@@ -1203,9 +1213,10 @@
       },
       "new_options_gas": {
         "title": "Compteur de gaz et facture pour le nouveau tarif",
-        "description": "Les deux sont facultatifs et peuvent être modifiés plus tard. Un compteur de gaz de votre tableau de bord Énergie est proposé lorsqu'il compte en kWh.",
+        "description": "Les deux sont facultatifs et peuvent être modifiés plus tard. Un compteur de gaz de votre tableau de bord Énergie est proposé lorsqu'il compte en kWh ou en m³.",
         "data": {
           "import_energy_entity": "Gaz consommé",
+          "kwh_per_m3": "Énergie dans 1 m³ de gaz",
           "history_start": "Début de l'historique",
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
@@ -1216,14 +1227,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh qui ne fait qu'augmenter. Lu chaque minute.",
+          "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh / m³ qui ne fait qu'augmenter. Lu chaque minute.",
+          "kwh_per_m3": "Uniquement pour un compteur qui mesure un volume (m³, ft³ ou CCF). Le gaz est facturé au kWh, chaque relevé est donc multiplié par cette valeur. Pour la trouver, divisez les kWh d'une facture par les m³ facturés. Elle est souvent proche de 11. Pour le gaz de ville au Japon, vendu au m³, mettez 12,5.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques du compteur au démarrage de l'offre. Laissez vide pour la dernière année.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
           "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Facultatif. Sert à une facture estimée quand il n'y a pas de compteur. En kWh, comme sur votre facture.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1291,7 +1303,9 @@
       "empty_period": "Le tarif doit commencer et finir à des heures différentes.",
       "unknown_plan": "Choisissez une offre dans la liste.",
       "backfill_needs_meter": "Choisissez d'abord le compteur d'achat. Le remplissage lit ses statistiques.",
-      "meter_reused": "{entity} est choisi pour plus d'un compteur. Donnez à chaque compteur son propre capteur. Le compteur de toute la maison doit compter toute l'énergie utilisée, solaire et batterie comprises, pas seulement celle venue du réseau."
+      "meter_reused": "{entity} est choisi pour plus d'un compteur. Donnez à chaque compteur son propre capteur. Le compteur de toute la maison doit compter toute l'énergie utilisée, solaire et batterie comprises, pas seulement celle venue du réseau.",
+      "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz, d'après votre facture.",
+      "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume."
     },
     "abort": {
       "cannot_connect": "La base de tarifs n'a pas pu être lue. Vérifiez la connexion et réessayez.",
@@ -1763,6 +1777,12 @@
       "options": {
         "separate": "Créneaux séparés",
         "continuous": "Un seul bloc"
+      }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "kWh",
+        "m3": "Mètre cube (m³)"
       }
     }
   },

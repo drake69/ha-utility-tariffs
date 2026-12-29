@@ -75,10 +75,12 @@
         "title": "Tus propios precios: empezar desde una plantilla",
         "description": "Elige la plantilla más parecida a tu tarifa. Rellena los nombres de los precios y los horarios en la página siguiente, y tú escribes los precios. Elige la última opción para empezar desde cero.",
         "data": {
-          "template": "Plantilla de la tarifa"
+          "template": "Plantilla de la tarifa",
+          "price_unit": "Tu precio es por"
         },
         "data_description": {
-          "template": "Solo se rellenan los nombres y los horarios. Después puedes añadir más precios por franja horaria."
+          "template": "Solo se rellenan los nombres y los horarios. Después puedes añadir más precios por franja horaria.",
+          "price_unit": "A qué unidad se refiere el precio de tu suministrador. Elige metros cúbicos si la factura cobra por m³."
         }
       },
       "manual": {
@@ -176,9 +178,10 @@
       },
       "options_gas": {
         "title": "Tu contador de gas y tu factura",
-        "description": "Ambos son opcionales y se pueden cambiar más tarde en las opciones. Un contador es un sensor en kWh que solo sube, como el total de gas de tu contador inteligente. Se sugiere un contador de gas de tu panel de Energía cuando cuenta en kWh. Sin contador solo ves los precios.",
+        "description": "Ambos son opcionales y se pueden cambiar más tarde en las opciones. Un contador es un sensor que solo sube, como el total de gas de tu contador inteligente, en kWh o en m³. Se sugiere un contador de gas de tu panel de Energía cuando cuenta en kWh o m³. Sin contador solo ves los precios.",
         "data": {
           "import_energy_entity": "Gas consumido",
+          "kwh_per_m3": "Energía en 1 m³ de gas",
           "history_start": "Inicio del historial",
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
@@ -189,14 +192,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Necesario para la factura. Un sensor en kWh que solo sube. Se lee cada minuto.",
+          "import_energy_entity": "Necesario para la factura. Un sensor en kWh / m³ que solo sube. Se lee cada minuto.",
+          "kwh_per_m3": "Solo para un contador que mide volumen (m³, ft³ o CCF). El gas se cobra por kWh, así que cada lectura se multiplica por este valor. Para hallarlo, divide los kWh de una factura entre los m³ cobrados. Suele rondar 11. Para el gas ciudad de Japón, que se vende por m³, usa 12,5.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
           "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Opcional. Se usa para una factura estimada cuando no hay contador. En kWh, como en tu factura.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -421,7 +425,9 @@
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Ya empieza un cambio de precio ese día. Edita ese o elige otro día.",
-      "too_many": "Has llegado al límite de 100 cambios de precio. Quita primero los antiguos."
+      "too_many": "Has llegado al límite de 100 cambios de precio. Quita primero los antiguos.",
+      "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura.",
+      "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen."
     }
   },
   "entity": {
@@ -943,19 +949,21 @@
       },
       "meters_gas": {
         "title": "Contador de gas",
-        "description": "Un contador es un sensor en kWh que solo sube, como el total de gas de tu contador inteligente. Déjalo vacío para mostrar solo los precios.",
+        "description": "Un contador es un sensor que solo sube, como el total de gas de tu contador inteligente, en kWh o en m³. Déjalo vacío para mostrar solo los precios.",
         "data": {
           "import_energy_entity": "Gas consumido",
+          "kwh_per_m3": "Energía en 1 m³ de gas",
           "history_start": "Inicio del historial",
           "backfill_now": "Rellenar el historial ahora",
           "typical_amount": "Typical use",
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Necesario para la factura. Un sensor en kWh que solo sube. Se lee cada minuto.",
+          "import_energy_entity": "Necesario para la factura. Un sensor en kWh / m³ que solo sube. Se lee cada minuto.",
+          "kwh_per_m3": "Solo para un contador que mide volumen (m³, ft³ o CCF). El gas se cobra por kWh, así que cada lectura se multiplica por este valor. Para hallarlo, divide los kWh de una factura entre los m³ cobrados. Suele rondar 11. Para el gas ciudad de Japón, que se vende por m³, usa 12,5.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas de tus contadores cuando empieza el plan. Déjalo vacío para el último año.",
           "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Opcional. Se usa para una factura estimada cuando no hay contador. En kWh, como en tu factura.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1102,10 +1110,12 @@
         "title": "Tus propios precios: empezar desde una plantilla",
         "description": "Elige la plantilla más parecida a tu tarifa. Rellena los nombres de los precios y los horarios en la página siguiente, y tú escribes los precios. Elige la última opción para empezar desde cero.",
         "data": {
-          "template": "Plantilla de la tarifa"
+          "template": "Plantilla de la tarifa",
+          "price_unit": "Tu precio es por"
         },
         "data_description": {
-          "template": "Solo se rellenan los nombres y los horarios. Después puedes añadir más precios por franja horaria."
+          "template": "Solo se rellenan los nombres y los horarios. Después puedes añadir más precios por franja horaria.",
+          "price_unit": "A qué unidad se refiere el precio de tu suministrador. Elige metros cúbicos si la factura cobra por m³."
         }
       },
       "manual": {
@@ -1203,9 +1213,10 @@
       },
       "new_options_gas": {
         "title": "Contador de gas y factura de la nueva tarifa",
-        "description": "Ambos son opcionales y se pueden cambiar más tarde. Se sugiere un contador de gas de tu panel de Energía cuando cuenta en kWh.",
+        "description": "Ambos son opcionales y se pueden cambiar más tarde. Se sugiere un contador de gas de tu panel de Energía cuando cuenta en kWh o m³.",
         "data": {
           "import_energy_entity": "Gas consumido",
+          "kwh_per_m3": "Energía en 1 m³ de gas",
           "history_start": "Inicio del historial",
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
@@ -1216,14 +1227,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Necesario para la factura. Un sensor en kWh que solo sube. Se lee cada minuto.",
+          "import_energy_entity": "Necesario para la factura. Un sensor en kWh / m³ que solo sube. Se lee cada minuto.",
+          "kwh_per_m3": "Solo para un contador que mide volumen (m³, ft³ o CCF). El gas se cobra por kWh, así que cada lectura se multiplica por este valor. Para hallarlo, divide los kWh de una factura entre los m³ cobrados. Suele rondar 11. Para el gas ciudad de Japón, que se vende por m³, usa 12,5.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
           "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Opcional. Se usa para una factura estimada cuando no hay contador. En kWh, como en tu factura.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1291,7 +1303,9 @@
       "empty_period": "El precio debe empezar y terminar a horas distintas.",
       "unknown_plan": "Elige un plan de la lista.",
       "backfill_needs_meter": "Elige primero el contador de importación. El relleno lee sus estadísticas.",
-      "meter_reused": "{entity} está elegido para más de un contador. Da a cada contador su propio sensor. El contador de toda la casa debe contar toda la energía que usó la casa, incluidas la solar y la batería, no solo la que vino de la red."
+      "meter_reused": "{entity} está elegido para más de un contador. Da a cada contador su propio sensor. El contador de toda la casa debe contar toda la energía que usó la casa, incluidas la solar y la batería, no solo la que vino de la red.",
+      "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura.",
+      "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen."
     },
     "abort": {
       "cannot_connect": "No se pudo leer el repositorio de tarifas. Comprueba la conexión e inténtalo de nuevo.",
@@ -1763,6 +1777,12 @@
       "options": {
         "separate": "Franjas separadas",
         "continuous": "Un solo bloque"
+      }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "Un kWh",
+        "m3": "Un metro cúbico (m³)"
       }
     }
   },

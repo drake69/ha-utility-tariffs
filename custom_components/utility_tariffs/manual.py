@@ -23,7 +23,15 @@ from utility_tariffs_lib.tariff import (
     definition_from_config,
 )
 
-from .const import CONF_MANUAL, CONF_RATE_CHANGES, MAX_RATE_CHANGES, SERVICE_CUSTOM
+from .const import (
+    CONF_MANUAL,
+    CONF_QUANTITY_UNIT,
+    CONF_RATE_CHANGES,
+    CONF_SERVICE,
+    MAX_RATE_CHANGES,
+    SERVICE_CUSTOM,
+    SERVICE_WATER,
+)
 
 
 @dataclass(frozen=True)
@@ -38,6 +46,16 @@ class CountryDefaults:
 WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 HOLIDAY_RULES = ("normal", "weekend", "sunday")
 OPEN_SINCE = date(2000, 1, 1)  # a typed tariff has no start date, so it has always applied
+
+
+def priced_in(data: Mapping[str, Any]) -> str:
+    """What one price of a fuel is for, and so what its meter is read as."""
+    rates = data.get(CONF_MANUAL) or {}
+    typed = rates.get("unit") or rates.get(CONF_QUANTITY_UNIT)
+    if typed:
+        return str(typed)
+    # Water is sold by volume. Own water rates saved before the unit was kept are per m3.
+    return "m3" if data.get(CONF_SERVICE) == SERVICE_WATER else "kWh"
 
 
 def _time(text: str) -> time:
@@ -123,8 +141,11 @@ def definition_from(rates: dict[str, Any], name: str, currency: str) -> TariffDe
     """
     locale = Locale(currency, rates["country"], rates["timezone"], OPEN_SINCE)
     config = config_from(rates)
-    if "unit" in rates:  # a custom utility says what its prices are for one of
-        built = definition_from_config(config, locale, SERVICE_CUSTOM, rates["unit"])
+    unit = rates.get("unit")  # a custom utility says what its prices are for one of
+    if unit is None and rates.get(CONF_QUANTITY_UNIT, "kWh") != "kWh":
+        unit = rates[CONF_QUANTITY_UNIT]  # own gas or water rates priced by volume
+    if unit is not None:
+        built = definition_from_config(config, locale, SERVICE_CUSTOM, unit)
     else:
         built = definition_from_config(config, locale)
     return replace(built, name=name)
@@ -154,9 +175,12 @@ def changes_of(data: Mapping[str, Any]) -> list[tuple[date, dict[str, Any]]]:
 
 def revisions_of(data: Mapping[str, Any], name: str, currency: str) -> list[Revision]:
     """Every set of own rates as a revision, the earliest first. The first applies since always."""
-    found = [Revision(OPEN_SINCE, definition_from(data[CONF_MANUAL], name, currency))]
+    first = data[CONF_MANUAL]
+    # A later set is priced in the same unit as the first, whatever it was saved with.
+    unit = {} if "unit" in first else {CONF_QUANTITY_UNIT: priced_in(data)}
+    found = [Revision(OPEN_SINCE, definition_from({**first, **unit}, name, currency))]
     for day, rates in changes_of(data):
-        found.append(Revision(day, definition_from(rates, name, currency)))
+        found.append(Revision(day, definition_from({**rates, **unit}, name, currency)))
     return found
 
 
