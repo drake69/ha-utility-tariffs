@@ -53,7 +53,7 @@
       },
       "region": {
         "title": "Vælg din region",
-        "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der.",
+        "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der. Kun regioner med en plan vises.",
         "data": {
           "region": "Region"
         },
@@ -75,10 +75,12 @@
         "title": "Dine egne priser: start fra en skabelon",
         "description": "Vælg den skabelon, der ligner din tarif mest. Den udfylder navne og tidspunkter på næste side, og du indtaster priserne. Vælg den sidste mulighed for at starte fra bunden.",
         "data": {
-          "template": "Tarifens form"
+          "template": "Tarifens form",
+          "price_unit": "Din pris gælder for"
         },
         "data_description": {
-          "template": "Kun navne og tidspunkter udfyldes. Du kan tilføje flere tidsstyrede takster bagefter."
+          "template": "Kun navne og tidspunkter udfyldes. Du kan tilføje flere tidsstyrede takster bagefter.",
+          "price_unit": "Hvad én enhed af din leverandørs pris er. Vælg kubikmeter, hvis regningen opkræver pr. m³."
         }
       },
       "manual": {
@@ -176,9 +178,10 @@
       },
       "options_gas": {
         "title": "Din gasmåler og din regning",
-        "description": "Begge dele er valgfrie og kan ændres senere i indstillingerne. En måler er en sensor i kWh, der kun stiger, for eksempel din smartmålers gastotal. En gasmåler fra dit Energi-dashboard foreslås, når den tæller i kWh. Uden måler ser du kun priser.",
+        "description": "Begge dele er valgfrie og kan ændres senere i indstillingerne. En måler er en sensor, der kun stiger, f.eks. din smartmålers samlede gasforbrug, i kWh eller m³. En gasmåler fra dit Energi-dashboard foreslås, når den tæller i kWh eller m³. Uden måler ser du kun priser.",
         "data": {
           "import_energy_entity": "Brugt gas",
+          "kwh_per_m3": "Energi i 1 m³ gas",
           "history_start": "Start på historikken",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
@@ -189,14 +192,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Nødvendig for regningen. En sensor i kWh, der kun stiger. Aflæses hvert minut.",
+          "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
+          "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11. For bygas i Japan, der sælges pr. m³, skal du bruge 12,5.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -275,10 +279,12 @@
       },
       "utility_more": {
         "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
+          "utility_tier": "Add a price step",
+          "utility_tier_clear": "Remove the price steps",
           "utility_usage": "Continue",
           "rate_add": "Tilføj en senere prisændring"
         }
@@ -290,6 +296,14 @@
           "rate": "Price for one unit",
           "start": "Starts",
           "end": "Ends"
+        }
+      },
+      "utility_tier": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
         }
       },
       "utility_usage": {
@@ -325,7 +339,8 @@
           "levy": "Månedligt gebyr",
           "vat_rate": "Moms eller salgsafgift, i procent",
           "vat_included": "Priserne indeholder allerede afgiften",
-          "edit_timed": "Ændr de tidsbestemte takster for denne prisændring"
+          "edit_timed": "Ændr de tidsbestemte takster for denne prisændring",
+          "edit_tiers": "Ændr pristrinene for denne prisændring"
         }
       },
       "rate_pick": {
@@ -346,7 +361,8 @@
           "vat_rate": "Moms eller salgsafgift, i procent",
           "vat_included": "Priserne indeholder allerede afgiften",
           "remove": "Fjern denne prisændring",
-          "edit_timed": "Ændr de tidsbestemte takster for denne prisændring"
+          "edit_timed": "Ændr de tidsbestemte takster for denne prisændring",
+          "edit_tiers": "Ændr pristrinene for denne prisændring"
         }
       },
       "rate_check": {
@@ -384,6 +400,23 @@
           "switch_day": "I dag eller tidligere.",
           "correction": "Slå til for at bruge de nye priser for alle dage, også tidligere. Datoen ignoreres så."
         }
+      },
+      "rate_tiers": {
+        "title": "Pristrin for denne prisændring",
+        "description": "{tiers}\n\nEt pristrin erstatter grundprisen, når så meget er brugt på regningen.",
+        "menu_options": {
+          "rate_tier_add": "Tilføj et pristrin",
+          "rate_tier_clear": "Fjern pristrinene",
+          "rate_tier_done": "Fortsæt"
+        }
+      },
+      "rate_tier_add": {
+        "title": "Pristrin",
+        "description": "Grundprisen dækker forbruget før det første trin. Et trin giver prisen derefter.",
+        "data": {
+          "after": "Starter efter så stort et forbrug på regningen",
+          "rate": "Pris pr. enhed"
+        }
       }
     },
     "abort": {
@@ -398,13 +431,16 @@
     "error": {
       "invalid_tariff": "Disse priser kan ikke bruges. Tjek værdierne.",
       "empty_period": "Prisen skal starte og slutte på forskellige tidspunkter.",
+      "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Vælg en plan fra listen.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "En prisændring starter allerede denne dag. Rediger den, eller vælg en anden dag.",
       "too_many": "Du har nået grænsen på 100 prisændringer. Fjern gamle først.",
-      "day_in_future": "Vælg i dag eller en tidligere dag."
+      "day_in_future": "Vælg i dag eller en tidligere dag.",
+      "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
+      "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen."
     }
   },
   "entity": {
@@ -926,19 +962,21 @@
       },
       "meters_gas": {
         "title": "Gasmåler",
-        "description": "En måler er en sensor i kWh, der kun stiger, for eksempel din smartmålers gastotal. Lad den stå tom for kun at vise priser.",
+        "description": "En måler er en sensor, der kun stiger, f.eks. din smartmålers samlede gasforbrug, i kWh eller m³. Lad den stå tom for kun at vise priser.",
         "data": {
           "import_energy_entity": "Brugt gas",
+          "kwh_per_m3": "Energi i 1 m³ gas",
           "history_start": "Start på historikken",
           "backfill_now": "Udfyld historik nu",
           "typical_amount": "Typical use",
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Nødvendig for regningen. En sensor i kWh, der kun stiger. Aflæses hvert minut.",
+          "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
+          "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11. For bygas i Japan, der sælges pr. m³, skal du bruge 12,5.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1063,7 +1101,7 @@
       },
       "region": {
         "title": "Vælg din region",
-        "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der.",
+        "description": "Planer i {country} sælges efter region. Vælg den region, du bor i, så vises kun de planer, der sælges der. Kun regioner med en plan vises.",
         "data": {
           "region": "Region"
         },
@@ -1085,10 +1123,12 @@
         "title": "Dine egne priser: start fra en skabelon",
         "description": "Vælg den skabelon, der ligner din tarif mest. Den udfylder navne og tidspunkter på næste side, og du indtaster priserne. Vælg den sidste mulighed for at starte fra bunden.",
         "data": {
-          "template": "Tarifens form"
+          "template": "Tarifens form",
+          "price_unit": "Din pris gælder for"
         },
         "data_description": {
-          "template": "Kun navne og tidspunkter udfyldes. Du kan tilføje flere tidsstyrede takster bagefter."
+          "template": "Kun navne og tidspunkter udfyldes. Du kan tilføje flere tidsstyrede takster bagefter.",
+          "price_unit": "Hvad én enhed af din leverandørs pris er. Vælg kubikmeter, hvis regningen opkræver pr. m³."
         }
       },
       "manual": {
@@ -1186,9 +1226,10 @@
       },
       "new_options_gas": {
         "title": "Gasmåler og regning for den nye tarif",
-        "description": "Begge dele er valgfrie og kan ændres senere. En gasmåler fra dit Energi-dashboard foreslås, når den tæller i kWh.",
+        "description": "Begge dele er valgfrie og kan ændres senere. En gasmåler fra dit Energi-dashboard foreslås, når den tæller i kWh eller m³.",
         "data": {
           "import_energy_entity": "Brugt gas",
+          "kwh_per_m3": "Energi i 1 m³ gas",
           "history_start": "Start på historikken",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
@@ -1199,14 +1240,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Nødvendig for regningen. En sensor i kWh, der kun stiger. Aflæses hvert minut.",
+          "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
+          "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11. For bygas i Japan, der sælges pr. m³, skal du bruge 12,5.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1287,7 +1329,9 @@
       "unknown_plan": "Vælg en plan fra listen.",
       "backfill_needs_meter": "Vælg først importmåleren. Opfyldningen læser dens statistik.",
       "meter_reused": "{entity} er valgt til mere end én måler. Giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet brugte, også fra sol og batteri, ikke kun det fra nettet.",
-      "day_in_future": "Vælg i dag eller en tidligere dag."
+      "day_in_future": "Vælg i dag eller en tidligere dag.",
+      "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
+      "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen."
     },
     "abort": {
       "cannot_connect": "Tarifdatabasen kunne ikke læses. Tjek forbindelsen, og prøv igen.",
@@ -1603,6 +1647,10 @@
         "periods": {
           "name": "Tidsbestemte takster",
           "description": "En liste over tidsbestemte takster, der erstatter de tidsbestemte takster for denne prisændring. Hver har et navn, en pris, et start- og et sluttidspunkt og eventuelt dage og en regel for helligdage. Udelad for at beholde de gældende, giv en tom liste for at rydde dem."
+        },
+        "tiers": {
+          "name": "Pristrin",
+          "description": "En liste over pristrin, der erstatter pristrinene for denne prisændring, det laveste først. Hvert har en pris (rate) og, undtagen det sidste, upto: hvor meget der bruges på regningen, før det næste begynder. Den første pris bliver grundprisen. Udelad for at beholde de gældende, giv en tom liste for at rydde dem."
         }
       }
     },
@@ -1756,6 +1804,12 @@
         "separate": "Adskilte tidsrum",
         "continuous": "Ét stykke"
       }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "Én kWh",
+        "m3": "Én kubikmeter (m³)"
+      }
     }
   },
   "exceptions": {
@@ -1901,10 +1955,12 @@
         },
         "utility_more": {
           "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
+            "utility_tier": "Add a price step",
+            "utility_tier_clear": "Remove the price steps",
             "utility_usage": "Continue",
             "rate_add": "Tilføj en senere prisændring"
           }
@@ -1916,6 +1972,14 @@
             "rate": "Price for one unit",
             "start": "Starts",
             "end": "Ends"
+          }
+        },
+        "utility_tier": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
           }
         },
         "utility_usage": {
@@ -1951,7 +2015,8 @@
             "levy": "Månedligt gebyr",
             "vat_rate": "Moms eller salgsafgift, i procent",
             "vat_included": "Priserne indeholder allerede afgiften",
-            "edit_timed": "Ændr de tidsbestemte takster for denne prisændring"
+            "edit_timed": "Ændr de tidsbestemte takster for denne prisændring",
+            "edit_tiers": "Ændr pristrinene for denne prisændring"
           }
         },
         "rate_pick": {
@@ -1972,7 +2037,8 @@
             "vat_rate": "Moms eller salgsafgift, i procent",
             "vat_included": "Priserne indeholder allerede afgiften",
             "remove": "Fjern denne prisændring",
-            "edit_timed": "Ændr de tidsbestemte takster for denne prisændring"
+            "edit_timed": "Ændr de tidsbestemte takster for denne prisændring",
+            "edit_tiers": "Ændr pristrinene for denne prisændring"
           }
         },
         "rate_check": {
@@ -2005,11 +2071,29 @@
             "days": "Dage",
             "holidays": "Helligdage"
           }
+        },
+        "rate_tiers": {
+          "title": "Pristrin for denne prisændring",
+          "description": "{tiers}\n\nEt pristrin erstatter grundprisen, når så meget er brugt på regningen.",
+          "menu_options": {
+            "rate_tier_add": "Tilføj et pristrin",
+            "rate_tier_clear": "Fjern pristrinene",
+            "rate_tier_done": "Fortsæt"
+          }
+        },
+        "rate_tier_add": {
+          "title": "Pristrin",
+          "description": "Grundprisen dækker forbruget før det første trin. Et trin giver prisen derefter.",
+          "data": {
+            "after": "Starter efter så stort et forbrug på regningen",
+            "rate": "Pris pr. enhed"
+          }
         }
       },
       "error": {
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
+        "timed_or_tiers": "A price has timed rates or price steps, not both.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",

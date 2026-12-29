@@ -53,7 +53,7 @@
       },
       "region": {
         "title": "Escolher a sua região",
-        "description": "Os planos em {country} são vendidos por região. Escolha a região onde vive e só serão listados os planos vendidos aí.",
+        "description": "Os planos em {country} são vendidos por região. Escolha a região onde vive e só serão listados os planos vendidos aí. Só são listadas as regiões com algum plano.",
         "data": {
           "region": "Região"
         },
@@ -75,10 +75,12 @@
         "title": "As suas próprias tarifas: comece por um modelo",
         "description": "Escolha o modelo mais próximo da sua tarifa. Preenche os nomes e as horas das tarifas na página seguinte, e você escreve os preços. Escolha a última opção para começar do zero.",
         "data": {
-          "template": "Modelo da tarifa"
+          "template": "Modelo da tarifa",
+          "price_unit": "O seu preço é por"
         },
         "data_description": {
-          "template": "Só os nomes e as horas são preenchidos. Pode juntar mais tarifas horárias depois."
+          "template": "Só os nomes e as horas são preenchidos. Pode juntar mais tarifas horárias depois.",
+          "price_unit": "A que unidade se refere o preço do fornecedor. Escolha metro cúbico se a fatura cobrar por m³."
         }
       },
       "manual": {
@@ -176,9 +178,10 @@
       },
       "options_gas": {
         "title": "O seu contador de gás e a fatura",
-        "description": "Ambos são opcionais e podem ser alterados mais tarde nas opções. Um contador é um sensor em kWh que só aumenta, como o total de gás do seu contador inteligente. É sugerido um contador de gás do seu painel Energia quando conta em kWh. Sem contador, vê apenas os preços.",
+        "description": "Ambos são opcionais e podem ser alterados mais tarde nas opções. Um contador é um sensor que só aumenta, como o total de gás do seu contador inteligente, em kWh ou em m³. É sugerido um contador de gás do seu painel Energia quando conta em kWh ou m³. Sem contador, vê apenas os preços.",
         "data": {
           "import_energy_entity": "Gás consumido",
+          "kwh_per_m3": "Energia em 1 m³ de gás",
           "history_start": "Início do histórico",
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
@@ -189,14 +192,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Necessário para a fatura. Um sensor em kWh que só aumenta. Lido a cada minuto.",
+          "import_energy_entity": "Necessário para a fatura. Um sensor em kWh / m³ que só aumenta. Lido a cada minuto.",
+          "kwh_per_m3": "Apenas para um contador que mede volume (m³, ft³ ou CCF). O gás é cobrado por kWh, por isso cada leitura é multiplicada por este valor. Para o encontrar, divida os kWh de uma fatura pelos m³ cobrados. Costuma rondar 11. Para o gás canalizado no Japão, vendido por m³, use 12,5.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas do contador quando o plano começa. Deixe vazio para o último ano.",
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
           "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Opcional. Usado para uma fatura estimada quando não há contador. Em kWh, como na sua fatura.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -275,10 +279,12 @@
       },
       "utility_more": {
         "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
+          "utility_tier": "Add a price step",
+          "utility_tier_clear": "Remove the price steps",
           "utility_usage": "Continue",
           "rate_add": "Adicionar uma alteração de preço posterior"
         }
@@ -290,6 +296,14 @@
           "rate": "Price for one unit",
           "start": "Starts",
           "end": "Ends"
+        }
+      },
+      "utility_tier": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
         }
       },
       "utility_usage": {
@@ -325,7 +339,8 @@
           "levy": "Encargo mensal",
           "vat_rate": "IVA ou imposto sobre vendas, em percentagem",
           "vat_included": "Os preços já incluem o imposto",
-          "edit_timed": "Alterar as tarifas por período desta alteração de preço"
+          "edit_timed": "Alterar as tarifas por período desta alteração de preço",
+          "edit_tiers": "Alterar os escalões de preço desta alteração de preço"
         }
       },
       "rate_pick": {
@@ -346,7 +361,8 @@
           "vat_rate": "IVA ou imposto sobre vendas, em percentagem",
           "vat_included": "Os preços já incluem o imposto",
           "remove": "Remover esta alteração de preço",
-          "edit_timed": "Alterar as tarifas por período desta alteração de preço"
+          "edit_timed": "Alterar as tarifas por período desta alteração de preço",
+          "edit_tiers": "Alterar os escalões de preço desta alteração de preço"
         }
       },
       "rate_check": {
@@ -384,6 +400,23 @@
           "switch_day": "Hoje ou antes.",
           "correction": "Ative para usar os novos preços em todos os dias, incluindo os anteriores. A data é então ignorada."
         }
+      },
+      "rate_tiers": {
+        "title": "Escalões de preço desta alteração de preço",
+        "description": "{tiers}\n\nUm escalão de preço substitui o preço base quando essa quantidade foi consumida na fatura.",
+        "menu_options": {
+          "rate_tier_add": "Adicionar um escalão de preço",
+          "rate_tier_clear": "Remover os escalões de preço",
+          "rate_tier_done": "Continuar"
+        }
+      },
+      "rate_tier_add": {
+        "title": "Escalão de preço",
+        "description": "O preço base cobre o consumo antes do primeiro escalão. Um escalão dá o preço a partir daí.",
+        "data": {
+          "after": "Começa depois deste consumo na fatura",
+          "rate": "Preço por unidade"
+        }
       }
     },
     "abort": {
@@ -398,13 +431,16 @@
     "error": {
       "invalid_tariff": "Estes preços não podem ser usados. Verifique os valores.",
       "empty_period": "O preço tem de começar e terminar a horas diferentes.",
+      "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Escolha um plano da lista.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
       "wrong_unit": "This sensor does not measure the unit of the price.",
       "day_used": "Já começa uma alteração de preço neste dia. Edite essa ou escolha outro dia.",
       "too_many": "Atingiu o limite de 100 alterações de preço. Remova primeiro as antigas.",
-      "day_in_future": "Escolha hoje ou um dia anterior."
+      "day_in_future": "Escolha hoje ou um dia anterior.",
+      "gas_needs_factor": "Este contador mede o gás em volume. Indique a energia em 1 m³ de gás, da sua fatura.",
+      "gas_needs_volume": "O seu preço é por m³, por isso escolha um contador que meça o gás em volume."
     }
   },
   "entity": {
@@ -926,19 +962,21 @@
       },
       "meters_gas": {
         "title": "Contador de gás",
-        "description": "Um contador é um sensor em kWh que só aumenta, como o total de gás do seu contador inteligente. Deixe-o vazio para mostrar apenas os preços.",
+        "description": "Um contador é um sensor que só aumenta, como o total de gás do seu contador inteligente, em kWh ou em m³. Deixe-o vazio para mostrar apenas os preços.",
         "data": {
           "import_energy_entity": "Gás consumido",
+          "kwh_per_m3": "Energia em 1 m³ de gás",
           "history_start": "Início do histórico",
           "backfill_now": "Preencher o histórico agora",
           "typical_amount": "Typical use",
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Necessário para a fatura. Um sensor em kWh que só aumenta. Lido a cada minuto.",
+          "import_energy_entity": "Necessário para a fatura. Um sensor em kWh / m³ que só aumenta. Lido a cada minuto.",
+          "kwh_per_m3": "Apenas para um contador que mede volume (m³, ft³ ou CCF). O gás é cobrado por kWh, por isso cada leitura é multiplicada por este valor. Para o encontrar, divida os kWh de uma fatura pelos m³ cobrados. Costuma rondar 11. Para o gás canalizado no Japão, vendido por m³, use 12,5.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas dos seus contadores quando o plano começa. Deixe vazio para o último ano.",
           "backfill_now": "Lê as estatísticas dos seus contadores e preenche as meias horas sem registo, desde o início do histórico ou, se não, o último ano. Acontece ao guardar. Requer o contador de importação.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Opcional. Usado para uma fatura estimada quando não há contador. Em kWh, como na sua fatura.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1063,7 +1101,7 @@
       },
       "region": {
         "title": "Escolher a sua região",
-        "description": "Os planos em {country} são vendidos por região. Escolha a região onde vive e só serão listados os planos vendidos aí.",
+        "description": "Os planos em {country} são vendidos por região. Escolha a região onde vive e só serão listados os planos vendidos aí. Só são listadas as regiões com algum plano.",
         "data": {
           "region": "Região"
         },
@@ -1085,10 +1123,12 @@
         "title": "As suas próprias tarifas: comece por um modelo",
         "description": "Escolha o modelo mais próximo da sua tarifa. Preenche os nomes e as horas das tarifas na página seguinte, e você escreve os preços. Escolha a última opção para começar do zero.",
         "data": {
-          "template": "Modelo da tarifa"
+          "template": "Modelo da tarifa",
+          "price_unit": "O seu preço é por"
         },
         "data_description": {
-          "template": "Só os nomes e as horas são preenchidos. Pode juntar mais tarifas horárias depois."
+          "template": "Só os nomes e as horas são preenchidos. Pode juntar mais tarifas horárias depois.",
+          "price_unit": "A que unidade se refere o preço do fornecedor. Escolha metro cúbico se a fatura cobrar por m³."
         }
       },
       "manual": {
@@ -1186,9 +1226,10 @@
       },
       "new_options_gas": {
         "title": "Contador de gás e fatura para o novo tarifário",
-        "description": "Ambos são opcionais e podem ser alterados mais tarde. É sugerido um contador de gás do seu painel Energia quando conta em kWh.",
+        "description": "Ambos são opcionais e podem ser alterados mais tarde. É sugerido um contador de gás do seu painel Energia quando conta em kWh ou m³.",
         "data": {
           "import_energy_entity": "Gás consumido",
+          "kwh_per_m3": "Energia em 1 m³ de gás",
           "history_start": "Início do histórico",
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
@@ -1199,14 +1240,15 @@
           "typical_per": "Typical use is for each"
         },
         "data_description": {
-          "import_energy_entity": "Necessário para a fatura. Um sensor em kWh que só aumenta. Lido a cada minuto.",
+          "import_energy_entity": "Necessário para a fatura. Um sensor em kWh / m³ que só aumenta. Lido a cada minuto.",
+          "kwh_per_m3": "Apenas para um contador que mede volume (m³, ft³ ou CCF). O gás é cobrado por kWh, por isso cada leitura é multiplicada por este valor. Para o encontrar, divida os kWh de uma fatura pelos m³ cobrados. Costuma rondar 11. Para o gás canalizado no Japão, vendido por m³, use 12,5.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas do contador quando o plano começa. Deixe vazio para o último ano.",
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
           "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_amount": "Opcional. Usado para uma fatura estimada quando não há contador. Em kWh, como na sua fatura.",
           "typical_per": "The span the typical use is for."
         }
       },
@@ -1287,7 +1329,9 @@
       "unknown_plan": "Escolha um plano da lista.",
       "backfill_needs_meter": "Escolha primeiro o contador de importação. O preenchimento lê as suas estatísticas.",
       "meter_reused": "{entity} está escolhido para mais de um contador. Dê a cada contador o seu próprio sensor. O contador de toda a casa deve contar toda a energia que a casa usou, incluindo solar e bateria, não só a da rede.",
-      "day_in_future": "Escolha hoje ou um dia anterior."
+      "day_in_future": "Escolha hoje ou um dia anterior.",
+      "gas_needs_factor": "Este contador mede o gás em volume. Indique a energia em 1 m³ de gás, da sua fatura.",
+      "gas_needs_volume": "O seu preço é por m³, por isso escolha um contador que meça o gás em volume."
     },
     "abort": {
       "cannot_connect": "Não foi possível ler o repositório de tarifários. Verifique a ligação e tente novamente.",
@@ -1603,6 +1647,10 @@
         "periods": {
           "name": "Tarifas por período",
           "description": "Uma lista de tarifas por período que substitui as desta alteração de preço. Cada uma tem um nome, um preço, uma hora de início e de fim e, opcionalmente, dias e uma regra para feriados. Omita para manter as em vigor, ou indique uma lista vazia para as apagar."
+        },
+        "tiers": {
+          "name": "Escalões de preço",
+          "description": "Uma lista de escalões de preço que substitui os desta alteração de preço, o mais baixo primeiro. Cada um tem um preço (rate) e, exceto o último, upto: quanto se consome na fatura antes de começar o seguinte. O primeiro preço passa a ser o preço base. Omita para manter os em vigor, ou indique uma lista vazia para os apagar."
         }
       }
     },
@@ -1756,6 +1804,12 @@
         "separate": "Períodos separados",
         "continuous": "Um só bloco"
       }
+    },
+    "price_unit": {
+      "options": {
+        "kwh": "Um kWh",
+        "m3": "Um metro cúbico (m³)"
+      }
     }
   },
   "exceptions": {
@@ -1901,10 +1955,12 @@
         },
         "utility_more": {
           "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
+            "utility_tier": "Add a price step",
+            "utility_tier_clear": "Remove the price steps",
             "utility_usage": "Continue",
             "rate_add": "Adicionar uma alteração de preço posterior"
           }
@@ -1916,6 +1972,14 @@
             "rate": "Price for one unit",
             "start": "Starts",
             "end": "Ends"
+          }
+        },
+        "utility_tier": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
           }
         },
         "utility_usage": {
@@ -1951,7 +2015,8 @@
             "levy": "Encargo mensal",
             "vat_rate": "IVA ou imposto sobre vendas, em percentagem",
             "vat_included": "Os preços já incluem o imposto",
-            "edit_timed": "Alterar as tarifas por período desta alteração de preço"
+            "edit_timed": "Alterar as tarifas por período desta alteração de preço",
+            "edit_tiers": "Alterar os escalões de preço desta alteração de preço"
           }
         },
         "rate_pick": {
@@ -1972,7 +2037,8 @@
             "vat_rate": "IVA ou imposto sobre vendas, em percentagem",
             "vat_included": "Os preços já incluem o imposto",
             "remove": "Remover esta alteração de preço",
-            "edit_timed": "Alterar as tarifas por período desta alteração de preço"
+            "edit_timed": "Alterar as tarifas por período desta alteração de preço",
+            "edit_tiers": "Alterar os escalões de preço desta alteração de preço"
           }
         },
         "rate_check": {
@@ -2005,11 +2071,29 @@
             "days": "Dias",
             "holidays": "Feriados"
           }
+        },
+        "rate_tiers": {
+          "title": "Escalões de preço desta alteração de preço",
+          "description": "{tiers}\n\nUm escalão de preço substitui o preço base quando essa quantidade foi consumida na fatura.",
+          "menu_options": {
+            "rate_tier_add": "Adicionar um escalão de preço",
+            "rate_tier_clear": "Remover os escalões de preço",
+            "rate_tier_done": "Continuar"
+          }
+        },
+        "rate_tier_add": {
+          "title": "Escalão de preço",
+          "description": "O preço base cobre o consumo antes do primeiro escalão. Um escalão dá o preço a partir daí.",
+          "data": {
+            "after": "Começa depois deste consumo na fatura",
+            "rate": "Preço por unidade"
+          }
         }
       },
       "error": {
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
+        "timed_or_tiers": "A price has timed rates or price steps, not both.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",

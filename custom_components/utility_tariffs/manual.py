@@ -15,6 +15,7 @@ from typing import Any
 from utility_tariffs_lib.tariff import (
     DefinitionError,
     Locale,
+    PriceTier,
     RatePeriod,
     Revision,
     TariffConfig,
@@ -22,7 +23,15 @@ from utility_tariffs_lib.tariff import (
     definition_from_config,
 )
 
-from .const import CONF_MANUAL, CONF_RATE_CHANGES, MAX_RATE_CHANGES, SERVICE_CUSTOM
+from .const import (
+    CONF_MANUAL,
+    CONF_QUANTITY_UNIT,
+    CONF_RATE_CHANGES,
+    CONF_SERVICE,
+    MAX_RATE_CHANGES,
+    SERVICE_CUSTOM,
+    SERVICE_WATER,
+)
 
 
 @dataclass(frozen=True)
@@ -39,8 +48,66 @@ HOLIDAY_RULES = ("normal", "weekend", "sunday")
 OPEN_SINCE = date(2000, 1, 1)  # a typed tariff has no start date, so it has always applied
 
 
+def priced_in(data: Mapping[str, Any]) -> str:
+    """What one price of a fuel is for, and so what its meter is read as."""
+    rates = data.get(CONF_MANUAL) or {}
+    typed = rates.get("unit") or rates.get(CONF_QUANTITY_UNIT)
+    if typed:
+        return str(typed)
+    # Water is sold by volume. Own water rates saved before the unit was kept are per m3.
+    return "m3" if data.get(CONF_SERVICE) == SERVICE_WATER else "kWh"
+
+
 def _time(text: str) -> time:
     return time.fromisoformat(text).replace(second=0, microsecond=0)
+
+
+def tiers_of(rates: Mapping[str, Any]) -> tuple[PriceTier, ...]:
+    """The consumption tier table of saved rates, lowest first. Empty for a price with no steps.
+
+    A row holds `rate`, the price of one unit, and `upto`, the units used in the bill period where
+    the tier ends. Both are in the unit of the utility. The last row has no `upto`.
+    """
+    return tuple(
+        PriceTier(float(row["rate"]), None if row.get("upto") is None else float(row["upto"]))
+        for row in rates.get("tiers", ())
+    )
+
+
+def with_changes(rates: Mapping[str, Any], changes: Mapping[str, Any]) -> dict[str, Any]:
+    """*rates* with *changes* put over them, the base price kept at the first tier's.
+
+    A new table sets the base price. A new base price alone moves the first tier. An empty table
+    takes the tiers out.
+    """
+    merged = {**rates, **changes}
+    tiers = [dict(row) for row in merged.pop("tiers", ())]
+    if not tiers:
+        return merged
+    if "tiers" in changes:
+        merged["base_rate"] = tiers[0]["rate"]
+    else:
+        tiers[0]["rate"] = merged["base_rate"]
+    return {**merged, "tiers": tiers}
+
+
+def steps_of(rates: Mapping[str, Any]) -> list[dict[str, float]]:
+    """The tiers after the first as a form shows them: the units a step starts after, its price."""
+    tiers = list(rates.get("tiers", ()))
+    return [
+        {"after": float(below["upto"]), "rate": float(row["rate"])}
+        for below, row in zip(tiers, tiers[1:], strict=False)
+    ]
+
+
+def tiers_from(base_rate: float, steps: Sequence[Mapping[str, float]]) -> list[dict[str, float]]:
+    """The tier table for a base price and the steps after it. No steps means no table."""
+    ordered = sorted(steps, key=lambda step: step["after"])
+    if not ordered:
+        return []
+    prices = [base_rate, *(step["rate"] for step in ordered)]
+    closed = zip(prices, ordered, strict=False)
+    return [*({"rate": p, "upto": step["after"]} for p, step in closed), {"rate": prices[-1]}]
 
 
 def config_from(rates: dict[str, Any]) -> TariffConfig:
@@ -63,6 +130,7 @@ def config_from(rates: dict[str, Any]) -> TariffConfig:
         discount_months=int(rates.get("discount_months", 0)),
         bill_start_day=int(rates.get("bill_start_day", 1)),
         vat_included=bool(rates.get("vat_included", False)),
+        tiers=tiers_of(rates),
     )
 
 
@@ -73,8 +141,11 @@ def definition_from(rates: dict[str, Any], name: str, currency: str) -> TariffDe
     """
     locale = Locale(currency, rates["country"], rates["timezone"], OPEN_SINCE)
     config = config_from(rates)
-    if "unit" in rates:  # a custom utility says what its prices are for one of
-        built = definition_from_config(config, locale, SERVICE_CUSTOM, rates["unit"])
+    unit = rates.get("unit")  # a custom utility says what its prices are for one of
+    if unit is None and rates.get(CONF_QUANTITY_UNIT, "kWh") != "kWh":
+        unit = rates[CONF_QUANTITY_UNIT]  # own gas or water rates priced by volume
+    if unit is not None:
+        built = definition_from_config(config, locale, SERVICE_CUSTOM, unit)
     else:
         built = definition_from_config(config, locale)
     return replace(built, name=name)
@@ -104,9 +175,12 @@ def changes_of(data: Mapping[str, Any]) -> list[tuple[date, dict[str, Any]]]:
 
 def revisions_of(data: Mapping[str, Any], name: str, currency: str) -> list[Revision]:
     """Every set of own rates as a revision, the earliest first. The first applies since always."""
-    found = [Revision(OPEN_SINCE, definition_from(data[CONF_MANUAL], name, currency))]
+    first = data[CONF_MANUAL]
+    # A later set is priced in the same unit as the first, whatever it was saved with.
+    unit = {} if "unit" in first else {CONF_QUANTITY_UNIT: priced_in(data)}
+    found = [Revision(OPEN_SINCE, definition_from({**first, **unit}, name, currency))]
     for day, rates in changes_of(data):
-        found.append(Revision(day, definition_from(rates, name, currency)))
+        found.append(Revision(day, definition_from({**rates, **unit}, name, currency)))
     return found
 
 
@@ -129,6 +203,23 @@ def rates_in_force(data: Mapping[str, Any], day: date) -> dict[str, Any]:
 
 class RateChangeError(ValueError):
     """A change to the dated rates that cannot be made. The message is a translation key."""
+
+
+def rates_to_change(
+    data: Mapping[str, Any], day: date, moved_from: date | None = None
+) -> dict[str, Any]:
+    """The rates a change starting on *day* is made from.
+
+    A change being edited starts from its own rates, wherever it moves to, so it keeps its timed
+    rates and price steps. *moved_from* is the day it started on. A new change starts from the
+    rates in force on *day*.
+    """
+    if moved_from is None:
+        return rates_in_force(data, day)
+    held = dict(changes_of(data))
+    if moved_from not in held:
+        raise RateChangeError("no_such_change")
+    return held[moved_from]
 
 
 def with_change(

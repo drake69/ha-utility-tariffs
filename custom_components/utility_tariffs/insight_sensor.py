@@ -11,7 +11,6 @@ from datetime import timedelta
 from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import UnitOfEnergy
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import band_at, standing_charge_per_day
 
@@ -37,6 +36,7 @@ from .insights import (
     week_costs,
 )
 from .priced import bill_now
+from .units import shown_unit
 
 WINDOW_DAYS = 28  # whole weeks, so every weekday counts the same
 RECENT_DAYS = 14  # the days of use listed for a chart
@@ -132,7 +132,8 @@ class UnitCostSensor(_InsightSensor):
     def __init__(self, coordinator: TariffCoordinator) -> None:
         super().__init__(coordinator, "unit_cost")
         currency = coordinator.data.definition.currency
-        self._attr_native_unit_of_measurement = f"{currency}/{UnitOfEnergy.KILO_WATT_HOUR}"
+        unit = shown_unit(coordinator.data.definition.unit)
+        self._attr_native_unit_of_measurement = f"{currency}/{unit}"
 
     @property
     def native_value(self) -> float | None:

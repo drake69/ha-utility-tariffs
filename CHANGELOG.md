@@ -7,15 +7,32 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
-- **Water tariffs.** Pick water as a service, then your country, supplier and plan from the tariff store. It has its own device, one meter in m³ or litres, and a tab on the bundled dashboard. Stepped prices and bills of two months or longer are followed. Set the month a two-month bill starts in on the Bills page. Water plans are not ranked against each other, and the Assist tools answer for electricity and gas only.
-- **Pick your selling tariff.** Where the store holds export tariffs for your country, the Electricity tariff page has a **Selling price** page: choose what you are paid for exported power, and the day that contract started. It is not offered for your own rates or for a plan made of a network and a supply part. Prices that change with the age of a contract are followed once the tariff library that holds them is installed; until then the first price is used.
-- **A price when a plan has just run out.** When the store holds no price for today and no plan took over, the last price is shown for up to 31 days, after a restart and on a new setup too. It is marked: Tariff status says the plan is no longer offered, a repair is raised, and the price sensors carry `out_of_date` and `last_priced_day`.
+- **Price steps for a utility of your own.** A price can now change with how much is used in a bill, such as one price for the first 8 m³ and a lower one after that. Add the steps from the **Timed rates** menu, or on a price change with **Change the price steps of this price change**. The amounts are in the unit of the utility. `set_rates` takes them as `tiers` and `get_rates` gives them back. A utility has timed rates or price steps, not both. Utilities already set up are not changed.
+- **Blueprints for the cheapest hours.** Three ready-made automations charge the car, heat the water or run an appliance in the cheapest hours of your electricity plan, in time for when you need it. Import one from [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#cheapest-hours-blueprints).
 
 **Fixes**
 
+- **A gas meter in cubic metres can be used.** The gas meter pages only took a sensor in kWh, so a meter that counts m³ (or ft³ or CCF) could not be picked. Choose it now and fill in the energy in 1 m³ of gas, from your bill, or 12.5 for Japanese city gas. Gas prices stay per kWh. A meter already in kWh needs no change.
+- **Typed-in gas and water rates can be priced per m³.** Gas asks whether your price is per kWh or per m³. Water is per m³, where it used to be taken as per kWh and could not read a water meter. Own water rates saved earlier are now read as per m³. If you change between a price per kWh and one per m³, energy used before the change is left out of the bill so far, because it was counted in the other unit.
+- **Meters in ft³, CCF, gallons, MJ and GJ are read.** Volumes are converted to the m³ or litres of the price, and MJ and GJ to kWh.
+- **The cost of each unit used says m³ for water.** It was labelled per kWh. Home Assistant may ask you to confirm the changed unit in its statistics.
+- **A moved price change keeps its own prices.** Changing the start day of a price change of a utility of your own used to replace its timed rates and price steps with those in force on the new day. It now keeps its own and only the day moves.
+- **A price change added before a later one matches its page.** The page starts from the latest prices, but the timed rates and price steps were taken from the day the change starts, so the two could be mixed. All of them now come from the latest prices. `set_rates` still copies the ones in force on its day.
+- **The region list only offers regions with a plan.** In a country sold by region, such as Japan, choosing a region with no plan used to end the setup. Those regions are no longer listed, for water, gas and electricity. A country with no plan at all is not listed either. A plan you already follow is not changed.
+- **Plans closed to new customers are no longer suggested.** A plan the supplier has stopped selling is left out of **Plan rank**, **Cheapest plan saving** and the repair that names a cheaper plan. If you are on such a plan you keep it, with its prices and its place in the ranking, and you can still choose it in setup.
 - **Configure now saves changed own rates.** It used to drop them without a message.
 - **Changed own rates ask for their first day.** Days before it keep the old rates. If you are only correcting a mistake, say so and the new rates apply to every day.
 - **Changing plan twice from the same day keeps the plan from before that day.**
+
+## 1.11.0b5
+
+This beta adds water tariffs and a selling price you can pick, and shows the last price when a plan has just run out. Tell us if a price or a bill looks wrong.
+
+**Added**
+
+- **Water tariffs.** Pick water as a service, then your country, supplier and plan from the tariff store. It has its own device, one meter in m³ or litres, and a tab on the bundled dashboard. Stepped prices and bills of two months or longer are followed. Set the month a two-month bill starts in on the Bills page. Water plans are not ranked against each other, and the Assist tools answer for electricity and gas only.
+- **Pick your selling tariff.** Where the store holds export tariffs for your country, the Electricity tariff page has a **Selling price** page: choose what you are paid for exported power, and the day that contract started. It is not offered for your own rates or for a plan made of a network and a supply part. A price that changes with the age of the contract changes on its day.
+- **A price when a plan has just run out.** When the store holds no price for today and no plan took over, the last price is shown for up to 31 days, after a restart and on a new setup too. It is marked: Tariff status says the plan is no longer offered, a repair is raised, and the price sensors carry `out_of_date` and `last_priced_day`.
 
 ## 1.11.0b4
 

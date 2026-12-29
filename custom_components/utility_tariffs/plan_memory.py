@@ -56,6 +56,14 @@ def definition_on(
     return current
 
 
+def counted_since(past: Sequence[PastPlan], unit: str) -> date | None:
+    """The first day the use may be read in *unit*, or None when every earlier plan counts in it.
+
+    A plan per cubic metre prices what its days hold as cubic metres, so kWh never go there."""
+    others = [plan.until for plan in past if plan.definition.unit != unit]
+    return max(others, default=None)
+
+
 def name_on(past: Sequence[PastPlan], current: str, day: date) -> str:
     """The name of the plan in force on *day*."""
     for plan in past:
