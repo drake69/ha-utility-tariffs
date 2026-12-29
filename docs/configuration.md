@@ -62,7 +62,8 @@ When your plan is not in the store, choose **Type in my own rates** at setup, or
 First pick the shape closest to your tariff: a flat rate, day and night (night 23:00 to 08:00), peak
 and off-peak (peak 17:00 to 19:00), a cheap midday (11:00 to 15:00) or a cheap overnight window
 (02:00 to 06:00), or start from nothing. The shape only fills in the rate names and hours. You type
-the prices, and can add more timed rates afterwards.
+the prices, change the hours if yours differ, and can add more timed rates afterwards. Each rate
+needs its own name.
 The form starts from the country you chose and the VAT rate in force there today, read from the
 store, which you can change. Prices are in the currency Home Assistant is set to (**Settings,
 System, General**), and each shows its unit, such as `EUR/kWh`. There is no currency setting: if
@@ -73,7 +74,15 @@ VAT, whether your prices already include VAT, and the day of the month a bill st
 add any timed rates, such as a night rate, with their hours. Where timed rates overlap, the
 cheapest applies. Rates are entered as they appear on your bill, before VAT unless you say the
 prices include it. They are kept in your own Home Assistant and are never sent to the store.
-The export rate is one price for all times of day. Public holidays are not applied.
+Public holidays are not applied.
+
+If you are paid a different price for export at certain hours, enter the price for the rest of the
+day as the export rate. Then choose **Timed export prices** in the **Timed rates** menu and add each
+of the others with its hours. For example 0.01 as the export rate and 0.05 from 16:00 to 21:00. Where
+two overlap, the highest applies.
+
+A plan that is closed to new customers is often published nowhere, so the store cannot hold it. Your
+own rates are the way to follow one.
 
 To change the rates, open **Configure**, choose the tariff, then **Edit my rates**, or use
 Reconfigure. The form starts from the rates you have. The timed rates are listed, and each can be

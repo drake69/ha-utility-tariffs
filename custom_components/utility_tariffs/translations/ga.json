@@ -99,14 +99,16 @@
           "vat_rate": "CBL",
           "vat_included": "Tá CBL san áireamh sna praghsanna cheana",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
-          "timed_rate": "Praghas an ráta ama"
+          "timed_rate": "Praghas an ráta ama",
+          "timed_start": "Ráta ama ó",
+          "timed_end": "Ráta ama go dtí"
         },
         "data_description": {
           "name": "Ainm don taraif, a thaispeántar mar theideal an lánpháirtithe.",
           "country": "Tír an tsoláthair.",
           "base_rate_name": "An t-ainm a thaispeántar don ráta a bhaineann nuair nach mbaineann aon ráta ama.",
           "base_rate": "Praghas aon kWh amháin ag an bpríomhráta, mar atá ar do bhille. Mar shampla 0.30.",
-          "export_rate": "An méid a íoctar leat as kWh amháin a easpórtáiltear, mar a chéile ag gach am. Fág ag 0 mura n-íoctar aon rud leat.",
+          "export_rate": "An méid a íoctar leat as kWh amháin a easpórtáiltear. Má athraíonn sé de réir an ama, scríobh an praghas don chuid eile den lá anseo agus cuir na cinn eile leis faoi Praghsanna easpórtála ama. Fág ag 0 mura n-íoctar aon rud leat.",
           "standing_charge": "An muirear seasta in aghaidh an lae, roimh CBL mura sonraíonn tú go bhfuil sé sna praghsanna.",
           "levy": "Muirear seasta in aghaidh na míosa, mar ioncam seirbhíse poiblí. Fág ag 0 mura bhfuil ceann ann.",
           "discount_rate": "Céatadán a bhaintear den mhuirear fuinnimh, mar lascaine as íoc go pras.",
@@ -114,7 +116,9 @@
           "vat_rate": "Ráta CBL i bpéresentóirí. Tosaíonn sé ag an ráta atá i bhfeidhm sa tír inniu, ón stór taraifí, agus is féidir leat é a athrú. Cas air \"Tá CBL san áireamh sna praghsanna cheana\" má tá sé sna praghsanna thuas cheana.",
           "vat_included": "Cuir air nuair is iad na rátaí thuas na praghsanna a íocann tú, CBL san áireamh.",
           "bill_start_day": "Lá den mhí a thosaíonn tréimhse billeála do sholáthraí, 1 go 28.",
-          "timed_rate": "Praghas kWh amháin sa ráta ama den phatrún a roghnaigh tú, mar a fheictear ar do bhille é. Mar shampla 0.15."
+          "timed_rate": "Praghas kWh amháin sa ráta ama den phatrún a roghnaigh tú, mar a fheictear ar do bhille é. Mar shampla 0.15.",
+          "timed_start": "An t-am a dtosaíonn an ráta ama. Athraigh é má tá uaireanta eile ag do phlean.",
+          "timed_end": "An t-am a gcríochnaíonn an ráta ama. Is féidir leis a bheith níos luaithe ná an tús, do ráta a ritheann thar oíche."
         }
       },
       "manual_more": {
@@ -123,7 +127,62 @@
         "menu_options": {
           "manual_period": "Cuir ráta ama leis",
           "manual_pick": "Athraigh nó bain ráta ama",
+          "manual_export": "Praghsanna easpórtála ama",
           "manual_done": "Críochnaigh"
+        }
+      },
+      "manual_export": {
+        "title": "Praghsanna easpórtála ama",
+        "description": "Cuir leis praghas a íoctar leat as easpórtáil ag uaireanta áirithe, mar phraghas tráthnóna. Nuair a fhorluíonn praghsanna, is é an ceann is airde a bhaineann.\n\nRátaí ama go dtí seo:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Cuir praghas easpórtála ama leis",
+          "manual_export_pick": "Athraigh nó bain praghas easpórtála ama",
+          "manual_more": "Ar ais go dtí na rátaí ama"
+        }
+      },
+      "manual_export_period": {
+        "title": "Cuir praghas easpórtála ama leis",
+        "data": {
+          "name": "Ainm",
+          "rate": "Ráta",
+          "start": "Ó",
+          "end": "Go dtí",
+          "days": "Laethanta",
+          "holidays": "Laethanta saoire poiblí"
+        },
+        "data_description": {
+          "name": "Ainm don phraghas easpórtála seo, mar Tráthnóna.",
+          "rate": "An méid a íoctar leat as kWh amháin a easpórtáiltear fad a bhaineann an praghas seo.",
+          "start": "An t-am a thosaíonn an ráta seo gach lá.",
+          "end": "An t-am a chríochnaíonn an ráta seo. Is féidir é a bheith níos luaithe ná an tosach, i gcás ráta a ritheann thar oíche.",
+          "days": "Na laethanta a bhfuil an ráta seo i bhfeidhm. Fág folamh le haghaidh gach lá.",
+          "holidays": "Conas a phraghsáiltear lá saoire poiblí: mar lá deireadh seachtaine nó mar Domhnach. Tagann na laethanta saoire ó fhéilire an stórais do do thír."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Athraigh nó bain praghas easpórtála ama",
+        "data": {
+          "timed_rate": "Praghsanna easpórtála ama"
+        }
+      },
+      "manual_export_change": {
+        "title": "Athraigh nó bain praghas easpórtála ama",
+        "data": {
+          "name": "Ainm",
+          "rate": "Ráta",
+          "start": "Ó",
+          "end": "Go dtí",
+          "days": "Laethanta",
+          "holidays": "Laethanta saoire poiblí",
+          "remove": "Bain an praghas easpórtála ama seo"
+        },
+        "data_description": {
+          "name": "Ainm don phraghas easpórtála seo, mar Tráthnóna.",
+          "rate": "An méid a íoctar leat as kWh amháin a easpórtáiltear fad a bhaineann an praghas seo.",
+          "start": "An t-am a thosaíonn an ráta seo gach lá.",
+          "end": "An t-am a chríochnaíonn an ráta seo. Is féidir é a bheith níos luaithe ná an tosach, i gcás ráta a ritheann thar oíche.",
+          "days": "Na laethanta a bhfuil an ráta seo i bhfeidhm. Fág folamh le haghaidh gach lá.",
+          "holidays": "Conas a phraghsáiltear lá saoire poiblí: mar lá deireadh seachtaine nó mar Domhnach. Tagann na laethanta saoire ó fhéilire an stórais do do thír."
         }
       },
       "manual_period": {
@@ -458,6 +517,7 @@
     "error": {
       "invalid_tariff": "Ní féidir na rátaí seo a úsáid. Seiceáil na luachanna.",
       "empty_period": "Caithfidh an ráta tosú agus deireadh a chur ag amanna éagsúla.",
+      "rate_name_used": "Tá an t-ainm seo ar cheann eile de na rátaí seo. Tabhair a ainm féin don cheann seo, nó athraigh an ceann eile.",
       "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Roghnaigh plean ón liosta.",
       "name_used": "Give a name that no other utility of yours has.",
@@ -1184,14 +1244,16 @@
           "vat_rate": "CBL",
           "vat_included": "Tá CBL san áireamh sna praghsanna cheana",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
-          "timed_rate": "Praghas an ráta ama"
+          "timed_rate": "Praghas an ráta ama",
+          "timed_start": "Ráta ama ó",
+          "timed_end": "Ráta ama go dtí"
         },
         "data_description": {
           "name": "Ainm don taraif, a thaispeántar mar theideal an lánpháirtithe.",
           "country": "Tír an tsoláthair.",
           "base_rate_name": "An t-ainm a thaispeántar don ráta a bhaineann nuair nach mbaineann aon ráta ama.",
           "base_rate": "Praghas aon kWh amháin ag an bpríomhráta, mar atá ar do bhille. Mar shampla 0.30.",
-          "export_rate": "An méid a íoctar leat as kWh amháin a easpórtáiltear, mar a chéile ag gach am. Fág ag 0 mura n-íoctar aon rud leat.",
+          "export_rate": "An méid a íoctar leat as kWh amháin a easpórtáiltear. Má athraíonn sé de réir an ama, scríobh an praghas don chuid eile den lá anseo agus cuir na cinn eile leis faoi Praghsanna easpórtála ama. Fág ag 0 mura n-íoctar aon rud leat.",
           "standing_charge": "An muirear seasta in aghaidh an lae, roimh CBL mura sonraíonn tú go bhfuil sé sna praghsanna.",
           "levy": "Muirear seasta in aghaidh na míosa, mar ioncam seirbhíse poiblí. Fág ag 0 mura bhfuil ceann ann.",
           "discount_rate": "Céatadán a bhaintear den mhuirear fuinnimh, mar lascaine as íoc go pras.",
@@ -1199,7 +1261,9 @@
           "vat_rate": "Ráta CBL i bpéresentóirí. Tosaíonn sé ag an ráta atá i bhfeidhm sa tír inniu, ón stór taraifí, agus is féidir leat é a athrú. Cas air \"Tá CBL san áireamh sna praghsanna cheana\" má tá sé sna praghsanna thuas cheana.",
           "vat_included": "Cuir air nuair is iad na rátaí thuas na praghsanna a íocann tú, CBL san áireamh.",
           "bill_start_day": "Lá den mhí a thosaíonn tréimhse billeála do sholáthraí, 1 go 28.",
-          "timed_rate": "Praghas kWh amháin sa ráta ama den phatrún a roghnaigh tú, mar a fheictear ar do bhille é. Mar shampla 0.15."
+          "timed_rate": "Praghas kWh amháin sa ráta ama den phatrún a roghnaigh tú, mar a fheictear ar do bhille é. Mar shampla 0.15.",
+          "timed_start": "An t-am a dtosaíonn an ráta ama. Athraigh é má tá uaireanta eile ag do phlean.",
+          "timed_end": "An t-am a gcríochnaíonn an ráta ama. Is féidir leis a bheith níos luaithe ná an tús, do ráta a ritheann thar oíche."
         }
       },
       "manual_more": {
@@ -1208,7 +1272,62 @@
         "menu_options": {
           "manual_period": "Cuir ráta ama leis",
           "manual_pick": "Athraigh nó bain ráta ama",
+          "manual_export": "Praghsanna easpórtála ama",
           "manual_done": "Críochnaigh"
+        }
+      },
+      "manual_export": {
+        "title": "Praghsanna easpórtála ama",
+        "description": "Cuir leis praghas a íoctar leat as easpórtáil ag uaireanta áirithe, mar phraghas tráthnóna. Nuair a fhorluíonn praghsanna, is é an ceann is airde a bhaineann.\n\nRátaí ama go dtí seo:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Cuir praghas easpórtála ama leis",
+          "manual_export_pick": "Athraigh nó bain praghas easpórtála ama",
+          "manual_more": "Ar ais go dtí na rátaí ama"
+        }
+      },
+      "manual_export_period": {
+        "title": "Cuir praghas easpórtála ama leis",
+        "data": {
+          "name": "Ainm",
+          "rate": "Ráta",
+          "start": "Ó",
+          "end": "Go dtí",
+          "days": "Laethanta",
+          "holidays": "Laethanta saoire poiblí"
+        },
+        "data_description": {
+          "name": "Ainm don phraghas easpórtála seo, mar Tráthnóna.",
+          "rate": "An méid a íoctar leat as kWh amháin a easpórtáiltear fad a bhaineann an praghas seo.",
+          "start": "An t-am a thosaíonn an ráta seo gach lá.",
+          "end": "An t-am a chríochnaíonn an ráta seo. Is féidir é a bheith níos luaithe ná an tosach, i gcás ráta a ritheann thar oíche.",
+          "days": "Na laethanta a bhfuil an ráta seo i bhfeidhm. Fág folamh le haghaidh gach lá.",
+          "holidays": "Conas a phraghsáiltear lá saoire poiblí: mar lá deireadh seachtaine nó mar Domhnach. Tagann na laethanta saoire ó fhéilire an stórais do do thír."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Athraigh nó bain praghas easpórtála ama",
+        "data": {
+          "timed_rate": "Praghsanna easpórtála ama"
+        }
+      },
+      "manual_export_change": {
+        "title": "Athraigh nó bain praghas easpórtála ama",
+        "data": {
+          "name": "Ainm",
+          "rate": "Ráta",
+          "start": "Ó",
+          "end": "Go dtí",
+          "days": "Laethanta",
+          "holidays": "Laethanta saoire poiblí",
+          "remove": "Bain an praghas easpórtála ama seo"
+        },
+        "data_description": {
+          "name": "Ainm don phraghas easpórtála seo, mar Tráthnóna.",
+          "rate": "An méid a íoctar leat as kWh amháin a easpórtáiltear fad a bhaineann an praghas seo.",
+          "start": "An t-am a thosaíonn an ráta seo gach lá.",
+          "end": "An t-am a chríochnaíonn an ráta seo. Is féidir é a bheith níos luaithe ná an tosach, i gcás ráta a ritheann thar oíche.",
+          "days": "Na laethanta a bhfuil an ráta seo i bhfeidhm. Fág folamh le haghaidh gach lá.",
+          "holidays": "Conas a phraghsáiltear lá saoire poiblí: mar lá deireadh seachtaine nó mar Domhnach. Tagann na laethanta saoire ó fhéilire an stórais do do thír."
         }
       },
       "manual_period": {
@@ -1390,6 +1509,7 @@
       "clear_while_offline": "Ní féidir teacht ar an stór taraifí, mar sin ní bheadh aon phraghsanna fágtha dá scriosfaí na comhaid shábháilte. Bain triail eile as nuair a bheidh sé inrochtana.",
       "invalid_tariff": "Ní féidir na rátaí seo a úsáid. Seiceáil na luachanna.",
       "empty_period": "Caithfidh an ráta tosú agus críochnú ag amanna difriúla.",
+      "rate_name_used": "Tá an t-ainm seo ar cheann eile de na rátaí seo. Tabhair a ainm féin don cheann seo, nó athraigh an ceann eile.",
       "unknown_plan": "Roghnaigh plean ón liosta.",
       "backfill_needs_meter": "Roghnaigh an méadar allmhairiúcháin ar dtús. Léann an líonadh a staitisticí.",
       "meter_reused": "Roghnaíodh {entity} do níos mó ná méadar amháin. Tabhair braiteoir ar leith do gach méadar. Caithfidh méadar an tí iomláin an fhuinneamh go léir a d'úsáid an teach a chomhaireamh, solas na gréine agus ceallra san áireamh, ní hamháin an méid a tháinig ón ngreille.",

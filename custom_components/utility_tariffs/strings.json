@@ -99,14 +99,16 @@
           "vat_rate": "VAT",
           "vat_included": "Prices already include VAT",
           "bill_start_day": "Day of the month a bill starts",
-          "timed_rate": "Price of the timed rate"
+          "timed_rate": "Price of the timed rate",
+          "timed_start": "Timed rate from",
+          "timed_end": "Timed rate to"
         },
         "data_description": {
           "name": "A name for the tariff, shown as the integration's title.",
           "country": "The country of the supply.",
           "base_rate_name": "The name shown for the rate that applies when no timed rate does.",
           "base_rate": "The price of one kWh at the main rate, as it appears on your bill. For example 0.30.",
-          "export_rate": "What you are paid for one kWh exported, the same at all times of day. Leave at 0 if you are paid nothing.",
+          "export_rate": "What you are paid for one kWh exported. If it changes with the time of day, type the price for the rest of the day here and add the others under Timed export prices. Leave at 0 if you are paid nothing.",
           "standing_charge": "The fixed charge for each day, before VAT unless you say prices include it.",
           "levy": "A fixed charge for each month, such as a public service levy. Leave at 0 if there is none.",
           "discount_rate": "A percentage taken off the energy charge, such as a prompt payment discount.",
@@ -114,7 +116,9 @@
           "vat_rate": "The VAT rate in percent. It starts at the rate in force in the country today, from the tariff store, and you can change it. Turn on \"Prices already include VAT\" when the prices above already contain it.",
           "vat_included": "Turn on when the rates above are the prices you pay, with VAT in them.",
           "bill_start_day": "The day of the month your supplier's bill period starts, 1 to 28.",
-          "timed_rate": "The price of one kWh in the timed rate of the shape you chose, as it appears on your bill. For example 0.15."
+          "timed_rate": "The price of one kWh in the timed rate of the shape you chose, as it appears on your bill. For example 0.15.",
+          "timed_start": "The time the timed rate starts. Change it if your plan's hours differ.",
+          "timed_end": "The time the timed rate ends. It may be earlier than the start, for a rate that runs overnight."
         }
       },
       "manual_more": {
@@ -123,7 +127,62 @@
         "menu_options": {
           "manual_period": "Add a timed rate",
           "manual_pick": "Change or remove a timed rate",
+          "manual_export": "Timed export prices",
           "manual_done": "Finish"
+        }
+      },
+      "manual_export": {
+        "title": "Timed export prices",
+        "description": "Add a price you are paid for export at certain hours, such as an evening price. Where prices overlap, the highest applies.\n\nTimed rates so far:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Add a timed export price",
+          "manual_export_pick": "Change or remove a timed export price",
+          "manual_more": "Back to timed rates"
+        }
+      },
+      "manual_export_period": {
+        "title": "Add a timed export price",
+        "data": {
+          "name": "Name",
+          "rate": "Rate",
+          "start": "From",
+          "end": "To",
+          "days": "Days",
+          "holidays": "Public holidays"
+        },
+        "data_description": {
+          "name": "A name for this export price, such as Evening.",
+          "rate": "What you are paid for one kWh exported while this price applies.",
+          "start": "The time this rate starts each day.",
+          "end": "The time this rate ends. It may be earlier than the start, for a rate that runs overnight.",
+          "days": "The days this rate applies on. Leave empty for every day.",
+          "holidays": "How a public holiday is priced. It can count as a weekend day or as a Sunday. The holidays come from the store's calendar for your country."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Change or remove a timed export price",
+        "data": {
+          "timed_rate": "Timed export prices"
+        }
+      },
+      "manual_export_change": {
+        "title": "Change or remove a timed export price",
+        "data": {
+          "name": "Name",
+          "rate": "Rate",
+          "start": "From",
+          "end": "To",
+          "days": "Days",
+          "holidays": "Public holidays",
+          "remove": "Remove this timed export price"
+        },
+        "data_description": {
+          "name": "A name for this export price, such as Evening.",
+          "rate": "What you are paid for one kWh exported while this price applies.",
+          "start": "The time this rate starts each day.",
+          "end": "The time this rate ends. It may be earlier than the start, for a rate that runs overnight.",
+          "days": "The days this rate applies on. Leave empty for every day.",
+          "holidays": "How a public holiday is priced. It can count as a weekend day or as a Sunday. The holidays come from the store's calendar for your country."
         }
       },
       "manual_period": {
@@ -458,6 +517,7 @@
     "error": {
       "invalid_tariff": "These rates cannot be used. Check the values.",
       "empty_period": "The rate must start and end at different times.",
+      "rate_name_used": "Another of these rates has this name. Give this one its own name, or change the other.",
       "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Choose a plan from the list.",
       "name_used": "Give a name that no other utility of yours has.",
@@ -1184,14 +1244,16 @@
           "vat_rate": "VAT",
           "vat_included": "Prices already include VAT",
           "bill_start_day": "Day of the month a bill starts",
-          "timed_rate": "Price of the timed rate"
+          "timed_rate": "Price of the timed rate",
+          "timed_start": "Timed rate from",
+          "timed_end": "Timed rate to"
         },
         "data_description": {
           "name": "A name for the tariff, shown as the integration's title.",
           "country": "The country of the supply.",
           "base_rate_name": "The name shown for the rate that applies when no timed rate does.",
           "base_rate": "The price of one kWh at the main rate, as it appears on your bill. For example 0.30.",
-          "export_rate": "What you are paid for one kWh exported, the same at all times of day. Leave at 0 if you are paid nothing.",
+          "export_rate": "What you are paid for one kWh exported. If it changes with the time of day, type the price for the rest of the day here and add the others under Timed export prices. Leave at 0 if you are paid nothing.",
           "standing_charge": "The fixed charge for each day, before VAT unless you say prices include it.",
           "levy": "A fixed charge for each month, such as a public service levy. Leave at 0 if there is none.",
           "discount_rate": "A percentage taken off the energy charge, such as a prompt payment discount.",
@@ -1199,7 +1261,9 @@
           "vat_rate": "The VAT rate in percent. It starts at the rate in force in the country today, from the tariff store, and you can change it. Turn on \"Prices already include VAT\" when the prices above already contain it.",
           "vat_included": "Turn on when the rates above are the prices you pay, with VAT in them.",
           "bill_start_day": "The day of the month your supplier's bill period starts, 1 to 28.",
-          "timed_rate": "The price of one kWh in the timed rate of the shape you chose, as it appears on your bill. For example 0.15."
+          "timed_rate": "The price of one kWh in the timed rate of the shape you chose, as it appears on your bill. For example 0.15.",
+          "timed_start": "The time the timed rate starts. Change it if your plan's hours differ.",
+          "timed_end": "The time the timed rate ends. It may be earlier than the start, for a rate that runs overnight."
         }
       },
       "manual_more": {
@@ -1208,7 +1272,62 @@
         "menu_options": {
           "manual_period": "Add a timed rate",
           "manual_pick": "Change or remove a timed rate",
+          "manual_export": "Timed export prices",
           "manual_done": "Finish"
+        }
+      },
+      "manual_export": {
+        "title": "Timed export prices",
+        "description": "Add a price you are paid for export at certain hours, such as an evening price. Where prices overlap, the highest applies.\n\nTimed rates so far:\n{timed}",
+        "menu_options": {
+          "manual_export_period": "Add a timed export price",
+          "manual_export_pick": "Change or remove a timed export price",
+          "manual_more": "Back to timed rates"
+        }
+      },
+      "manual_export_period": {
+        "title": "Add a timed export price",
+        "data": {
+          "name": "Name",
+          "rate": "Rate",
+          "start": "From",
+          "end": "To",
+          "days": "Days",
+          "holidays": "Public holidays"
+        },
+        "data_description": {
+          "name": "A name for this export price, such as Evening.",
+          "rate": "What you are paid for one kWh exported while this price applies.",
+          "start": "The time this rate starts each day.",
+          "end": "The time this rate ends. It may be earlier than the start, for a rate that runs overnight.",
+          "days": "The days this rate applies on. Leave empty for every day.",
+          "holidays": "How a public holiday is priced. It can count as a weekend day or as a Sunday. The holidays come from the store's calendar for your country."
+        }
+      },
+      "manual_export_pick": {
+        "title": "Change or remove a timed export price",
+        "data": {
+          "timed_rate": "Timed export prices"
+        }
+      },
+      "manual_export_change": {
+        "title": "Change or remove a timed export price",
+        "data": {
+          "name": "Name",
+          "rate": "Rate",
+          "start": "From",
+          "end": "To",
+          "days": "Days",
+          "holidays": "Public holidays",
+          "remove": "Remove this timed export price"
+        },
+        "data_description": {
+          "name": "A name for this export price, such as Evening.",
+          "rate": "What you are paid for one kWh exported while this price applies.",
+          "start": "The time this rate starts each day.",
+          "end": "The time this rate ends. It may be earlier than the start, for a rate that runs overnight.",
+          "days": "The days this rate applies on. Leave empty for every day.",
+          "holidays": "How a public holiday is priced. It can count as a weekend day or as a Sunday. The holidays come from the store's calendar for your country."
         }
       },
       "manual_period": {
@@ -1390,6 +1509,7 @@
       "clear_while_offline": "The store cannot be reached, so deleting the saved files would leave no prices. Try again when it is reachable.",
       "invalid_tariff": "These rates cannot be used. Check the values.",
       "empty_period": "The rate must start and end at different times.",
+      "rate_name_used": "Another of these rates has this name. Give this one its own name, or change the other.",
       "unknown_plan": "Choose a plan from the list.",
       "backfill_needs_meter": "Choose the import meter first. The fill reads its statistics.",
       "meter_reused": "{entity} is chosen for more than one meter. Give each meter its own sensor. The whole home meter must count all the energy the home used, including solar and battery, not only what came from the grid.",

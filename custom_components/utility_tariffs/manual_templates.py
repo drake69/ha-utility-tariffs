@@ -41,9 +41,14 @@ TEMPLATES: dict[str, Template] = {
 }
 
 
-def timed_periods(template: Template, rate: float | None) -> list[dict[str, Any]]:
-    """The saved timed rates for *template* at the price typed, none for a shape without one."""
-    if template.timed is None or rate is None:
-        return []
+def typed_shape(typed: dict[str, Any]) -> dict[str, Any]:
+    """Take the timed rate's price and hours out of the *typed* form. Empty when it asked none."""
+    keys = {"timed_rate": "rate", "timed_start": "start", "timed_end": "end"}
+    return {saved: typed.pop(key) for key, saved in keys.items() if key in typed}
+
+
+def timed_period(template: Template, typed: dict[str, Any]) -> dict[str, Any]:
+    """The saved timed rate of *template*, at the price and hours typed over its own."""
     shape = template.timed
-    return [{"name": shape.name, "rate": rate, "start": shape.start, "end": shape.end}]
+    assert shape is not None  # nosec B101 - only a shape with a timed rate asks for one
+    return {"name": shape.name, "start": shape.start, "end": shape.end, **typed}
