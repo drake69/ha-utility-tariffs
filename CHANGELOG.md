@@ -5,8 +5,14 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## Unreleased
 
+**Added**
+
+- **Price steps for a utility of your own.** A price can now change with how much is used in a bill, such as one price for the first 8 m³ and a lower one after that. Add the steps from the **Timed rates** menu, or on a price change with **Change the price steps of this price change**. The amounts are in the unit of the utility. `set_rates` takes them as `tiers` and `get_rates` gives them back. A utility has timed rates or price steps, not both. Utilities already set up are not changed.
+
 **Fixes**
 
+- **A moved price change keeps its own prices.** Changing the start day of a price change of a utility of your own used to replace its timed rates and price steps with those in force on the new day. It now keeps its own and only the day moves.
+- **A price change added before a later one matches its page.** The page starts from the latest prices, but the timed rates and price steps were taken from the day the change starts, so the two could be mixed. All of them now come from the latest prices. `set_rates` still copies the ones in force on its day.
 - **The region list only offers regions with a plan.** In a country sold by region, such as Japan, choosing a region with no plan used to end the setup. Those regions are no longer listed, for water, gas and electricity. A country with no plan at all is not listed either. A plan you already follow is not changed.
 - **Plans closed to new customers are no longer suggested.** A plan the supplier has stopped selling is left out of **Plan rank**, **Cheapest plan saving** and the repair that names a cheaper plan. If you are on such a plan you keep it, with its prices and its place in the ranking, and you can still choose it in setup.
 

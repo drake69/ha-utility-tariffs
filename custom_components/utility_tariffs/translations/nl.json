@@ -275,10 +275,12 @@
       },
       "utility_more": {
         "title": "Timed rates",
-        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+        "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
         "menu_options": {
           "utility_period": "Add a timed rate",
           "utility_clear": "Remove the timed rates",
+          "utility_tier": "Add a price step",
+          "utility_tier_clear": "Remove the price steps",
           "utility_usage": "Continue",
           "rate_add": "Een latere prijswijziging toevoegen"
         }
@@ -290,6 +292,14 @@
           "rate": "Price for one unit",
           "start": "Starts",
           "end": "Ends"
+        }
+      },
+      "utility_tier": {
+        "title": "Price step",
+        "description": "The base price covers what is used before the first step. A step gives the price after that.",
+        "data": {
+          "after": "Starts after this much is used in the bill",
+          "rate": "Price for one unit"
         }
       },
       "utility_usage": {
@@ -325,7 +335,8 @@
           "levy": "Maandelijkse kosten",
           "vat_rate": "Btw of omzetbelasting, in procenten",
           "vat_included": "De prijzen bevatten de belasting al",
-          "edit_timed": "De tijdgebonden tarieven van deze prijswijziging wijzigen"
+          "edit_timed": "De tijdgebonden tarieven van deze prijswijziging wijzigen",
+          "edit_tiers": "De prijsstappen van deze prijswijziging wijzigen"
         }
       },
       "rate_pick": {
@@ -346,7 +357,8 @@
           "vat_rate": "Btw of omzetbelasting, in procenten",
           "vat_included": "De prijzen bevatten de belasting al",
           "remove": "Deze prijswijziging verwijderen",
-          "edit_timed": "De tijdgebonden tarieven van deze prijswijziging wijzigen"
+          "edit_timed": "De tijdgebonden tarieven van deze prijswijziging wijzigen",
+          "edit_tiers": "De prijsstappen van deze prijswijziging wijzigen"
         }
       },
       "rate_check": {
@@ -372,6 +384,23 @@
           "days": "Dagen",
           "holidays": "Feestdagen"
         }
+      },
+      "rate_tiers": {
+        "title": "Prijsstappen van deze prijswijziging",
+        "description": "{tiers}\n\nEen prijsstap vervangt de basisprijs zodra zoveel op de rekening is verbruikt.",
+        "menu_options": {
+          "rate_tier_add": "Een prijsstap toevoegen",
+          "rate_tier_clear": "De prijsstappen verwijderen",
+          "rate_tier_done": "Doorgaan"
+        }
+      },
+      "rate_tier_add": {
+        "title": "Prijsstap",
+        "description": "De basisprijs dekt het verbruik vóór de eerste stap. Een stap geeft de prijs daarna.",
+        "data": {
+          "after": "Begint na dit verbruik op de rekening",
+          "rate": "Prijs per eenheid"
+        }
       }
     },
     "abort": {
@@ -386,6 +415,7 @@
     "error": {
       "invalid_tariff": "Deze tarieven kunnen niet worden gebruikt. Controleer de waarden.",
       "empty_period": "Het tarief moet op een ander tijdstip beginnen dan eindigen.",
+      "timed_or_tiers": "A price has timed rates or price steps, not both.",
       "unknown_plan": "Kies een contract uit de lijst.",
       "name_used": "Give a name that no other utility of yours has.",
       "usage_needed": "Give a usage sensor or a typical use.",
@@ -1577,6 +1607,10 @@
         "periods": {
           "name": "Tijdgebonden tarieven",
           "description": "Een lijst met tijdgebonden tarieven die de tijdgebonden tarieven van deze prijswijziging vervangt. Elk heeft een naam, een prijs, een begin- en eindtijd en eventueel dagen en een regel voor feestdagen. Laat weg om de geldende te houden, geef een lege lijst om ze te wissen."
+        },
+        "tiers": {
+          "name": "Prijsstappen",
+          "description": "Een lijst met prijsstappen die de prijsstappen van deze prijswijziging vervangt, de laagste eerst. Elke heeft een prijs (rate) en, behalve de laatste, upto: hoeveel er op de rekening wordt verbruikt voordat de volgende begint. De eerste prijs wordt de basisprijs. Laat weg om de geldende te houden, geef een lege lijst om ze te wissen."
         }
       }
     },
@@ -1875,10 +1909,12 @@
         },
         "utility_more": {
           "title": "Timed rates",
-          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day.",
+          "description": "Most utilities have one price. Add a timed rate only if the price changes by time of day, or a price step only if it changes with how much is used in a bill. A price has one or the other.",
           "menu_options": {
             "utility_period": "Add a timed rate",
             "utility_clear": "Remove the timed rates",
+            "utility_tier": "Add a price step",
+            "utility_tier_clear": "Remove the price steps",
             "utility_usage": "Continue",
             "rate_add": "Een latere prijswijziging toevoegen"
           }
@@ -1890,6 +1926,14 @@
             "rate": "Price for one unit",
             "start": "Starts",
             "end": "Ends"
+          }
+        },
+        "utility_tier": {
+          "title": "Price step",
+          "description": "The base price covers what is used before the first step. A step gives the price after that.",
+          "data": {
+            "after": "Starts after this much is used in the bill",
+            "rate": "Price for one unit"
           }
         },
         "utility_usage": {
@@ -1925,7 +1969,8 @@
             "levy": "Maandelijkse kosten",
             "vat_rate": "Btw of omzetbelasting, in procenten",
             "vat_included": "De prijzen bevatten de belasting al",
-            "edit_timed": "De tijdgebonden tarieven van deze prijswijziging wijzigen"
+            "edit_timed": "De tijdgebonden tarieven van deze prijswijziging wijzigen",
+            "edit_tiers": "De prijsstappen van deze prijswijziging wijzigen"
           }
         },
         "rate_pick": {
@@ -1946,7 +1991,8 @@
             "vat_rate": "Btw of omzetbelasting, in procenten",
             "vat_included": "De prijzen bevatten de belasting al",
             "remove": "Deze prijswijziging verwijderen",
-            "edit_timed": "De tijdgebonden tarieven van deze prijswijziging wijzigen"
+            "edit_timed": "De tijdgebonden tarieven van deze prijswijziging wijzigen",
+            "edit_tiers": "De prijsstappen van deze prijswijziging wijzigen"
           }
         },
         "rate_check": {
@@ -1979,11 +2025,29 @@
             "days": "Dagen",
             "holidays": "Feestdagen"
           }
+        },
+        "rate_tiers": {
+          "title": "Prijsstappen van deze prijswijziging",
+          "description": "{tiers}\n\nEen prijsstap vervangt de basisprijs zodra zoveel op de rekening is verbruikt.",
+          "menu_options": {
+            "rate_tier_add": "Een prijsstap toevoegen",
+            "rate_tier_clear": "De prijsstappen verwijderen",
+            "rate_tier_done": "Doorgaan"
+          }
+        },
+        "rate_tier_add": {
+          "title": "Prijsstap",
+          "description": "De basisprijs dekt het verbruik vóór de eerste stap. Een stap geeft de prijs daarna.",
+          "data": {
+            "after": "Begint na dit verbruik op de rekening",
+            "rate": "Prijs per eenheid"
+          }
         }
       },
       "error": {
         "invalid_tariff": "These rates cannot be used. Check the values.",
         "empty_period": "The rate must start and end at different times.",
+        "timed_or_tiers": "A price has timed rates or price steps, not both.",
         "name_used": "Give a name that no other utility of yours has.",
         "usage_needed": "Give a usage sensor or a typical use.",
         "wrong_unit": "This sensor does not measure the unit of the price.",

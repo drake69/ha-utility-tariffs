@@ -85,7 +85,7 @@ several, each with its own name.
 |---|---|
 | Your own utility | A name, what one price is for (kWh, cubic metres, litres, kilograms or items counted) and an optional icon. The unit cannot be changed later |
 | Prices | The price of one unit, a standing charge, a monthly charge, tax and the day a bill starts. Prices are in the currency Home Assistant is set to |
-| Timed rates | Optional rates for part of the day |
+| Timed rates | Optional rates for part of the day, or optional price steps for a price that changes with how much is used in a bill |
 | How much is used | A usage sensor, a typical use for each day, month or year, or both. One of the two is needed |
 
 Change a utility with **Change this utility** on its row. Its entities and their IDs stay. The
@@ -94,6 +94,21 @@ sensor in m³ or L, and for weight, g, kg or t. With it the utility has a bill s
 used and the last bill. It has no plan ranking, cost rate or Energy dashboard cost statistics.
 With a typical use and no meter, the utility has an **Estimated bill** sensor instead. The `find_window`, `get_prices` and `bill_summary`
 actions take `service: custom`, with `utility` naming which one when you have several.
+
+### Price steps
+
+Some suppliers change the price with how much you use in a bill, such as one price for the first
+8 m³ and a lower one after that. The **Timed rates** menu offers **Add a price step** for this. A
+step says how much is used in the bill before it starts, and the price of one unit from there.
+The price on the Prices page covers what is used before the first step.
+
+- The amounts are in the unit of the utility and the prices are for one of that unit, so a step
+  has no unit of its own.
+- The count starts again with each bill, on the day a bill starts.
+- A utility has timed rates or price steps, not both. The menu offers only the kind it has, and
+  **Remove the price steps** or **Remove the timed rates** brings the other back.
+- With a usage sensor, the price sensor shows the price of the next unit, and its `tier`
+  attributes say which step the bill has reached.
 
 ### Price changes over time
 
@@ -113,6 +128,8 @@ change and how many of the 100 changes a utility can hold are used.
   change rebuilds nothing and starts on its day. Nothing reloads.
 
 To change the timed rates of a change, switch on **Change the timed rates of this price change** on its page. A menu then lists them, and offers to add one or remove them all, before the check page.
+
+**Change the price steps of this price change** does the same for its price steps. Each change carries its own steps, which start from the latest ones, as its prices do. A new base price on the page becomes the price before the first step. If the price changes part way through a bill, the count of the steps starts again from that day.
 
 At setup, the **Timed rates** menu also offers **Add a later price change**.
 
@@ -135,8 +152,21 @@ data:
       holidays: normal   # optional: normal, weekend or sunday
 ```
 
+Price steps go in `tiers` instead of `periods`, the lowest first. Each row has a `rate` and,
+except the last, `upto`: how much is used in the bill before the next row starts.
+
+```yaml
+action: utility_tariffs.set_rates
+data:
+  utility: LPG tank
+  tiers:
+    - rate: 1.20       # becomes the base rate
+      upto: 8
+    - rate: 1.00
+```
+
 `set_rates` accepts `base_rate_name`, `base_rate`, `export_rate`, `standing_charge`, `levy`,
-`vat_rate`, `vat_included` and `periods`. Without `periods` a new change copies the timed rates in force that day, and an empty list clears them. A timed rate that starts and ends at the same time is refused. `remove_rates` takes `from` and removes the change that starts on
+`vat_rate`, `vat_included`, `periods` and `tiers`. Without `periods` a new change copies the timed rates in force that day, and an empty list clears them. `tiers` works the same way, and a `base_rate` given without `tiers` moves the first row's rate. Rows whose `upto` does not rise, a last row with `upto`, and `tiers` with timed rates are refused. A timed rate that starts and ends at the same time is refused. `remove_rates` takes `from` and removes the change that starts on
 that day. `get_rates` answers with `rates` (the first prices with `from` empty, then each change,
 earliest first), `in_force` and `maximum`. `set_rates` and `remove_rates` answer with `rebuilt`,
 `first_day` and `hours_written`.

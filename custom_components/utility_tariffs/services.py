@@ -191,6 +191,12 @@ PERIOD_SCHEMA: Any = vol.Schema(
         vol.Optional("holidays"): vol.In(HOLIDAY_RULES),
     }
 )
+TIER_SCHEMA: Any = vol.Schema(
+    {
+        vol.Required("rate"): vol.All(vol.Coerce(float), vol.Range(min=0)),
+        vol.Optional("upto"): vol.All(vol.Coerce(float), vol.Range(min=0, min_included=False)),
+    }
+)
 CUSTOM_ONLY: dict[Any, Any] = {
     vol.Required(ATTR_ENTRY): cv.string,
     vol.Required(ATTR_UTILITY): cv.string,
@@ -202,6 +208,7 @@ SET_RATES_SCHEMA: Any = vol.Schema(
         vol.Optional("from"): cv.date,
         vol.Optional("replace", default=False): cv.boolean,
         vol.Optional("periods"): vol.All(cv.ensure_list, [PERIOD_SCHEMA]),
+        vol.Optional("tiers"): vol.All(cv.ensure_list, [TIER_SCHEMA]),
         **RATE_FIELDS,
     }
 )
@@ -524,7 +531,7 @@ async def _set_rates(call: ServiceCall) -> ServiceResponse:
     """Start new rates on a day. What is not given is copied from the rates in force that day."""
     coordinator = _custom(call)
     day: date = call.data.get("from") or dt_util.now().date()
-    changes = {key: call.data[key] for key in (*RATE_KEYS, "periods") if key in call.data}
+    changes = {key: call.data[key] for key in (*RATE_KEYS, "periods", "tiers") if key in call.data}
     try:
         done = await async_set(coordinator, day, changes, replace_day=call.data["replace"])
         return _applied(done)
