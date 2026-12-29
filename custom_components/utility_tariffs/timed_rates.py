@@ -58,14 +58,14 @@ def pick_schema(periods: Sequence[dict[str, Any]]) -> Any:
     return vol.Schema({vol.Required("timed_rate", default="0"): selector})
 
 
-def period_schema(given: dict[str, Any]) -> Any:
-    """The form of one timed rate, starting from *given*."""
+def period_schema(given: dict[str, Any], per: str) -> Any:
+    """The form of one timed rate, starting from *given*. Its price is for one *per*."""
     return vol.Schema(
         {
             vol.Required("name", default=given["name"]): str,
             vol.Required("rate", default=given.get("rate", 0.0)): NumberSelector(
                 NumberSelectorConfig(
-                    min=0, step="any", mode=NumberSelectorMode.BOX, unit_of_measurement="per kWh"
+                    min=0, step="any", mode=NumberSelectorMode.BOX, unit_of_measurement=f"per {per}"
                 )
             ),
             vol.Required("start", default=given["start"]): TimeSelector(),
@@ -86,8 +86,8 @@ def period_schema(given: dict[str, Any]) -> Any:
     )
 
 
-def change_schema(given: dict[str, Any]) -> Any:
+def change_schema(given: dict[str, Any], per: str) -> Any:
     """The same form with a switch that removes the rate."""
     return vol.Schema(
-        {**period_schema(given).schema, vol.Required("remove", default=False): bool}
+        {**period_schema(given, per).schema, vol.Required("remove", default=False): bool}
     )

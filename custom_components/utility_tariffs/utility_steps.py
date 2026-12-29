@@ -2,7 +2,8 @@
 
   utility         its name, what it counts in and an icon
   utility_rates   the base price for one unit and the charges
-  utility_more    a menu: add a timed rate, or go on
+  utility_more    a menu: add a timed rate or a price step, or go on
+  utility_tier    one price step, for a price that changes with the units used in a bill
   utility_usage   a usage sensor, a typical use, or both. One of the two is needed
 
 The prices are in Home Assistant's currency. They are held in the subentry and never sent anywhere.
@@ -48,10 +49,11 @@ from .const import (
     SERVICE_CUSTOM,
     UNITS,
 )
-from .manual import definition_from, problem_with
+from .manual import definition_from, problem_with, with_changes
 from .option_fields import saved_typical, typical_fields
 from .plan_steps import _schema
 from .rate_change_steps import RateChangeSteps
+from .tier_steps import step_schema, with_step
 from .units import meter_factor, shown_unit
 
 _RATE_KEYS = (
@@ -138,12 +140,11 @@ class UtilitySteps(RateChangeSteps, FlowHandler[Any, Any, Any]):
     async def async_step_utility_rates(self, user_input: dict[str, Any] | None = None) -> Any:
         errors: dict[str, str] = {}
         if user_input is not None:
-            rates = {
-                **self._rates,
-                **user_input,
+            home = {
                 "country": self.hass.config.country or "IE",
                 "timezone": self.hass.config.time_zone,
             }
+            rates = with_changes(self._rates, {**user_input, **home})
             rates.setdefault("periods", [])
             if self._trial(rates) is None:
                 self._rates = rates
@@ -178,9 +179,13 @@ class UtilitySteps(RateChangeSteps, FlowHandler[Any, Any, Any]):
         )
 
     async def async_step_utility_more(self, user_input: dict[str, Any] | None = None) -> Any:
-        options = ["utility_period", "utility_usage"]
+        options = ["utility_usage"]
         if self._rates["periods"]:
-            options.insert(1, "utility_clear")
+            options[:0] = ["utility_period", "utility_clear"]
+        elif self._rates.get("tiers"):
+            options[:0] = ["utility_tier", "utility_tier_clear"]
+        else:
+            options[:0] = ["utility_period", "utility_tier"]
         if self._editing is None:  # a utility being made can start with its earlier changes
             options.insert(options.index("utility_usage"), "rate_add")
         return self.async_show_menu(step_id="utility_more", menu_options=options)
@@ -188,6 +193,26 @@ class UtilitySteps(RateChangeSteps, FlowHandler[Any, Any, Any]):
     async def async_step_utility_clear(self, user_input: dict[str, Any] | None = None) -> Any:
         self._rates = {**self._rates, "periods": []}
         return await self.async_step_utility_more()
+
+    async def async_step_utility_tier_clear(self, user_input: dict[str, Any] | None = None) -> Any:
+        self._rates = with_changes(self._rates, {"tiers": []})
+        return await self.async_step_utility_more()
+
+    async def async_step_utility_tier(self, user_input: dict[str, Any] | None = None) -> Any:
+        """One price step. The base price covers the units before the first step."""
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            trial = with_step(self._rates, user_input)
+            if self._trial(trial) is None:
+                self._rates = trial
+                return await self.async_step_utility_more()
+            errors["base"] = "invalid_tariff"
+        schema = step_schema(
+            user_input or {}, shown_unit(self._rates[CONF_UNIT]), self.hass.config.currency
+        )
+        return self.async_show_form(
+            step_id="utility_tier", data_schema=schema, errors=errors, last_step=False
+        )
 
     async def async_step_utility_period(self, user_input: dict[str, Any] | None = None) -> Any:
         errors: dict[str, str] = {}

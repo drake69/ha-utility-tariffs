@@ -42,11 +42,19 @@ from .const import (
     ONE_METER_SERVICES,
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
+    SERVICE_GAS,
     SERVICES,
 )
 from .energy_suggest import energy_dashboard_meters, one_meter_dashboard_meter
+from .manual import priced_in
 from .migrate import ENTRY_VERSION
-from .option_fields import _bill_fields, _meter_fields, _one_meter_fields, _saved_setup
+from .option_fields import (
+    _bill_fields,
+    _meter_fields,
+    _one_meter_fields,
+    _saved_setup,
+    gas_meter_errors,
+)
 from .options_flow import TariffOptionsFlow
 from .plan_memory import plans_to_remember
 from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data, service_data
@@ -189,11 +197,21 @@ class UtilityTariffsConfigFlow(
     async def _options_page(
         self, step_id: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
+        priced = priced_in({**self._pending[2], CONF_SERVICE: self._service})
         if user_input is not None:
+            gas = self._service == SERVICE_GAS
+            if gas and (errors := gas_meter_errors(self.hass, user_input, priced)):
+                meter = _one_meter_fields(user_input, self._service, priced)
+                return self.async_show_form(
+                    step_id=step_id,
+                    data_schema=_schema({**meter, **_bill_fields(user_input)}),
+                    errors=errors,
+                )
             return self._save(*self._pending, options=_saved_setup(user_input))
         if self._service in ONE_METER_SERVICES:
             suggested = await one_meter_dashboard_meter(self.hass, self._service)
-            fields = {**_one_meter_fields(suggested, self._service), **_bill_fields(suggested)}
+            meter = _one_meter_fields(suggested, self._service, priced)
+            fields = {**meter, **_bill_fields(suggested)}
         else:
             suggested = await energy_dashboard_meters(self.hass)
             fields = {**_meter_fields(suggested), **_bill_fields(suggested)}

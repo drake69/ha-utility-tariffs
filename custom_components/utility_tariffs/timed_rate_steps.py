@@ -25,6 +25,7 @@ from .timed_rates import (
     timed_text,
     typed_period,
 )
+from .units import shown_unit
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,7 @@ class TimedRateSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
     _service: str
     _manual: dict[str, Any]
     _picked_rate: int
+    _price_unit: str
 
     async def async_step_manual_more(
         self, user_input: dict[str, Any] | None = None
@@ -114,7 +116,9 @@ class TimedRateSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
                 return await self._menu(kind)
         return self.async_show_form(
             step_id=f"{kind.step}_period",
-            data_schema=period_schema({**kind.start, **(user_input or {})}),
+            data_schema=period_schema(
+                {**kind.start, **(user_input or {})}, shown_unit(self._price_unit)
+            ),
             errors=errors,
             last_step=False,
         )
@@ -148,8 +152,8 @@ class TimedRateSteps(FlowHandler[ConfigFlowContext, ConfigFlowResult, str]):
                 return await self._menu(kind)
         given = user_input or periods[self._picked_rate]
         return self.async_show_form(
-            step_id=f"{kind.step}_change", data_schema=change_schema(given), errors=errors,
-            last_step=False,
+            step_id=f"{kind.step}_change", errors=errors, last_step=False,
+            data_schema=change_schema(given, shown_unit(self._price_unit)),
         )
 
     async def _menu(self, kind: _Kind) -> ConfigFlowResult:

@@ -17,6 +17,8 @@ Every feature below that uses energy needs an import meter set in the
 
 ## Use cases
 
+- Charge the car, heat the water or run an appliance in the cheapest hours with a ready-made
+  blueprint (see [Cheapest hours blueprints](#cheapest-hours-blueprints)).
 - Start a load in the cheapest window: trigger on **Cheapest window active**, or call
   `utility_tariffs.find_window` for a load of a given power and length.
 - Run a load for a number of hours that need not be next to each other, such as the cheapest three
@@ -176,7 +178,8 @@ also says which plan is cheapest once the discounts end, and the attribute `pric
 With no discount that ends, nothing changes.
 
 This re-prices what you used. It is not a forecast, it never switches your plan, and it does not
-know exit fees, contract terms or whether a plan is open to you. A plan that lists no export price
+know exit fees, contract terms or whether you qualify for a plan. A plan the store marks as closed
+to new customers is not compared, unless it is the one you follow. A plan that lists no export price
 is priced with your plan's export rate. Plans that hold only other areas, or cannot be read, are
 left out and counted. To follow a plan, use Reconfigure.
 
@@ -291,6 +294,42 @@ data:
   service: electricity  # or gas or water, electricity when left out
 response_variable: bill
 ```
+
+## Cheapest hours blueprints
+
+Three automation blueprints run a device in the cheapest hours of your electricity plan. Import one
+with **Settings > Automations & scenes > Blueprints > Import blueprint** and paste its address:
+
+- Charge the car: `https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/charge_car.yaml`.
+  Plug in, and it charges in the cheapest hours before the time you need the car.
+- Heat water: `https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/heat_water.yaml`.
+  It heats every day in the cheapest hours between two times, such as 2 hours between 21:00 and 07:00.
+- Run an appliance: `https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/run_appliance.yaml`.
+  Load the washing machine, dishwasher or dryer and turn on a toggle helper. It starts in the
+  cheapest window that still finishes in time. The machine must have a start you can control, or
+  start by itself when a smart plug gives it power.
+
+How they behave:
+
+- They plan again every five minutes, so prices published later in the day are used.
+- A car counts as unplugged after 10 minutes, so a charger that drops its reading for a moment does
+  not end the charge or start a second one. The usual words of common chargers for plugged in are
+  known, and you can change them under **More options**.
+- A switch that does not take a command is sent it again every five minutes.
+- The car and the heater often want the same cheap hours. To keep them apart, pick the charger switch
+  under **Wait while these are on** in the water blueprint. The water then heats after the car, or at
+  the last moment that still fits.
+- With no prices, or too little time left, they run at the last moment that still fits. The car and
+  the water stop at the time you set, even if they had less than the hours you asked for.
+- The car and water blueprints turn the switch off while they wait and when they finish. To take
+  over by hand, turn the automation off. To charge now, then turn the switch on.
+- After Home Assistant restarts they plan the full time again, so a charge or a heat that was part
+  done can run longer. The car and the thermostat still stop when they are full or hot.
+- If Home Assistant stops while a device is on, the device stays on until Home Assistant is back.
+- They need an electricity plan. The car and water ones use the cheapest hours wherever they fall.
+  Under **More options** you can keep to one unbroken stretch, or run your own actions for a device
+  that has no switch, such as a charger whose charge mode is a list: choose its fast mode to start
+  and its stopped mode to stop.
 
 ## Price alert blueprints
 

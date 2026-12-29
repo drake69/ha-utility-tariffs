@@ -5,7 +5,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from utility_tariffs_lib.tariffstore.units import quantity_to_standard
+from homeassistant.util.unit_conversion import VolumeConverter
+from utility_tariffs_lib.tariffstore.units import gas_volume_to_kwh, quantity_to_standard
 
 if TYPE_CHECKING:
     from utility_tariffs_lib.tariff import TariffDefinition
@@ -37,15 +38,30 @@ _SENSOR_UNITS = {
     "kg": ("mass", {"kg": "kg", "g": "g", "t": "t"}),
 }
 _ENERGY = {"kWh": 1.0, "Wh": 0.001, "MWh": 1000.0}
+# Energy units converted by the tariff library.
+_JOULES = ("MJ", "GJ")
+# Volumes the library does not name, converted by Home Assistant to the price's unit.
+_OTHER_VOLUMES = ("ft\u00b3", "CCF", "gal")
+# What a gas meter that counts volume may be in.
+GAS_VOLUME_UNITS = ("m\u00b3", "ft\u00b3", "CCF")
 
 
-def meter_factor(unit: str, measured: str | None) -> float | None:
+def meter_factor(
+    unit: str, measured: str | None, kwh_per_m3: float | None = None
+) -> float | None:
     """What one of a sensor's *measured* unit is in the tariff's *unit*, or None when it is not
-    a measure of it. A count takes any sensor."""
+    a measure of it. A count takes any sensor. A volume of gas is energy only with *kwh_per_m3*."""
     if unit == "unit":
         return 1.0
     if unit == "kWh":
+        if kwh_per_m3 and measured in GAS_VOLUME_UNITS:
+            cubic_metres = VolumeConverter.convert(1.0, measured, "m\u00b3")
+            return float(gas_volume_to_kwh(Decimal(str(cubic_metres)), Decimal(str(kwh_per_m3))))
+        if measured in _JOULES:
+            return float(quantity_to_standard(Decimal(1), measured, "energy"))
         return _ENERGY.get(str(measured))
+    if unit in ("m3", "l") and measured in _OTHER_VOLUMES:
+        return float(VolumeConverter.convert(1.0, measured, shown_unit(unit)))
     kind, names = _SENSOR_UNITS[unit]
     if measured not in names:
         return None

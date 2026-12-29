@@ -14,6 +14,7 @@ together in `_apply`, and the entry reloads once. Done only closes the flow.
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 from types import MappingProxyType
@@ -59,10 +60,12 @@ from .const import (
     CONF_HISTORY_START,
     CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
+    CONF_KWH_PER_M3,
     CONF_MANUAL,
     CONF_MAX_METER_KW,
     CONF_PAST_PLANS,
     CONF_REFRESH_NOW,
+    CONF_SERVICE,
     CONF_SIGNED_UP_ON,
     CONF_SUPPLY_TARIFF,
     CONF_TYPICAL_AMOUNT,
@@ -81,12 +84,14 @@ from .const import (
 from .correction import DEFAULT_MODE, MODES
 from .energy_suggest import energy_dashboard_meters, one_meter_dashboard_meter
 from .fuel import Fuel
+from .manual import priced_in
 from .meter_check import reused_meter
 from .option_fields import (
     _bill_fields,
     _meter_fields,
     _one_meter_fields,
     _saved_setup,
+    gas_meter_errors,
 )
 from .options_summary import (
     battery_line,
@@ -102,13 +107,17 @@ from .rates_day import RatesDaySteps, prices_differ
 _LOGGER = logging.getLogger(__name__)
 _INTS = (CONF_WINDOW_MINUTES, CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH)
 _FLOATS = (
-    CONF_BATTERY_CAPACITY, CONF_BATTERY_WEAR, CONF_CONNECTED_LOAD, CONF_MAX_METER_KW,
-    CONF_TYPICAL_AMOUNT,
+    CONF_KWH_PER_M3, CONF_BATTERY_CAPACITY, CONF_BATTERY_WEAR, CONF_CONNECTED_LOAD,
+    CONF_MAX_METER_KW, CONF_TYPICAL_AMOUNT,
 )
 
 _METER_KEYS = (CONF_IMPORT_ENERGY, CONF_EXPORT_ENERGY, CONF_HOUSE_ENERGY, CONF_HISTORY_START)
 _ONE_METER_KEYS = (
-    CONF_IMPORT_ENERGY, CONF_HISTORY_START, CONF_TYPICAL_AMOUNT, CONF_TYPICAL_PER
+    CONF_IMPORT_ENERGY,
+    CONF_KWH_PER_M3,
+    CONF_HISTORY_START,
+    CONF_TYPICAL_AMOUNT,
+    CONF_TYPICAL_PER,
 )
 _BATTERY_KEYS = (
     CONF_BATTERY_DISCHARGE_ENERGY,
@@ -224,6 +233,13 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
     def _followed(self) -> list[str]:
         """The fuels this entry follows, electricity first."""
         return sorted({c.service for c in self.config_entry.runtime_data.values()})
+
+    def _plan_of(self, service: str) -> Mapping[str, Any]:
+        """A fuel's plan, the one chosen here before the one saved."""
+        if staged := self._new_plans.get(service):
+            return staged.data
+        sub = self._sub(service)
+        return sub.data if sub else {}
 
     def _options_of(self, service: str) -> dict[str, Any]:
         """A followed fuel's settings with the changes made here."""
@@ -500,7 +516,17 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         self, service: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
         self._service = service
-        fields = _one_meter_fields(self._options_of(service), service)
+        priced = priced_in({**self._plan_of(service), CONF_SERVICE: service})
+        if service == SERVICE_GAS and user_input:
+            if errors := gas_meter_errors(self.hass, user_input, priced):
+                typed = {**self._options_of(service), **_answers(user_input, _ONE_METER_KEYS)}
+                meter = _one_meter_fields(typed, service, priced)
+                return self.async_show_form(
+                    step_id=f"meters_{service}",
+                    data_schema=_schema({**meter, vol.Optional(CONF_BACKFILL_NOW): bool}),
+                    errors=errors,
+                )
+        fields = _one_meter_fields(self._options_of(service), service, priced)
         return await self._meters_page(f"meters_{service}", fields, _ONE_METER_KEYS, user_input)
 
     async def _meters_page(
@@ -610,16 +636,26 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         fuel = self._new_fuel
         assert fuel is not None  # noqa: S101  set by _plan_ready before this page
         one_meter = fuel.service in ONE_METER_SERVICES
+        step_id = f"new_options_{fuel.service}" if one_meter else "new_options"
+        priced = priced_in({**fuel.plan.data, CONF_SERVICE: fuel.service})
         if user_input is not None:
+            gas = fuel.service == SERVICE_GAS
+            if gas and (errors := gas_meter_errors(self.hass, user_input, priced)):
+                meter = _one_meter_fields(user_input, fuel.service, priced)
+                return self.async_show_form(
+                    step_id=step_id,
+                    data_schema=_schema({**meter, **_bill_fields(user_input)}),
+                    errors=errors,
+                )
             fuel.options = _saved_setup(user_input)
             return await self.async_step_init()
         if one_meter:
             suggested = await one_meter_dashboard_meter(self.hass, fuel.service)
-            fields = {**_one_meter_fields(suggested, fuel.service), **_bill_fields(suggested)}
+            meter = _one_meter_fields(suggested, fuel.service, priced)
+            fields = {**meter, **_bill_fields(suggested)}
         else:
             suggested = await energy_dashboard_meters(self.hass)
             fields = {**_meter_fields(suggested), **_bill_fields(suggested)}
-        step_id = f"new_options_{fuel.service}" if one_meter else "new_options"
         return self.async_show_form(step_id=step_id, data_schema=_schema(fields))
 
     # -- save ------------------------------------------------------------------------------------

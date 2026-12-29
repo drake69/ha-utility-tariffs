@@ -7,8 +7,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Added**
 
-- **Export prices by time of day in your own rates.** After the main rates, the **Timed rates** menu has **Timed export prices**: add a price for certain hours, such as an evening price, and the export rate covers the rest of the day. Where two overlap, the highest applies.
+- **Price steps for a utility of your own.** A price can now change with how much is used in a bill, such as one price for the first 8 m³ and a lower one after that. Add the steps from the **Timed rates** menu, or on a price change with **Change the price steps of this price change**. The amounts are in the unit of the utility. `set_rates` takes them as `tiers` and `get_rates` gives them back. A utility has timed rates or price steps, not both. Utilities already set up are not changed.
+- **Blueprints for the cheapest hours.** Three ready-made automations charge the car, heat the water or run an appliance in the cheapest hours of your electricity plan, in time for when you need it. Import one from [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#cheapest-hours-blueprints).
 - **Edit your own rates without typing them again.** Configure, Tariff has **Edit my rates**, and the form starts from the rates you have, in Reconfigure too. The timed rates are listed, and each can be changed or removed.
+- **Export prices by time of day in your own rates.** After the main rates, the **Timed rates** menu has **Timed export prices**: add a price for certain hours, such as an evening price, and the export rate covers the rest of the day. Where two overlap, the highest applies.
 
 **Changed**
 
@@ -17,6 +19,14 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Fixes**
 
+- **A gas meter in cubic metres can be used.** The gas meter pages only took a sensor in kWh, so a meter that counts m³ (or ft³ or CCF) could not be picked. Choose it now and fill in the energy in 1 m³ of gas, from your bill, or 12.5 for Japanese city gas. Gas prices stay per kWh. A meter already in kWh needs no change.
+- **Typed-in gas and water rates can be priced per m³.** Gas asks whether your price is per kWh or per m³. Water is per m³, where it used to be taken as per kWh and could not read a water meter. Own water rates saved earlier are now read as per m³. If you change between a price per kWh and one per m³, energy used before the change is left out of the bill so far, because it was counted in the other unit.
+- **Meters in ft³, CCF, gallons, MJ and GJ are read.** Volumes are converted to the m³ or litres of the price, and MJ and GJ to kWh.
+- **The cost of each unit used says m³ for water.** It was labelled per kWh. Home Assistant may ask you to confirm the changed unit in its statistics.
+- **A moved price change keeps its own prices.** Changing the start day of a price change of a utility of your own used to replace its timed rates and price steps with those in force on the new day. It now keeps its own and only the day moves.
+- **A price change added before a later one matches its page.** The page starts from the latest prices, but the timed rates and price steps were taken from the day the change starts, so the two could be mixed. All of them now come from the latest prices. `set_rates` still copies the ones in force on its day.
+- **The region list only offers regions with a plan.** In a country sold by region, such as Japan, choosing a region with no plan used to end the setup. Those regions are no longer listed, for water, gas and electricity. A country with no plan at all is not listed either. A plan you already follow is not changed.
+- **Plans closed to new customers are no longer suggested.** A plan the supplier has stopped selling is left out of **Plan rank**, **Cheapest plan saving** and the repair that names a cheaper plan. If you are on such a plan you keep it, with its prices and its place in the ranking, and you can still choose it in setup.
 - **Configure now saves changed own rates.** It used to drop them without a message.
 - **Changed own rates ask for their first day.** Days before it keep the old rates. If you are only correcting a mistake, say so and the new rates apply to every day.
 - **Changing plan twice from the same day keeps the plan from before that day.**
