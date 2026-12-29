@@ -152,6 +152,11 @@ class EnergyAccountant:
         tracker = self._trackers.get(meter)
         return None if tracker is None else tracker.power_kw()
 
+    def steady_power_kw(self, meter: str) -> float | None:
+        """The same power, or None from a meter that reports too seldom to forecast with."""
+        tracker = self._trackers.get(meter)
+        return None if tracker is None else tracker.steady_power_kw()
+
     def _note_charge(self, now: datetime) -> None:
         """Keep the battery's charge beside the slots, for the value of the energy it holds."""
         if self._soc_entity is None:

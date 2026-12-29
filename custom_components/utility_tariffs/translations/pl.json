@@ -532,6 +532,9 @@
   },
   "entity": {
     "sensor": {
+      "peak_demand": {
+        "name": "Szczytowy pobór mocy w tym okresie rozliczeniowym"
+      },
       "valid_from": {
         "name": "Ceny obowiązują od"
       },
@@ -957,6 +960,9 @@
       }
     },
     "binary_sensor": {
+      "peak_demand_warning": {
+        "name": "Ostrzeżenie o szczytowym poborze mocy"
+      },
       "tomorrow_prices_available": {
         "name": "Ceny na jutro dostępne"
       },
@@ -980,6 +986,9 @@
       }
     },
     "number": {
+      "peak_limit_kw": {
+        "name": "Limit szczytowego poboru mocy"
+      },
       "low_percentile": {
         "name": "Percentyl niskiej ceny"
       },

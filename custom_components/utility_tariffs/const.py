@@ -118,6 +118,9 @@ DEFAULT_LOW_PERCENTILE = 10
 DEFAULT_HIGH_PERCENTILE = 90
 MAX_LOW_PERCENTILE = 49
 MIN_HIGH_PERCENTILE = 51
+CONF_PEAK_LIMIT = "peak_limit_kw"  # a peak up to this raises no warning
+DEFAULT_PEAK_LIMIT = 0
+MAX_PEAK_LIMIT = 100
 
 # What one price of own gas or water rates is for, "kWh" or "m3".
 CONF_QUANTITY_UNIT = "quantity_unit"

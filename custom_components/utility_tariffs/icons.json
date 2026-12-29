@@ -1,6 +1,9 @@
 {
   "entity": {
     "sensor": {
+      "peak_demand": {
+        "default": "mdi:chart-bell-curve"
+      },
       "import_price": {
         "default": "mdi:transmission-tower-import"
       },
@@ -78,6 +81,12 @@
       }
     },
     "binary_sensor": {
+      "peak_demand_warning": {
+        "default": "mdi:transmission-tower",
+        "state": {
+          "on": "mdi:transmission-tower-export"
+        }
+      },
       "cheapest_window_active": {
         "default": "mdi:clock-outline",
         "state": {
@@ -110,6 +119,9 @@
       }
     },
     "number": {
+      "peak_limit_kw": {
+        "default": "mdi:speedometer"
+      },
       "low_percentile": {
         "default": "mdi:percent"
       },

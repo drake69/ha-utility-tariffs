@@ -1,4 +1,5 @@
-"""The two percentiles that say what a low and a high price are, changed live from the dashboard."""
+"""The settings changed live from the dashboard: what a low and a high price are, and the peak
+that raises no warning."""
 
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ from .const import (
 )
 from .coordinator import TariffConfigEntry, TariffCoordinator
 from .entity import TariffEntity, per_fuel
+from .peak_sensor import add_peak_entity
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -37,6 +39,7 @@ async def async_setup_entry(
             PercentileNumber(coordinator, CONF_HIGH_PERCENTILE, DEFAULT_HIGH_PERCENTILE,
                              MIN_HIGH_PERCENTILE, 99),
         ])
+        add_peak_entity(coordinator, add, "number")
 
 
 class PercentileNumber(TariffEntity, NumberEntity):
