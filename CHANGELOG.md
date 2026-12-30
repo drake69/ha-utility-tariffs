@@ -3,6 +3,24 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b5
+
+This beta says what your water, gas and heating oil went on, how long the oil tank lasts, and how to use less. Tell us if heating and hot water are split wrong, if your boiler was not found, or if advice makes no sense for your home.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Added**
+
+- **What used your water.** Water devices of the Energy dashboard, such as a shower or a garden tap with its own meter, show what they took and cost over the last 10 days, and how much each time. The rest of the home has its own line.
+- **Water that never stops at night.** When water runs in every hour of three nights in a row, the page says how much, and what it costs a month.
+- **Heating and hot water apart**, for gas, heating oil, LPG and heat counted in kWh. One meter counts them all, so its use is split by when your boiler was doing each. The boiler is found by itself when its entities say what they are, and an administrator can choose them under **Set up your boiler**.
+- **How long the oil tank lasts**, from its level sensor, and when to order. It also says when the tank falls while the burner is off, which can be a leak.
+- **Ways to use less heat.** A boiler that sends its water out hotter than it needs to, a home that takes more than the weather explains, and whether the boiler or an electric heater is cheaper for a hot water tank. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#what-used-your-water-gas-or-oil).
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+
 ## 1.12.0b4
 
 This beta knows what each device is. It shows what matters for it, which car is charging and what each car cost, and when to run a device to pay less. Tell us if a device is guessed wrong, if a charge went to the wrong car, or if advice makes no sense for your home.
