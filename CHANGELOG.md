@@ -3,6 +3,26 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b2
+
+This beta plays today back on the dashboard, with the power of your home and the battery's level. Tell us if a power looks wrong.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Added**
+
+- **Power in the picture.** The top of the dashboard shows what the grid, solar, the battery and the home are using or giving right now, the battery's level, and a line on what is running your home. A part with no meter is left out.
+- **A replay of today with the power and the battery.** Press play and the day runs in 5-minute steps: the power and the way it flows, the battery filling and emptying, the cost an hour and what you had spent by then. It reads what Home Assistant has already recorded, so today is there at once. Without 5-minute statistics for the import meter it stays hour by hour. See [the dashboard page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/examples/README.md#play-today-back).
+- **An icon for each page** of the dashboard.
+
+**Changed**
+
+- The picture at the top of an electricity tariff is taller, to make room for the power. On the Overview page, the line under the headline says what is running your home. When the rate ends is on the Prices page. The tariff tile and the classic look do not change.
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+
 ## 1.12.0b1
 
 This beta shows what each device in your home cost. Tell us if a cost looks wrong, or if the devices and the rest of the home do not add up to your bill.

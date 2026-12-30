@@ -69,7 +69,7 @@ water and a utility of your own have everything on one page.
 
 | Page | What it answers |
 | --- | --- |
-| Overview | What am I paying now, what has today cost, where is the bill heading, and is there anything I should do? |
+| Overview | What am I paying now, what is running my home, what has today cost, where is the bill heading, and is there anything I should do? Press play to see today again |
 | Prices | What are the prices today and tomorrow, when is the best time to run something, and how have my rates changed? |
 | Your home | What did solar and the battery save, where did the energy come from, and what is always on? |
 | Bills | What has each line cost, day by day, on this bill and on every earlier one? What would each have been without solar and a battery? |

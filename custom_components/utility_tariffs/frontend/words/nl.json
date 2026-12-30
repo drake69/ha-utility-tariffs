@@ -383,5 +383,19 @@
   "dev_costs_ours": "Het energiedashboard gebruikt de kosten van uw contract.",
   "dev_costs_ask": "Dit vervangt de kosten die daar nu zijn gekozen: {what}.",
   "dev_replace": "Vervangen",
-  "dev_not_saved": "Dat is niet opgeslagen. Probeer het opnieuw."
+  "dev_not_saved": "Dat is niet opgeslagen. Probeer het opnieuw.",
+  "pill_grid": "Net",
+  "pill_to_grid": "Naar net",
+  "pill_solar": "Zon",
+  "pill_home": "Huis",
+  "pill_battery": "Batterij",
+  "pill_charging": "Laadt",
+  "at_costing": "{name} kostte u om {time}",
+  "at_earning": "{name} leverde u om {time} op",
+  "run_grid_fills": "Het net vult uw batterij",
+  "run_solar_fills": "De zon voedt uw huis en vult de batterij",
+  "run_solar": "De zon voedt uw huis",
+  "run_battery": "De batterij voedt uw huis",
+  "run_grid": "Het net voedt uw huis",
+  "run_quiet": "Uw huis is in rust"
 }

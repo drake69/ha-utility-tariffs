@@ -52,7 +52,7 @@ the bill is heading, because a day on its own does not say which step of the pri
 
 | Page | What it shows |
 | --- | --- |
-| Overview | What you are paying or earning an hour, spent today, where the bill is heading and the last bill. Prices today and tomorrow, today hour by hour, this bill, the best time to run something and the devices costing most today. The slider replays today. A line marked **Needs you** appears only when another plan would have cost less |
+| Overview | What you are paying or earning an hour, spent today, where the bill is heading and the last bill. Prices today and tomorrow, today hour by hour, this bill, the best time to run something and the devices costing most today. The picture shows the power of the grid, solar, the battery and the home, and [plays today back](#play-today-back). A line marked **Needs you** appears only when another plan would have cost less |
 | Prices | The prices ahead, the best time for five jobs, your rates with their hours, the standing charge, and each price change |
 | Your home | [What each device cost](../features.md#what-each-device-cost), what solar and the battery saved, in all and each day, where the energy came from, how much the home uses, the load that is always on, and what you buy by weekday and hour |
 | Bills | **Line by line**, **day by day** and **bill by bill**. The arrows, or a tap on a bar, open an earlier bill, and its lines and days follow. The bars show what each bill would have been without solar and a battery, with what selling paid you on top |
@@ -65,6 +65,22 @@ Point at a bar in a chart, or tap it, to see what it stands for.
 <p align="center">
   <img src="../images/bill-dashboard-this-bill.png" alt="The Bills page" width="640">
 </p>
+
+### Play today back
+
+![Four moments of the replay on a phone](../images/bill-dashboard-replay.png)
+
+Press play under the picture, or drag the slider. The day runs in 5-minute steps: the power of each
+part of the home and the way it flows, the battery's level, what electricity cost an hour and what you
+had spent by then. Press again to stop at a moment. The charts below follow as each hour turns.
+
+- The power comes from your meters' 5-minute statistics in the recorder, so today is there at once. The
+  level comes from the history of the battery level sensor.
+- Each part needs its meter: the home and solar need the home use meter, and the battery its charge and
+  discharge meters. A part with no meter is left out.
+- A meter that counts in tenths of a kWh, or reports every half hour, is evened out over the time since
+  it last moved. The energy stays the same.
+- With no 5-minute statistics for the import meter, the replay goes hour by hour and shows the cost only.
 
 **Compare over** on the Plan page sets how far back plans are compared: the last bill, 3 bills, 6 bills
 or a year. It starts on the longest range held, and **Needs you** and the repair about a cheaper plan

@@ -383,5 +383,19 @@
   "dev_costs_ours": "O painel de energia usa os custos do seu tarifário.",
   "dev_costs_ask": "Isto substitui o custo lá escolhido agora: {what}.",
   "dev_replace": "Substituir",
-  "dev_not_saved": "Não foi guardado. Tente de novo."
+  "dev_not_saved": "Não foi guardado. Tente de novo.",
+  "pill_grid": "Rede",
+  "pill_to_grid": "Para a rede",
+  "pill_solar": "Solar",
+  "pill_home": "Casa",
+  "pill_battery": "Bateria",
+  "pill_charging": "Carga",
+  "at_costing": "{name} custava-lhe às {time}",
+  "at_earning": "{name} rendia-lhe às {time}",
+  "run_grid_fills": "A rede está a carregar a bateria",
+  "run_solar_fills": "O sol alimenta a casa e carrega a bateria",
+  "run_solar": "O sol alimenta a casa",
+  "run_battery": "A bateria alimenta a casa",
+  "run_grid": "A rede alimenta a casa",
+  "run_quiet": "A casa está em repouso"
 }
