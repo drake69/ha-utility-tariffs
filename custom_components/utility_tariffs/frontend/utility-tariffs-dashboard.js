@@ -79,9 +79,11 @@ Object.assign(WORDS.en, {
   dev_powered: "What powered it", dev_ran: "When it ran", dev_ran_note: "An average day, hour by hour.", dev_free: "Free", dev_more: "Show {n} more", dev_fewer: "Show fewer",
   dev_sums: "How this adds up to {amount}", dev_stored: "Put into the battery and still there", dev_taken: "Came out of the battery from before", dev_battery_sold: "Battery energy you sold", dev_other: "Standing charge and other charges",
   dev_sum_week: "Spent in the last 7 days", dev_sum_year: "Your last {n} bills",
-  dev_done: "Done", dev_shared: "This list is shared with Home Assistant’s Energy dashboard, so you don’t need to set anything up there. Turn one off to hide it here, and its cost counts in the rest of the home.", dev_none: "None yet. Add the ones you want to see.",
-  dev_found: "Also found in your home", dev_found_note: "Sensors in Home Assistant that count energy, such as smart plugs.", dev_found_none: "Every energy sensor in your home is already in the list.", dev_same: "Adding or renaming one here does the same in the Energy dashboard. To remove one, open its settings.", dev_energy: "Open Energy settings",
-  dev_name: "Name", dev_save: "Save name", dev_cancel: "Cancel", dev_add: "Add", dev_add_one: "Add {name}", dev_add_device: "Add device", dev_rename: "Rename {name}", dev_show: "Show {name}", dev_inside_ask: "Is it measured inside another device?", dev_alone: "No, on its own", dev_inside: "Inside {name}",
+  dev_done: "Done", dev_how: "Add a device to see what it costs. Leave out the ones you don’t need, and they count in the rest of the home.", dev_new: "New devices found: {n}", dev_in: "In your costs", dev_in_note: "Tap one to rename it, choose its sensors or leave it out.", dev_none: "None yet. Add the ones you want to see.", dev_none_found: "Home Assistant has no sensor yet that counts what a device uses.",
+  dev_add: "Add", dev_add_one: "Add {name}", dev_leave: "Leave out", dev_leave_one: "Leave out {name}", dev_leave_this: "Leave this device out", dev_out: "Left out: {n}",
+  dev_sensors: "This device has {n} energy sensors. Tick only the ones that measure different things. A sensor for today or this month counts the same energy as the total, so one is enough.", dev_no_tick: "Nothing is ticked, so it has no cost of its own.", dev_call: "Name in your costs",
+  dev_shared_title: "Shared with the Energy dashboard", dev_shared: "A device you add or rename here changes in Home Assistant’s Energy dashboard too. Leaving one out changes nothing there. To remove one there, open its settings.", dev_energy: "Open Energy settings",
+  dev_cancel: "Cancel", dev_inside_ask: "Is it measured inside another device?", dev_alone: "No, on its own", dev_inside: "Inside {name}",
   dev_costs: "Costs in the Energy dashboard", dev_costs_note: "Have the Energy dashboard show your plan’s costs for the grid too.", dev_costs_use: "Use my plan’s costs", dev_costs_ours: "The Energy dashboard uses your plan’s costs.", dev_costs_ask: "This replaces the cost chosen there now: {what}.", dev_replace: "Replace", dev_not_saved: "That was not saved. Try again.",
   look: "Look", look_new: "New look", look_new_note: "One card for each tariff, with its pages in a row of buttons.",
   look_classic: "Classic look", look_classic_note: "The earlier dashboard, made of standard cards.",
@@ -453,10 +455,9 @@ function heatCard(view) {
 
 const REST = "rest"; // the row for what no device counted, beside rows named by their sensor
 const FIRST_ROWS = 6; // rows shown before "Show more"
-const PEN = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 15l.8-3.4L12 3.4a1.4 1.4 0 0 1 2 0l.6.6a1.4 1.4 0 0 1 0 2L6.4 14.2zM10.6 4.8l2.6 2.6"/></svg>';
 
 /* What is open on the card of devices. `end` is the last day of an earlier bill. */
-const freshDevices = () => ({ range: "bill", end: null, open: null, all: false, choosing: false, asking: null, typed: null, inside: "", failed: false });
+const freshDevices = () => ({ range: "bill", end: null, open: null, all: false, choosing: false, out: false, asking: null, failed: false });
 const devOf = (view) => (view.card.dev ??= freshDevices());
 const isAdmin = (view) => !!view.hass.user?.is_admin;
 const button = (what, v, words, cls = "", more = "") => `<button type="button" class="${cls}" data-do="${what}" data-v="${esc(v)}" ${more}>${words}</button>`;
@@ -555,18 +556,38 @@ function topDevicesCard(view) {
   return card(view.say("dev_top"), `<div class="devtop">${top.map((d) => `<div><div class="row"><span>${esc(d.name)} <span class="soft">${esc(voice.amount(d.kwh, "kWh"))}</span></span><b class="v">${esc(voice.money(d.cost))}</b></div><div class="track thin"><i class="bar" style="width:${r1(Math.max((d.cost / most) * 100, 0.6))}%"></i></div></div>`).join("")}</div>`, { more: view.say("dev_see"), page: "home" });
 }
 
-/* Choosing devices without leaving the page. Only an administrator sees the way in. */
+/* Choosing devices without leaving the page. Only an administrator sees the way in. There is one
+   choice for each device, add it or leave it out, and its sensors show only when it is opened. */
 function chooserCard(view) {
   const dev = devOf(view), list = devices.lists[view.tile.key], done = button("devchoose", "", view.text("dev_done"), "plainb");
   const failed = dev.failed ? `<p class="note warn" role="alert">${view.text("dev_not_saved")}</p>` : "";
   if (!list) return devCard(view.say("dev_choose"), done, view.note(dev.failed ? "dev_failed" : "dev_reading"));
-  const names = Object.fromEntries(list.devices.map((d) => [d.id, d.name])), asked = (what, id) => dev.asking?.what === what && dev.asking.id === id;
-  const line = (d, end = "") => `<div class="pick"><span><b>${esc(d.name)}</b><span class="soft">${esc(d.id)}${d.inside ? `. ${view.text("dev_inside", { name: names[d.inside] ?? d.inside })}` : ""}</span></span>${end}</div>`;
-  const form = (d, own, extra, yes) => `<div class="asking">${line(d)}<label for="dev-name">${view.text("dev_name")}</label><input type="text" id="dev-name" maxlength="80" autocomplete="off" value="${esc(dev.typed ?? d.name)}" placeholder="${esc(own)}">${extra}<div class="two">${button("devsave", d.id, view.text(yes), "yes")}${button("devask", "", view.text("dev_cancel"))}</div></div>`;
-  const yours = list.devices.map((d) => (asked("name", d.id) ? form(d, d.own_name, "", "dev_save") : line(d, `<span class="ends">${button("devname", d.id, PEN, "pen", `aria-label="${view.text("dev_rename", { name: d.name })}"`)}${button("devhide", d.id, "<i></i>", "sw", `role="switch" aria-checked="${!d.hidden}" aria-label="${view.text("dev_show", { name: d.name })}"`)}</span>`))).join("");
-  const inside = list.devices.length ? `<label for="dev-inside">${view.text("dev_inside_ask")}</label><select id="dev-inside"><option value="">${view.text("dev_alone")}</option>${list.devices.map((d) => `<option value="${esc(d.id)}" ${dev.inside === d.id ? "selected" : ""}>${view.text("dev_inside", { name: d.name })}</option>`).join("")}</select>` : "";
-  const more = list.found.map((d) => (asked("add", d.id) ? form(d, d.name, inside, "dev_add_device") : line(d, button("devask", d.id, view.text("dev_add"), "plainb", `aria-label="${view.text("dev_add_one", { name: d.name })}"`)))).join("");
-  return devCard(view.say("dev_choose"), done, `${failed}<div class="devgrid"><div><h3>${view.text("dev_yours")}</h3>${yours}${view.note(yours ? "dev_shared" : "dev_none")}</div><div><h3>${view.text("dev_found")}</h3>${view.note(more ? "dev_found_note" : "dev_found_none")}${more}${view.note("dev_same")}${wide("energy", view.say("dev_energy"))}${costsChoice(view, list.costs)}</div></div>`);
+  // One that was just emptied of ticks stays where it is until it is closed.
+  const mine = list.groups.filter((g) => g.where === "in" || (g.where === "out" && dev.open === g.id));
+  const fresh = list.groups.filter((g) => g.where === "new"), out = list.groups.filter((g) => g.where === "out" && !mine.includes(g));
+  const words = (name, under) => `<span><b>${esc(name)}</b>${under ? `<span class="soft">${esc(under)}</span>` : ""}</span>`;
+  const add = (g, cls) => button("devtake", g.id, view.text("dev_add"), cls, `aria-label="${view.text("dev_add_one", { name: g.name })}"`);
+  const leave = (g) => button("devleave", g.id, view.text("dev_leave"), "plainb", `aria-label="${view.text("dev_leave_one", { name: g.name })}"`);
+  const news = fresh.length ? `<h3>${view.text("dev_new", { n: fresh.length })}</h3>${fresh.map((g) => `<div class="pick">${words(g.name, g.area)}<span class="ends">${leave(g)}${add(g, "solid")}</span></div>`).join("")}` : "";
+  const added = mine.map((g) => {
+    const open = dev.open === g.id, names = g.sensors.filter((x) => x.on).map((x) => x.name), only = names.length === 1 ? names[0] : g.name;
+    const under = names.length > 1 ? names.join(", ") : !names.length ? view.say("dev_no_tick") : [only === g.name ? "" : g.name, g.area].filter(Boolean).join(", ");
+    return `<div class="picked">${button("devopen", g.id, `${words(only, under)}${CHEVRON}`, "opens", `aria-expanded="${open}"`)}${open ? sensorsOf(view, list, g) : ""}</div>`;
+  }).join("");
+  const left = out.length ? `<div class="picked left">${button("devout", "", `${CHEVRON}<b>${view.text("dev_out", { n: out.length })}</b>`, "outs", `aria-expanded="${dev.out}"`)}${dev.out ? out.map((g) => `<div class="pick">${words(g.name, g.area)}${add(g, "plainb")}</div>`).join("") : ""}</div>` : "";
+  const chosen = `<h3 class="${news ? "apart" : ""}">${view.text("dev_in")}</h3>${view.note(mine.length ? "dev_in_note" : fresh.length || out.length ? "dev_none" : "dev_none_found")}${added}`;
+  return devCard(view.say("dev_choose"), done, `${failed}<div class="devgrid"><div><p class="how">${view.text("dev_how")}</p>${news}${chosen}${left}</div><div><h3>${view.text("dev_shared_title")}</h3>${view.note("dev_shared")}${wide("energy", view.say("dev_energy"))}${costsChoice(view, list.costs)}</div></div>`);
+}
+
+/* What a device has inside: which sensors count, the name of each, and the device it sits behind. */
+function sensorsOf(view, list, g) {
+  const several = g.sensors.length > 1, all = list.groups.flatMap((one) => one.sensors), own = new Set(g.sensors.map((x) => x.id));
+  const rows = g.sensors.map((x, i) => `${several ? `<label class="tick"><input type="checkbox" data-do="devtick" data-v="${esc(x.id)}" ${x.on ? "checked" : ""}><span>${esc(x.short)}<span class="soft">${esc(x.id)}</span></span></label>` : ""}${x.on ? `<div class="named ${several ? "in" : ""}"><label for="dev-name-${i}">${view.text("dev_call")}</label><input type="text" id="dev-name-${i}" data-name="${esc(x.id)}" maxlength="80" autocomplete="off" value="${esc(x.name)}"></div>` : ""}`).join("");
+  // Not one that is itself measured inside this device.
+  const behind = (x) => { for (let at = x, n = 0; at && n < all.length; at = all.find((one) => one.id === at.inside), n += 1) if (own.has(at.id)) return true; return false; };
+  const holders = all.filter((x) => x.listed && !behind(x)), now = g.sensors.find((x) => x.on)?.inside ?? "";
+  const inside = now || (holders.length && g.sensors.some((x) => x.on)) ? `<label for="dev-inside">${view.text("dev_inside_ask")}</label><select id="dev-inside" data-group="${esc(g.id)}"><option value="">${view.text("dev_alone")}</option>${holders.map((x) => `<option value="${esc(x.id)}" ${now === x.id ? "selected" : ""}>${view.text("dev_inside", { name: x.name })}</option>`).join("")}</select>` : "";
+  return `<div class="asking">${several ? view.note("dev_sensors", { n: g.sensors.length }) : ""}${rows}${inside}<div class="two">${button("devleave", g.id, view.text("dev_leave_this"))}</div></div>`;
 }
 
 /* The Energy dashboard's own grid costs: use this plan's, asking before one is replaced. */
@@ -838,8 +859,12 @@ details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-wei
 .devmore,.asking{display:flex;flex-direction:column;gap:10px;margin:2px 0 14px;padding:14px 16px;border-radius:12px;background:var(--utt-inset)}
 .pick{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 0;border-top:1px solid var(--utt-line)}h3+.pick,.note+.pick,.asking .pick{border-top:0}.pick>span:first-child{min-width:0}.pick b{display:block;font-weight:600;overflow-wrap:anywhere}.pick .soft{display:block;font-size:14px;line-height:19px;overflow-wrap:anywhere}
 .pick+.note,.asking+.note,.devgrid .note+.note{margin-top:12px}.devside .note+.note{margin-top:0}.note+.more{width:100%;margin-top:12px}.apart{margin-top:24px}.apart+.note{margin:4px 0 10px}.asking .pick{min-height:0;padding:0}.devmore .row .soft{white-space:nowrap}
-.ends{display:flex;align-items:center;gap:6px;flex:none}.pen{width:44px;height:44px;border:0;border-radius:10px;background:transparent;display:grid;place-items:center;color:var(--utt-soft)}.pen:hover,.plainb:hover{background:rgba(127,140,155,.14)}
-.sw{position:relative;width:52px;height:44px;flex:none;border:0;background:transparent}.sw::before{content:"";position:absolute;inset:8px 0;border-radius:14px;background:var(--utt-soft);opacity:.55}.sw i{position:absolute;left:4px;top:12px;width:20px;height:20px;border-radius:10px;background:#fff}.sw[aria-checked=true]::before{background:var(--utt-bar);opacity:1}.sw[aria-checked=true] i{left:28px}
+.ends{display:flex;align-items:center;gap:8px;flex:none}.how{margin:0 0 18px}.picked{border-top:1px solid var(--utt-line)}.note+.picked{border-top:0}.picked.left{margin-top:8px}
+.opens,.outs{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 0;border:0;background:transparent;text-align:left}.opens{justify-content:space-between}.outs{gap:8px;min-height:48px}.opens svg,.outs svg{flex:none;color:var(--utt-soft)}.opens[aria-expanded=true] svg,.outs[aria-expanded=true] svg{transform:rotate(90deg)}
+.opens b{display:block;font-weight:600;overflow-wrap:anywhere}.opens .soft{display:block;font-size:14px;line-height:19px;overflow-wrap:anywhere}.opens:hover b,.outs:hover b{text-decoration:underline;text-underline-offset:3px}.plainb:hover,.two button:hover:not(.yes){background:rgba(127,140,155,.14)}
+.solid{flex:none;min-height:44px;padding:0 18px;border:1px solid transparent;border-radius:10px;background:var(--primary-text-color,#16202b);color:var(--utt-card);font-weight:600}.phone .solid,.phone .pick .plainb{padding:0 13px}.phone .pick{flex-wrap:wrap}.phone .pick>span:first-child{flex:1 1 130px}.phone .pick .ends{margin-left:auto}
+.tick{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:4px 0;cursor:pointer}.tick .soft{display:block;font-size:14px;line-height:19px;overflow-wrap:anywhere}.asking .tick input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--utt-bar)}
+.named{display:flex;flex-direction:column;gap:4px}.named.in{margin-left:34px}.named label,.asking>label:not(.tick){font-size:15px;color:var(--utt-soft)}
 .plainb,.two button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--utt-line);border-radius:10px;background:transparent;font-weight:600}.two .yes{border-color:transparent;background:var(--primary-text-color,#16202b);color:var(--utt-card)}.two{display:flex;flex-wrap:wrap;gap:8px}
 .asking input,.asking select{width:100%;font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--utt-line);border-radius:10px;background:var(--utt-card);color:inherit}
 .plain{padding:40px 24px;text-align:center;color:var(--utt-soft)}
@@ -888,7 +913,7 @@ class TariffDashboard extends HTMLElement {
       this.attachShadow({ mode: "open" });
       this.shadowRoot.addEventListener("click", (event) => this.clicked(event));
       this.shadowRoot.addEventListener("input", (event) => this.dragged(event));
-      this.shadowRoot.addEventListener("keydown", (event) => this.typedKey(event));
+      this.shadowRoot.addEventListener("change", (event) => this.changed(event));
       this.shadowRoot.addEventListener("toggle", (event) => this.folded(event), true);
       this.read = new Readout(this.shadowRoot);
     }
@@ -957,7 +982,8 @@ class TariffDashboard extends HTMLElement {
   redraw() {
     if (this.playing) return;
     if (this.at !== null) { this.draw(true); return; }
-    if (this.dev.choosing && this.dev.asking && this.page === "home") return;
+    const typing = this.shadowRoot?.activeElement?.matches?.("input[type=text], select");
+    if (this.dev.choosing && (this.dev.asking || typing) && this.page === "home") return;
     this.draw();
   }
 
@@ -967,17 +993,14 @@ class TariffDashboard extends HTMLElement {
     if (what === "devrange") Object.assign(dev, { range: v, end: null });
     if (what === "devend") dev.end = v || null;
     if (what === "devall") dev.all = !dev.all;
-    if (what === "devask" || what === "devname") Object.assign(dev, { asking: v ? { what: what === "devname" ? "name" : "add", id: v } : null, typed: null, inside: "", failed: false });
+    if (what === "devask") dev.asking = null;
     if (what === "devchoose") return this.choose();
-    if (what === "devhide") {
-      const row = devices.lists[this.tile().key].devices.find((d) => d.id === v);
-      row.hidden = !row.hidden; // shown at once: the answer brings the same
-      this.changeDevice({ change: row.hidden ? "hide" : "show", device: v });
-    }
-    if (what === "devsave") this.saveDevice(v);
+    if (what === "devopen") dev.open = dev.open === v ? null : v;
+    if (what === "devout") dev.out = !dev.out;
+    if (what === "devtake" || what === "devleave") return this.takeOrLeave(what === "devtake" ? "take" : "leave", v);
+    if (what === "devtick") this.tick(v);
     if (what === "devcosts") this.useCosts(v === "replace");
     this.draw();
-    if (what === "devask" || what === "devname") this.shadowRoot.querySelector("#dev-name")?.select();
     return undefined;
   }
 
@@ -999,9 +1022,35 @@ class TariffDashboard extends HTMLElement {
     this.draw();
   }
 
-  saveDevice(device) {
-    const { asking, inside } = this.dev, name = this.shadowRoot.querySelector("#dev-name").value.trim();
-    this.changeDevice({ change: asking.what, device, name, ...(asking.what === "add" && inside ? { inside } : {}) });
+  /* The groups the page that chooses devices shows, and one sensor of them. */
+  groups() { return devices.lists[this.tile().key].groups; }
+  sensor(id) { return this.groups().flatMap((g) => g.sensors).find((x) => x.id === id); }
+
+  /* Put a device in the costs or leave it out. One with several sensors opens, to show which are read. */
+  async takeOrLeave(change, id) {
+    await this.changeDevice({ change, device: id });
+    if (this.dev.failed) return;
+    const several = this.groups().find((g) => g.id === id)?.sensors.length > 1;
+    this.dev.open = change === "take" && several ? id : null;
+    this.draw();
+    if (change === "take") this.shadowRoot.querySelector(`[data-do="devopen"][data-v="${CSS_.escape(id)}"]`)?.focus({ preventScroll: !several });
+  }
+
+  tick(id) {
+    const sensor = this.sensor(id);
+    sensor.on = !sensor.on; // shown at once: the answer brings the same
+    this.changeDevice({ change: !sensor.on ? "hide" : sensor.listed ? "show" : "add", device: id });
+  }
+
+  /* A name is saved when it is left, and a holder when it is picked. */
+  async changed(event) {
+    const { name, group } = event.target.dataset, value = event.target.value.trim();
+    if (name) {
+      const sensor = this.sensor(name);
+      if (value) sensor.name = value;
+      await this.changeDevice({ change: "name", device: name, name: value }, () => setTimeout(() => this.redraw(), 400)); // not under a press that is on its way
+    }
+    if (group) for (const x of this.groups().find((g) => g.id === group).sensors.filter((one) => one.listed)) await this.changeDevice({ change: "inside", device: x.id, ...(value ? { inside: value } : {}) });
   }
 
   /* A cost someone chose in the Energy dashboard is replaced only after they are asked. */
@@ -1010,25 +1059,19 @@ class TariffDashboard extends HTMLElement {
     else this.changeDevice({ change: "costs", replace });
   }
 
-  /* What was typed stays on the page when it could not be saved. */
-  async changeDevice(change) {
+  /* Make a change. When it could not be saved the page says so and shows the list as it is. */
+  async changeDevice(change, then = () => this.draw()) {
     const key = this.tile().key;
     this.dev.failed = false;
     try {
       await devices.change(this._hass, key, change);
-      if (change.change !== "hide" && change.change !== "show") this.dev.asking = null;
+      this.dev.asking = null;
     } catch (err) {
       console.error("Utility Tariffs: could not change the devices", err);
       this.dev.failed = true;
       await devices.list(this._hass, key).catch(() => {});
     }
-    this.draw();
-  }
-
-  typedKey(event) {
-    if (event.target.id !== "dev-name") return;
-    if (event.key === "Enter") this.shadowRoot.querySelector('[data-do="devsave"]').click();
-    if (event.key === "Escape") this.shadowRoot.querySelector('.asking [data-do="devask"]').click();
+    then();
   }
 
   /* Save how far back plans are compared. The longest range follows the history as it grows. */
@@ -1046,8 +1089,6 @@ class TariffDashboard extends HTMLElement {
   }
 
   dragged(event) {
-    if (event.target.id === "dev-name") this.dev.typed = event.target.value;
-    if (event.target.id === "dev-inside") this.dev.inside = event.target.value;
     if (event.target.dataset.do !== "slide") return;
     const stops = this.stops(), i = Number(event.target.value);
     this.stop();
