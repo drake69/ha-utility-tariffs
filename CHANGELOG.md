@@ -8,10 +8,14 @@ Each release has a section here. The release workflow publishes the section for 
 **Added**
 
 - **A bill without a meter sensor.** Opower and similar integrations write your use as a history and make no sensor, so there was nothing to choose as a meter. The **Energy meters** page now has a box for that history, for electricity, gas and water. The bill runs as late as your utility's figures, and each day is added when it comes. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#a-meter-with-no-sensor).
+- **Gas rates per MJ.** Your own gas rates can be typed per MJ, as Australian and New Zealand bills print them. The sensors show the price per kWh.
+- **The heating value of your gas.** A gas meter that counts volume can be set with the heating value and the pressure or correction factor of your bill, so you no longer work out the kWh in 1 m³ yourself. Give the first day of the bill as well, and the use since that day is counted again. See [the settings page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#a-gas-meter-that-counts-volume).
 
 **Changed**
 
 - The projected bill now counts days with nothing recorded yet, up to today, at the recent pace. It used to count them as days with no use.
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
 
 ## 1.12.0b3
 

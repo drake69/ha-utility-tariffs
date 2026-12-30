@@ -110,8 +110,8 @@ async def test_the_gas_options_ask_only_for_gas_things(
     )
     fields = {str(key) for key in page["data_schema"].schema}
     assert fields == {
-        "import_energy_entity", "import_history", "kwh_per_m3", "history_start", "typical_amount",
-        "typical_per", "backfill_now",
+        "import_energy_entity", "import_history", "kwh_per_m3", "heating_value", "pressure_factor",
+        "gas_figure_from", "history_start", "typical_amount", "typical_per", "backfill_now",
     }
     page = await hass.config_entries.options.async_configure(
         menu["flow_id"], {"import_energy_entity": "sensor.gas_kwh"}

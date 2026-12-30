@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from typing import TYPE_CHECKING
 
+from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT
 from homeassistant.core import callback
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_track_time_interval
@@ -22,7 +23,14 @@ from utility_tariffs_lib.tariff import SlotEnergy
 from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 from utility_tariffs_lib.tariff.slots import local_midnight
 
-from .backfill import BackfillResult, Filler, Hour, async_read_hours, slot_totals
+from .backfill import (
+    BackfillResult,
+    Filler,
+    Hour,
+    async_read_hours,
+    async_statistic_unit,
+    slot_totals,
+)
 from .const import (
     CONF_BATTERY_CHARGE_ENERGY,
     CONF_BATTERY_SOC,
@@ -37,11 +45,14 @@ from .energy_store import EnergyStore
 from .history_meter import is_history
 from .meter import Exclusion, RiseTracker, quantity_of
 from .meter_check import LAG_DAYS, home_meter_lags
+from .units import GAS_VOLUME_UNITS
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
     from homeassistant.core import HomeAssistant
+
+    from .gas_energy import GasEnergy
 
 POLL = timedelta(minutes=1)
 NEWS_SPAN = timedelta(days=35)  # how far back late or corrected statistics are looked for
@@ -61,7 +72,7 @@ class MeterSetup:
     counted_since: date | None = None  # days before it belong to a plan in another unit
     unit: str = "kWh"  # what the tariff counts in, so what the meters are read as
     fuel_id: str = ""  # names the repair about the home meter, so each fuel has its own
-    kwh_per_m3: float | None = None  # reads a gas meter that counts volume as energy
+    gas: GasEnergy | None = None  # reads a gas meter that counts volume as energy
 
 
 _REASONS = {
@@ -95,7 +106,9 @@ class EnergyAccountant:
         self._counted_since = meters.counted_since
         self._unit = meters.unit
         self._fuel_id = meters.fuel_id
-        self._kwh_per_m3 = meters.kwh_per_m3
+        self._gas = meters.gas
+        # Whether the saved history is known to be counted with these figures.
+        self._gas_settled = meters.gas is None
         self._lagging = False
         self.last_backfill = BackfillResult()
 
@@ -147,9 +160,11 @@ class EnergyAccountant:
         end = dt_util.utcnow().replace(minute=0, second=0, microsecond=0)
         if start >= end:
             return {}
-        return await async_read_hours(
-            self._hass, self._meters, (start, end), (self._unit, self._kwh_per_m3)
-        )
+        if not self._gas_settled:  # the meter has no state yet, so its statistics say its unit
+            meter = self._meters[CONF_IMPORT_ENERGY]
+            self._settle_gas(await async_statistic_unit(self._hass, meter))
+        read_as = (self._unit, self._gas_on if self._gas else None)
+        return await async_read_hours(self._hass, self._meters, (start, end), read_as)
 
     def read_to(self) -> datetime | None:
         """The end of the last half hour the history holds, looking back over the last weeks."""
@@ -164,12 +179,11 @@ class EnergyAccountant:
 
     def sample(self, now: datetime) -> None:
         """Read every meter once and book what each counted since its last reading."""
-        booked = False
+        booked = self._settle_gas(self._import_unit())
+        per_m3 = self._gas.latest if self._gas else None
         for key, tracker in self._trackers.items():
-            reading = quantity_of(
-                self._hass.states.get(self._meters[key]), self._unit, self._kwh_per_m3
-            )
-            rise = tracker.update(reading, now)
+            state = self._hass.states.get(self._meters[key])
+            rise = tracker.update(quantity_of(state, self._unit, per_m3), now)
             if rise is not None:
                 group, name = METER_TARGETS[key]
                 energy = SlotEnergy(**{group: {name: rise.kwh}})
@@ -180,6 +194,26 @@ class EnergyAccountant:
         self._report_home_lag(now)
         if booked:
             self._on_booked()
+
+    def _import_unit(self) -> str | None:
+        """What the import meter measures in, or None while it has no state that says."""
+        state = self._hass.states.get(self._meters.get(CONF_IMPORT_ENERGY, ""))
+        return None if state is None else state.attributes.get(ATTR_UNIT_OF_MEASUREMENT)
+
+    def _gas_on(self, moment: datetime) -> float:
+        """The kWh in a cubic metre of gas used at *moment*."""
+        assert self._gas is not None  # noqa: S101  only asked for a meter with a figure
+        return self._gas.on(moment.astimezone(self.store.history.tz).date())
+
+    def _settle_gas(self, measured: str | None) -> bool:
+        """Count the saved history again when the energy in a cubic metre was changed for days
+        in it. Says whether anything changed. Waits until the meter is known to count volume."""
+        if self._gas_settled or measured is None:
+            return False
+        self._gas_settled = True
+        changed = self.store.count_gas(self._gas if measured in GAS_VOLUME_UNITS else None)
+        self.store.schedule_save()
+        return changed
 
     def power_kw(self, meter: str) -> float | None:
         """The power a meter showed over the last few minutes, by its option key, or None."""

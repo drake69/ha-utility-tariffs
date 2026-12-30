@@ -80,7 +80,7 @@
         },
         "data_description": {
           "template": "Kun navne og tidspunkter udfyldes. Du kan tilføje flere tidsstyrede takster bagefter.",
-          "price_unit": "Hvad én enhed af din leverandørs pris er. Vælg kubikmeter, hvis regningen opkræver pr. m³."
+          "price_unit": "Hvad én pris fra din leverandør gælder for. Vælg MJ eller kubikmeter, hvis regningen er pr. MJ eller m³."
         }
       },
       "manual": {
@@ -247,6 +247,8 @@
           "import_energy_entity": "Brugt gas",
           "import_history": "Brugt gas, fra en historik uden sensor",
           "kwh_per_m3": "Energi i 1 m³ gas",
+          "heating_value": "Brændværdi",
+          "pressure_factor": "Tryk- eller korrektionsfaktor",
           "history_start": "Start på historikken",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
@@ -260,6 +262,8 @@
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
           "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
           "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11. For bygas i Japan, der sælges pr. m³, skal du bruge 12,5.",
+          "heating_value": "MJ i 1 m³ gas, hvis din regning viser det i stedet for energien ovenfor. Det er ofte omkring 38 til 40. Regningen kan kalde det HV.",
+          "pressure_factor": "Kun sammen med en brændværdi. Regningen kan kalde den PCF eller volumenkorrektion. Lad feltet stå tomt, hvis din regning ikke har en.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
@@ -534,7 +538,9 @@
       "day_used": "En prisændring starter allerede denne dag. Rediger den, eller vælg en anden dag.",
       "too_many": "Du har nået grænsen på 100 prisændringer. Fjern gamle først.",
       "day_in_future": "Vælg i dag eller en tidligere dag.",
-      "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
+      "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas eller brændværdien, fra din regning.",
+      "gas_needs_heating_value": "En tryk- eller korrektionsfaktor kræver også en brændværdi.",
+      "gas_figure_not_started": "Energien i 1 m³ gas kan gælde fra i dag eller tidligere, ikke senere.",
       "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen.",
       "meter_and_history": "Vælg sensoren eller historikken til denne måler, ikke begge.",
       "history_unreadable": "Denne historik kan ikke læses som en måler. Vælg en, der tæller op over tid, i en enhed, som prisen gælder for."
@@ -1110,6 +1116,9 @@
           "import_energy_entity": "Brugt gas",
           "import_history": "Brugt gas, fra en historik uden sensor",
           "kwh_per_m3": "Energi i 1 m³ gas",
+          "heating_value": "Brændværdi",
+          "pressure_factor": "Tryk- eller korrektionsfaktor",
+          "gas_figure_from": "Denne energi gælder fra",
           "history_start": "Start på historikken",
           "backfill_now": "Udfyld historik nu",
           "typical_amount": "Typical use",
@@ -1119,6 +1128,9 @@
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
           "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
           "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11. For bygas i Japan, der sælges pr. m³, skal du bruge 12,5.",
+          "heating_value": "MJ i 1 m³ gas, hvis din regning viser det i stedet for energien ovenfor. Det er ofte omkring 38 til 40. Regningen kan kalde det HV.",
+          "pressure_factor": "Kun sammen med en brændværdi. Regningen kan kalde den PCF eller volumenkorrektion. Lad feltet stå tomt, hvis din regning ikke har en.",
+          "gas_figure_from": "Den første dag på den regning, der har disse tal. Forbruget siden den dag tælles igen. Lad feltet stå tomt for at lade et ændret tal gælde fra i dag.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
           "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
@@ -1291,7 +1303,7 @@
         },
         "data_description": {
           "template": "Kun navne og tidspunkter udfyldes. Du kan tilføje flere tidsstyrede takster bagefter.",
-          "price_unit": "Hvad én enhed af din leverandørs pris er. Vælg kubikmeter, hvis regningen opkræver pr. m³."
+          "price_unit": "Hvad én pris fra din leverandør gælder for. Vælg MJ eller kubikmeter, hvis regningen er pr. MJ eller m³."
         }
       },
       "manual": {
@@ -1458,6 +1470,8 @@
           "import_energy_entity": "Brugt gas",
           "import_history": "Brugt gas, fra en historik uden sensor",
           "kwh_per_m3": "Energi i 1 m³ gas",
+          "heating_value": "Brændværdi",
+          "pressure_factor": "Tryk- eller korrektionsfaktor",
           "history_start": "Start på historikken",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
@@ -1471,6 +1485,8 @@
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
           "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
           "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11. For bygas i Japan, der sælges pr. m³, skal du bruge 12,5.",
+          "heating_value": "MJ i 1 m³ gas, hvis din regning viser det i stedet for energien ovenfor. Det er ofte omkring 38 til 40. Regningen kan kalde det HV.",
+          "pressure_factor": "Kun sammen med en brændværdi. Regningen kan kalde den PCF eller volumenkorrektion. Lad feltet stå tomt, hvis din regning ikke har en.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
@@ -1589,7 +1605,9 @@
       "meter_reused": "{entity} er valgt til mere end én måler. Giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet brugte, også fra sol og batteri, ikke kun det fra nettet.",
       "cost_and_day": "En pris kræver installationsdagen, og dagen kræver en pris. Udfyld begge, eller lad begge være tomme.",
       "day_in_future": "Vælg i dag eller en tidligere dag.",
-      "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
+      "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas eller brændværdien, fra din regning.",
+      "gas_needs_heating_value": "En tryk- eller korrektionsfaktor kræver også en brændværdi.",
+      "gas_figure_not_started": "Energien i 1 m³ gas kan gælde fra i dag eller tidligere, ikke senere.",
       "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen.",
       "meter_and_history": "Vælg sensoren eller historikken til denne måler, ikke begge.",
       "history_unreadable": "Denne historik kan ikke læses som en måler. Vælg en, der tæller op over tid, i en enhed, som prisen gælder for."
@@ -2071,6 +2089,7 @@
     "price_unit": {
       "options": {
         "kwh": "Én kWh",
+        "mj": "Én MJ",
         "m3": "Én kubikmeter (m³)"
       }
     }

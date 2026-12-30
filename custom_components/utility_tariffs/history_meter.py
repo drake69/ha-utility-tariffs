@@ -16,6 +16,7 @@ from homeassistant.helpers.recorder import get_instance
 from .const import (
     CONF_EXPORT_ENERGY,
     CONF_EXPORT_HISTORY,
+    CONF_HEATING_VALUE,
     CONF_IMPORT_ENERGY,
     CONF_IMPORT_HISTORY,
     CONF_KWH_PER_M3,
@@ -62,6 +63,8 @@ async def join_history(
     With an error the answers come back as they were typed, for the page to show again.
     """
     joined = {key: value for key, value in typed.items() if key not in HISTORY_FIELDS.values()}
+    # Either way to give the energy in a cubic metre will do: only whether there is one counts here.
+    per_m3 = typed.get(CONF_KWH_PER_M3) or typed.get(CONF_HEATING_VALUE)
     for meter, field in HISTORY_FIELDS.items():
         statistic = typed.get(field)
         if not statistic:
@@ -69,7 +72,7 @@ async def join_history(
         if typed.get(meter):
             return typed, {field: "meter_and_history"}
         measured = await statistic_unit(hass, statistic)
-        if meter_factor(unit, measured, typed.get(CONF_KWH_PER_M3)) is None:
+        if meter_factor(unit, measured, per_m3) is None:
             if service == SERVICE_GAS and unit == "kWh" and measured in GAS_VOLUME_UNITS:
                 return typed, {"base": "gas_needs_factor"}
             return typed, {field: "history_unreadable"}

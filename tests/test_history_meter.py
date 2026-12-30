@@ -262,6 +262,25 @@ async def test_a_gas_history_by_volume_asks_what_a_cubic_metre_holds(
     assert held.total("import") == pytest.approx(2.8317 * 11.0, abs=0.01)
 
 
+async def test_a_gas_history_by_volume_takes_the_heating_value_of_the_bill(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, stores: list[str]
+) -> None:
+    freezer.move_to(NOON)
+    await _write(hass, _utc(10), DAY, [1.0, 1.0], OPOWER_GAS, "m³", "volume")
+    entry = await setup_fuel(hass, GAS)
+
+    page = await _open(hass, entry.entry_id, "meters_gas")
+    page = await hass.config_entries.options.async_configure(
+        page["flow_id"], {"import_history": OPOWER_GAS, "heating_value": 36.0}
+    )
+    assert not page.get("errors")
+    await hass.config_entries.options.async_configure(page["flow_id"], {"next_step_id": "done"})
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    held = coordinator_of(entry, "gas").accountant.store.history.get(date(2026, 11, 10))
+    assert held.total("import") == pytest.approx(10.0, abs=0.01)
+
+
 @pytest.mark.parametrize(("unit", "unit_class", "expected"), [
     ("CCF", "volume", {CONF_IMPORT_ENERGY: OPOWER_GAS}),
     ("L", "volume", {}),

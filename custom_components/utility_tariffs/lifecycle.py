@@ -21,7 +21,6 @@ from .const import (
     CONF_BATTERY_SOC,
     CONF_HISTORY_START,
     CONF_IMPORT_ENERGY,
-    CONF_KWH_PER_M3,
     CONF_MAX_METER_KW,
     CONF_MOVED_TO,
     DOMAIN,
@@ -39,6 +38,7 @@ from .cost_statistics import CostStatistics
 from .device_prefs import DeviceList
 from .energy_store import EnergyStore
 from .fuel import Fuel
+from .gas_energy import gas_energy
 from .helper.service_access import async_prepare
 from .migrate import async_merge_entries
 from .plan_memory import counted_since
@@ -149,7 +149,7 @@ async def _async_start_accounting(
             counted_since(coordinator.data.past_plans, unit),
             unit,
             fuel.subentry_id,
-            fuel.options.get(CONF_KWH_PER_M3),
+            gas_energy(fuel.options),
         ),
         coordinator.async_update_listeners,
     )
