@@ -28,7 +28,7 @@ from utility_tariffs_lib.tariff import (
 from .bill import MAX_WAITING
 from .coordinator import TariffData
 from .in_force import InForce, in_force
-from .savings import battery_of, opening_charge
+from .savings import battery_of, opening_charge, without_battery
 
 WINDOW_DAYS = (1, 30, 365)
 ON_BY_DEFAULT = 30
@@ -95,6 +95,26 @@ def cost_over(
         sum((b.total for b in bills), Decimal(0)), None, span.days,
         bills[0].days_recorded, min(b.coverage for b in bills), len(waiting),
     )
+
+
+def battery_over(
+    history: SlotHistory, data: TariffData, options: Mapping[str, Any], span: DateRange
+) -> Decimal:
+    """The part of the saving over *span* the battery made, as `battery_saving` finds it for a
+    bill. It needs a house load, as the whole saving does."""
+    days = history.between(span.first, span.through)
+    if not any(day.total("battery_discharge") for day in days):
+        return Decimal(0)
+    without = SlotHistory.from_days(history.tz, [without_battery(day) for day in days])
+    battery = battery_of(options, opening_charge(history, span.first, span.through))
+    total, wear = Decimal(0), Decimal(0)
+    for plan in in_force(data, options, span.through, span.through):
+        definition, rules = _dated(plan, span)
+        saved = added_savings(history, definition, span, SavingsOptions(battery, rules))
+        total += added_range(without, definition, span, rules).total - saved.actual.total
+        total += saved.stored_energy_value
+        wear = saved.battery_wear  # the battery's, not a plan's, so a pair counts it once
+    return total - wear
 
 
 def saving_over(

@@ -42,7 +42,9 @@ from .const import (
     CONF_BACKFILL_NOW,
     CONF_BATTERY_CAPACITY,
     CONF_BATTERY_CHARGE_ENERGY,
+    CONF_BATTERY_COST,
     CONF_BATTERY_DISCHARGE_ENERGY,
+    CONF_BATTERY_INSTALLED,
     CONF_BATTERY_SOC,
     CONF_BATTERY_WEAR,
     CONF_BILL_MONTHS,
@@ -67,6 +69,8 @@ from .const import (
     CONF_REFRESH_NOW,
     CONF_SERVICE,
     CONF_SIGNED_UP_ON,
+    CONF_SOLAR_COST,
+    CONF_SOLAR_INSTALLED,
     CONF_SUPPLY_TARIFF,
     CONF_TYPICAL_AMOUNT,
     CONF_TYPICAL_PER,
@@ -97,6 +101,7 @@ from .options_summary import (
     battery_line,
     bills_line,
     meters_line,
+    payback_line,
     tariff_line,
     windows_line,
 )
@@ -108,7 +113,7 @@ _LOGGER = logging.getLogger(__name__)
 _INTS = (CONF_WINDOW_MINUTES, CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH)
 _FLOATS = (
     CONF_KWH_PER_M3, CONF_BATTERY_CAPACITY, CONF_BATTERY_WEAR, CONF_CONNECTED_LOAD,
-    CONF_MAX_METER_KW, CONF_TYPICAL_AMOUNT,
+    CONF_MAX_METER_KW, CONF_TYPICAL_AMOUNT, CONF_SOLAR_COST, CONF_BATTERY_COST,
 )
 
 _METER_KEYS = (CONF_IMPORT_ENERGY, CONF_EXPORT_ENERGY, CONF_HOUSE_ENERGY, CONF_HISTORY_START)
@@ -125,6 +130,9 @@ _BATTERY_KEYS = (
     CONF_BATTERY_SOC,
     CONF_BATTERY_CAPACITY,
     CONF_BATTERY_WEAR,
+)
+_PAYBACK_KEYS = (
+    CONF_SOLAR_COST, CONF_SOLAR_INSTALLED, CONF_BATTERY_COST, CONF_BATTERY_INSTALLED,
 )
 _BILL_KEYS = (
     CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH, CONF_SIGNED_UP_ON,
@@ -199,6 +207,13 @@ def _battery_page_fields(options: dict[str, Any]) -> dict[Any, Any]:
         _suggest(CONF_BATTERY_SOC, options): charge,
         _suggest(CONF_BATTERY_CAPACITY, options): _number("kWh"),
         _suggest(CONF_BATTERY_WEAR, options): _number(),
+    }
+
+
+def _payback_page_fields(options: dict[str, Any]) -> dict[Any, Any]:
+    return {
+        _suggest(key, options): _number() if key in _FLOATS else DateSelector()
+        for key in _PAYBACK_KEYS
     }
 
 
@@ -294,7 +309,7 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         self._service = SERVICE_ELECTRICITY
         pages = ["tariff_electricity", "tariff_gas", "tariff_water"]
         if self._sub(SERVICE_ELECTRICITY):
-            pages += ["meters", "battery"]
+            pages += ["meters", "battery", "payback"]
         if self._sub(SERVICE_GAS):
             pages.append("meters_gas")
         if self._sub(SERVICE_WATER):
@@ -315,6 +330,7 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
                 "meters_summary": self._meters_line(SERVICE_ELECTRICITY),
                 "meters_gas_summary": self._meters_line(SERVICE_GAS),
                 "battery_summary": battery_line(self._options_of(SERVICE_ELECTRICITY)),
+                "payback_summary": payback_line(self._options_of(SERVICE_ELECTRICITY)),
                 "store_summary": self._store_line(),
             },
         )
@@ -564,6 +580,27 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
                 options = {**options, **_answers(user_input, _BATTERY_KEYS)}
                 return self._meter_clash("battery", _battery_page_fields(options), clash)
         return await self._page("battery", _battery_page_fields(options), _BATTERY_KEYS, user_input)
+
+    async def async_step_payback(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """What solar and the battery cost and when they were installed, for the payback date."""
+        self._service = SERVICE_ELECTRICITY
+        options = self._options_of(SERVICE_ELECTRICITY)
+        if user_input is not None:
+            typed = {**options, **_answers(user_input, _PAYBACK_KEYS)}
+            if any(
+                bool(typed[cost]) != bool(typed[day])
+                for cost, day in (_PAYBACK_KEYS[:2], _PAYBACK_KEYS[2:])
+            ):
+                return self.async_show_form(
+                    step_id="payback",
+                    data_schema=_schema(_payback_page_fields(typed)),
+                    errors={"base": "cost_and_day"},
+                )
+        return await self._page(
+            "payback", _payback_page_fields(options), _PAYBACK_KEYS, user_input
+        )
 
     async def async_step_windows(
         self, user_input: dict[str, Any] | None = None

@@ -904,6 +904,12 @@
       "saving_365_days": {
         "name": "Ersparnis, letzte 365 Tage"
       },
+      "solar_payback": {
+        "name": "Solaranlage bezahlt gemacht"
+      },
+      "battery_payback": {
+        "name": "Batterie bezahlt gemacht"
+      },
       "water_import_price": {
         "name": "Wasserpreis"
       },
@@ -1034,6 +1040,7 @@
           "meters_gas": "Gaszähler",
           "meters_water": "Wasserzähler",
           "battery": "Batterie",
+          "payback": "Amortisation",
           "store": "Tarifspeicher",
           "done": "Fertig"
         },
@@ -1045,6 +1052,7 @@
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
+          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Konfigurieren schließen. Alles, was hier angezeigt wird, ist bereits gespeichert."
         }
@@ -1135,6 +1143,22 @@
           "battery_soc_entity": "Optional. Bewertet zusammen mit der Batteriegröße die in der Batterie gespeicherte Energie.",
           "battery_capacity_kwh": "Optional. Nutzbare Größe der Batterie.",
           "battery_wear_per_kwh": "Optional. Was jede der Batterie entnommene kWh an Verschleiß kostet, in der Währung des Tarifs."
+        }
+      },
+      "payback": {
+        "title": "Was Solaranlage und Batterie gekostet haben",
+        "description": "Optional. Mit Kosten und Installationstag zeigt ein Sensor den Tag, an dem sich die Solaranlage oder die Batterie laut Prognose bezahlt gemacht hat. Er bleibt unbekannt, bis ein Jahr mit der Anlage aufgezeichnet ist. Er braucht den Zähler für das ganze Haus und für die Batterie beide Batteriezähler. Hast du einen Preis für beides bezahlt, teile ihn auf.",
+        "data": {
+          "solar_cost": "Kosten der Solaranlage",
+          "solar_installed_on": "Solaranlage installiert am",
+          "battery_cost": "Kosten der Batterie",
+          "battery_installed_on": "Batterie installiert am"
+        },
+        "data_description": {
+          "solar_cost": "Was du nach Abzug einer Förderung bezahlt hast, in der Währung des Tarifs.",
+          "solar_installed_on": "Der Tag, an dem die Solaranlage in Betrieb ging.",
+          "battery_cost": "Was du nach Abzug einer Förderung bezahlt hast, in der Währung des Tarifs.",
+          "battery_installed_on": "Der Tag, an dem die Batterie in Betrieb ging."
         }
       },
       "bills": {
@@ -1537,6 +1561,7 @@
       "unknown_plan": "Wähle einen Tarif aus der Liste.",
       "backfill_needs_meter": "Wähle zuerst den Bezugszähler. Das Auffüllen liest dessen Statistiken.",
       "meter_reused": "{entity} ist für mehr als einen Zähler gewählt. Gib jedem Zähler einen eigenen Sensor. Der Zähler für das ganze Haus muss die gesamte Energie zählen, die das Haus verbraucht hat, auch von Solar und Batterie, nicht nur den Bezug aus dem Netz.",
+      "cost_and_day": "Kosten brauchen den Installationstag, und der Tag braucht Kosten. Fülle beide aus oder lass beide leer.",
       "day_in_future": "Wählen Sie heute oder einen früheren Tag.",
       "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein.",
       "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt."

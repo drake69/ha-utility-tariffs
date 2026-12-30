@@ -127,6 +127,8 @@ rating for the day.
 - A tariff with a single price all day has nothing cheap to use, so the share is 0 and cannot
   improve. The sensor is not unavailable.
 - A tariff that follows a price feed has no bands, so the sensors are unavailable for it.
+- On a network plan and a supply plan, the two prices are added first. The cheapest hours are those
+  where the sum is lowest, which can be other hours than the cheapest of either plan.
 - They read the half-hourly history, so a new plan shows them from the filled history.
 
 A fourth sensor, **Cheap electricity rating today**, labels today's share: `very_good` from 75%,
@@ -153,6 +155,25 @@ A second sensor, "Savings share this bill period", gives the saving as a percent
 bill would have been without it. It has `days_covered`, `days_in_period` and `coverage` attributes,
 so a new plan with a short history does not look like a full period. It is unknown when the bill
 without the saving is zero.
+
+### When solar and a battery pay for themselves
+
+Type what the solar system and the battery cost, and the day each was installed, under
+**Configure > Payback**. A sensor for each then gives the day it is forecast to have paid for itself:
+"Solar pays for itself" and "Battery pays for itself". If you paid one price for both, split it.
+
+- It takes the saving of the last 365 whole days, at the prices of the plan you follow now, and
+  counts from the day of installation as if every year saved the same. A system that cost 5,000 and
+  saves 500 a year has its date ten years after it was installed. It is a forecast, not a promise:
+  prices, the weather and your use will change.
+- It is unknown until a year is recorded with the equipment in place. `days_recorded` and
+  `days_needed` say how far along that is. It is also unknown when the saving is too small to pay
+  the cost back within 100 years.
+- `saving_last_365_days`, `years_to_pay_back`, `saved_so_far_estimate` and `paid_back_percent` are
+  attributes. The last two also assume that every year since the installation saved the same.
+- It needs the whole home meter. The battery needs its charge and discharge meters too. Without
+  them the whole saving counts as solar, as the two cannot be told apart.
+- It is worked out once a day, and again when the plan is read again.
 
 ### The bill line by line, and day by day
 

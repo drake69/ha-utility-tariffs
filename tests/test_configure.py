@@ -43,13 +43,15 @@ async def test_the_menu_says_what_each_page_holds_now(
     menu = await open_menu(hass, entry.entry_id)
 
     assert menu["menu_options"] == [
-        "tariff_electricity", "tariff_gas", "tariff_water", "meters", "battery", "store", "done"
+        "tariff_electricity", "tariff_gas", "tariff_water", "meters", "battery", "payback",
+        "store", "done",
     ]
     lines = menu["description_placeholders"]
     assert lines["electricity_summary"] == "P Energy Plan (Urban) (IE)"
     assert lines["gas_summary"] == "not followed yet, choose a gas plan"
     assert lines["meters_summary"] == "import sensor.grid_in"
     assert lines["battery_summary"] == "no battery set"
+    assert lines["payback_summary"] == "no cost set"
     assert lines["saved"] == ""
     hass.config_entries.options.async_abort(menu["flow_id"])
     await hass.config_entries.async_unload(entry.entry_id)

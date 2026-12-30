@@ -904,6 +904,12 @@
       "saving_365_days": {
         "name": "Risparmio, ultimi 365 giorni"
       },
+      "solar_payback": {
+        "name": "Solare ripagato"
+      },
+      "battery_payback": {
+        "name": "Batteria ripagata"
+      },
       "water_import_price": {
         "name": "Prezzo dell'acqua"
       },
@@ -1034,6 +1040,7 @@
           "meters_gas": "Contatore del gas",
           "meters_water": "Contatore dell'acqua",
           "battery": "Batteria",
+          "payback": "Ammortamento",
           "store": "Archivio delle tariffe",
           "done": "Fatto"
         },
@@ -1045,6 +1052,7 @@
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
+          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Chiudi Configura. Tutto ciò che è mostrato qui è già salvato."
         }
@@ -1135,6 +1143,22 @@
           "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
           "battery_capacity_kwh": "Facoltativo. Capacità utilizzabile della batteria.",
           "battery_wear_per_kwh": "Facoltativo. Quanto costa in usura ogni kWh prelevato dalla batteria, nella valuta della tariffa."
+        }
+      },
+      "payback": {
+        "title": "Quanto sono costati il solare e la batteria",
+        "description": "Facoltativo. Con un costo e il giorno di installazione, un sensore dà il giorno in cui si prevede che il solare o la batteria si sia ripagato. Resta sconosciuto finché non è registrato un anno con l'impianto installato. Serve il contatore di tutta la casa e, per la batteria, entrambi i suoi contatori. Se hai pagato un solo prezzo per entrambi, dividilo.",
+        "data": {
+          "solar_cost": "Costo dell'impianto solare",
+          "solar_installed_on": "Solare installato il",
+          "battery_cost": "Costo della batteria",
+          "battery_installed_on": "Batteria installata il"
+        },
+        "data_description": {
+          "solar_cost": "Quanto hai pagato al netto di eventuali contributi, nella valuta della tariffa.",
+          "solar_installed_on": "Il giorno in cui il solare ha iniziato a funzionare.",
+          "battery_cost": "Quanto hai pagato al netto di eventuali contributi, nella valuta della tariffa.",
+          "battery_installed_on": "Il giorno in cui la batteria ha iniziato a funzionare."
         }
       },
       "bills": {
@@ -1537,6 +1561,7 @@
       "unknown_plan": "Scegli un'offerta dall'elenco.",
       "backfill_needs_meter": "Scegli prima il contatore di prelievo. Il riempimento ne legge le statistiche.",
       "meter_reused": "{entity} è scelto per più di un contatore. Dai a ogni contatore il suo sensore. Il contatore di tutta la casa deve contare tutta l'energia usata, compresi solare e batteria, non solo quella dalla rete.",
+      "cost_and_day": "Un costo richiede il giorno di installazione, e il giorno richiede un costo. Compila entrambi o lascia entrambi vuoti.",
       "day_in_future": "Scegli oggi o un giorno precedente.",
       "gas_needs_factor": "Questo contatore misura il gas a volume. Inserisci l'energia di 1 m³ di gas, dalla bolletta.",
       "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume."

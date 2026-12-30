@@ -3,6 +3,24 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## Unreleased
+
+**Upgrading**
+
+- On a network plan and a supply plan, the hourly import cost for the Energy dashboard was too low: it left out the energy price of the supply plan. The whole history is written again when Home Assistant starts, so past days on that dashboard go up to what they really cost.
+
+**Added**
+
+- **When solar and the battery pay for themselves.** Type what each cost and the day it was installed under **Configure > Payback**, and a sensor gives the day it is forecast to have paid for itself. It uses the saving of the last 365 days, so it stays unknown until a year is recorded. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#when-solar-and-a-battery-pay-for-themselves).
+- **A note where plans hold the whole bill.** In a country where only some suppliers or areas are missing, the plan page now says that each plan listed holds every charge on the bill. **Tariff summary** has it as `whole_bill`.
+
+**Fixes**
+
+- **Your grid meters are suggested again.** On Home Assistant 2026.5 and later, setup did not suggest the import and export meters you chose in the Energy dashboard.
+- **A network plan and a supply plan are added everywhere.** The hourly import cost, the cheap electricity sensors, the ways to pay less and **Tariff price changes** followed the network plan alone. So did the price of the next kWh on a plan with price steps.
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+
 ## 1.12.0b3
 
 This beta puts a cost on each run of a device, and gives each device sensors you can turn on. Tell us if a run starts or ends at the wrong time, or if a device you know ran is not listed.

@@ -9,6 +9,7 @@ from .const import (
     CHEAP_BAND,
     CONF_BATTERY_CAPACITY,
     CONF_BATTERY_CHARGE_ENERGY,
+    CONF_BATTERY_COST,
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_BATTERY_SOC,
     CONF_BILL_MONTHS,
@@ -19,6 +20,7 @@ from .const import (
     CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
     CONF_MANUAL,
+    CONF_SOLAR_COST,
     CONF_WINDOW_MINUTES,
     DEFAULT_WINDOW_MINUTES,
     ONE_METER_SERVICES,
@@ -62,6 +64,12 @@ def battery_line(options: Mapping[str, Any]) -> str:
     if options.get(CONF_BATTERY_DISCHARGE_ENERGY):
         parts.append(f"discharge {options[CONF_BATTERY_DISCHARGE_ENERGY]}")
     return ", ".join(parts) if parts else "no battery set"
+
+
+def payback_line(options: Mapping[str, Any]) -> str:
+    costs = (("solar", CONF_SOLAR_COST), ("battery", CONF_BATTERY_COST))
+    parts = [f"{name} {options[key]:g}" for name, key in costs if options.get(key)]
+    return ", ".join(parts) if parts else "no cost set"
 
 
 def bills_line(options: Mapping[str, Any]) -> str:

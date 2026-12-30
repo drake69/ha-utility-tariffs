@@ -20,7 +20,7 @@ from utility_tariffs_lib.tariff import PriceStep
 from utility_tariffs_lib.tariffstore import folder_reader
 
 from custom_components.utility_tariffs.const import CHEAP_BELOW_AVERAGE, CONF_IMPORT_ENERGY
-from custom_components.utility_tariffs.cost_statistics import PAIRED, statistic_id
+from custom_components.utility_tariffs.cost_statistics import statistic_id
 from custom_components.utility_tariffs.pair_bands import bands_now
 from custom_components.utility_tariffs.tier import add_steps
 from tests.support.building import build_store
@@ -131,22 +131,6 @@ async def test_the_steps_of_one_plan_are_added_to_the_price_of_the_other(
     standing = 1.24 / 24
     assert cost[9] == pytest.approx(8 * (0.1 + 0.3) + standing)
     assert cost[10] == pytest.approx(2 * (0.1 + 0.02) + 4 * (0.15 + 0.02) + standing)
-
-
-async def test_totals_saved_with_the_network_plan_alone_are_written_again(
-    hass: HomeAssistant, follow: Callable[..., Any]
-) -> None:
-    coordinator = coordinator_of(await follow(_supply()))
-    stats = coordinator.cost_stats
-    book_import(coordinator.accountant, 1.0, 2, day=10)
-    await stats._store.async_save({"day": "2026-11-13", "import": 5.0, "export": 0.0})
-
-    first = await stats.async_refresh()
-    second = await stats.async_refresh()
-
-    assert first.first_day == date(2026, 11, 10)
-    assert (await stats._store.async_load())[PAIRED] is True
-    assert second.first_day != first.first_day  # from then on only the last days
 
 
 async def test_days_before_the_supply_plan_has_prices_are_left_out(

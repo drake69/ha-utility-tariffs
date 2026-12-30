@@ -904,6 +904,12 @@
       "saving_365_days": {
         "name": "Économie, 365 derniers jours"
       },
+      "solar_payback": {
+        "name": "Solaire amorti"
+      },
+      "battery_payback": {
+        "name": "Batterie amortie"
+      },
       "water_import_price": {
         "name": "Prix de l'eau"
       },
@@ -1034,6 +1040,7 @@
           "meters_gas": "Compteur de gaz",
           "meters_water": "Compteur d'eau",
           "battery": "Batterie",
+          "payback": "Amortissement",
           "store": "Base de tarifs",
           "done": "Terminé"
         },
@@ -1045,6 +1052,7 @@
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
+          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Fermer Configurer. Tout ce qui est affiché ici est déjà enregistré."
         }
@@ -1135,6 +1143,22 @@
           "battery_soc_entity": "Facultatif. Avec la capacité de la batterie, valorise l'énergie qu'elle contient.",
           "battery_capacity_kwh": "Facultatif. Capacité utile de la batterie.",
           "battery_wear_per_kwh": "Facultatif. Ce que chaque kWh sorti de la batterie coûte en usure, dans la devise du tarif."
+        }
+      },
+      "payback": {
+        "title": "Ce que le solaire et la batterie ont coûté",
+        "description": "Facultatif. Avec un coût et le jour d'installation, un capteur donne le jour où le solaire ou la batterie devrait être amorti. Il reste inconnu tant qu'une année n'est pas enregistrée avec l'équipement en place. Il faut le compteur de toute la maison et, pour la batterie, ses deux compteurs. Si vous avez payé un seul prix pour les deux, répartissez-le.",
+        "data": {
+          "solar_cost": "Coût de l'installation solaire",
+          "solar_installed_on": "Solaire installé le",
+          "battery_cost": "Coût de la batterie",
+          "battery_installed_on": "Batterie installée le"
+        },
+        "data_description": {
+          "solar_cost": "Ce que vous avez payé après toute aide, dans la devise du tarif.",
+          "solar_installed_on": "Le jour où le solaire a commencé à fonctionner.",
+          "battery_cost": "Ce que vous avez payé après toute aide, dans la devise du tarif.",
+          "battery_installed_on": "Le jour où la batterie a commencé à fonctionner."
         }
       },
       "bills": {
@@ -1537,6 +1561,7 @@
       "unknown_plan": "Choisissez une offre dans la liste.",
       "backfill_needs_meter": "Choisissez d'abord le compteur d'achat. Le remplissage lit ses statistiques.",
       "meter_reused": "{entity} est choisi pour plus d'un compteur. Donnez à chaque compteur son propre capteur. Le compteur de toute la maison doit compter toute l'énergie utilisée, solaire et batterie comprises, pas seulement celle venue du réseau.",
+      "cost_and_day": "Un coût demande le jour d'installation, et le jour demande un coût. Remplissez les deux ou laissez les deux vides.",
       "day_in_future": "Choisissez aujourd'hui ou un jour antérieur.",
       "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz, d'après votre facture.",
       "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume."

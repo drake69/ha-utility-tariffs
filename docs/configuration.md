@@ -13,6 +13,7 @@ with a line saying what is set now. Open a page, change it and you come back to 
 | Electricity tariff, Gas tariff, Water tariff | **Choose a different plan** with the same pages as setup: country, supplier and plan, area, or your own rates. A Bills page follows, for the day a bill starts, how long it runs and, for electricity, the connected load. The same page, and the window length and cheap rule, can also be opened from the tariff page without changing the plan, because they belong to that fuel's tariff. The sensors keep their entity IDs and history. Each service is changed from this one Configure. A fuel that is not followed yet shows "not followed yet" and is added when you come back to the list |
 | Energy meters (Gas meter for gas, Water meter for water) | The import, export and whole-home sensors, the start of history and the largest rise a meter can show. **Fill history now** reads the meters' statistics and fills the half hours nothing was booked for when you save. It is the same as the `backfill` action |
 | Battery | The battery's discharge and charge meters, charge level, size and wear. Electricity only |
+| Payback | What the solar system and the battery cost and the day each was installed. Electricity only |
 | Tariff store | Read the store again, or delete the saved files. Both happen when you save |
 
 | Option | Meaning |
@@ -20,6 +21,7 @@ with a line saying what is set now. Open a page, change it and you come back to 
 | Window length | Minutes in the cheapest and dearest windows, 30 to 720 in steps of 30 (default 120) |
 | Energy imported, exported, used by the home, taken out of the battery | Sensors in kWh that only ever rise. The import meter switches the bill on |
 | Battery charge, size and wear per kWh | Used with the home meter to value the energy the battery holds |
+| Cost of the solar system, cost of the battery, and the day each was installed | Optional. For the [payback date](features.md#when-solar-and-a-battery-pay-for-themselves). A cost needs its day and a day needs its cost |
 | Connected load (kW) | Only for a tariff that charges per kW of connected (sanctioned) load, as some in India do. Find it on your bill or supply agreement. Without it that tariff shows prices but no bill, and its bill service reports that the load is missing |
 | Largest rise a meter can show (kW) | The most power your home could draw, default 100. A meter reading that rises faster than this is left out of the bill and raises a repair issue. A meter reset, or a meter that comes back after being unavailable, is left out without a repair |
 | Start of history | Optional. The first day to fill from your meters' hourly statistics when the plan starts. Leave empty for the last year. Saving the options runs the fill again |

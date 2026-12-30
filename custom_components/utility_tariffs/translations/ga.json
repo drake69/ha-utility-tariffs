@@ -904,6 +904,12 @@
       "saving_365_days": {
         "name": "Sábháil, na 365 lá seo caite"
       },
+      "solar_payback": {
+        "name": "Costas na gréine íoctha ar ais"
+      },
+      "battery_payback": {
+        "name": "Costas an cheallra íoctha ar ais"
+      },
       "water_import_price": {
         "name": "Praghas uisce"
       },
@@ -1034,6 +1040,7 @@
           "meters_gas": "Méadar gáis",
           "meters_water": "Méadar uisce",
           "battery": "Baitéar",
+          "payback": "Aisíoc",
           "store": "Stór taraifí",
           "done": "Déanta"
         },
@@ -1045,6 +1052,7 @@
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
+          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Dún Cumraigh. Tá gach rud a thaispeántar anseo sábháilte cheana."
         }
@@ -1135,6 +1143,22 @@
           "battery_soc_entity": "Roghnach. Le méid an bhaitéir, luacháiltear an fuinneamh atá sa bhaitéir.",
           "battery_capacity_kwh": "Roghnach. Méid inúsáidte an bhaitéir.",
           "battery_wear_per_kwh": "Roghnach. An costas caithimh ar gach kWh a bhaintear den bhaitéir, in airgeadra na taraife."
+        }
+      },
+      "payback": {
+        "title": "An costas a bhí ar an ngrian agus ar an gceallra",
+        "description": "Roghnach. Le costas agus an lá suiteála, tugann braiteoir an lá a bhfuil sé tuartha go mbeidh a gcostas íoctha ar ais ag na painéil ghréine nó ag an gceallra. Bíonn sé anaithnid go dtí go mbeidh bliain taifeadta leis an trealamh in áit. Teastaíonn méadar an tí ar fad, agus an dá mhéadar ceallra don cheallra. Má d'íoc tú praghas amháin ar an dá rud, roinn é.",
+        "data": {
+          "solar_cost": "Costas an chórais ghréine",
+          "solar_installed_on": "Grian suiteáilte ar",
+          "battery_cost": "Costas an cheallra",
+          "battery_installed_on": "Ceallra suiteáilte ar"
+        },
+        "data_description": {
+          "solar_cost": "An méid a d'íoc tú tar éis aon deontais, in airgeadra an taraife.",
+          "solar_installed_on": "An lá a thosaigh an córas gréine ag obair.",
+          "battery_cost": "An méid a d'íoc tú tar éis aon deontais, in airgeadra an taraife.",
+          "battery_installed_on": "An lá a thosaigh an ceallra ag obair."
         }
       },
       "bills": {
@@ -1537,6 +1561,7 @@
       "unknown_plan": "Roghnaigh plean ón liosta.",
       "backfill_needs_meter": "Roghnaigh an méadar allmhairiúcháin ar dtús. Léann an líonadh a staitisticí.",
       "meter_reused": "Roghnaíodh {entity} do níos mó ná méadar amháin. Tabhair braiteoir ar leith do gach méadar. Caithfidh méadar an tí iomláin an fhuinneamh go léir a d'úsáid an teach a chomhaireamh, solas na gréine agus ceallra san áireamh, ní hamháin an méid a tháinig ón ngreille.",
+      "cost_and_day": "Teastaíonn an lá suiteála le costas, agus costas leis an lá. Líon an dá cheann, nó fág an dá cheann folamh.",
       "day_in_future": "Roghnaigh inniu nó lá níos luaithe.",
       "gas_needs_factor": "Comhaireann an méadar seo gás de réir toirte. Líon isteach an fuinneamh in 1 m³ de ghás, ó do bhille.",
       "gas_needs_volume": "Is in aghaidh an m³ é do phraghas, mar sin roghnaigh méadar a chomhaireann gás de réir toirte."

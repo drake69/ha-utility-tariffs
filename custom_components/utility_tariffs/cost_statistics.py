@@ -66,7 +66,6 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 _VERSION = 1
-PAIRED = "paired"  # saved with the totals: they hold both plans of a pair
 _EARLIEST = date(2000, 1, 1)
 # A day with no price holds the checkpoint back for this many days, so a feed that was late is
 # repriced when it catches up. A day that never gets a price must not hold it for ever.
@@ -110,7 +109,7 @@ class CostStatistics:
     async def async_refresh(self) -> Written:
         """Write the hours since the saved checkpoint, or everything when there is none."""
         saved = await self._store.async_load()
-        if not saved or self._half_priced(saved):
+        if not saved:
             return await self.async_rebuild()
         try:
             day = date.fromisoformat(saved["day"])
@@ -118,12 +117,6 @@ class CostStatistics:
         except (KeyError, ValueError, TypeError):
             return await self.async_rebuild()
         return await self._write(day, base)
-
-    def _half_priced(self, saved: dict[str, Any]) -> bool:
-        """Whether the totals saved of a pair hold the energy of the network plan alone, as an
-        earlier version wrote them."""
-        data = self._coordinator.data
-        return data is not None and data.paired and not saved.get(PAIRED)
 
     async def async_rebuild(self) -> Written:
         """Write every hour the history holds, from a total of nothing."""
@@ -167,9 +160,7 @@ class CostStatistics:
             sums[flow] = _total_before(rows, checkpoint_at, base[flow])
             written += len(rows)
             unpriced += unpriced_kwh(days, flow, basis)
-        await self._store.async_save(
-            {"day": checkpoint_day.isoformat(), **sums, PAIRED: data.paired}
-        )
+        await self._store.async_save({"day": checkpoint_day.isoformat(), **sums})
         self._report_unpriced(unpriced)
         _LOGGER.info("Wrote %d hours of cost statistics for %s", written, coordinator.fuel.title)
         await self._refresh_export_credit()
