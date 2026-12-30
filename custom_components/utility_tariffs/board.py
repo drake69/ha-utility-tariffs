@@ -51,6 +51,7 @@ class BillBook:
     bills: list[dict[str, Any]] = field(default_factory=list)
     days: dict[date, list[dict[str, Any]]] = field(default_factory=dict)
     today: DayCache = field(default_factory=DayCache)  # the days of the bill so far
+    week: DayCache = field(default_factory=DayCache)  # the last seven days
 
     def read(self, home: Home) -> None:
         """Price the bills again if anything behind them moved."""
@@ -205,7 +206,6 @@ def register_commands(hass: HomeAssistant) -> None:
     )
     from homeassistant.helpers import config_validation as cv  # noqa: PLC0415
 
-    books: dict[str, BillBook] = {}
     board: dict[Any, Any] = {vol.Required("type"): WS_BOARD, vol.Required("key"): str}
     days: dict[Any, Any] = {
         vol.Required("type"): WS_DAYS, vol.Required("key"): str, vol.Required("end"): cv.date,
@@ -220,7 +220,7 @@ def register_commands(hass: HomeAssistant) -> None:
         if coordinator is None:
             connection.send_error(msg["id"], "not_found", "That tariff is not loaded")
             return
-        book = books.setdefault(msg["key"], BillBook())
+        book = coordinator.held("bill_book", BillBook)
         connection.send_result(msg["id"], await board_of(hass, coordinator, book))
 
     @websocket_command(days)
@@ -230,10 +230,10 @@ def register_commands(hass: HomeAssistant) -> None:
     ) -> None:
         coordinator = coordinator_for(hass, msg["key"])
         home = None if coordinator is None else home_of(coordinator)
-        if home is None:
+        if coordinator is None or home is None:
             connection.send_error(msg["id"], "not_found", "That tariff is not loaded")
             return
-        book = books.setdefault(msg["key"], BillBook())
+        book = coordinator.held("bill_book", BillBook)
         found = await hass.async_add_executor_job(book.days_of, home, msg["end"])
         connection.send_result(msg["id"], {"days": found})
 

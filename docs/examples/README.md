@@ -52,9 +52,9 @@ the bill is heading, because a day on its own does not say which step of the pri
 
 | Page | What it shows |
 | --- | --- |
-| Overview | What you are paying or earning an hour, spent today, where the bill is heading and the last bill. Prices today and tomorrow, today hour by hour, this bill, and the best time to run something. The slider replays today. A line marked **Needs you** appears only when another plan would have cost less |
+| Overview | What you are paying or earning an hour, spent today, where the bill is heading and the last bill. Prices today and tomorrow, today hour by hour, this bill, the best time to run something and the devices costing most today. The slider replays today. A line marked **Needs you** appears only when another plan would have cost less |
 | Prices | The prices ahead, the best time for five jobs, your rates with their hours, the standing charge, and each price change |
-| Your home | What solar and the battery saved, in all and each day, where the energy came from, how much the home uses, the load that is always on, and what you buy by weekday and hour |
+| Your home | [What each device cost](../features.md#what-each-device-cost), what solar and the battery saved, in all and each day, where the energy came from, how much the home uses, the load that is always on, and what you buy by weekday and hour |
 | Bills | **Line by line**, **day by day** and **bill by bill**. The arrows, or a tap on a bar, open an earlier bill, and its lines and days follow. The bars show what each bill would have been without solar and a battery, with what selling paid you on top |
 | Plan | Your plan among the others, with the range to compare over, ways to pay less, and the same bills line by line on the cheapest other plan |
 

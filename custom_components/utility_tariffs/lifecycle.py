@@ -36,6 +36,7 @@ from .const import (
 )
 from .coordinator import Coordinators, TariffConfigEntry, TariffCoordinator
 from .cost_statistics import CostStatistics
+from .device_prefs import DeviceList
 from .energy_store import EnergyStore
 from .fuel import Fuel
 from .helper.service_access import async_prepare
@@ -225,6 +226,7 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry[Any]) -> No
     """
     if not [e for e in hass.config_entries.async_entries(DOMAIN) if e.entry_id != entry.entry_id]:
         await async_remove_resource(hass)
+        await DeviceList(hass).async_remove()
     if entry.data.get(CONF_MOVED_TO):
         return
     keys = [Fuel(entry, subentry_id).store_key for subentry_id in entry.subentries]
