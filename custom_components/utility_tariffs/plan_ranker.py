@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import TYPE_CHECKING, Any
 
@@ -29,6 +29,7 @@ from utility_tariffs_lib.tariff import (
     TariffDefinition,
     bill_dates,
     price_period,
+    with_dates_of,
 )
 from utility_tariffs_lib.tariffranking import (
     Candidate,
@@ -193,15 +194,10 @@ class PlanRanker:
         return _Comparison(
             [Candidate(CURRENT, "Your plan", definition), *others],
             plans,
-            self._bill_dates(period_rules(options, data.is_holiday)),
+            # Every plan is priced over the household's bills, never those of its own start day.
+            with_dates_of(definition, period_rules(options, data.is_holiday)),
             (found.other_area + found.unreadable, found.other_kind),
         )
-
-    def _bill_dates(self, rules: PeriodRules) -> PeriodRules:
-        """*rules* with every date filled in from the followed plan, so that another plan is priced
-        over the household's bills and never over those of its own start day."""
-        day, months, month = period_dates(self._coordinator.data.definition, rules)
-        return replace(rules, start_day=day, months=months, start_month=month)
 
     def _year(self, through: date, rules: PeriodRules) -> Sequence[DayRange]:
         """The whole bills of the last year, the oldest first."""
