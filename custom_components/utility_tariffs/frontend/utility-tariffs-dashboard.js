@@ -13,6 +13,7 @@ import {
 } from "./utility-tariffs-tile.js";
 import { SKIES, POWER_CSS, moment, momentsOf, pageIcon, powerPicture, record } from "./utility-tariffs-power.js";
 import { DEVICES_CSS, face, front, followed, relive, carsPart, warmPart, runsPart, tipsPart, saveCard, lookChoice, lookChange } from "./utility-tariffs-devices.js";
+import { USES_CSS, usesColumn, useChange } from "./utility-tariffs-uses.js";
 
 const CARD = "utility-tariffs-dashboard";
 const EDITOR = "utility-tariffs-dashboard-editor";
@@ -165,6 +166,13 @@ const devices = {
 
   /* The biggest saving of each device. */
   ways(hass, key) { return this.kept(hass, "device_ways", key); },
+
+  /* What a home's water, gas or oil went on, and what its boiler and tank can be read from. */
+  uses(hass, key) { return this.kept(hass, "uses", key); },
+  useChoices(hass, key) { return this.kept(hass, "uses_choices", key); },
+  async changeUse(hass, key, change) {
+    this.told[`${key} uses`] = { asked: Date.now(), found: await hass.callWS({ type: "utility_tariffs/uses_change", key, ...change }) };
+  },
 
   /* The costs over a range: undefined while they are read, null when that failed. */
   costs(hass, key, range, end = null) {
@@ -880,6 +888,12 @@ const grid = (...cards) => `<div class="grid">${cards.filter(Boolean).join("")}<
 const loose = (...cards) => grid(...cards).replace('class="grid"', 'class="grid loose"');
 const stackOf = (...cards) => { const kept = cards.filter(Boolean); return kept.length ? `<div class="col">${kept.join("")}</div>` : ""; };
 
+/* What the water, gas or oil went on, with the way to set up a boiler or a tank for an administrator. */
+function usesCards(view) {
+  const found = devices.uses(view.hass, view.tile.key), folds = view.card.folds, opened = isAdmin(view) && folds?.has("uses");
+  return found ? usesColumn(view, found, { admin: isAdmin(view), choices: opened ? devices.useChoices(view.hass, view.tile.key) : null, failed: view.card.useFailed }) : ["", "", "", ""];
+}
+
 const DRAW = {
   overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), bestCard(view, 3, true), topDevicesCard(view)) + unsetCard(view),
   prices: (view) => grid(priceCard(view, true), bestCard(view, 5, false), ratesCard(view), changesCard(view)),
@@ -887,9 +901,9 @@ const DRAW = {
   bills: (view) => dateAsk(view) + loose(stackOf(linesCard(view), datesCard(view)), stackOf(daysCard(view), stackCard(view))),
   plan: (view) => loose(stackOf(ranksCard(view), waysCard(view)), switchCard(view)),
   // Gas, water and a utility of your own have one meter, so everything fits one page.
-  one: (view) => dateAsk(view) + loose(...(view.st.known
+  one: (view) => { const [tank, uses, less, setup] = usesCards(view), side = tank || uses || less; return dateAsk(view) + loose(...(view.st.known
     ? [stackOf(linesCard(view), datesCard(view)), stackOf(view.st.hours.some((v) => v !== null) ? todayCard(view, false) : "", daysCard(view), stackCard(view)), stackOf(ranksCard(view), waysCard(view)), switchCard(view)]
-    : [estimateCard(view)]), ratesCard(view), changesCard(view)),
+    : [estimateCard(view)]), ...(side ? [stackOf(tank, uses), stackOf(less, ratesCard(view), changesCard(view), setup)] : [ratesCard(view), changesCard(view), setup])); },
 };
 
 const CSS = `
@@ -979,7 +993,7 @@ details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-wei
 .phone nav{gap:5px}.phone nav button{padding:0 4px;font-size:15px}.phone .card{padding:16px 16px 18px}.phone .chart{font-size:14.5px}.phone table{font-size:15px}.phone .falls .fall>span:first-child{width:96px}
 .flow{animation:flow 1.6s linear infinite}.flow.out{animation-direction:reverse}
 @keyframes flow{to{stroke-dashoffset:-10}}
-@media (prefers-reduced-motion:reduce){.flow{animation:none}}${READ_CSS}${DEVICES_CSS}`;
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}${READ_CSS}${DEVICES_CSS}${USES_CSS}`;
 
 class TariffDashboard extends HTMLElement {
   constructor() {
@@ -1090,8 +1104,9 @@ class TariffDashboard extends HTMLElement {
   redraw() {
     if (this.playing) return;
     if (this.at !== null) { this.draw(true); return; }
-    const typing = this.shadowRoot?.activeElement?.matches?.("input[type=text], select");
+    const typing = this.shadowRoot?.activeElement?.matches?.("input[type=text], input[type=number], select");
     if (this.dates.end && (this.page === "bills" || this.tile()?.service !== "electricity")) return;
+    if (typing && this.tile()?.service !== "electricity") return;
     if (this.dev.choosing && (this.dev.asking || typing) && this.page === "home") return;
     this.draw();
   }
@@ -1228,6 +1243,7 @@ class TariffDashboard extends HTMLElement {
   /* A name is saved when it is left, and a holder when it is picked. */
   async changed(event) {
     const { name, group, bill } = event.target.dataset, value = event.target.value.trim(), look = lookChange(event.target.dataset, value, (id) => this.sensor(id));
+    if (event.target.dataset.use) { await this.changeUse(event.target.dataset.use, value); return; }
     if (bill) { this.dates[bill] = value; await this.previewDate(); return; }
     if (look) await this.changeDevice(look);
     if (name) {
@@ -1236,6 +1252,18 @@ class TariffDashboard extends HTMLElement {
       await this.changeDevice({ change: "name", device: name, name: value }, () => setTimeout(() => this.redraw(), 400)); // not under a press that is on its way
     }
     if (group) for (const x of this.groups().find((g) => g.id === group).sensors.filter((one) => one.listed)) await this.changeDevice({ change: "inside", device: x.id, ...(value ? { inside: value } : {}) });
+  }
+
+  /* Keep which entity a boiler or a tank is read from. */
+  async changeUse(role, value) {
+    this.useFailed = false;
+    try {
+      await devices.changeUse(this._hass, this.tile().key, useChange(role, value));
+    } catch (err) {
+      console.error("Utility Tariffs: could not save the boiler or the tank", err);
+      this.useFailed = true;
+    }
+    this.draw();
   }
 
   /* A cost someone chose in the Energy dashboard is replaced only after they are asked. */
@@ -1284,7 +1312,10 @@ class TariffDashboard extends HTMLElement {
 
   folded(event) {
     const key = event.target.dataset?.key;
-    if (key) this.folds[event.target.open ? "add" : "delete"](key);
+    if (!key) return;
+    const opened = event.target.open && !this.folds.has(key);
+    this.folds[event.target.open ? "add" : "delete"](key);
+    if (opened && key === "uses") this.draw(); // what can be chosen is read when it is asked for
   }
 
   /* The moments of today the slider stops at. */

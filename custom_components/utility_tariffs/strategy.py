@@ -35,6 +35,7 @@ from .const import DOMAIN
 from .dashboard import build_dashboard
 from .device_commands import register_commands as register_device_commands
 from .tile import register_command as register_tile_command
+from .use_commands import register_commands as register_use_commands
 
 if TYPE_CHECKING:
     from homeassistant.components.websocket_api.connection import ActiveConnection
@@ -52,6 +53,8 @@ POWER_PATH = f"/{DOMAIN}/utility-tariffs-power.js"
 POWER_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-power.js"
 DEVICES_PATH = f"/{DOMAIN}/utility-tariffs-devices.js"
 DEVICES_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-devices.js"
+USES_PATH = f"/{DOMAIN}/utility-tariffs-uses.js"
+USES_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-uses.js"
 BOARD_PATH = f"/{DOMAIN}/utility-tariffs-dashboard.js"
 BOARD_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-dashboard.js"
 WORDS_PATH = f"/{DOMAIN}/words"
@@ -76,6 +79,7 @@ async def async_register_strategy(hass: HomeAssistant) -> None:
     register_board_commands(hass)
     register_bill_date_commands(hass)
     register_device_commands(hass)
+    register_use_commands(hass)
     if getattr(hass, "http", None) is None:
         return
     try:
@@ -102,6 +106,7 @@ def _served() -> list[tuple[str, Path, str]]:
         (TILE_PATH, TILE_FILE, "tile_script"),
         (POWER_PATH, POWER_FILE, "power_script"),
         (DEVICES_PATH, DEVICES_FILE, "devices_script"),
+        (USES_PATH, USES_FILE, "uses_script"),
         (BOARD_PATH, BOARD_FILE, "dashboard_script"),
         *words,
     ]

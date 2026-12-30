@@ -46,6 +46,7 @@ from .plan_ranker import PlanRanker
 from .services import async_register_services
 from .strategy import async_register_strategy, async_remove_resource
 from .units import MAX_RISE_PER_HOUR
+from .use_setup import SetupStore
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
@@ -250,6 +251,7 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry[Any]) -> No
     if not [e for e in hass.config_entries.async_entries(DOMAIN) if e.entry_id != entry.entry_id]:
         await async_remove_resource(hass)
         await DeviceList(hass).async_remove()
+        await SetupStore(hass).async_remove()
     if entry.data.get(CONF_MOVED_TO):
         return
     keys = [Fuel(entry, subentry_id).store_key for subentry_id in entry.subentries]

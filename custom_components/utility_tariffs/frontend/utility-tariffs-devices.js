@@ -233,7 +233,12 @@ function advised(view, tip, look, names = {}) {
 }
 
 function tipsPart(view, d, tips, names) {
-  return tips.map((tip) => advised(view, tip, d.look, names)).filter(Boolean).map((tip) => `<div class="advice ${tip.fine ? "ok" : ""}"><ha-icon icon="mdi:${tip.fine ? "check-circle-outline" : "lightbulb-on-outline"}" aria-hidden="true"></ha-icon><div><b>${esc(tip.title)}</b><p>${esc(tip.note)}</p></div></div>`).join("");
+  return tips.map((tip) => advised(view, tip, d.look, names)).filter(Boolean).map(tipBox).join("");
+}
+
+/* One piece of advice, in green when there is nothing to change. */
+function tipBox(tip) {
+  return `<div class="advice ${tip.fine ? "ok" : ""}"><ha-icon icon="mdi:${tip.fine ? "check-circle-outline" : "lightbulb-on-outline"}" aria-hidden="true"></ha-icon><div><b>${esc(tip.title)}</b><p>${esc(tip.note)}</p></div></div>`;
 }
 
 /* The biggest saving of each device, the biggest first. A tap opens the device. */
@@ -293,4 +298,4 @@ function lookChange({ kindOf, carOf, role, awake, of }, value, sensor) {
   return null;
 }
 
-export { DEVICES_CSS, face, front, liveOf, carNow, followed, relive, carsPart, warmPart, runsPart, tipsPart, saveCard, lookChoice, lookChange };
+export { DEVICES_CSS, degrees, field, tipBox, face, front, liveOf, carNow, followed, relive, carsPart, warmPart, runsPart, tipsPart, saveCard, lookChoice, lookChange };
