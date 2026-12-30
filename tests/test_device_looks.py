@@ -54,7 +54,8 @@ def use_plan(request: pytest.FixtureRequest, use_store: Callable[..., Path]) -> 
     """Follow the plan given in place of the one the store has."""
     folder = use_store()
     (folder / "ie" / "p" / "plan" / "1.json").write_text(
-        layout.dumps_tariff({**request.param, "areas": {"urban": request.param["areas"]["all"]}}),
+        layout.dumps_tariff({**request.param, "areas": {
+            "urban": {**request.param["areas"]["all"], "label": "Urban"}}}),
         "utf-8",
     )
     build_store(folder)
@@ -358,9 +359,11 @@ async def _at_the_peak(hass: HomeAssistant, heater: float) -> None:
     """The oven and the heater in the hour that holds the highest half hour of this bill."""
     [entry] = hass.config_entries.async_entries("utility_tariffs")
     evening = datetime(2026, 11, 12, 18, tzinfo=UTC)
-    coordinator_of(entry).accountant.store.record(
+    coordinator = coordinator_of(entry)
+    coordinator.accountant.store.record(
         SlotEnergy({"import": 3.0}, {"house": 3.0}), evening, evening + timedelta(minutes=30)
     )
+    coordinator.async_update_listeners()
     show_sensor(hass, OVEN, "Oven")
     show_sensor(hass, HEATER, "Heater")
     await list_devices(hass, {"stat_consumption": OVEN}, {"stat_consumption": HEATER})
