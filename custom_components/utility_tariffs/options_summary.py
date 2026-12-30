@@ -12,6 +12,8 @@ from .const import (
     CONF_BATTERY_COST,
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_BATTERY_SOC,
+    CONF_BILL_DAYS,
+    CONF_BILL_FROM,
     CONF_BILL_MONTHS,
     CONF_BILL_START_DAY,
     CONF_CHEAP_RULE,
@@ -73,6 +75,8 @@ def payback_line(options: Mapping[str, Any]) -> str:
 
 
 def bills_line(options: Mapping[str, Any]) -> str:
+    if options.get(CONF_BILL_DAYS):
+        return f"a bill every {options[CONF_BILL_DAYS]} days from {options[CONF_BILL_FROM]}"
     day, months = options.get(CONF_BILL_START_DAY), options.get(CONF_BILL_MONTHS)
     if not day and not months:
         return "follows the tariff's own bill dates"

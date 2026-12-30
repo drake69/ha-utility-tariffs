@@ -1200,6 +1200,8 @@
           "conditions": "Was Sie haben oder tun",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
+          "bill_days": "Tage pro Abrechnung",
+          "bill_from": "Erster Tag einer dieser Abrechnungen",
           "connected_load_kw": "Anschlusswert (kW)"
         },
         "data_description": {
@@ -1208,6 +1210,8 @@
           "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
+          "bill_days": "Nur wenn dein Versorger nach Tagen abrechnet, zum Beispiel alle 28 Tage. Ersetzt den Tag des Monats und die Monate oben. Leer lassen bei Abrechnung nach Monaten.",
+          "bill_from": "Irgendeine Abrechnung genügt. Die anderen werden davor und danach von ihr aus gezählt.",
           "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
         }
       },
@@ -1534,6 +1538,8 @@
           "conditions": "Was Sie haben oder tun",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
+          "bill_days": "Tage pro Abrechnung",
+          "bill_from": "Erster Tag einer dieser Abrechnungen",
           "connected_load_kw": "Anschlusswert (kW)"
         },
         "data_description": {
@@ -1542,6 +1548,8 @@
           "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
+          "bill_days": "Nur wenn dein Versorger nach Tagen abrechnet, zum Beispiel alle 28 Tage. Ersetzt den Tag des Monats und die Monate oben. Leer lassen bei Abrechnung nach Monaten.",
+          "bill_from": "Irgendeine Abrechnung genügt. Die anderen werden davor und danach von ihr aus gezählt.",
           "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
         }
       },
@@ -1610,7 +1618,8 @@
       "gas_figure_not_started": "Die Energie in 1 m³ Gas kann ab heute oder früher gelten, nicht später.",
       "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt.",
       "meter_and_history": "Wähle für diesen Zähler den Sensor oder den Verlauf, nicht beides.",
-      "history_unreadable": "Dieser Verlauf kann nicht als Zähler gelesen werden. Wähle einen, der über die Zeit aufsummiert, in einer Einheit, für die der Preis gilt."
+      "history_unreadable": "Dieser Verlauf kann nicht als Zähler gelesen werden. Wähle einen, der über die Zeit aufsummiert, in einer Einheit, für die der Preis gilt.",
+      "bill_from_needed": "Gib den ersten Tag einer deiner Abrechnungen an, damit die anderen von ihm aus gezählt werden können."
     },
     "abort": {
       "cannot_connect": "Der Tarifspeicher konnte nicht gelesen werden. Prüfe die Verbindung und versuche es erneut.",
@@ -1758,6 +1767,58 @@
         "notify": {
           "name": "Benachrichtigen",
           "description": "Erstellt eine Benachrichtigung, wenn die Rechnung mehr als die Schwelle abweicht."
+        }
+      }
+    },
+    "set_bill_end": {
+      "name": "Letzten Tag einer Rechnung festlegen",
+      "description": "Speichert den letzten Tag einer Rechnung, die angekommen ist. Diese Rechnung, die nächste und die Prognose richten sich danach. Spätere Rechnungen werden weiter nach dem üblichen Tag geschätzt.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, in dem gesucht werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Letzter Tag",
+          "description": "Der letzte Tag der Rechnung, eingeschlossen."
+        },
+        "amount": {
+          "name": "Betrag",
+          "description": "Der Rechnungsbetrag, zum Vergleich mit deinen Zählern. Optional."
+        },
+        "replaces": {
+          "name": "Anstelle von",
+          "description": "Der letzte Tag, den diese Rechnung jetzt hat, wenn er weit vom richtigen entfernt ist. Optional."
+        }
+      }
+    },
+    "remove_bill_end": {
+      "name": "Letzten Tag einer Rechnung entfernen",
+      "description": "Vergisst einen gespeicherten letzten Tag, sodass diese Rechnung wieder geschätzt wird.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, in dem gesucht werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Letzter Tag",
+          "description": "Der gespeicherte letzte Tag, der vergessen werden soll."
         }
       }
     },
@@ -2148,6 +2209,15 @@
     },
     "file_not_allowed": {
       "message": "Home Assistant darf {file} nicht lesen. Legen Sie sie in den Ordner www oder media Ihrer Konfiguration oder fügen Sie ihren Ordner zu allowlist_external_dirs hinzu."
+    },
+    "bill_end_future": {
+      "message": "Dieser Tag liegt in der Zukunft. Wähle heute oder einen früheren Tag."
+    },
+    "bill_end_outside": {
+      "message": "Dieser Tag gehört zu einer anderen Rechnung. Wähle einen Tag innerhalb dieser Rechnung."
+    },
+    "bill_end_not_saved": {
+      "message": "Es ist keine Rechnung mit diesem letzten Tag gespeichert."
     }
   },
   "issues": {

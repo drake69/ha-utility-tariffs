@@ -29,6 +29,7 @@ from typing import TYPE_CHECKING, Any
 from homeassistant.core import HomeAssistant
 from homeassistant.loader import async_get_integration
 
+from .bill_date_commands import register_commands as register_bill_date_commands
 from .board import register_commands as register_board_commands
 from .const import DOMAIN
 from .dashboard import build_dashboard
@@ -73,6 +74,7 @@ async def async_register_strategy(hass: HomeAssistant) -> None:
     _register_command(hass)
     register_tile_command(hass)
     register_board_commands(hass)
+    register_bill_date_commands(hass)
     register_device_commands(hass)
     if getattr(hass, "http", None) is None:
         return

@@ -1200,6 +1200,8 @@
           "conditions": "Hvad du har eller gør",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
+          "bill_days": "Dage i en regning",
+          "bill_from": "Første dag i en af de regninger",
           "connected_load_kw": "Tilsluttet effekt (kW)"
         },
         "data_description": {
@@ -1208,6 +1210,8 @@
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
+          "bill_days": "Kun hvis din leverandør regner i dage, for eksempel en regning hver 28. dag. Erstatter dagen i måneden og månederne ovenfor. Lad feltet stå tomt ved regninger pr. måned.",
+          "bill_from": "En hvilken som helst regning kan bruges. De andre tælles derfra, både før og efter.",
           "connected_load_kw": "Kun for en tarif, der afregner pr. kW tilsluttet (godkendt) effekt. Du finder den på din regning eller leveringsaftale. Uden den viser tariffen ingen regning."
         }
       },
@@ -1534,6 +1538,8 @@
           "conditions": "Hvad du har eller gør",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
+          "bill_days": "Dage i en regning",
+          "bill_from": "Første dag i en af de regninger",
           "connected_load_kw": "Tilsluttet effekt (kW)"
         },
         "data_description": {
@@ -1542,6 +1548,8 @@
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
+          "bill_days": "Kun hvis din leverandør regner i dage, for eksempel en regning hver 28. dag. Erstatter dagen i måneden og månederne ovenfor. Lad feltet stå tomt ved regninger pr. måned.",
+          "bill_from": "En hvilken som helst regning kan bruges. De andre tælles derfra, både før og efter.",
           "connected_load_kw": "Kun for en tarif, der afregner pr. kW tilsluttet (godkendt) effekt. Du finder den på din regning eller leveringsaftale. Uden den viser tariffen ingen regning."
         }
       },
@@ -1610,7 +1618,8 @@
       "gas_figure_not_started": "Energien i 1 m³ gas kan gælde fra i dag eller tidligere, ikke senere.",
       "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen.",
       "meter_and_history": "Vælg sensoren eller historikken til denne måler, ikke begge.",
-      "history_unreadable": "Denne historik kan ikke læses som en måler. Vælg en, der tæller op over tid, i en enhed, som prisen gælder for."
+      "history_unreadable": "Denne historik kan ikke læses som en måler. Vælg en, der tæller op over tid, i en enhed, som prisen gælder for.",
+      "bill_from_needed": "Angiv den første dag i en af dine regninger, så de andre kan tælles derfra."
     },
     "abort": {
       "cannot_connect": "Tarifdatabasen kunne ikke læses. Tjek forbindelsen, og prøv igen.",
@@ -1758,6 +1767,58 @@
         "notify": {
           "name": "Giv besked",
           "description": "Opret en notifikation, når regningen afviger mere end grænsen."
+        }
+      }
+    },
+    "set_bill_end": {
+      "name": "Angiv en regnings sidste dag",
+      "description": "Gemmer den sidste dag i en regning, der er kommet. Den regning, den næste og prognosen følger den, og senere regninger anslås stadig ud fra den sædvanlige dag.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Den tarif, der skal søges i."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Sidste dag",
+          "description": "Regningens sidste dag, medregnet."
+        },
+        "amount": {
+          "name": "Beløb",
+          "description": "Regningens samlede beløb, til sammenligning med dine målere. Valgfrit."
+        },
+        "replaces": {
+          "name": "I stedet for",
+          "description": "Den sidste dag, regningen har nu, når den er langt fra den rigtige. Valgfrit."
+        }
+      }
+    },
+    "remove_bill_end": {
+      "name": "Fjern en regnings sidste dag",
+      "description": "Glemmer en sidste dag, du har gemt, så den regning anslås igen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Den tarif, der skal søges i."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Sidste dag",
+          "description": "Den gemte sidste dag, der skal glemmes."
         }
       }
     },
@@ -2148,6 +2209,15 @@
     },
     "file_not_allowed": {
       "message": "Home Assistant må ikke læse {file}. Læg den i mappen www eller media i din konfiguration, eller føj dens mappe til allowlist_external_dirs."
+    },
+    "bill_end_future": {
+      "message": "Den dag er ikke kommet endnu. Vælg i dag eller en tidligere dag."
+    },
+    "bill_end_outside": {
+      "message": "Den dag hører til en anden regning. Vælg en dag i denne."
+    },
+    "bill_end_not_saved": {
+      "message": "Der er ikke gemt en regning med den sidste dag."
     }
   },
   "issues": {

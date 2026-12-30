@@ -507,5 +507,22 @@
   "set_from": "Od",
   "set_to": "Do",
   "set_any": "Dowolna pora",
-  "set_awake_note": "Straż pożarna odradza używanie ich podczas snu, dlatego na początek są to godziny, w których raczej nie śpisz."
+  "set_awake_note": "Straż pożarna odradza używanie ich podczas snu, dlatego na początek są to godziny, w których raczej nie śpisz.",
+  "dates_title": "Daty rachunków",
+  "dates_note": "Rachunek może się skończyć kilka dni wcześniej lub później. Gdy przyjdzie, podaj tu jego ostatni dzień, a wszystkie kwoty się dostosują. Pozostałe rachunki są nadal szacowane.",
+  "dates_estimated": "Szacowany",
+  "dates_confirmed": "Z rachunku",
+  "dates_running": "Trwa teraz, szacowany",
+  "dates_last": "Ostatni dzień tego rachunku",
+  "dates_total": "Suma na rachunku, jeśli chcesz ją porównać",
+  "dates_save": "Zapisz",
+  "dates_back": "Wróć do szacunku",
+  "dates_preview": "{span}, dni: {n}. Według licznika to {amount}.",
+  "dates_part": "{span}, dni: {n}. Licznik zapisał z tego tylko {share}, więc nie ma sumy do porównania.",
+  "billed_more": "Rachunek jest o {amount} wyższy, niż wynika z licznika ({percent}).",
+  "billed_less": "Rachunek jest o {amount} niższy, niż wynika z licznika ({percent}).",
+  "billed_same": "Rachunek zgadza się z licznikiem.",
+  "dates_ask": "Czy rachunek już przyszedł? Miał się skończyć {day}. Sprawdź jego ostatni dzień.",
+  "dates_future": "Ten dzień jeszcze nie nadszedł. Wybierz dzisiaj lub wcześniejszy dzień.",
+  "dates_outside": "Ten dzień należy do innego rachunku. Wybierz dzień z tego rachunku."
 }

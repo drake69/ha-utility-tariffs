@@ -1200,6 +1200,8 @@
           "conditions": "Wat u hebt of doet",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
+          "bill_days": "Dagen per rekening",
+          "bill_from": "Eerste dag van een van die rekeningen",
           "connected_load_kw": "Aansluitwaarde (kW)"
         },
         "data_description": {
@@ -1208,6 +1210,8 @@
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
+          "bill_days": "Alleen als je leverancier in dagen rekent, zoals een rekening om de 28 dagen. Vervangt de dag van de maand en de maanden hierboven. Laat leeg bij rekeningen per maand.",
+          "bill_from": "Elke rekening is goed. De andere worden vanaf die dag geteld, ervoor en erna.",
           "connected_load_kw": "Alleen voor een tarief dat per kW aansluitwaarde (toegestaan vermogen) rekent. Je vindt het op je rekening of in je leveringsovereenkomst. Zonder deze waarde toont dat tarief geen rekening."
         }
       },
@@ -1534,6 +1538,8 @@
           "conditions": "Wat u hebt of doet",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
+          "bill_days": "Dagen per rekening",
+          "bill_from": "Eerste dag van een van die rekeningen",
           "connected_load_kw": "Aansluitwaarde (kW)"
         },
         "data_description": {
@@ -1542,6 +1548,8 @@
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
+          "bill_days": "Alleen als je leverancier in dagen rekent, zoals een rekening om de 28 dagen. Vervangt de dag van de maand en de maanden hierboven. Laat leeg bij rekeningen per maand.",
+          "bill_from": "Elke rekening is goed. De andere worden vanaf die dag geteld, ervoor en erna.",
           "connected_load_kw": "Alleen voor een tarief dat per kW aansluitwaarde (toegestaan vermogen) rekent. Je vindt het op je rekening of in je leveringsovereenkomst. Zonder deze waarde toont dat tarief geen rekening."
         }
       },
@@ -1610,7 +1618,8 @@
       "gas_figure_not_started": "De energie in 1 m³ gas kan vandaag of eerder ingaan, niet later.",
       "gas_needs_volume": "Je prijs is per m³, kies dus een meter die gas in volume telt.",
       "meter_and_history": "Kies voor deze meter de sensor of de geschiedenis, niet allebei.",
-      "history_unreadable": "Deze geschiedenis kan niet als meter worden gelezen. Kies er een die in de tijd optelt, in een eenheid waarvoor de prijs geldt."
+      "history_unreadable": "Deze geschiedenis kan niet als meter worden gelezen. Kies er een die in de tijd optelt, in een eenheid waarvoor de prijs geldt.",
+      "bill_from_needed": "Vul de eerste dag van een van je rekeningen in, zodat de andere vanaf die dag geteld kunnen worden."
     },
     "abort": {
       "cannot_connect": "Het tarievenarchief kon niet worden gelezen. Controleer de verbinding en probeer het opnieuw.",
@@ -1758,6 +1767,58 @@
         "notify": {
           "name": "Melden",
           "description": "Maak een melding wanneer de rekening meer dan de drempel afwijkt."
+        }
+      }
+    },
+    "set_bill_end": {
+      "name": "Laatste dag van een rekening instellen",
+      "description": "Slaat de laatste dag op van een rekening die binnen is. Die rekening, de volgende en de prognose volgen deze dag, en latere rekeningen worden nog steeds geschat op de gebruikelijke dag.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief om in te zoeken."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Laatste dag",
+          "description": "De laatste dag van de rekening, inbegrepen."
+        },
+        "amount": {
+          "name": "Bedrag",
+          "description": "Het totaal van de rekening, om met je meters te vergelijken. Optioneel."
+        },
+        "replaces": {
+          "name": "In plaats van",
+          "description": "De laatste dag die deze rekening nu heeft, als die ver van de juiste ligt. Optioneel."
+        }
+      }
+    },
+    "remove_bill_end": {
+      "name": "Laatste dag van een rekening verwijderen",
+      "description": "Vergeet een opgeslagen laatste dag, zodat die rekening weer wordt geschat.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief om in te zoeken."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Laatste dag",
+          "description": "De opgeslagen laatste dag die vergeten moet worden."
         }
       }
     },
@@ -2148,6 +2209,15 @@
     },
     "file_not_allowed": {
       "message": "Home Assistant mag {file} niet lezen. Zet het in de map www of media van uw configuratie of voeg de map toe aan allowlist_external_dirs."
+    },
+    "bill_end_future": {
+      "message": "Die dag moet nog komen. Kies vandaag of een eerdere dag."
+    },
+    "bill_end_outside": {
+      "message": "Die dag hoort bij een andere rekening. Kies een dag binnen deze."
+    },
+    "bill_end_not_saved": {
+      "message": "Er is geen rekening opgeslagen met die laatste dag."
     }
   },
   "issues": {

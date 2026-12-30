@@ -507,5 +507,22 @@
   "set_from": "Dalle",
   "set_to": "Alle",
   "set_any": "In qualsiasi momento",
-  "set_awake_note": "I vigili del fuoco sconsigliano di usarli mentre dormi, quindi all’inizio sono le ore in cui probabilmente sei sveglio."
+  "set_awake_note": "I vigili del fuoco sconsigliano di usarli mentre dormi, quindi all’inizio sono le ore in cui probabilmente sei sveglio.",
+  "dates_title": "Le date delle tue bollette",
+  "dates_note": "Una bolletta può finire qualche giorno prima o dopo. Quando arriva la tua, indica qui il suo ultimo giorno e tutte le cifre lo seguono. Le altre bollette restano stimate.",
+  "dates_estimated": "Stimata",
+  "dates_confirmed": "Dalla tua bolletta",
+  "dates_running": "In corso, stimata",
+  "dates_last": "Ultimo giorno di questa bolletta",
+  "dates_total": "Totale della bolletta, se vuoi confrontarlo",
+  "dates_save": "Salva",
+  "dates_back": "Torna alla stima",
+  "dates_preview": "{span}, {n} giorni. Secondo il tuo contatore sono {amount}.",
+  "dates_part": "{span}, {n} giorni. Il tuo contatore ne ha registrato solo il {share}, quindi non c’è un totale da confrontare.",
+  "billed_more": "La tua bolletta è {amount} in più di quanto risulta dal contatore ({percent}).",
+  "billed_less": "La tua bolletta è {amount} in meno di quanto risulta dal contatore ({percent}).",
+  "billed_same": "La tua bolletta corrisponde al contatore.",
+  "dates_ask": "È arrivata la bolletta? Doveva finire il {day}. Controlla il suo ultimo giorno.",
+  "dates_future": "Quel giorno non è ancora arrivato. Scegli oggi o un giorno precedente.",
+  "dates_outside": "Quel giorno appartiene a un’altra bolletta. Scegli un giorno di questa."
 }

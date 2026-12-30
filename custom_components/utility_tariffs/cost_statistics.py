@@ -32,7 +32,6 @@ from utility_tariffs_lib.tariff import (
     PriceStep,
     Revision,
     band_at,
-    bill_period_bounds,
     feed_of,
     price_steps,
     price_timeline,
@@ -43,7 +42,7 @@ from utility_tariffs_lib.tariff import (
 from utility_tariffs_lib.tariffstore import StoreError
 
 from .bill import in_step
-from .bill_period import period_dates, period_rules
+from .bill_period import bill_bounds, period_rules
 from .const import CONF_AREA, CONF_COUNTRY, DOMAIN
 from .cost_hours import (
     CostBasis,
@@ -196,10 +195,9 @@ class CostStatistics:
         if not any(priced_by_usage(definition.total) for definition in definitions):
             return None
         rules = self._rules(data)
-        start_day, months, month = period_dates(data.definition, rules)
 
         def period_first(day: date) -> date:
-            return bill_period_bounds(start_day, day, months, month)[0]
+            return bill_bounds(data.definition, rules, day)[0]
 
         tables = _Tables(plans, rules)
         history = accountant.store.history
@@ -221,9 +219,7 @@ class CostStatistics:
             return
         definition = data.definition
         today = dt_util.now().astimezone(definition.timezone).date()
-        rules = self._rules(data)
-        day, months, month = period_dates(definition, rules)
-        first, _next = bill_period_bounds(day, today, months, month)
+        first, _next = bill_bounds(definition, self._rules(data), today)
         days = accountant.store.history.between(first, today)
         found = await self._price_slots(first, today) if days else None
         if found is None:

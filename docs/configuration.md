@@ -27,6 +27,7 @@ with a line saying what is set now. Open a page, change it and you come back to 
 | Largest rise a meter can show (kW) | The most power your home could draw, default 100. A meter reading that rises faster than this is left out of the bill and raises a repair issue. A meter reset, or a meter that comes back after being unavailable, is left out without a repair |
 | Start of history | Optional. The first day to fill from your meters' hourly statistics when the plan starts. Leave empty for the last year. Saving the options runs the fill again |
 | Day of the month a bill starts, months in one bill, a month a bill starts in | Line the bill up with your supplier's. Empty follows the tariff |
+| Days in one bill, first day of one of those bills | Only for a supplier that counts days, such as a bill every 28 days. See [bill dates](#bill-dates) |
 
 Two tick boxes on the Tariff store page act once and are not saved: **Read the tariff store again now** and
 **Delete the saved tariff files first**. See [how the tariffs are kept current](tariff-store.md).
@@ -44,9 +45,31 @@ The page is not offered for your own rates, which have their own export price, o
 In the integration's options you can set the day of the month a bill starts (1 to 28) and how many
 months one bill covers (1, 2, 3, 4, 6 or 12). For a bill longer than a month, also give a month a
 bill starts in, so the periods line up with your supplier's: a two-month bill that starts on
-16 February has start day 16 and start month 2. Anything left empty follows the tariff, and a day
-count is not offered because suppliers bill by calendar month. The bill so far and the saving this
-bill period both use these dates.
+16 February has start day 16 and start month 2. Anything left empty follows the tariff.
+
+Some suppliers count days, such as a bill every 28 days. Give **Days in one bill** (20 to 366) and
+**First day of one of those bills**. Any one bill will do, because the others are counted from it.
+These two replace the day of the month and the months. They are on the Bills page in Configure, not
+on the pages of the first setup.
+
+The bill so far, the last bill, the savings and the plans compared all use these dates.
+
+### Bills that end early or late
+
+The settings above are an estimate. When a bill ends on another day, open **Bills** on the dashboard,
+find **Your bill dates** and tap the bill. Give its last day, and its total if you want to compare it.
+The dashboard shows what your meter makes of those days before you save.
+
+- That bill, the one after it and the forecast are worked out again from the history you already hold.
+- The bills you did not correct are still estimated. With no start day chosen, the first last day you
+  save sets the usual day.
+- **Go back to the estimate** forgets a last day you saved.
+- Once you have corrected a bill, the dashboard asks for the last day of each new one. It stops asking
+  when you leave two bills in a row uncorrected.
+- Only an administrator can change a date on the dashboard.
+
+A home with fixed dates needs none of this. The actions `set_bill_end` and `remove_bill_end` do the
+same from an automation, such as one that reads the bill's email. They also work for a custom utility.
 
 ## Discounts that end
 

@@ -507,5 +507,22 @@
   "set_from": "Ó",
   "set_to": "Go",
   "set_any": "Am ar bith",
-  "set_awake_note": "Molann seirbhísí dóiteáin gan iad seo a rith agus tú i do chodladh, mar sin tosaítear leis na huaireanta ar dócha go mbíonn tú i do dhúiseacht."
+  "set_awake_note": "Molann seirbhísí dóiteáin gan iad seo a rith agus tú i do chodladh, mar sin tosaítear leis na huaireanta ar dócha go mbíonn tú i do dhúiseacht.",
+  "dates_title": "Dátaí do bhillí",
+  "dates_note": "Is féidir le bille críochnú cúpla lá go luath nó go déanach. Nuair a thagann do cheannsa, tabhair a lá deireanach anseo agus leanann gach figiúr é. Fanann na billí eile measta.",
+  "dates_estimated": "Measta",
+  "dates_confirmed": "Ó do bhille",
+  "dates_running": "Ar siúl anois, measta",
+  "dates_last": "An lá deireanach den bhille seo",
+  "dates_total": "Iomlán an bhille, más mian leat é a chur i gcomparáid",
+  "dates_save": "Sábháil",
+  "dates_back": "Fill ar an meastachán",
+  "dates_preview": "{span}, {n} lá. De réir do mhéadair is {amount} é.",
+  "dates_part": "{span}, {n} lá. Níor thaifead do mhéadar ach {share} de, mar sin níl aon iomlán le cur i gcomparáid.",
+  "billed_more": "Tá do bhille {amount} níos mó ná mar a deir do mhéadar ({percent}).",
+  "billed_less": "Tá do bhille {amount} níos lú ná mar a deir do mhéadar ({percent}).",
+  "billed_same": "Tagann do bhille le do mhéadar.",
+  "dates_ask": "Ar tháinig do bhille? Bhí sé le críochnú ar {day}. Seiceáil a lá deireanach.",
+  "dates_future": "Níor tháinig an lá sin fós. Roghnaigh inniu nó lá níos luaithe.",
+  "dates_outside": "Baineann an lá sin le bille eile. Roghnaigh lá laistigh den cheann seo."
 }

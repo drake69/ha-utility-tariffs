@@ -89,6 +89,11 @@ CONF_NAME = "name"  # the title shown for the tariff, kept so a renamed plan doe
 # Where a bill period starts and how long it runs. Unset, the tariff's own dates are used.
 CONF_BILL_START_DAY = "bill_start_day"  # day of the month a bill starts, 1 to 28
 CONF_BILL_MONTHS = "bill_months"  # calendar months in one bill: 1, 2, 3, 4, 6 or 12
+CONF_BILL_DAYS = "bill_days"  # days in one bill, for a supplier that counts days and not months
+MIN_BILL_DAYS = 20
+MAX_BILL_DAYS = 366
+CONF_BILL_FROM = "bill_from"  # the first day of any one of those bills, to count from
+CONF_BILL_ENDS = "bill_ends"  # the last days read from real bills, each with its total if given
 CONF_BILL_START_MONTH = "bill_start_month"  # a month a bill starts in, so two-month bills line up
 BILL_MONTHS = (1, 2, 3, 4, 6, 12)  # the lengths that divide a year
 MAX_BILL_START_DAY = 28

@@ -33,7 +33,6 @@ from utility_tariffs_lib.tariff import (
     PriceStats,
     Revision,
     TariffDefinition,
-    bill_period_bounds,
     feed_of,
     known_until,
     marginal_prices,
@@ -43,7 +42,7 @@ from utility_tariffs_lib.tariff import (
 )
 from utility_tariffs_lib.tariffstore import StoreError
 
-from .bill_period import period_dates, period_rules
+from .bill_period import bill_bounds, period_rules
 from .const import (
     CONF_AREA,
     CONF_COUNTRY,
@@ -287,6 +286,21 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         else:
             await self._access.async_refresh()
         await self.async_refresh()
+
+    async def async_bill_dates_changed(self) -> None:
+        """Price every bill again once its dates changed: the prices in force since its first day,
+        the hourly costs, as price steps count from there, and the plans compared bill by bill."""
+        await self.async_refresh()
+
+        async def follow() -> None:
+            if self.cost_stats is not None:
+                await self.cost_stats.async_rebuild()
+            if self.ranker is not None:
+                await self.ranker.async_rank_again()
+
+        self.fuel.async_create_background_task(
+            self.hass, follow(), "utility_tariffs bill dates"
+        )
 
     async def _async_setup(self) -> None:
         """Read again every night, and wake the sensors at every half hour."""
@@ -569,8 +583,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         """The definitions in force in this bill period, or none when it had only one. The plan
         is the followed one, or the one *plan* names."""
         rules = period_rules(self.fuel.options, is_holiday)
-        start_day, months, start_month = period_dates(definition, rules)
-        first, _ = bill_period_bounds(start_day, today, months, start_month)
+        first, _ = bill_bounds(definition, rules, today)
         if CONF_MANUAL in self.fuel.data:
             found = await revisions_since(self, first, today)
         else:

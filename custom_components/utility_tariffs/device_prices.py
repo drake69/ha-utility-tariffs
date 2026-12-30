@@ -22,7 +22,6 @@ from utility_tariffs_lib.tariff import (
     SlotHistory,
     TariffDefinition,
     band_at,
-    bill_period_bounds,
     price_steps,
     price_timeline,
     priced_by_usage,
@@ -30,7 +29,7 @@ from utility_tariffs_lib.tariff import (
 )
 from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 
-from .bill_period import period_dates
+from .bill_period import bill_bounds
 from .coordinator import TariffData
 from .cost_hours import step_cost
 from .device_costs import DayPrices
@@ -145,8 +144,7 @@ class DayPricer:
         self, definition: TariffDefinition, rules: PeriodRules, day: date, count: tuple[int, str]
     ) -> _Counted:
         """Where the kWh of the bill stand at the start of *day*."""
-        start_day, months, month = period_dates(definition, rules)
-        first = bill_period_bounds(start_day, day, months, month)[0]
+        first = bill_bounds(definition, rules, day)[0]
         since = max(first, rules.since) if rules.since else first
         held = self._counts.get(count)
         if held is None or held.since != since:

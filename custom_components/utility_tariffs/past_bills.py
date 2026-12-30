@@ -25,6 +25,7 @@ from utility_tariffs_lib.tariff import (
 
 from .bill import earlier_bills, in_step, is_priced, network_view, supply_view
 from .bill_days import DayCache, day_bill
+from .bill_ends import against_meters, saved_ends
 from .bill_lines import line_amounts, pieces_of, revised_lines
 from .bill_period import plan_rules
 from .bill_summary import line_kinds
@@ -160,11 +161,16 @@ def _without(home: Home, piece: PeriodBill, definition: TariffDefinition) -> Dec
 
 def _summary(home: Home, bill: RevisedBill) -> dict[str, Any]:
     pieces, latest = pieces_of(bill), bill.latest
+    last_day, saved = latest.next_first_day - timedelta(days=1), saved_ends(home.options)
+    billed = saved.get(last_day)
     lines = detailed_lines(home, bill)
     without = without_system(home, bill)
     return {
         "start": pieces[0].first_day.isoformat(),
-        "end": (latest.next_first_day - timedelta(days=1)).isoformat(),
+        "end": last_day.isoformat(),
+        "confirmed": last_day in saved,
+        "billed": billed,
+        **against_meters(bill, billed),
         "days": sum(piece.days for piece in pieces),
         "whole": bill.coverage >= WHOLE_BILL,
         "coverage": round(bill.coverage, 3),

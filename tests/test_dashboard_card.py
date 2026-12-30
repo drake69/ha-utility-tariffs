@@ -128,7 +128,7 @@ HARNESS = """
 globalThis.HTMLElement = class {};
 const [, , tileFile, boardFile, words] = process.argv;
 const { WORDS, story, store, nearest, scale } = await import(tileFile);
-const { DRAW, View, bannerWords, boards, devices, freshDevices, DashboardEditor, TariffDashboard } = await import(boardFile);
+const { DRAW, View, bannerWords, boards, devices, freshDates, freshDevices, DashboardEditor, TariffDashboard } = await import(boardFile);
 const fs = await import("node:fs");
 const english = { ...WORDS.en };
 for (const file of fs.readdirSync(words)) WORDS[file.split(".")[0]] = JSON.parse(fs.readFileSync(`${words}/${file}`, "utf8"));
@@ -156,7 +156,7 @@ const states = {
   "sensor.tariff_history": state("2026-10-12"),
 };
 const bill = (start, end, total, sold, without) => ({
-  start, end, days: 30, whole: true, coverage: 1, total, sold, without, kwh: 200, plan: "A plan", price_changed: false,
+  start, end, confirmed: false, billed: null, difference: null, difference_percent: null, days: 30, whole: true, coverage: 1, total, sold, without, kwh: 200, plan: "A plan", price_changed: false,
   lines: [{ line: "tier_1", paid: total + sold - 20, kind: "tiered_energy", kwh: 200, days: null }, { line: "Standing", paid: 20, kind: "per_day", kwh: null, days: 30 }, { line: "Export", paid: -sold, kind: "export_credit", kwh: 50, days: null }],
 });
 const range = (bills, cheapest) => ({
@@ -168,7 +168,8 @@ const days = [{ date: "2026-11-01", total: 3, sold: 1 }, { date: "2026-11-02", t
 boards.held.e = {
   key: "e", bills: [bill("2026-09-01", "2026-09-30", 110, 10, 170), bill("2026-10-01", "2026-10-31", -5, 90, 130)],
   this_bill: { days, sold: 1, sold_heading: 12, without_heading: 140 },
-  comparison: { over: 3, longest: 3, months: 1, select: "select.over", ranges: [range(1, "Winter plan"), range(3, "Summer plan")] },
+  comparison: { over: 3, longest: 3, months: 1, year: 12, select: "select.over", ranges: [range(1, "Winter plan"), range(3, "Summer plan")] },
+  dates: { start: "2026-11-01", end: "2026-11-30", confirmed: false, today: "2026-11-12", ask: null },
   unset: [{ meter: "battery_charge", candidates: [] }],
 };
 const plain = (html) => html.replace(/<(style|svg)[\\s\\S]*?<\\/\\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ");
@@ -281,7 +282,32 @@ const box = (left, right, top, bottom) => ({ left, right, top, bottom, width: ri
 const boxes = [["up", box(0, 10, 50, 100)], ["down", box(0, 10, 100, 120)], ["short", box(12, 22, 99, 100)]];
 const hits = { above: nearest(boxes, 5, 10), below: nearest(boxes, 5, 130), short: nearest(boxes, 17, 10), gap: nearest(boxes, 11.8, 60), far: nearest(boxes, 90, 60) };
 const lines = [0.05, 5.03, 1758].map((top) => scale(top, (v) => v, (v) => `<${r2(v)}>`).match(/&lt;[^&]+/g).map((word) => Number(word.slice(4))));
-console.log(JSON.stringify({ english, pages, stepped, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
+const dated = (language, change, { ask = null, billed = {}, ...more } = {}) => {
+  const board = boards.held.e;
+  boards.held.e = { ...board, dates: { ...board.dates, ask }, bills: [board.bills[0], { ...board.bills[1], ...billed }] };
+  const found = drawn(language, "bills", { card: { bill: "2026-10-31", dates: { ...freshDates(), ...change } }, ...more });
+  boards.held.e = board;
+  return found;
+};
+const october = { end: "2026-10-31", day: "2026-11-02", amount: "105" };
+const seen = { start: "2026-10-01", end: "2026-11-02", days: 33, total: 98.5, coverage: 1, whole: true, waiting: 0, billed: 105, difference: 6.5, difference_percent: 6.6 };
+const datesShown = Object.fromEntries(Object.keys(WORDS).map((language) => [language, {
+  list: dated(language, {}, { ask: "2026-10-31" }), open: dated(language, { ...october, preview: seen }), part: dated(language, { ...october, preview: { ...seen, whole: false, coverage: 0.4, total: null, difference: null } }),
+  refused: dated(language, { ...october, failed: "bill_end_outside" }), saved: dated(language, october, { billed: { confirmed: true, billed: 90, difference: -4, difference_percent: -4.3 } }),
+  visitor: dated(language, {}, { ask: "2026-10-31", user: { user: { is_admin: false } } }),
+}]));
+const wrote = [], dating = new TariffDashboard();
+Object.assign(dating, { config: { tariff: "e", page: "bills" }, page: "bills", bill: "2026-10-31", draw() {}, shadowRoot: { querySelector: () => null } });
+dating._hass = { locale: { language: "en" }, config: { time_zone: "UTC" }, states, callWS: async (message) => { wrote.push(message); if (message.last_day === "2026-12-24") throw Object.assign(new Error("no"), { code: "bill_end_future" }); return message.type.endsWith("board") ? boards.held.e : seen; } };
+dating.dateClicked("dateopen", "2026-10-31");
+await dating.changed({ target: { dataset: { bill: "day" }, value: "2026-12-24" } });
+const refusedAs = dating.dates.failed;
+await dating.changed({ target: { dataset: { bill: "day" }, value: "2026-11-02" } });
+await dating.changed({ target: { dataset: { bill: "amount" }, value: "105" } });
+dating.dateClicked("datesave", "");
+await settle(); await settle();
+const datesRun = { shown: datesShown, wrote: wrote.filter((one) => one.type.includes("bill_end")), refusedAs, bill: dating.bill, open: dating.dates.end };
+console.log(JSON.stringify({ dates: datesRun, english, pages, stepped, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
 """
 
 
@@ -350,6 +376,47 @@ def test_the_devices_are_drawn_whole_in_every_language(card_run: dict[str, Any])
             for fault in (r"undefined", r"NaN", r"\bnull\b", r"\[object", r"Oven <b>"):
                 assert not re.search(fault, drawn["raw"]), (language, name, fault)
             assert not GAP.search(drawn["body"]), (language, name)
+
+
+def test_the_bill_dates_are_drawn_whole_in_every_language(card_run: dict[str, Any]) -> None:
+    for language, states in card_run["dates"]["shown"].items():
+        for name, drawn in states.items():
+            for fault in (r"undefined", r"NaN", r"\bnull\b", r"\[object"):
+                assert not re.search(fault, drawn["raw"]), (language, name, fault)
+            assert not GAP.search(drawn["body"]), (language, name)
+
+
+def test_the_last_day_of_a_bill_is_given_and_checked(card_run: dict[str, Any]) -> None:
+    states = card_run["dates"]["shown"]["en"]
+
+    assert "Has your bill come? It was due to end on Oct 31" in states["list"]["body"]
+    assert "Nov 1 – 30, 2026 Running now, estimated" in states["list"]["body"]
+    assert "Go back to the estimate" not in states["open"]["body"]  # nothing is saved yet
+    assert "33 days. Your meter makes it €98.50. Your bill is €6.50 more" in states["open"]["body"]
+    assert "Your meter recorded only 40% of it" in states["part"]["body"]
+    assert "That day belongs to another bill." in states["refused"]["body"]
+    saved = states["saved"]["body"]
+    assert "Your bill is €4.00 less than your meter makes it (4.3%)." in saved
+    assert "From your bill" in saved and "Go back to the estimate" in saved
+    visitor = states["visitor"]
+    assert "Has your bill come?" not in visitor["body"] and "dateopen" not in visitor["raw"]
+
+
+def test_a_last_day_is_previewed_as_typed_and_saved_once(card_run: dict[str, Any]) -> None:
+    run = card_run["dates"]
+
+    asked = {"key": "e", "replaces": "2026-10-31"}
+    assert [message.pop("type").rsplit("_", 1)[1] for message in run["wrote"]] == [
+        "preview", "preview", "preview", "preview", "save",
+    ]
+    assert run["wrote"] == [
+        {**asked, "last_day": "2026-10-31"}, {**asked, "last_day": "2026-12-24"},
+        {**asked, "last_day": "2026-11-02"},
+        {**asked, "last_day": "2026-11-02", "amount": 105},
+        {**asked, "last_day": "2026-11-02", "amount": 105},
+    ]
+    assert run["refusedAs"] == "bill_end_future"
+    assert (run["bill"], run["open"]) == ("2026-11-02", None)  # still on the bill, with its new day
 
 
 def test_devices_are_listed_by_cost_and_add_up_to_the_bill(card_run: dict[str, Any]) -> None:

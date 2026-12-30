@@ -48,6 +48,8 @@ from .const import (
     CONF_BATTERY_INSTALLED,
     CONF_BATTERY_SOC,
     CONF_BATTERY_WEAR,
+    CONF_BILL_DAYS,
+    CONF_BILL_FROM,
     CONF_BILL_MONTHS,
     CONF_BILL_START_DAY,
     CONF_BILL_START_MONTH,
@@ -100,6 +102,7 @@ from .manual import priced_in
 from .meter_check import reused_meter
 from .option_fields import (
     _bill_fields,
+    _day_count_fields,
     _meter_fields,
     _one_meter_fields,
     _saved_setup,
@@ -120,7 +123,10 @@ from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data
 from .rates_day import RatesDaySteps, prices_differ
 
 _LOGGER = logging.getLogger(__name__)
-_INTS = (CONF_WINDOW_MINUTES, CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH)
+_INTS = (
+    CONF_WINDOW_MINUTES, CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH,
+    CONF_BILL_DAYS,
+)
 _FLOATS = (
     CONF_KWH_PER_M3, CONF_BATTERY_CAPACITY, CONF_BATTERY_WEAR, CONF_CONNECTED_LOAD,
     CONF_MAX_METER_KW, CONF_TYPICAL_AMOUNT, CONF_SOLAR_COST, CONF_BATTERY_COST,
@@ -148,8 +154,8 @@ _PAYBACK_KEYS = (
     CONF_SOLAR_COST, CONF_SOLAR_INSTALLED, CONF_BATTERY_COST, CONF_BATTERY_INSTALLED,
 )
 _BILL_KEYS = (
-    CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH, CONF_SIGNED_UP_ON,
-    CONF_CONDITIONS, CONF_CONNECTED_LOAD,
+    CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH, CONF_BILL_DAYS,
+    CONF_BILL_FROM, CONF_SIGNED_UP_ON, CONF_CONDITIONS,
 )
 _WINDOW_KEYS = (CONF_WINDOW_MINUTES, CONF_CHEAP_RULE)
 
@@ -308,7 +314,7 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         name = Fuel(self.config_entry, sub.subentry_id).title
         line = tariff_line(name, sub.data, staged.title if staged else None)
         options = self._options_of(service)
-        if options.get(CONF_BILL_START_DAY) or options.get(CONF_BILL_MONTHS):
+        if any(options.get(k) for k in (CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_DAYS)):
             line += f", {bills_line(options)}"
         return line
 
@@ -483,13 +489,21 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
     async def _bills_page(
         self, step_id: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
-        keys = _BILL_KEYS[:5] if self._service in ONE_METER_SERVICES else _BILL_KEYS
-        fields = self._bill_fields_for(self._service)
+        keys: tuple[str, ...] = _BILL_KEYS
+        if self._service not in ONE_METER_SERVICES:
+            keys = (*_BILL_KEYS, CONF_CONNECTED_LOAD)
+        if user_input and user_input.get(CONF_BILL_DAYS) and not user_input.get(CONF_BILL_FROM):
+            typed = {**self._options_of(self._service), **_answers(user_input, keys)}
+            return self.async_show_form(
+                step_id=step_id,
+                data_schema=_schema(self._bill_fields_for(self._service, typed)),
+                errors={CONF_BILL_FROM: "bill_from_needed"},
+            )
+        fields = self._bill_fields_for(self._service, self._options_of(self._service))
         return await self._page(step_id, fields, keys, user_input)
 
-    def _bill_fields_for(self, service: str) -> dict[Any, Any]:
-        options = self._options_of(service)
-        fields = _bill_fields(options)
+    def _bill_fields_for(self, service: str, options: dict[str, Any]) -> dict[Any, Any]:
+        fields = {**_bill_fields(options), **_day_count_fields(options)}
         if service not in ONE_METER_SERVICES:
             fields[_suggest(CONF_CONNECTED_LOAD, options)] = _number("kW")
         return fields

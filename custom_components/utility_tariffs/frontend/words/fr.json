@@ -507,5 +507,22 @@
   "set_from": "De",
   "set_to": "À",
   "set_any": "N’importe quand",
-  "set_awake_note": "Les pompiers déconseillent de les faire tourner pendant votre sommeil. Au départ, les heures sont donc celles où vous êtes sans doute debout."
+  "set_awake_note": "Les pompiers déconseillent de les faire tourner pendant votre sommeil. Au départ, les heures sont donc celles où vous êtes sans doute debout.",
+  "dates_title": "Les dates de vos factures",
+  "dates_note": "Une facture peut se terminer quelques jours plus tôt ou plus tard. Quand la vôtre arrive, indiquez ici son dernier jour et tous les chiffres le suivent. Les autres factures restent estimées.",
+  "dates_estimated": "Estimée",
+  "dates_confirmed": "D’après votre facture",
+  "dates_running": "En cours, estimée",
+  "dates_last": "Dernier jour de cette facture",
+  "dates_total": "Total de la facture, si vous voulez le comparer",
+  "dates_save": "Enregistrer",
+  "dates_back": "Revenir à l’estimation",
+  "dates_preview": "{span}, {n} jours. D’après votre compteur, cela fait {amount}.",
+  "dates_part": "{span}, {n} jours. Votre compteur n’en a enregistré que {share}, il n’y a donc pas de total à comparer.",
+  "billed_more": "Votre facture dépasse de {amount} ce qu’indique votre compteur ({percent}).",
+  "billed_less": "Votre facture est inférieure de {amount} à ce qu’indique votre compteur ({percent}).",
+  "billed_same": "Votre facture correspond à votre compteur.",
+  "dates_ask": "Votre facture est-elle arrivée ? Elle devait se terminer le {day}. Vérifiez son dernier jour.",
+  "dates_future": "Ce jour n’est pas encore arrivé. Choisissez aujourd’hui ou un jour antérieur.",
+  "dates_outside": "Ce jour appartient à une autre facture. Choisissez un jour de celle-ci."
 }

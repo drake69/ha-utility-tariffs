@@ -1200,6 +1200,8 @@
           "conditions": "An rud atá agat nó a dhéanann tú",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille",
+          "bill_days": "Laethanta in aon bhille amháin",
+          "bill_from": "An chéad lá de cheann de na billí sin",
           "connected_load_kw": "Ualach nasctha (kW)"
         },
         "data_description": {
@@ -1208,6 +1210,8 @@
           "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
+          "bill_days": "Ach amháin má chomhaireann do sholáthraí laethanta, mar shampla bille gach 28 lá. Glacann sé áit lá na míosa agus na míonna thuas. Fág folamh le haghaidh billí de réir míonna.",
+          "bill_from": "Déanfaidh bille ar bith cúis. Comhairtear na cinn eile uaidh, roimhe agus ina dhiaidh.",
           "connected_load_kw": "Do taraif a ghearrann in aghaidh an kW ualaigh nasctha (údaraithe) amháin. Gheobhaidh tú é ar do bhille nó ar do chomhaontú soláthair. Gan é, ní thaispeánann an taraif sin aon bhille."
         }
       },
@@ -1534,6 +1538,8 @@
           "conditions": "An rud atá agat nó a dhéanann tú",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille",
+          "bill_days": "Laethanta in aon bhille amháin",
+          "bill_from": "An chéad lá de cheann de na billí sin",
           "connected_load_kw": "Ualach nasctha (kW)"
         },
         "data_description": {
@@ -1542,6 +1548,8 @@
           "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
+          "bill_days": "Ach amháin má chomhaireann do sholáthraí laethanta, mar shampla bille gach 28 lá. Glacann sé áit lá na míosa agus na míonna thuas. Fág folamh le haghaidh billí de réir míonna.",
+          "bill_from": "Déanfaidh bille ar bith cúis. Comhairtear na cinn eile uaidh, roimhe agus ina dhiaidh.",
           "connected_load_kw": "Do taraif a ghearrann in aghaidh an kW ualaigh nasctha (údaraithe) amháin. Gheobhaidh tú é ar do bhille nó ar do chomhaontú soláthair. Gan é, ní thaispeánann an taraif sin aon bhille."
         }
       },
@@ -1610,7 +1618,8 @@
       "gas_figure_not_started": "Is féidir leis an bhfuinneamh in 1 m³ de ghás tosú inniu nó níos luaithe, ní níos déanaí.",
       "gas_needs_volume": "Is in aghaidh an m³ é do phraghas, mar sin roghnaigh méadar a chomhaireann gás de réir toirte.",
       "meter_and_history": "Roghnaigh an braiteoir nó an stair don mhéadar seo, ní iad araon.",
-      "history_unreadable": "Ní féidir an stair seo a léamh mar mhéadar. Roghnaigh ceann a mhéadaíonn le himeacht ama, in aonad a mbaineann an praghas leis."
+      "history_unreadable": "Ní féidir an stair seo a léamh mar mhéadar. Roghnaigh ceann a mhéadaíonn le himeacht ama, in aonad a mbaineann an praghas leis.",
+      "bill_from_needed": "Tabhair an chéad lá de cheann de do bhillí, ionas gur féidir na cinn eile a chomhaireamh uaidh."
     },
     "abort": {
       "cannot_connect": "Níorbh fhéidir an stór taraifí a léamh. Seiceáil an nasc agus bain triail eile as.",
@@ -1758,6 +1767,58 @@
         "notify": {
           "name": "Cuir in iúl",
           "description": "Cruthaigh fógra nuair a bhíonn an bille difriúil faoi bhreis ar an tairseach."
+        }
+      }
+    },
+    "set_bill_end": {
+      "name": "Socraigh an lá deireanach de bhille",
+      "description": "Sábhálann sé an lá deireanach de bhille a tháinig. Leanann an bille sin, an chéad cheann eile agus an réamhaisnéis é, agus meastar na billí ina dhiaidh sin ón ngnáthlá fós.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taraif",
+          "description": "An taraif le cuardach."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "An lá deireanach",
+          "description": "An lá deireanach den bhille, san áireamh."
+        },
+        "amount": {
+          "name": "Méid",
+          "description": "Iomlán an bhille, le cur i gcomparáid le do mhéadair. Roghnach."
+        },
+        "replaces": {
+          "name": "In áit",
+          "description": "An lá deireanach atá ag an mbille seo anois, nuair atá sé i bhfad ón gceann ceart. Roghnach."
+        }
+      }
+    },
+    "remove_bill_end": {
+      "name": "Bain lá deireanach bille",
+      "description": "Déanann sé dearmad ar lá deireanach a shábháil tú, agus meastar an bille sin arís.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taraif",
+          "description": "An taraif le cuardach."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "An lá deireanach",
+          "description": "An lá deireanach sábháilte le dearmad a dhéanamh air."
         }
       }
     },
@@ -2148,6 +2209,15 @@
     },
     "file_not_allowed": {
       "message": "Ní cheadaítear do Home Assistant {file} a léamh. Cuir i bhfillteán www nó media do chumraíochta é, nó cuir a fhillteán le allowlist_external_dirs."
+    },
+    "bill_end_future": {
+      "message": "Níor tháinig an lá sin fós. Roghnaigh inniu nó lá níos luaithe."
+    },
+    "bill_end_outside": {
+      "message": "Baineann an lá sin le bille eile. Roghnaigh lá laistigh den cheann seo."
+    },
+    "bill_end_not_saved": {
+      "message": "Níl aon bhille sábháilte leis an lá deireanach sin."
     }
   },
   "issues": {

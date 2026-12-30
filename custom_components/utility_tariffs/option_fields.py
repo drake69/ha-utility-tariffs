@@ -28,6 +28,8 @@ from .const import (
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_BATTERY_SOC,
     CONF_BATTERY_WEAR,
+    CONF_BILL_DAYS,
+    CONF_BILL_FROM,
     CONF_BILL_MONTHS,
     CONF_BILL_START_DAY,
     CONF_BILL_START_MONTH,
@@ -46,7 +48,9 @@ from .const import (
     CONF_TYPICAL_AMOUNT,
     CONF_TYPICAL_PER,
     DEFAULT_TYPICAL_PER,
+    MAX_BILL_DAYS,
     MAX_BILL_START_DAY,
+    MIN_BILL_DAYS,
     ONE_METER_SERVICES,
     SERVICE_GAS,
     SERVICE_WATER,
@@ -247,6 +251,21 @@ def _bill_fields(options: Any) -> dict[Any, Any]:
                 mode=SelectSelectorMode.DROPDOWN,
             )
         ),
+    }
+
+
+def _day_count_fields(options: Any) -> dict[Any, Any]:
+    """For a supplier that bills every so many days: how many, and a day one bill started."""
+    days = NumberSelectorConfig(
+        min=MIN_BILL_DAYS, max=MAX_BILL_DAYS, step=1, mode=NumberSelectorMode.BOX
+    )
+    return {
+        vol.Optional(
+            CONF_BILL_DAYS, description={"suggested_value": options.get(CONF_BILL_DAYS)}
+        ): NumberSelector(days),
+        vol.Optional(
+            CONF_BILL_FROM, description={"suggested_value": options.get(CONF_BILL_FROM)}
+        ): DateSelector(),
     }
 
 

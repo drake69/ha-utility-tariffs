@@ -507,5 +507,22 @@
   "set_from": "Das",
   "set_to": "Às",
   "set_any": "Qualquer hora",
-  "set_awake_note": "Os bombeiros desaconselham usá-las enquanto dorme, por isso começamos com as horas em que provavelmente está acordado."
+  "set_awake_note": "Os bombeiros desaconselham usá-las enquanto dorme, por isso começamos com as horas em que provavelmente está acordado.",
+  "dates_title": "As datas das suas faturas",
+  "dates_note": "Uma fatura pode terminar alguns dias mais cedo ou mais tarde. Quando a sua chegar, indique aqui o último dia e todos os valores o seguem. As outras faturas continuam estimadas.",
+  "dates_estimated": "Estimada",
+  "dates_confirmed": "Da sua fatura",
+  "dates_running": "A decorrer, estimada",
+  "dates_last": "Último dia desta fatura",
+  "dates_total": "Total da fatura, se o quiser comparar",
+  "dates_save": "Guardar",
+  "dates_back": "Voltar à estimativa",
+  "dates_preview": "{span}, {n} dias. Segundo o seu contador são {amount}.",
+  "dates_part": "{span}, {n} dias. O seu contador só registou {share}, por isso não há um total para comparar.",
+  "billed_more": "A sua fatura é {amount} mais do que indica o contador ({percent}).",
+  "billed_less": "A sua fatura é {amount} menos do que indica o contador ({percent}).",
+  "billed_same": "A sua fatura coincide com o contador.",
+  "dates_ask": "A sua fatura já chegou? Devia terminar a {day}. Confirme o último dia.",
+  "dates_future": "Esse dia ainda não chegou. Escolha hoje ou um dia anterior.",
+  "dates_outside": "Esse dia pertence a outra fatura. Escolha um dia dentro desta."
 }

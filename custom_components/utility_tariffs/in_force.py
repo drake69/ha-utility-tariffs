@@ -16,11 +16,11 @@ from utility_tariffs_lib.tariff import (
     PeriodRules,
     Revision,
     TariffDefinition,
-    bill_period_bounds,
+    with_dates_of,
 )
 
 from .bill import in_step, network_view, supply_view
-from .bill_period import period_dates, plan_rules
+from .bill_period import bill_bounds, plan_rules
 from .coordinator import TariffData
 from .plan_memory import plans_between
 
@@ -63,8 +63,7 @@ def _plan_in_force(
     data: TariffData, options: Mapping[str, Any], day: date, today: date
 ) -> InForce:
     rules = plan_rules(options, data)
-    start_day, months, start_month = period_dates(data.definition, rules)
-    first, following = bill_period_bounds(start_day, day, months, start_month)
+    first, following = bill_bounds(data.definition, rules, day)
     ended = following <= today
     current = () if ended else data.period_revisions
     if not current and (ended or data.past_plans):
@@ -74,6 +73,4 @@ def _plan_in_force(
         data.past_plans, current or (Revision(first, data.definition),),
         (first, last if ended else min(last, today)),
     )
-    start_day, months, start_month = period_dates(plans[-1].definition, rules)
-    dated = replace(rules, start_day=start_day, months=months, start_month=start_month)
-    return InForce(dated, tuple(plans))
+    return InForce(with_dates_of(plans[-1].definition, rules), tuple(plans))

@@ -54,6 +54,11 @@ fully covered and where the prices are known until. The
 stretch or as separate slots (`mode`), with an optional minimum or maximum price. The `check_bill` action sets a supplier's bill against the meters over the same days (see below). All four return
 their answer, so use them with `response_variable`.
 
+The `set_bill_end` action saves the last day of a bill that came (`last_day`), with its total if you
+give one (`amount`). `replaces` is the last day shown before, when you move a bill you already
+corrected. `remove_bill_end` goes back to the estimate. See
+[bills that end early or late](configuration.md#bills-that-end-early-or-late).
+
 ### Charting the prices
 
 The price forecast sensor holds the prices as attributes, so a chart card needs no template. The

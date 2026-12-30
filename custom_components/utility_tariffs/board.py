@@ -17,7 +17,9 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 
 from .bill_days import DayCache
+from .bill_ends import asks_for, bounds_on, saved_ends
 from .bill_lines import line_amounts, pieces_of
+from .bill_period import dates_mark
 from .const import (
     CONF_COMPARE_BILLS,
     CONF_IMPORT_ENERGY,
@@ -62,6 +64,7 @@ class BillBook:
         before = [day for day in held if day.day < today]
         mark = (
             today,
+            dates_mark(home.options),
             len(before),
             *(sum(day.total(name) for day in before) for name in ("import", "export", "house")),
         )
@@ -94,6 +97,7 @@ def _comparison(hass: HomeAssistant, coordinator: TariffCoordinator) -> dict[str
         "over": ranker.compared_over,
         "longest": max(ranker.rankings),
         "months": ranker.months,
+        "year": ranker.bills_in_year,
         "select": er.async_get(hass).async_get_entity_id(
             "select", DOMAIN, f"{coordinator.fuel.key}_{CONF_COMPARE_BILLS}"
         ),
@@ -167,6 +171,21 @@ def _unset(hass: HomeAssistant, coordinator: TariffCoordinator) -> list[dict[str
     ]
 
 
+def _dates(home: Home, book: BillBook) -> dict[str, Any]:
+    """Where the bill that is running is estimated to end, and the bill to ask about."""
+    today = dt_util.now().astimezone(home.data.definition.timezone).date()
+    first, last = bounds_on(home.data, home.options, today)
+    ends = [date.fromisoformat(bill["end"]) for bill in book.bills]
+    asked = asks_for(home.options, ends)
+    return {
+        "start": first.isoformat(),
+        "end": last.isoformat(),
+        "confirmed": last in saved_ends(home.options),
+        "today": today.isoformat(),
+        "ask": None if asked is None else asked.isoformat(),
+    }
+
+
 async def board_of(
     hass: HomeAssistant, coordinator: TariffCoordinator, book: BillBook
 ) -> dict[str, Any]:
@@ -178,6 +197,7 @@ async def board_of(
         "key": coordinator.fuel.key,
         "comparison": _comparison(hass, coordinator),
         "bills": book.bills if home else [],
+        "dates": _dates(home, book) if home else None,
         "this_bill": _this_bill(coordinator, home, book) if home else None,
         "unset": _unset(hass, coordinator),
     }
