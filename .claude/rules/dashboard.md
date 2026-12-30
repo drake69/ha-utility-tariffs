@@ -19,12 +19,15 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
 - `dashboard.py` keeps the views, titles and paths of the examples and puts one card in each
   (`CARD_PAGES` says which page), so a saved address still opens. A new path needs a row there.
 - It works nothing out about a tariff. A figure is an entity's, or part of the `utility_tariffs/tiles`,
-  `board`, `board_days` or `devices` answer. Say so on the page when there is none.
+  `board`, `board_days`, `devices`, `device_more` or `device_ways` answer. Say so on the page when there is none.
 - The picture and the replay are in `frontend/utility-tariffs-power.js`. Power is the meters' 5-minute
   statistics (`powerSteps` evens out a meter that counts in tenths or reports each half hour) and the
   level is the sensor's history. A home without a meter leaves that part out, and with no 5-minute
   record the replay is hourly. A step of the replay redraws the picture only (`move`): the pages follow
   each hour. A page's icon means that page, and is not one of the GivEnergy integration's.
+- What is said of a device by its kind is in `frontend/utility-tariffs-devices.js`: the icon, the live
+  line, the cars, the advice and the choices. A live line carries `data-live` and is written again in
+  place (`relive`), so a power that moves each second never redraws the page.
 - A bill on a price feed can wait for published prices (`half_hours_waiting`). Show the count beside
   its total, and never fill the gap with a guess.
 - Every mark in a chart carries its value in a `data-tip`, and `Readout` shows it on a point, a tap or

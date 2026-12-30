@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Callable
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.const import Platform
 from homeassistant.core import callback
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr
-from homeassistant.helpers.event import async_track_time_change
+from homeassistant.helpers.event import async_track_time_change, async_track_time_interval
 from homeassistant.loader import async_get_integration
 from homeassistant.util import dt as dt_util
 
@@ -21,7 +21,6 @@ from .const import (
     CONF_BATTERY_SOC,
     CONF_HISTORY_START,
     CONF_IMPORT_ENERGY,
-    CONF_KWH_PER_M3,
     CONF_MAX_METER_KW,
     CONF_MOVED_TO,
     DOMAIN,
@@ -39,6 +38,7 @@ from .cost_statistics import CostStatistics
 from .device_prefs import DeviceList
 from .energy_store import EnergyStore
 from .fuel import Fuel
+from .gas_energy import gas_energy
 from .helper.service_access import async_prepare
 from .migrate import async_merge_entries
 from .plan_memory import counted_since
@@ -53,6 +53,7 @@ if TYPE_CHECKING:
     from homeassistant.helpers.typing import ConfigType
 
 _LOGGER = logging.getLogger(__name__)
+HISTORY_CHECK = timedelta(hours=1)  # how often a meter with only a history is looked at
 _M3_HISTORY = "_m3"
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.NUMBER, Platform.SELECT, Platform.SENSOR]
 
@@ -148,7 +149,7 @@ async def _async_start_accounting(
             counted_since(coordinator.data.past_plans, unit),
             unit,
             fuel.subentry_id,
-            fuel.options.get(CONF_KWH_PER_M3),
+            gas_energy(fuel.options),
         ),
         coordinator.async_update_listeners,
     )
@@ -162,6 +163,8 @@ async def _async_start_accounting(
     entry.async_create_background_task(
         hass, _async_backfill(coordinator, accountant), "utility_tariffs backfill"
     )
+    if not accountant.live:
+        entry.async_on_unload(_async_follow_history(hass, entry, coordinator, accountant))
 
 
 def _async_keep_comparisons(
@@ -207,6 +210,26 @@ async def _async_backfill(coordinator: TariffCoordinator, accountant: EnergyAcco
     coordinator.async_update_listeners()
     if coordinator.cost_stats is not None:
         await coordinator.cost_stats.async_rebuild()
+
+
+@callback
+def _async_follow_history(
+    hass: HomeAssistant,
+    entry: TariffConfigEntry,
+    coordinator: TariffCoordinator,
+    accountant: EnergyAccountant,
+) -> Callable[[], None]:
+    """Look every hour for energy the utility has given since, and fill it in when there is."""
+
+    async def run() -> None:
+        if await accountant.async_has_news():
+            await _async_backfill(coordinator, accountant)
+
+    @callback
+    def hourly(_now: object) -> None:
+        entry.async_create_background_task(hass, run(), "utility_tariffs meter history")
+
+    return async_track_time_interval(hass, hourly, HISTORY_CHECK)
 
 
 def _async_keep_cost_statistics(hass: HomeAssistant, stats: CostStatistics) -> Callable[[], None]:

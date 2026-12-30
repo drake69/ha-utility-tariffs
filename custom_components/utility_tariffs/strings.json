@@ -80,7 +80,7 @@
         },
         "data_description": {
           "template": "Only the names and hours are filled in. You can add more timed rates afterwards.",
-          "price_unit": "What one unit of your supplier's price is. Choose cubic metres if the bill charges per m³."
+          "price_unit": "What one unit of your supplier's price is. Choose MJ or cubic metres if the bill charges per MJ or m³."
         }
       },
       "manual": {
@@ -213,6 +213,8 @@
           "house_energy_entity": "Energy used by the whole home",
           "battery_discharge_energy_entity": "Energy taken out of the battery",
           "battery_charge_energy_entity": "Energy put into the battery",
+          "import_history": "Imported energy, from a history with no sensor",
+          "export_history": "Exported energy, from a history with no sensor",
           "battery_soc_entity": "Battery charge (percent)",
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
@@ -227,6 +229,8 @@
           "house_energy_entity": "Needed for the savings. A meter of all the energy the home used, from the grid, solar and battery.",
           "battery_discharge_energy_entity": "Optional. Takes battery wear off the savings.",
           "battery_charge_energy_entity": "Optional. With the discharge meter, splits the saving between solar and the battery.",
+          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
+          "export_history": "Only if your utility gives what you sold in a history of its own.",
           "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
@@ -241,7 +245,10 @@
         "description": "Both are optional and can be changed later in the options. A meter is a sensor that only ever rises, such as your smart meter's gas total, in kWh or in m³. A gas meter from your Energy dashboard is suggested when it counts in kWh or m³. Without a meter you see prices only.",
         "data": {
           "import_energy_entity": "Gas used",
+          "import_history": "Gas used, from a history with no sensor",
           "kwh_per_m3": "Energy in 1 m³ of gas",
+          "heating_value": "Heating value",
+          "pressure_factor": "Pressure or correction factor",
           "history_start": "Start of history",
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
@@ -253,7 +260,10 @@
         },
         "data_description": {
           "import_energy_entity": "Needed for the bill. A sensor in kWh or m³ that only rises. Read every minute.",
+          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
           "kwh_per_m3": "Only for a meter that counts volume (m³, ft³ or CCF). Gas is priced per kWh, so each reading is multiplied by this. To find it, divide the kWh on a bill by the m³ it charged for. It is often about 11. For city gas in Japan, sold per m³, use 12.5.",
+          "heating_value": "The MJ in 1 m³ of gas, if your bill prints it instead of the energy above. It is often about 38 to 40, and may be called HV or calorific value.",
+          "pressure_factor": "Only with a heating value. It may be called PCF, pressure factor or volume correction. Leave empty if your bill has none.",
           "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
@@ -269,6 +279,7 @@
         "description": "Both are optional and can be changed later in the options. A meter is a sensor in m³ or litres that only ever rises, such as your water meter's total. A water meter from your Energy dashboard is suggested when it counts in m³ or litres. Without a meter you see prices only.",
         "data": {
           "import_energy_entity": "Water used",
+          "import_history": "Water used, from a history with no sensor",
           "history_start": "Start of history",
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
@@ -280,6 +291,7 @@
         },
         "data_description": {
           "import_energy_entity": "Needed for the bill. A sensor in m³ or litres that only rises. Read every minute.",
+          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
           "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
@@ -526,8 +538,12 @@
       "day_used": "A price change already starts on this day. Edit that one, or pick another day.",
       "too_many": "You have reached the limit of 100 price changes. Remove old ones first.",
       "day_in_future": "Choose today or an earlier day.",
-      "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, from your bill.",
-      "gas_needs_volume": "Your price is per m³, so choose a meter that counts gas by volume."
+      "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, or the heating value, from your bill.",
+      "gas_needs_heating_value": "A pressure or correction factor needs a heating value beside it.",
+      "gas_figure_not_started": "The energy in 1 m³ of gas can start today or earlier, not later.",
+      "gas_needs_volume": "Your price is per m³, so choose a meter that counts gas by volume.",
+      "meter_and_history": "Choose the sensor or the history for this meter, not both.",
+      "history_unreadable": "This history cannot be read as a meter. Choose one that adds up over time, in a unit this price is for."
     }
   },
   "entity": {
@@ -1076,6 +1092,8 @@
           "import_energy_entity": "Energy imported from the grid",
           "export_energy_entity": "Energy exported to the grid",
           "house_energy_entity": "Energy used by the whole home",
+          "import_history": "Imported energy, from a history with no sensor",
+          "export_history": "Exported energy, from a history with no sensor",
           "history_start": "Start of history",
           "max_meter_kw": "Largest rise a meter can show (kW)",
           "backfill_now": "Fill history now"
@@ -1084,6 +1102,8 @@
           "import_energy_entity": "Needed for the bill. Read every minute.",
           "export_energy_entity": "Optional. Credits what you export.",
           "house_energy_entity": "Needed for the savings. A meter of all the energy the home used, from the grid, solar and battery.",
+          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
+          "export_history": "Only if your utility gives what you sold in a history of its own.",
           "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
           "max_meter_kw": "Optional. The most power your home could draw. A meter reading that rises faster than this is left out of the bill. Leave empty for 100 kW.",
           "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter."
@@ -1094,7 +1114,11 @@
         "description": "A meter is a sensor that only ever rises, such as your smart meter's gas total, in kWh or in m³. Leave it empty to show prices only.",
         "data": {
           "import_energy_entity": "Gas used",
+          "import_history": "Gas used, from a history with no sensor",
           "kwh_per_m3": "Energy in 1 m³ of gas",
+          "heating_value": "Heating value",
+          "pressure_factor": "Pressure or correction factor",
+          "gas_figure_from": "This energy starts on",
           "history_start": "Start of history",
           "backfill_now": "Fill history now",
           "typical_amount": "Typical use",
@@ -1102,7 +1126,11 @@
         },
         "data_description": {
           "import_energy_entity": "Needed for the bill. A sensor in kWh or m³ that only rises. Read every minute.",
+          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
           "kwh_per_m3": "Only for a meter that counts volume (m³, ft³ or CCF). Gas is priced per kWh, so each reading is multiplied by this. To find it, divide the kWh on a bill by the m³ it charged for. It is often about 11. For city gas in Japan, sold per m³, use 12.5.",
+          "heating_value": "The MJ in 1 m³ of gas, if your bill prints it instead of the energy above. It is often about 38 to 40, and may be called HV or calorific value.",
+          "pressure_factor": "Only with a heating value. It may be called PCF, pressure factor or volume correction. Leave empty if your bill has none.",
+          "gas_figure_from": "The first day of the bill that has these figures. Use since that day is counted again. Leave empty to start a changed figure today.",
           "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
           "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter. In kWh, as your bill shows it.",
@@ -1114,6 +1142,7 @@
         "description": "A meter is a sensor in m³ or litres that only ever rises, such as your water meter's total. Leave it empty to show prices only.",
         "data": {
           "import_energy_entity": "Water used",
+          "import_history": "Water used, from a history with no sensor",
           "history_start": "Start of history",
           "backfill_now": "Fill history now",
           "typical_amount": "Typical use",
@@ -1121,6 +1150,7 @@
         },
         "data_description": {
           "import_energy_entity": "Needed for the bill. A sensor in m³ or litres that only rises. Read every minute.",
+          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
           "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
           "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1277,7 +1307,7 @@
         },
         "data_description": {
           "template": "Only the names and hours are filled in. You can add more timed rates afterwards.",
-          "price_unit": "What one unit of your supplier's price is. Choose cubic metres if the bill charges per m³."
+          "price_unit": "What one unit of your supplier's price is. Choose MJ or cubic metres if the bill charges per MJ or m³."
         }
       },
       "manual": {
@@ -1410,6 +1440,8 @@
           "house_energy_entity": "Energy used by the whole home",
           "battery_discharge_energy_entity": "Energy taken out of the battery",
           "battery_charge_energy_entity": "Energy put into the battery",
+          "import_history": "Imported energy, from a history with no sensor",
+          "export_history": "Exported energy, from a history with no sensor",
           "battery_soc_entity": "Battery charge (percent)",
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
@@ -1424,6 +1456,8 @@
           "house_energy_entity": "Needed for the savings. A meter of all the energy the home used, from the grid, solar and battery.",
           "battery_discharge_energy_entity": "Optional. Takes battery wear off the savings.",
           "battery_charge_energy_entity": "Optional. With the discharge meter, splits the saving between solar and the battery.",
+          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
+          "export_history": "Only if your utility gives what you sold in a history of its own.",
           "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
@@ -1438,7 +1472,10 @@
         "description": "Both are optional and can be changed later. A gas meter from your Energy dashboard is suggested when it counts in kWh or m³.",
         "data": {
           "import_energy_entity": "Gas used",
+          "import_history": "Gas used, from a history with no sensor",
           "kwh_per_m3": "Energy in 1 m³ of gas",
+          "heating_value": "Heating value",
+          "pressure_factor": "Pressure or correction factor",
           "history_start": "Start of history",
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
@@ -1450,7 +1487,10 @@
         },
         "data_description": {
           "import_energy_entity": "Needed for the bill. A sensor in kWh or m³ that only rises. Read every minute.",
+          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
           "kwh_per_m3": "Only for a meter that counts volume (m³, ft³ or CCF). Gas is priced per kWh, so each reading is multiplied by this. To find it, divide the kWh on a bill by the m³ it charged for. It is often about 11. For city gas in Japan, sold per m³, use 12.5.",
+          "heating_value": "The MJ in 1 m³ of gas, if your bill prints it instead of the energy above. It is often about 38 to 40, and may be called HV or calorific value.",
+          "pressure_factor": "Only with a heating value. It may be called PCF, pressure factor or volume correction. Leave empty if your bill has none.",
           "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
@@ -1466,6 +1506,7 @@
         "description": "Both are optional and can be changed later. A water meter from your Energy dashboard is suggested when it counts in m³ or litres.",
         "data": {
           "import_energy_entity": "Water used",
+          "import_history": "Water used, from a history with no sensor",
           "history_start": "Start of history",
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
@@ -1477,6 +1518,7 @@
         },
         "data_description": {
           "import_energy_entity": "Needed for the bill. A sensor in m³ or litres that only rises. Read every minute.",
+          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
           "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
@@ -1571,8 +1613,12 @@
       "meter_reused": "{entity} is chosen for more than one meter. Give each meter its own sensor. The whole home meter must count all the energy the home used, including solar and battery, not only what came from the grid.",
       "cost_and_day": "A cost needs the day it was installed, and the day needs a cost. Fill in both, or leave both empty.",
       "day_in_future": "Choose today or an earlier day.",
-      "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, from your bill.",
+      "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, or the heating value, from your bill.",
+      "gas_needs_heating_value": "A pressure or correction factor needs a heating value beside it.",
+      "gas_figure_not_started": "The energy in 1 m³ of gas can start today or earlier, not later.",
       "gas_needs_volume": "Your price is per m³, so choose a meter that counts gas by volume.",
+      "meter_and_history": "Choose the sensor or the history for this meter, not both.",
+      "history_unreadable": "This history cannot be read as a meter. Choose one that adds up over time, in a unit this price is for.",
       "bill_from_needed": "Give the first day of one of your bills, so the others can be counted from it."
     },
     "abort": {
@@ -2104,6 +2150,7 @@
     "price_unit": {
       "options": {
         "kwh": "One kWh",
+        "mj": "One MJ",
         "m3": "One cubic metre (m³)"
       }
     }

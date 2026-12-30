@@ -18,6 +18,7 @@ from homeassistant.setup import async_setup_component
 
 from custom_components.utility_tariffs.strategy import (
     BOARD_FILE,
+    DEVICES_FILE,
     POWER_FILE,
     POWER_PATH,
     TILE_FILE,
@@ -135,7 +136,7 @@ def told(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
     folder = tmp_path_factory.mktemp("power")
     (folder / "package.json").write_text('{"type": "module"}', encoding="utf-8")
     files = (TILE_FILE, POWER_FILE, BOARD_FILE)
-    for file in files:
+    for file in (*files, DEVICES_FILE):
         shutil.copy(file, folder / file.name)
     harness = folder / "run.js"
     harness.write_text(HARNESS, encoding="utf-8")

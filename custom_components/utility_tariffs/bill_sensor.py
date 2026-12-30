@@ -127,9 +127,18 @@ class BillSensor(TariffEntity, SensorEntity):
             "days": self._rows(bill),
             "plans": self._plans(bill),
             "switch_saving": self._switch_saving(bill),
+            **self._read_to(),
             **waiting_attributes(self.coordinator.data, len(bill.unpriced)),
             **tier_attributes(tier_now(self.coordinator)),
         }
+
+    def _read_to(self) -> dict[str, str | None]:
+        """How far the energy goes, for a meter whose history comes late."""
+        accountant = self.coordinator.accountant
+        if accountant is None or accountant.live:
+            return {}
+        moment = accountant.read_to()
+        return {"meter_read_to": None if moment is None else moment.isoformat()}
 
     def _last(self) -> LastBill:
         bill = last_bill_now(self.coordinator)

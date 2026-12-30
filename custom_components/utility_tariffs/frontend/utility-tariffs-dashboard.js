@@ -3,7 +3,8 @@
 // The dashboard strategy puts one of these cards on each tab. It shares the tile's drawing and its
 // reading of Home Assistant (`utility-tariffs-tile.js`), and asks `utility_tariffs/board` for what
 // no entity holds: the plans compared over each range, every bill line by line and the split of
-// this bill. `utility_tariffs/devices` gives what each device cost. It works nothing out about a tariff
+// this bill. `utility_tariffs/devices` gives what each device cost, and `utility-tariffs-devices.js`
+// draws what is particular to a car charger, a water heater and so on. It works nothing out about a tariff
 // itself. Every price and total is the integration's: the card only adds, subtracts and draws them.
 
 import {
@@ -11,6 +12,7 @@ import {
   statsOf, chart, scale, moneyScale, READ_CSS, Readout, priceChart, sourcesBar, bestTimes, todayTab, billBars, billNote, billTitle, savedNote, cheaperText, Voice,
 } from "./utility-tariffs-tile.js";
 import { SKIES, POWER_CSS, moment, momentsOf, pageIcon, powerPicture, record } from "./utility-tariffs-power.js";
+import { DEVICES_CSS, face, front, followed, relive, carsPart, warmPart, runsPart, tipsPart, saveCard, lookChoice, lookChange } from "./utility-tariffs-devices.js";
 
 const CARD = "utility-tariffs-dashboard";
 const EDITOR = "utility-tariffs-dashboard-editor";
@@ -143,19 +145,26 @@ async function billEnd(hass, key, what, asked) {
 
 /* What `utility_tariffs/devices` said about each range, and the list to choose devices from. */
 const devices = {
-  held: {}, asked: {}, lists: {}, ran: {},
+  held: {}, asked: {}, lists: {}, told: {},
 
-  /* The last times one device ran, read when it is opened: undefined until then. */
-  runs(hass, key, device) {
-    const id = `${key} ${device}`, now = Date.now(), held = this.ran[id];
+  /* An answer kept for five minutes: undefined until it is first read. The one before stands while
+     a new one is on its way. */
+  kept(hass, type, key, more = {}) {
+    const id = [key, type, ...Object.values(more)].join(" "), now = Date.now(), held = this.told[id];
     if (now - (held?.asked ?? 0) >= 290000) {
-      this.ran[id] = { asked: now, runs: held?.runs };
-      hass.callWS({ type: "utility_tariffs/device_runs", key, device })
-        .then((runs) => { this.ran[id].runs = runs; store.tell(); })
-        .catch((err) => console.error("Utility Tariffs: could not read when a device ran", err));
+      const mine = this.told[id] = { asked: now, found: held?.found };
+      hass.callWS({ type: `utility_tariffs/${type}`, key, ...more })
+        .then((found) => { mine.found = found; store.tell(); })
+        .catch((err) => console.error(`Utility Tariffs: could not read ${type}`, err));
     }
-    return this.ran[id].runs;
+    return this.told[id].found;
   },
+
+  /* The last runs of one device, its temperature today and its advice, read when it is opened. */
+  more(hass, key, device) { return this.kept(hass, "device_more", key, { device }); },
+
+  /* The biggest saving of each device. */
+  ways(hass, key) { return this.kept(hass, "device_ways", key); },
 
   /* The costs over a range: undefined while they are read, null when that failed. */
   costs(hass, key, range, end = null) {
@@ -186,6 +195,7 @@ const devices = {
 
   forget(key) {
     for (const id of Object.keys(this.asked)) if (id.startsWith(`${key} `)) { delete this.asked[id]; delete this.held[id]; }
+    for (const id of Object.keys(this.told)) if (id.startsWith(`${key} `)) delete this.told[id];
   },
 };
 
@@ -322,7 +332,7 @@ function priceCard(view, full) {
 /* Today hour by hour, with the lines the day is made of. */
 function todayCard(view, more = true) {
   const { st, voice } = view;
-  if (!st.known || (view.tile.dynamic && st.spent === null)) return "";
+  if (!st.known || view.tile.late || (view.tile.dynamic && st.spent === null)) return "";
   const bill = view.of("bill_so_far"), today = voice.local(st.now).day;
   const lines = st.at === null ? (bill.days || []).find((day) => day.date === today)?.lines ?? {} : {};
   const inside = new Set((bill.lines || []).filter((line) => line.included).map((line) => line.line));
@@ -525,16 +535,9 @@ function devChart(view, costs, picked) {
   return `<h3>${esc(title)}</h3>${chart("0 0 400 160", `${title}, ${keys[0][1]}`, `${scale(top, (v) => 136 - (v / top) * 112, moneyScale(voice))}${marks}${label}<path d="M40 136.5H392" class="axis"/>${ends}`)}<div class="keys">${keys.map(([tone, word]) => `<span><i style="background:var(--utt-${tone})"></i>${esc(word)}</span>`).join("")}</div>`;
 }
 
-/* The last times a device ran, with what each run cost. */
-function devRuns(view, d) {
-  const runs = d.id === REST ? [] : devices.runs(view.hass, view.tile.key, d.id) ?? [], { voice } = view;
-  if (!runs.length) return "";
-  const row = (run) => { const start = Date.parse(run.start), end = Date.parse(run.end); return [`${voice.day(start)}, ${voice.clock(start)} – ${voice.clock(end)}`, voice.amount(run.kwh, "kWh"), voice.money(run.cost)]; };
-  return `<h3>${view.text("dev_runs")}</h3><div>${rowsOf(runs.map(row))}</div>${view.note("dev_runs_note")}`;
-}
-
-/* What opens under a device: what powered it, when it ran and what each run cost. */
+/* What opens under a device: its own part and its advice, what powered it, when it ran and what each run cost. */
 function devMore(view, costs, d) {
+  const more = (d.id !== REST && devices.more(view.hass, view.tile.key, d.id)) || { runs: [], warm: null, tips: [] }, names = Object.fromEntries(costs.devices.map((one) => [one.id, one.name]));
   const { voice } = view, grid = (key) => (costs.one_rate && key.startsWith("grid") ? "grid_only" : key);
   const parts = d.sources.filter((part) => part.kwh >= d.kwh * 0.005 || !near(part.cost));
   const mix = !costs.house ? "" : `<h3>${view.text("dev_powered")}</h3><div class="src tall">${parts.map((part) => `<i style="flex:${part.kwh} 1 0;background:${SOURCES[part.from]}"></i>`).join("")}</div><div>${parts.map((part) => `<div class="row"><span><i class="dot" style="background:${SOURCES[part.from]}"></i>${view.text(grid(part.from))} <span class="soft">${esc(voice.amount(part.kwh, "kWh"))}</span></span><b class="v">${part.from === "solar" ? view.text("dev_free") : esc(voice.money(part.cost))}</b></div>`).join("")}</div>`;
@@ -543,12 +546,15 @@ function devMore(view, costs, d) {
   const facts = [[view.say("each_cost", { unit: "kWh" }), "", voice.price(d.cost / d.kwh)]];
   if (costs.days > 1) facts.unshift([view.say("a_day"), "", `${voice.amount(d.kwh / costs.days, "kWh")}, ${voice.money(d.cost / costs.days)}`]);
   if (d.without - d.cost >= 0.005) facts.push([view.say(view.kit("dev_row_without", "dev_row_without_solar")), "", voice.money(d.without)]);
-  return `<div class="devmore">${mix}${when}${devRuns(view, d)}<div>${rowsOf(facts)}</div></div>`;
+  return `<div class="devmore">${carsPart(view, d)}${warmPart(view, d, more.warm)}${tipsPart(view, d, more.tips, names)}${mix}${when}${runsPart(view, d, more.runs)}<div>${rowsOf(facts)}</div></div>`;
 }
 
+const share = (d, most) => `<span class="track thin"><i class="bar" style="width:${r1(Math.max((d.cost / most) * 100, 0.6))}%"></i></span>`;
+const costOf = (view, d) => `<span class="right"><b>${esc(view.voice.money(d.cost))}</b><span class="soft">${esc(view.voice.amount(d.kwh, "kWh"))}</span></span>`;
+
 function devRow(view, costs, d, most) {
-  const open = devOf(view).open === d.id, bar = d.id === REST ? "" : `<span class="track thin"><i class="bar" style="width:${r1(Math.max((d.cost / most) * 100, 0.6))}%"></i></span>`;
-  return `<div class="dev ${open ? "on" : ""}">${button("dev", d.id, `<span class="dname"><b>${esc(d.name)}</b> <span class="soft">${esc(view.voice.amount(d.kwh, "kWh"))}</span></span><b class="v">${esc(view.voice.money(d.cost))}</b>${bar}<span class="chev">${CHEVRON}</span>`, "", `aria-expanded="${open}"`)}${open ? devMore(view, costs, d) : ""}</div>`;
+  const open = devOf(view).open === d.id, { on, html } = front(view, d);
+  return `<div class="dev ${open ? "on" : ""} ${on ? "on-now" : ""}">${button("dev", d.id, `${html}${costOf(view, d)}${d.id === REST ? "" : share(d, most)}<span class="chev">${CHEVRON}</span>`, "", `aria-expanded="${open}"`)}${open ? devMore(view, costs, d) : ""}</div>`;
 }
 
 /* How the devices and the rest of the home become the bill. */
@@ -589,10 +595,17 @@ function devicesCard(view) {
 /* The overview: the three that cost most today. */
 function topDevicesCard(view) {
   if (!view.st.metered) return "";
-  const costs = devices.costs(view.hass, view.tile.key, "today")?.costs, top = costs ? usedDevices(costs).slice(0, 3) : [], { voice } = view;
+  const costs = devices.costs(view.hass, view.tile.key, "today")?.costs, top = costs ? usedDevices(costs).slice(0, 3) : [];
   if (!top.length) return "";
   const most = Math.max(top[0].cost, 0.01);
-  return card(view.say("dev_top"), `<div class="devtop">${top.map((d) => `<div><div class="row"><span>${esc(d.name)} <span class="soft">${esc(voice.amount(d.kwh, "kWh"))}</span></span><b class="v">${esc(voice.money(d.cost))}</b></div><div class="track thin"><i class="bar" style="width:${r1(Math.max((d.cost / most) * 100, 0.6))}%"></i></div></div>`).join("")}</div>`, { more: view.say("dev_see"), page: "home" });
+  const row = (d) => { const { on, html } = front(view, d); return `<div class="lit ${on ? "on-now" : ""}">${html}${costOf(view, d)}${share(d, most)}</div>`; };
+  return card(view.say("dev_top"), `<div class="devtop">${top.map(row).join("")}</div>`, { more: view.say("dev_see"), page: "home" });
+}
+
+/* What the devices could save, once they are shown at all. */
+function deviceWaysCard(view) {
+  const costs = devOf(view).choosing ? null : devices.costs(view.hass, view.tile.key, devOf(view).range, devOf(view).end)?.costs;
+  return costs?.devices.length ? saveCard(view, devices.ways(view.hass, view.tile.key), Object.fromEntries(costs.devices.map((d) => [d.id, d.look]))) : "";
 }
 
 /* Choosing devices without leaving the page. Only an administrator sees the way in. There is one
@@ -611,7 +624,8 @@ function chooserCard(view) {
   const added = mine.map((g) => {
     const open = dev.open === g.id, names = g.sensors.filter((x) => x.on).map((x) => x.name), only = names.length === 1 ? names[0] : g.name;
     const under = names.length > 1 ? names.join(", ") : !names.length ? view.say("dev_no_tick") : [only === g.name ? "" : g.name, g.area].filter(Boolean).join(", ");
-    return `<div class="picked">${button("devopen", g.id, `${words(only, under)}${CHEVRON}`, "opens", `aria-expanded="${open}"`)}${open ? sensorsOf(view, list, g) : ""}</div>`;
+    const icon = g.sensors.find((x) => x.on)?.look?.icon;
+    return `<div class="picked">${button("devopen", g.id, `<span class="lead2">${icon ? face(icon) : ""}${words(only, under)}</span>${CHEVRON}`, "opens", `aria-expanded="${open}"`)}${open ? sensorsOf(view, list, g) : ""}</div>`;
   }).join("");
   const left = out.length ? `<div class="picked left">${button("devout", "", `${CHEVRON}<b>${view.text("dev_out", { n: out.length })}</b>`, "outs", `aria-expanded="${dev.out}"`)}${dev.out ? out.map((g) => `<div class="pick">${words(g.name, g.area)}${add(g, "plainb")}</div>`).join("") : ""}</div>` : "";
   const chosen = `<h3 class="${news ? "apart" : ""}">${view.text("dev_in")}</h3>${view.note(mine.length ? "dev_in_note" : fresh.length || out.length ? "dev_none" : "dev_none_found")}${added}`;
@@ -621,7 +635,7 @@ function chooserCard(view) {
 /* What a device has inside: which sensors count, the name of each, and the device it sits behind. */
 function sensorsOf(view, list, g) {
   const several = g.sensors.length > 1, all = list.groups.flatMap((one) => one.sensors), own = new Set(g.sensors.map((x) => x.id));
-  const rows = g.sensors.map((x, i) => `${several ? `<label class="tick"><input type="checkbox" data-do="devtick" data-v="${esc(x.id)}" ${x.on ? "checked" : ""}><span>${esc(x.short)}<span class="soft">${esc(x.id)}</span></span></label>` : ""}${x.on ? `<div class="named ${several ? "in" : ""}"><label for="dev-name-${i}">${view.text("dev_call")}</label><input type="text" id="dev-name-${i}" data-name="${esc(x.id)}" maxlength="80" autocomplete="off" value="${esc(x.name)}"></div>` : ""}`).join("");
+  const rows = g.sensors.map((x, i) => `${several ? `<label class="tick"><input type="checkbox" data-do="devtick" data-v="${esc(x.id)}" ${x.on ? "checked" : ""}><span>${esc(x.short)}<span class="soft">${esc(x.id)}</span></span></label>` : ""}${x.on ? `<div class="named ${several ? "in" : ""}"><label for="dev-name-${i}">${view.text("dev_call")}</label><input type="text" id="dev-name-${i}" data-name="${esc(x.id)}" maxlength="80" autocomplete="off" value="${esc(x.name)}"></div>${lookChoice(view, list, x, g.sensors.filter((one) => one.on).length > 1)}` : ""}`).join("");
   // Not one that is itself measured inside this device.
   const behind = (x) => { for (let at = x, n = 0; at && n < all.length; at = all.find((one) => one.id === at.inside), n += 1) if (own.has(at.id)) return true; return false; };
   const holders = all.filter((x) => x.listed && !behind(x)), now = g.sensors.find((x) => x.on)?.inside ?? "";
@@ -869,7 +883,7 @@ const stackOf = (...cards) => { const kept = cards.filter(Boolean); return kept.
 const DRAW = {
   overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), bestCard(view, 3, true), topDevicesCard(view)) + unsetCard(view),
   prices: (view) => grid(priceCard(view, true), bestCard(view, 5, false), ratesCard(view), changesCard(view)),
-  home: (view) => grid(devicesCard(view), savedCard(view), sourcesCard(view), savedDaysCard(view), useCard(view), todayCard(view, false), heatCard(view)) + unsetCard(view),
+  home: (view) => grid(devicesCard(view), deviceWaysCard(view), savedCard(view), sourcesCard(view), savedDaysCard(view), useCard(view), todayCard(view, false), heatCard(view)) + unsetCard(view),
   bills: (view) => dateAsk(view) + loose(stackOf(linesCard(view), datesCard(view)), stackOf(daysCard(view), stackCard(view))),
   plan: (view) => loose(stackOf(ranksCard(view), waysCard(view)), switchCard(view)),
   // Gas, water and a utility of your own have one meter, so everything fits one page.
@@ -944,9 +958,9 @@ tfoot th:first-child,tfoot td{font-weight:700;border-top:2px solid var(--utt-sof
 details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}details summary::before{content:"▸";color:var(--utt-soft)}details[open] summary::before{content:"▾"}.fold ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.fold{gap:0}.fold[open]{gap:12px}.fold{padding:8px 20px}
 .devs{grid-column:1/-1;scroll-margin-top:72px}.devgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;align-items:start}.phone .devgrid{grid-template-columns:minmax(0,1fr)}
 .devside{display:flex;flex-direction:column;gap:14px;min-width:0}.devbig{font-size:34px;line-height:40px;font-weight:700;margin-right:12px}
-.devlist{display:flex;flex-direction:column;min-width:0}.devlist .more{margin:12px 0}.devlist .more:last-child{margin-bottom:0}.devtop{display:flex;flex-direction:column;gap:12px}.devtop .row{padding:0 0 5px}
-.dev{border-top:1px solid var(--utt-line)}.dev:first-child{border-top:0}.dev>button{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:6px 10px;align-items:center;width:100%;min-height:58px;padding:9px 0;border:0;background:transparent;text-align:left}
-.dname{overflow-wrap:anywhere}.dname b{font-weight:600}.dname .soft{white-space:nowrap}.dev .track{grid-column:1/3;grid-row:2}.chev{grid-column:3;grid-row:1/3;display:grid;place-items:center;color:var(--utt-soft)}.dev.on .chev svg{transform:rotate(90deg)}.dev>button:hover .dname b{text-decoration:underline;text-underline-offset:3px}
+.devlist{display:flex;flex-direction:column;min-width:0}.devlist .more{margin:12px 0}.devlist .more:last-child{margin-bottom:0}.devtop{display:flex;flex-direction:column;gap:12px}
+.dev{border-top:1px solid var(--utt-line)}.dev:first-child{border-top:0}.dev>button{display:grid;grid-template-columns:44px minmax(0,1fr) auto 20px;gap:4px 12px;align-items:center;width:100%;min-height:72px;padding:11px 0;border:0;background:transparent;text-align:left}
+.dname{overflow-wrap:anywhere}.dname b{font-weight:600}.dev .track{grid-column:2/4;grid-row:2}.chev{grid-column:4;grid-row:1/3;display:grid;place-items:center;color:var(--utt-soft)}.dev.on .chev svg{transform:rotate(90deg)}.dev>button:hover .dname b{text-decoration:underline;text-underline-offset:3px}
 .devmore,.asking{display:flex;flex-direction:column;gap:10px;margin:2px 0 14px;padding:14px 16px;border-radius:12px;background:var(--utt-inset)}
 .pick{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 0;border-top:1px solid var(--utt-line)}h3+.pick,.note+.pick,.asking .pick{border-top:0}.pick>span:first-child{min-width:0}.pick b{display:block;font-weight:600;overflow-wrap:anywhere}.pick .soft{display:block;font-size:14px;line-height:19px;overflow-wrap:anywhere}
 .pick+.note,.asking+.note,.devgrid .note+.note{margin-top:12px}.devside .note+.note{margin-top:0}.note+.more{width:100%;margin-top:12px}.apart{margin-top:24px}.apart+.note{margin:4px 0 10px}.asking .pick{min-height:0;padding:0}.devmore .row .soft{white-space:nowrap}
@@ -965,7 +979,7 @@ details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-wei
 .phone nav{gap:5px}.phone nav button{padding:0 4px;font-size:15px}.phone .card{padding:16px 16px 18px}.phone .chart{font-size:14.5px}.phone table{font-size:15px}.phone .falls .fall>span:first-child{width:96px}
 .flow{animation:flow 1.6s linear infinite}.flow.out{animation-direction:reverse}
 @keyframes flow{to{stroke-dashoffset:-10}}
-@media (prefers-reduced-motion:reduce){.flow{animation:none}}${READ_CSS}`;
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}${READ_CSS}${DEVICES_CSS}`;
 
 class TariffDashboard extends HTMLElement {
   constructor() {
@@ -994,7 +1008,9 @@ class TariffDashboard extends HTMLElement {
     store.refresh(hass);
     if (tile) this.ask(tile);
     const ids = tile ? [...Object.values(tile.entities), tile.battery_soc, this.select()] : [];
-    if (!before || before.themes?.darkMode !== hass.themes?.darkMode || ids.some((id) => id && before.states[id] !== hass.states[id])) this.redraw();
+    const moved = (list) => list.some((id) => id && before.states[id] !== hass.states[id]);
+    if (!before || before.themes?.darkMode !== hass.themes?.darkMode || moved(ids)) this.redraw();
+    if (before && tile && this.shadowRoot && this.looks && moved(followed(this.looks))) relive(this.shadowRoot, this.looks, hass, new Voice(hass, tile));
   }
 
   getCardSize() { return 20; }
@@ -1092,6 +1108,8 @@ class TariffDashboard extends HTMLElement {
     if (what === "devout") dev.out = !dev.out;
     if (what === "devtake" || what === "devleave") return this.takeOrLeave(what === "devtake" ? "take" : "leave", v);
     if (what === "devtick") this.tick(v);
+    if (what === "devjump") return this.jump(v);
+    if (what === "devcar") { const [device, entity, to] = v.split(" "); return this.changeDevice({ change: "car", device, entity, here: to === "add" }); }
     if (what === "devcosts") this.useCosts(v === "replace");
     this.draw();
     return undefined;
@@ -1158,6 +1176,17 @@ class TariffDashboard extends HTMLElement {
     this.draw();
   }
 
+  /* Open a device from the list of savings. The week is shown where the bill has nothing of it yet. */
+  jump(id) {
+    const { dev } = this, costs = devices.costs(this._hass, this.tile().key, dev.range, dev.end)?.costs;
+    Object.assign(dev, { open: id, all: true });
+    if (!costs?.devices.some((d) => d.id === id && d.kwh > 0.004)) Object.assign(dev, { range: "week", end: null });
+    this.draw();
+    const row = this.shadowRoot.querySelector(`[data-do="dev"][data-v="${CSS_.escape(id)}"]`);
+    row?.closest(".dev").scrollIntoView({ block: "center" });
+    row?.focus({ preventScroll: true });
+  }
+
   /* Open or close the page that chooses devices, and stay with the card, which changes height. */
   async choose() {
     const key = this.tile().key, opening = !this.dev.choosing;
@@ -1198,8 +1227,9 @@ class TariffDashboard extends HTMLElement {
 
   /* A name is saved when it is left, and a holder when it is picked. */
   async changed(event) {
-    const { name, group, bill } = event.target.dataset, value = event.target.value.trim();
+    const { name, group, bill } = event.target.dataset, value = event.target.value.trim(), look = lookChange(event.target.dataset, value, (id) => this.sensor(id));
     if (bill) { this.dates[bill] = value; await this.previewDate(); return; }
+    if (look) await this.changeDevice(look);
     if (name) {
       const sensor = this.sensor(name);
       if (value) sensor.name = value;
@@ -1317,11 +1347,12 @@ class TariffDashboard extends HTMLElement {
     if (day && this.at !== null && this.at < day.first) { this.stop(); this.at = null; } // midnight passed
     const st = moment(story(tile, hass, this.at), hass, day), view = new View(this, tile, st), phone = (this.width || 1200) < 700;
     const pages = !st.electricity ? [] : st.metered ? PAGES : ["overview", "prices"], page = pages.includes(this.page) ? this.page : "overview";
-    const stops = page === "overview" && st.known && st.electricity && st.hours.some((v) => v !== null) ? momentsOf(hass, day) : [], top = banner(view, page, phone ? this.width || 390 : Math.min((this.width || 1200) - 48, 1152), stops.length);
+    const stops = page === "overview" && st.known && st.electricity && !st.tile.late && st.hours.some((v) => v !== null) ? momentsOf(hass, day) : [], top = banner(view, page, phone ? this.width || 390 : Math.min((this.width || 1200) - 48, 1152), stops.length);
     const index = this.at === null ? stops.length : (stops.findIndex((stop) => stop >= this.at) + stops.length + 1) % (stops.length + 1), clock = this.at === null ? view.say("now") : st.voice.clock(this.at);
     // The pages tell whole hours, so between them only the picture and its figures change.
     const hour = this.at === null ? null : Math.round(this.at - (st.hod % 1) * HOUR), same = keepSlider && hour !== null && hour === this.hour;
     this.hour = hour;
+    if (!same) this.looks = new Map(); // what the page follows between draws, filled as it is drawn
     const body = same ? "" : this.body(hour === null || hour === this.at ? view : new View(this, tile, story(tile, hass, hour)), page);
     if (keepSlider && root.querySelector(".replay") && stops.length) {
       this.move(top, { index, max: stops.length, clock, said: `${st.voice.clock(st.shown)}, ${st.big} ${st.unit}` });
@@ -1332,7 +1363,7 @@ class TariffDashboard extends HTMLElement {
     }
     const replay = stops.length ? `<div class="replay"><button type="button" data-do="play" aria-label="${view.text(this.playing ? "pause" : "replay")}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="${this.playing ? "M6 4h4v14H6zM13 4h4v14h-4z" : "M6 3l12 8-12 8z"}"/></svg></button><span>${esc(st.voice.clock(day ? stops[0] : stops[0] - HOUR))}</span><input type="range" data-do="slide" min="0" max="${stops.length}" step="1" value="${index}" aria-label="${view.text("replay")}" aria-valuetext="${esc(`${st.voice.clock(st.shown)}, ${st.big} ${st.unit}`)}"><span class="clock">${esc(clock)}</span></div>` : "";
     const nav = pages.length > 1 ? `<nav aria-label="${view.text("pages")}">${pages.map((key) => `<button type="button" data-do="page" data-v="${key}" ${key === page ? 'aria-current="page"' : ""}>${pageIcon(key)}<span>${view.text(phone && key === "home" ? "page_home_short" : `page_${key}`)}</span></button>`).join("")}</nav>` : "";
-    const held = root.activeElement, mark = held?.id ? `#${held.id}` : held?.dataset.do ? `[data-do="${held.dataset.do}"]${held.dataset.v === undefined ? "" : `[data-v="${CSS_.escape(held.dataset.v)}"]`}` : held?.matches?.("summary") ? `[data-key="${held.parentElement.dataset.key}"] > summary` : null;
+    const held = root.activeElement, mark = held?.id ? `#${CSS_.escape(held.id)}` : held?.dataset.do ? `[data-do="${held.dataset.do}"]${held.dataset.v === undefined ? "" : `[data-v="${CSS_.escape(held.dataset.v)}"]`}` : held?.matches?.("summary") ? `[data-key="${held.parentElement.dataset.key}"] > summary` : null;
     root.innerHTML = `<style>${CSS}${POWER_CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="height:${top.h}px">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
     this.unfold();
     if (mark) root.querySelector(mark)?.focus({ preventScroll: true });

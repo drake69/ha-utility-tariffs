@@ -21,6 +21,7 @@ from custom_components.utility_tariffs.dashboard_text import TEXT_DIR
 from custom_components.utility_tariffs.strategy import (
     BOARD_FILE,
     BOARD_PATH,
+    DEVICES_FILE,
     POWER_FILE,
     TILE_FILE,
     WORD_LANGUAGES,
@@ -180,7 +181,8 @@ const drawn = (language, page, { over = {}, card = {}, one = tile, user = {} } =
   return { body: plain(DRAW[page](view)), raw: DRAW[page](view), banner: [b.lead, b.big, b.unit, plain(b.flow), b.until].join(" | ") };
 };
 // Made-up devices. The figures add up: 6 + 3 + 1 for the devices, 10 for the rest, 40 for the bill.
-const used = (id, name, cost, kwh, sources) => ({ id, name, cost, kwh, without: cost + 1, sources, hours: Array.from({ length: 24 }, (_, h) => (h === 7 ? kwh / 12 : 0)) });
+const looks = (kind, icon) => ({ kind, icon, shows: {}, cars: [], awake: ["06:00", "23:00"] });
+const used = (id, name, cost, kwh, sources) => ({ id, look: id && looks("cook", "mdi:stove"), name, cost, kwh, without: cost + 1, sources, hours: Array.from({ length: 24 }, (_, h) => (h === 7 ? kwh / 12 : 0)) });
 const part = (from, kwh, cost) => ({ from, kwh, cost });
 const oven = used("sensor.oven", "Oven <b>", 6, 30, [part("solar", 5, 0), part("battery", 5, 1), part("grid_cheap", 10, 1.5), part("grid_dear", 10, 3.5)]);
 const costsOf = (range, more = {}) => ({
@@ -198,7 +200,8 @@ say("today", costsOf("today", { slots: 24, days: 1, bars: hourBars }));
 say("year", costsOf("year", { slots: 2, bars: billBars }));
 say("week", costsOf("week", { house: false, rest: null, bill: null, cost: 10 }));
 const ranAt = (kwh, cost) => ({ start: "2026-11-11T19:05:00+00:00", end: "2026-11-11T20:15:00+00:00", kwh, cost });
-for (const id of ["sensor.oven", "sensor.car"]) devices.ran[`e ${id}`] = { asked: Date.now(), runs: id === "sensor.oven" ? [ranAt(1.2, 0.31)] : [] };
+for (const id of ["sensor.oven", "sensor.car"]) devices.told[`e device_more ${id}`] = { asked: Date.now(), found: { runs: id === "sensor.oven" ? [ranAt(1.2, 0.31)] : [], warm: null, tips: [] } };
+devices.told["e device_ways"] = { asked: Date.now(), found: [{ id: "sensor.oven", name: "Oven <b>", kind: "left_on", saving: 1.5, count: 2, of: 10 }] };
 const dev = (language, change, more = {}) => drawn(language, "home", { card: { dev: { ...freshDevices(), ...change } }, ...more });
 const row = (id, short, name, more = {}) => ({ id: `sensor.${id}`, short, name, listed: false, on: false, inside: null, ...more });
 const inCosts = { listed: true, on: true };
@@ -247,7 +250,7 @@ const picked = (config, look) => {
   return { shown, type: sent[0].type, config: sent[0].detail.config };
 };
 const type = "custom:utility-tariffs";
-const looks = { classic: picked({ type }, "classic"), back: picked({ type, look: "classic" }, "new") };
+const chosenLooks = { classic: picked({ type }, "classic"), back: picked({ type, look: "classic" }, "new") };
 const shownDevices = Object.fromEntries(Object.keys(WORDS).map((language) => [language, showing(language)]));
 const sent = [], element = new TariffDashboard();
 store.tiles = [tile];
@@ -304,7 +307,7 @@ await dating.changed({ target: { dataset: { bill: "amount" }, value: "105" } });
 dating.dateClicked("datesave", "");
 await settle(); await settle();
 const datesRun = { shown: datesShown, wrote: wrote.filter((one) => one.type.includes("bill_end")), refusedAs, bill: dating.bill, open: dating.dates.end };
-console.log(JSON.stringify({ dates: datesRun, english, pages, stepped, looks, hits, lines, devices: shownDevices, changes }));
+console.log(JSON.stringify({ dates: datesRun, english, pages, stepped, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
 """
 
 
@@ -315,7 +318,7 @@ def card_run(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         pytest.skip("node is not installed")
     folder = tmp_path_factory.mktemp("card")
     (folder / "package.json").write_text('{"type": "module"}', encoding="utf-8")
-    for file in (TILE_FILE, POWER_FILE, BOARD_FILE):
+    for file in (TILE_FILE, POWER_FILE, DEVICES_FILE, BOARD_FILE):
         shutil.copy(file, folder / file.name)
     harness = folder / "run.js"
     harness.write_text(HARNESS, encoding="utf-8")
@@ -467,7 +470,7 @@ def test_the_overview_shows_the_three_that_cost_most_today(card_run: dict[str, A
     body = card_run["pages"]["en"]["overview"]["body"]
 
     top = body[body.index("Costing most today"):]
-    assert "30 kWh €6.00 Car 15 kWh €3.00 Fridge 5 kWh €1.00 See what each device cost" in top
+    assert "€6.00 30 kWh Car €3.00 15 kWh Fridge €1.00 5 kWh See what each device cost" in top
 
 
 def test_only_an_administrator_is_offered_the_list(card_run: dict[str, Any]) -> None:

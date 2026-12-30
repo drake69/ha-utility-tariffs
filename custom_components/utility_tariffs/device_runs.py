@@ -58,26 +58,27 @@ def runs_of(
     steps: Mapping[datetime, float], rates: Mapping[datetime, float], now: datetime
 ) -> list[Run]:
     """The device's finished runs, the oldest first. A run in an hour with no price is left out."""
-    spans = _spans(steps, now)
+    spans = spans_of(steps, now)
     if not spans or len(spans) > _MOST_A_DAY * max((now - min(steps)) / timedelta(days=1), 1.0):
         return []
     priced = (_priced(span, steps, rates) for span in spans)
     return [run for run in priced if run is not None]
 
 
-def _spans(
-    steps: Mapping[datetime, float], now: datetime
+def spans_of(
+    steps: Mapping[datetime, float], now: datetime, *, finished: bool = True
 ) -> list[tuple[datetime, datetime]]:
-    """The start and the end of each run, by when the device rested before and after it."""
+    """The start and the end of each run, by when the device rested before and after it.
+
+    With *finished* off, one that is not over yet and one that began before the first reading are
+    given too.
+    """
     if not steps:
         return []
-    idle, tick = _idle(steps), min((kwh for kwh in steps.values() if kwh > 0), default=0.0)
-    joined: list[tuple[datetime, datetime]] = []
-    for moment in sorted(moment for moment, kwh in steps.items() if kwh > idle):
-        if joined and moment - joined[-1][1] < REST:
-            joined[-1] = (joined[-1][0], moment + STEP)
-        else:
-            joined.append((moment, moment + STEP))
+    tick = min((kwh for kwh in steps.values() if kwh > 0), default=0.0)
+    joined = _joined(steps, _idle(steps))
+    if not finished:
+        return joined
     begun = min(steps) + REST  # an earlier start could have been before the first reading
     least = max(_LEAST_KWH, tick * _ONE_TICK)
     return [
@@ -85,6 +86,17 @@ def _spans(
         if start >= begun and now - end >= REST and end - start <= _LONGEST
         and _used((start, end), steps) >= least
     ]
+
+
+def _joined(steps: Mapping[datetime, float], idle: float) -> list[tuple[datetime, datetime]]:
+    """Every stretch of use, a short rest within it included."""
+    joined: list[tuple[datetime, datetime]] = []
+    for moment in sorted(moment for moment, kwh in steps.items() if kwh > idle):
+        if joined and moment - joined[-1][1] < REST:
+            joined[-1] = (joined[-1][0], moment + STEP)
+        else:
+            joined.append((moment, moment + STEP))
+    return joined
 
 
 def _idle(steps: Mapping[datetime, float]) -> float:
