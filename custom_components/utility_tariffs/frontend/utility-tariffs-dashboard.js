@@ -134,6 +134,9 @@ const boards = {
   },
 };
 
+/* The devices the picture of the home draws. */
+const drawnOf = (tile) => boards.held[tile.key]?.drawn ?? [];
+
 /* The last day of a bill: `preview`, `save` or `remove`. A saved change moves every bill after it. */
 async function billEnd(hass, key, what, asked) {
   const found = await hass.callWS({ type: `utility_tariffs/bill_end_${what}`, key, ...asked });
@@ -1024,6 +1027,7 @@ class TariffDashboard extends HTMLElement {
     const ids = tile ? [...Object.values(tile.entities), tile.battery_soc, this.select()] : [];
     const moved = (list) => list.some((id) => id && before.states[id] !== hass.states[id]);
     if (!before || before.themes?.darkMode !== hass.themes?.darkMode || moved(ids)) this.redraw();
+    if (before && tile && this.at === null && moved(followed(new Map(drawnOf(tile).map((one) => [one.id, one.look]))))) this.repaint();
     if (before && tile && this.shadowRoot && this.looks && moved(followed(this.looks))) relive(this.shadowRoot, this.looks, hass, new Voice(hass, tile));
   }
 
@@ -1062,7 +1066,7 @@ class TariffDashboard extends HTMLElement {
 
   ask(tile) {
     boards.refresh(this._hass, tile.key);
-    record.refresh(this._hass, tile);
+    record.refresh(this._hass, tile, drawnOf(tile));
   }
 
   select() { return boards.held[this.tile()?.key]?.comparison?.select ?? null; }
@@ -1278,6 +1282,7 @@ class TariffDashboard extends HTMLElement {
     this.dev.failed = false;
     try {
       await devices.change(this._hass, key, change);
+      boards.refresh(this._hass, key, true); // the picture draws the devices too
       this.dev.asking = null;
     } catch (err) {
       console.error("Utility Tariffs: could not change the devices", err);
@@ -1352,6 +1357,14 @@ class TariffDashboard extends HTMLElement {
 
   unfold() { for (const key of this.folds) this.shadowRoot.querySelector(`details[data-key="${key}"]`)?.setAttribute("open", ""); }
 
+  /* Draw the picture alone again, for a device whose power moves each second. */
+  repaint() {
+    const tile = this.tile(), seen = this.shadowRoot?.querySelector(".view");
+    if (!seen || !this.shown || tile.service !== "electricity") return;
+    const hass = this._hass, day = record.of(tile, new Voice(hass, tile)), st = moment(story(tile, hass, null), hass, day, drawnOf(tile));
+    seen.innerHTML = banner(new View(this, tile, st), ...this.shown).top;
+  }
+
   /* Change the picture and its figures, and leave the slider in the hand that holds it. */
   move(top, { index, max, clock, said }) {
     const root = this.shadowRoot, slider = root.querySelector(".replay input");
@@ -1376,9 +1389,10 @@ class TariffDashboard extends HTMLElement {
     const back = this.read.keep();
     const day = record.of(tile, new Voice(hass, tile));
     if (day && this.at !== null && this.at < day.first) { this.stop(); this.at = null; } // midnight passed
-    const st = moment(story(tile, hass, this.at), hass, day), view = new View(this, tile, st), phone = (this.width || 1200) < 700;
+    const st = moment(story(tile, hass, this.at), hass, day, drawnOf(tile)), view = new View(this, tile, st), phone = (this.width || 1200) < 700;
     const pages = !st.electricity ? [] : st.metered ? PAGES : ["overview", "prices"], page = pages.includes(this.page) ? this.page : "overview";
-    const stops = page === "overview" && st.known && st.electricity && !st.tile.late && st.hours.some((v) => v !== null) ? momentsOf(hass, day) : [], top = banner(view, page, phone ? this.width || 390 : Math.min((this.width || 1200) - 48, 1152), stops.length);
+    const stops = page === "overview" && st.known && st.electricity && !st.tile.late && st.hours.some((v) => v !== null) ? momentsOf(hass, day) : [], shown = [page, phone ? this.width || 390 : Math.min((this.width || 1200) - 48, 1152), stops.length], top = banner(view, ...shown);
+    this.shown = shown;
     const index = this.at === null ? stops.length : (stops.findIndex((stop) => stop >= this.at) + stops.length + 1) % (stops.length + 1), clock = this.at === null ? view.say("now") : st.voice.clock(this.at);
     // The pages tell whole hours, so between them only the picture and its figures change.
     const hour = this.at === null ? null : Math.round(this.at - (st.hod % 1) * HOUR), same = keepSlider && hour !== null && hour === this.hour;

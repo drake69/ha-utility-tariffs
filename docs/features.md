@@ -334,6 +334,18 @@ plugged in, and the charger, once opened, says what each car took and cost.
   counts charging away from home.
 - One charger that serves several cars counts once in your bill, whatever the cars add up to.
 
+### Devices in the picture
+
+The picture at the top of the electricity dashboard draws a car charger with up to two of its cars,
+an electric water heater such as an immersion, and heat pumps and electric heaters. Each lights up
+and says what it draws while it runs, from 100 W. This works live and as you play back the day.
+
+- They are the devices you chose, so nothing else needs setting up. Set **What is it?** if one is
+  missing or drawn as the wrong thing.
+- A device with a power sensor shows its power live. One without shows its last five minutes.
+- A car shows how full it is. One that is not plugged in is faint.
+- All heating adds up to one figure. A heater measured inside another one is not counted twice.
+
 ### When to run a device
 
 An opened device can carry advice, and **What your devices could save** on **Your home** lists every

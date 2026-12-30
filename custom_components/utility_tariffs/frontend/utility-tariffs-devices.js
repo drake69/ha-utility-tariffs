@@ -9,15 +9,16 @@ const RUNNING = 10; // W. Under this a device is resting, whatever its plug stil
 const STANDBY = 0.5; // W
 const LONG = 50; // km or miles driven before a cost for a hundred says anything
 const UNSURE = 0.1; // of what a charger used: with more in no car we know, a cost for a hundred would be too low
-const NAMED = new Set(["washer", "dryer", "dish", "cook", "tv", "heat", "cool", "fan", "light", "other"]); // their status is worth its own words
+const NAMED = new Set(["washer", "dryer", "dish", "cook", "tv", "heat", "cool", "fan", "vent", "light", "other"]); // their status is worth its own words
 const HEATED = new Set(["water", "pool", "tub"]);
 const ACTIVE = /^(on|open|playing|run|running|in_use|active|heat(ing)?|cool(ing)?|dry(ing)?|preheating|defrosting|fan|cleaning|wash(ing)?|rins(e|ing)|spin(ning)?|charging)$/i;
+const RESTING = /^(off|idle|standby|stand_by|sleep(ing)?|inactive|stopped|not_running|ready|finished|complete(d)?|end(ed)?)$/i;
 const SILENT = new Set(["unavailable", "unknown", "", undefined]);
 const REST_ICON = "mdi:home-lightning-bolt";
 
 Object.assign(WORDS.en, {
   kind_charger: "Car charger", kind_water: "Water heater", kind_heat: "Heating or heat pump", kind_store: "Storage heater", kind_bike: "E-bike or scooter charger", kind_pool: "Pool pump or heater", kind_tub: "Hot tub", kind_dry: "Dehumidifier", kind_cool: "Air conditioning",
-  kind_fridge: "Fridge or freezer", kind_washer: "Washing machine", kind_dryer: "Tumble dryer", kind_dish: "Dishwasher", kind_cook: "Cooking", kind_tv: "TV and entertainment", kind_desk: "Computer or desk", kind_fan: "Fan or ventilation", kind_light: "Lighting", kind_other: "Something else",
+  kind_fridge: "Fridge or freezer", kind_washer: "Washing machine", kind_dryer: "Tumble dryer", kind_dish: "Dishwasher", kind_cook: "Cooking", kind_tv: "TV and entertainment", kind_desk: "Computer or desk", kind_fan: "Fan", kind_vent: "Ventilation that is always on", kind_net: "Internet box, network or server", kind_light: "Lighting", kind_other: "Something else",
   live_on: "On", live_off: "Off", live_standby: "Standby", live_heating: "Heating", live_charging: "Charging", live_charging_car: "Charging: {name}", live_plugged_car: "Plugged in: {name}", live_no_charge: "Not charging", live_plugged: "Plugged in", live_unplugged: "Not plugged in",
   live_water: "water {degrees}", live_target: "set to {degrees}", live_freezer: "freezer {degrees}", live_left: "{time} left", rest_note: "Everything without its own meter",
   cars_title: "What each car took", cars_none: "Add your cars in “Choose devices” to see which one is charging and what each one cost.", cars_unknown: "Not known which car", cars_per: "{amount} for each 100 {unit}", cars_note: "A charge goes to the car whose battery was filling. Charging away from home is not in these costs.",
@@ -47,7 +48,7 @@ const DEVICES_CSS = `
 .lit{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center}.lit>.track{grid-column:2/4}.lit b{display:block;font-weight:600}.lit .soft{display:block;font-size:15px;line-height:20px}.car{padding:10px 0;border-top:1px solid var(--utt-line)}h3+.car{border-top:0}
 .devmore .track{background:var(--utt-line)}.track .level{background:var(--utt-good)}.devmore .row .soft.under{display:block;white-space:normal;font-size:15px;line-height:20px}.devmore .row .v,.devmore .row>.v{flex:none}
 .advice{display:flex;gap:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#e0a100 16%,var(--utt-card));--mdc-icon-size:22px}.advice.ok{background:color-mix(in srgb,var(--utt-good) 14%,var(--utt-card))}.advice ha-icon{flex:none}.advice b{display:block}.advice p{margin:2px 0 0;font-size:15px;line-height:21px}
-.save{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:60px;padding:9px 0;border:0;border-top:1px solid var(--utt-line);background:transparent;text-align:left}.save .lead2{display:flex;align-items:center;gap:12px;min-width:0}.save b{display:block;font-weight:600;overflow-wrap:anywhere}.save .soft{display:block;font-size:15px;line-height:20px}.save:hover b:first-child{text-decoration:underline;text-underline-offset:3px}
+.save{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:60px;padding:9px 0;border:0;border-top:1px solid var(--utt-line);background:transparent;text-align:left}.save .lead2{display:flex;align-items:center;gap:12px;min-width:0}.save b{display:block;font-weight:600;overflow-wrap:anywhere}.save .sum{flex:none;white-space:nowrap}.save .soft{display:block;font-size:15px;line-height:20px}.save:hover b:first-child{text-decoration:underline;text-underline-offset:3px}
 .chart .heated{fill:#e0a100;fill-opacity:.2}.chart .warm{fill:none;stroke:var(--utt-cost);stroke-width:2.5;stroke-linejoin:round}.chart .spot{fill:transparent}
 .opens .lead2{display:flex;align-items:center;gap:12px;min-width:0}.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field label{font-size:15px;color:var(--utt-soft)}.kinds{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:end}.hours2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .asking h3{margin:8px 0 -2px}.carpick{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0}.carpick b{display:block;font-weight:600;overflow-wrap:anywhere}.carpick .soft{display:block;font-size:14px;line-height:19px}.parts{display:flex;flex-direction:column;gap:12px}`;
@@ -90,12 +91,13 @@ function timeLeft(hass, voice, id) {
   return voice.say("live_left", { time: [hours && say(hours, "hour"), minutes % 60 && say(minutes % 60, "minute")].filter(Boolean).join(" ") });
 }
 
-/* The status in Home Assistant's own words. A thermostat's action says more than its mode. */
+/* The status in Home Assistant's own words. A thermostat's action says more than its mode. A bare
+   on or off, or a word for rest, is `plain`: the power says better whether the device is running. */
 function statusOf(hass, id) {
   const state = known(hass, id), action = state?.attributes.hvac_action;
   if (!state) return null;
   const words = action ? hass.formatEntityAttributeValue?.(state, "hvac_action") ?? action : hass.formatEntityState?.(state) ?? state.state;
-  return { on: ACTIVE.test(action ?? state.state), words };
+  return { on: ACTIVE.test(action ?? state.state), words, plain: /^(on|off)$/i.test(action ?? state.state), rests: RESTING.test(action ?? state.state) };
 }
 
 const joined = (parts) => { const words = parts.filter(Boolean).join(" · "); return words.charAt(0).toUpperCase() + words.slice(1); };
@@ -114,8 +116,9 @@ function liveOf(hass, voice, look) {
   const drawn = watts !== null && watts >= STANDBY ? powerWords(voice, watts) : null;
   if (kind === "charger") return told ? { on, words: joined([chargerNow(hass, voice, look, on, status), on && drawn]) } : null;
   const warm = warmth(hass, voice, shows.temperature), target = warmth(hass, voice, shows.target, true), cold = warmth(hass, voice, shows.freezer);
-  const resting = watts !== null && watts >= STANDBY && !on ? "live_standby" : on ? (kind === "water" || kind === "heat" ? "live_heating" : "live_on") : "live_off";
-  const doing = status && NAMED.has(kind) ? status.words : told && (kind !== "fridge" || !warm) ? voice.say(resting) : null;
+  const resting = watts !== null && watts >= STANDBY && !on ? "live_standby" : on ? (kind === "water" || kind === "heat" ? "live_heating" : "live_on") : kind === "fridge" ? "live_standby" : "live_off"; // a fridge rests between two runs
+  const named = status && NAMED.has(kind) && (watts === null || !(status.plain || (on && status.rests)));
+  const doing = named ? status.words : told && (kind !== "fridge" || !warm) ? voice.say(resting) : null;
   const parts = [doing, warm && (HEATED.has(kind) ? voice.say("live_water", { degrees: warm }) : warm), target && voice.say("live_target", { degrees: target }), cold && voice.say("live_freezer", { degrees: cold }), timeLeft(hass, voice, shows.left), kind !== "fridge" && !shows.left && drawn];
   const words = joined(parts);
   return words ? { on, words } : null;
@@ -246,7 +249,7 @@ function saveCard(view, ways, looks) {
   const { voice } = view, rows = (ways ?? []).map((way) => ({ way, tip: advised(view, way, looks[way.id]) })).filter((row) => row.tip);
   if (!rows.length) return "";
   const moved = rows.some(({ way }) => ["washer", "dryer", "dish"].includes(looks[way.id]?.kind) && way.kind !== "uses_more");
-  const list = rows.map(({ way, tip }) => `<button type="button" class="save" data-do="devjump" data-v="${esc(way.id)}"><span class="lead2">${face(looks[way.id]?.icon ?? "mdi:power-plug")}<span><b>${esc(way.name)}</b><span class="soft">${esc(tip.title)}</span></span></span><b class="v good">${esc(voice.money(way.saving))}</b></button>`).join("");
+  const list = rows.map(({ way, tip }) => `<button type="button" class="save" data-do="devjump" data-v="${esc(way.id)}"><span class="lead2">${face(looks[way.id]?.icon ?? "mdi:power-plug")}<span><b>${esc(way.name)}</b><span class="soft">${esc(tip.title)}</span></span></span><b class="v good sum">${esc(voice.money(way.saving))}</b></button>`).join("");
   return `<section class="card"><div class="top"><h2>${view.text("save_title")}</h2></div>${view.note("save_lead", { amount: voice.money(rows.reduce((all, { way }) => all + way.saving, 0)) })}<div>${list}</div><p class="note">${view.text("save_note")}${moved ? ` ${view.text("save_awake")}` : ""}</p></section>`;
 }
 
@@ -298,4 +301,4 @@ function lookChange({ kindOf, carOf, role, awake, of }, value, sensor) {
   return null;
 }
 
-export { DEVICES_CSS, degrees, field, tipBox, face, front, liveOf, carNow, followed, relive, carsPart, warmPart, runsPart, tipsPart, saveCard, lookChoice, lookChange };
+export { known, wattsOf, DEVICES_CSS, degrees, field, tipBox, face, front, liveOf, carNow, followed, relive, carsPart, warmPart, runsPart, tipsPart, saveCard, lookChoice, lookChange };

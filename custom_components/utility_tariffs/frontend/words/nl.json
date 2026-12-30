@@ -421,7 +421,7 @@
   "kind_cook": "Koken",
   "kind_tv": "Tv en ontspanning",
   "kind_desk": "Computer of bureau",
-  "kind_fan": "Ventilator of ventilatie",
+  "kind_fan": "Ventilator",
   "kind_light": "Verlichting",
   "kind_other": "Iets anders",
   "live_on": "Aan",
@@ -578,5 +578,10 @@
   "uset_capacity": "Hoeveel er in de volle tank past, in {unit}",
   "use_yes": "Ja",
   "use_no": "Nee",
-  "use_unsure": "Weet ik niet"
+  "use_unsure": "Weet ik niet",
+  "pill_charger": "Laadpaal",
+  "pill_water": "Warm water",
+  "pill_heating": "Verwarming",
+  "kind_vent": "Ventilatie die altijd aan staat",
+  "kind_net": "Router, netwerk of server"
 }

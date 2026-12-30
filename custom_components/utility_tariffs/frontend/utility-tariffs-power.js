@@ -3,16 +3,18 @@
    meters' own 5-minute statistics and the battery's level from its recorded history. A price is the
    one the integration gives for that moment: nothing about a tariff is worked out here. */
 import { WORDS, HOUR, NAVY, Voice, esc, num, stopsOf, store } from "./utility-tariffs-tile.js";
+import { known, wattsOf } from "./utility-tariffs-devices.js";
 
 const STEP = 300000;
 const LONGEST = 12; // steps a slow meter's reading is spread over, at most: an hour
 const COARSE = 0.02; // kWh: the unit from which a meter shows steps rather than power
 const LEAST = 0.05; // kW. Below this a meter is only counting its own rounding
-const COLOURS = { solar: "#ffc857", battery: "#4fdcc0", grid: "#c9bbf3", line: "#a995e8", home: "#ffffff", cost: "#ff8a6b" };
+const WORKS = 0.1; // kW. A charger, tank or heater under this only waits, whatever its electronics draw
+const COLOURS = { solar: "#ffc857", battery: "#4fdcc0", grid: "#c9bbf3", line: "#a995e8", heat: "#ffa95c", car: "#8fd0ff", home: "#ffffff", cost: "#ff8a6b" };
 const FLOWS = ["import", "export", "battery_charge", "battery_discharge", "house"];
 
 Object.assign(WORDS.en, {
-  pill_grid: "Grid", pill_to_grid: "To grid", pill_solar: "Solar", pill_home: "Home", pill_battery: "Battery", pill_charging: "Charging",
+  pill_grid: "Grid", pill_to_grid: "To grid", pill_solar: "Solar", pill_home: "Home", pill_battery: "Battery", pill_charging: "Charging", pill_charger: "Car charger", pill_water: "Hot water", pill_heating: "Heating",
   at_costing: "{name} at {time} was costing you", at_earning: "{name} at {time} was earning you",
   run_grid_fills: "The grid is filling your battery", run_solar_fills: "Solar is running your home and filling your battery",
   run_solar: "Solar is running your home", run_battery: "Your battery is running your home", run_grid: "The grid is running your home", run_quiet: "Your home is quiet",
@@ -66,6 +68,12 @@ function powerSteps(rows, first, count, skip = 0) {
 /* The battery's level as pairs of a time and a percentage, oldest first. */
 const levelsOf = (rows) => (rows || []).map((row) => [(row.lu ?? row.lc) * 1000, num(row.s)]).filter(([at, level]) => Number.isFinite(at) && level !== null);
 
+/* What an entity said, as pairs of a time and its state, oldest first. */
+const statesOf = (rows) => (rows || []).map((row) => [(row.lu ?? row.lc) * 1000, row.s]).filter(([at]) => Number.isFinite(at));
+
+/* The entities of the cars drawn, whose history says which one was charging. */
+const carIds = (drawn) => drawn.flatMap(({ look }) => look.cars.flatMap((car) => [car.id, car.charging, car.plugged])).filter(Boolean);
+
 const midnightOf = (voice, now) => {
   const at = voice.local(now), first = Math.round((now - at.hod * HOUR) / 60000) * 60000, moved = voice.local(first);
   if (moved.day === at.day) return first - moved.hod * HOUR; // the clocks changed today
@@ -82,18 +90,21 @@ const record = {
     return day && day.name === voice.local(now).day ? day : null;
   },
 
-  async refresh(hass, tile) {
-    const now = Date.now();
-    if (tile.service !== "electricity" || !tile.meters.import || now - (this.asked[tile.key] ?? 0) < STEP - 10000) return;
-    this.asked[tile.key] = now;
+  async refresh(hass, tile, drawn = []) {
+    const now = Date.now(), what = drawn.map(({ id }) => id).concat(carIds(drawn)).join(" "), asked = this.asked[tile.key];
+    if (tile.service !== "electricity" || !tile.meters.import || (asked?.what === what && now - asked.at < STEP - 10000)) return;
+    const mine = this.asked[tile.key] = { at: now, what };
     const voice = new Voice(hass, tile), first = midnightOf(voice, now), from = first - HOUR;
-    const ids = FLOWS.map((flow) => tile.meters[flow]).filter(Boolean), start_time = new Date(from).toISOString();
+    const ids = FLOWS.map((flow) => tile.meters[flow]).filter(Boolean).concat(drawn.map(({ id }) => id)), start_time = new Date(from).toISOString();
+    const heard = [tile.battery_soc, ...carIds(drawn)].filter(Boolean);
     try {
       const [used, level] = await Promise.all([
         hass.callWS({ type: "recorder/statistics_during_period", start_time, statistic_ids: ids, period: "5minute", types: ["change"], units: { energy: "kWh" } }),
-        tile.battery_soc ? hass.callWS({ type: "history/history_during_period", start_time, entity_ids: [tile.battery_soc], minimal_response: true, no_attributes: true, significant_changes_only: false }).catch(() => null) : null,
+        heard.length ? hass.callWS({ type: "history/history_during_period", start_time, entity_ids: heard, minimal_response: true, no_attributes: true, significant_changes_only: false }).catch(() => null) : null,
       ]);
-      this.held[tile.key] = dayOf(tile, used || {}, levelsOf(level?.[tile.battery_soc]), first, voice.local(now).day);
+      if (this.asked[tile.key] !== mine) return; // the devices changed while this was read
+      const day = dayOf(tile, used || {}, levelsOf(level?.[tile.battery_soc]), first, voice.local(now).day);
+      this.held[tile.key] = day && { ...day, ...devicesOf(day, drawn, used || {}, level || {}) };
       store.tell();
     } catch (err) {
       console.error("Utility Tariffs: could not read today's power", err);
@@ -110,6 +121,15 @@ function dayOf(tile, used, levels, first, name) {
   const flows = {};
   for (const flow of FLOWS) if (used[tile.meters[flow]]?.length) flows[flow] = powerSteps(used[tile.meters[flow]], first - HOUR, steps + skip, skip);
   return { name, first, levels, flows, stops: Array.from({ length: steps }, (_, i) => first + i * STEP) };
+}
+
+/* The power of each device drawn at each step of the day, and what its cars said. A device with no
+   record is left out. */
+function devicesOf(day, drawn, used, said) {
+  const skip = HOUR / STEP, took = {}, states = {};
+  for (const { id } of drawn) if (used[id]?.length) took[id] = powerSteps(used[id], day.first - HOUR, day.stops.length + skip, skip);
+  for (const id of carIds(drawn)) states[id] = statesOf(said[id]);
+  return { took, states };
 }
 
 /* The moments the slider can stop at: each five minutes recorded, or else each whole hour. */
@@ -147,10 +167,56 @@ const flowsAt = (day, at) => {
   return Object.fromEntries(Object.entries(day.flows).map(([flow, steps]) => [flow, steps[i]]));
 };
 
-function levelAt(day, at) {
-  let level = null;
-  for (const [when, value] of day.levels) { if (when > at) break; level = value; }
-  return level;
+function lastBy(pairs, at) {
+  let last = null;
+  for (const [when, value] of pairs ?? []) { if (when > at) break; last = value; }
+  return last;
+}
+
+const levelAt = (day, at) => lastBy(day.levels, at);
+
+/* ---- The devices drawn: the charger with its cars, the hot water and the heating ---- */
+
+/* The power of a device in kW: from its own power sensor now, from its energy's record in the past,
+   and from the newest of that record for a device with no power sensor. Null when nothing tells. */
+function drawnPower(hass, day, at, { id, look }) {
+  const steps = day?.took?.[id];
+  if (at !== null) return steps?.[Math.min(Math.max(Math.floor((at - day.first) / STEP), 0), steps.length - 1)] ?? null;
+  const watts = wattsOf(hass, look.shows.power);
+  if (watts !== null) return watts / 1000;
+  return steps && Date.now() - day.stops.at(-1) < 3 * STEP ? steps.at(-1) : null;
+}
+
+/* How far a car's battery filled around a moment of the past, in percent. */
+const filledBy = (day, at, id) => (num(lastBy(day?.states?.[id], at + HOUR / 2)) ?? 0) - (num(lastBy(day?.states?.[id], at - HOUR / 2)) ?? Infinity);
+
+/* Each car of a charger, the one charging first. A car that says nothing of its plug is taken to be
+   the one charging only when the charger has no other. */
+function carsAt(hass, day, at, { look }, on) {
+  const said = (id) => (at === null ? known(hass, id)?.state : lastBy(day?.states?.[id], at));
+  const cars = look.cars.map((car) => ({
+    id: car.id, name: car.name, level: num(said(car.id)), away: Boolean(car.plugged) && said(car.plugged) === "off",
+    charging: on && (car.charging ? said(car.charging) === "on" : look.cars.length === 1),
+    plugged: said(car.plugged) === "on",
+  }));
+  const plugged = cars.filter((car) => car.plugged);
+  if (on && !cars.some((car) => car.charging)) {
+    const filling = at === null ? [] : cars.filter((car) => filledBy(day, at, car.id) > 0), one = plugged.length === 1 ? plugged[0] : filling.length === 1 ? filling[0] : null;
+    if (one) one.charging = true;
+  }
+  return cars.sort((a, b) => b.charging - a.charging || b.plugged - a.plugged);
+}
+
+/* What the picture draws of the devices at a moment, or an empty object. A part no device tells the
+   power of is still drawn, at rest. */
+function drawnAt(hass, day, at, drawn) {
+  const parts = {};
+  for (const one of drawn) {
+    const kw = drawnPower(hass, day, at, one), part = parts[one.part] ??= { kw: null, cars: [] };
+    if (kw !== null) part.kw = (part.kw ?? 0) + kw;
+    if (one.part === "charger") part.cars.push(...carsAt(hass, day, at, one, (kw ?? 0) >= WORKS));
+  }
+  return parts;
 }
 
 /* What had been spent by a moment: the hours priced so far, and the share of this hour that its own
@@ -180,8 +246,12 @@ function runs({ grid, battery, home, solar }) {
 
 /* The story of the tile with the power of every part of the home in it. With today's record a moment
    in the past tells its own power, cost and level. Without one it stays the story of its hour. */
-function moment(st, hass, day) {
+function moment(st, hass, day, drawn = []) {
   if (!st.electricity) return st;
+  return { ...powered(st, hass, day), parts: drawnAt(hass, st.at === null || day ? day : null, st.at, st.at !== null && !day ? [] : drawn) };
+}
+
+function powered(st, hass, day) {
   const { voice } = st, sun = sunHours(hass, voice, st.now), light = lightAt(sun, st.hod), up = !sun.known || isUp(sun, st.hod);
   if (!st.known || st.waiting) return { ...st, light, power: null };
   if (st.at === null) {
@@ -204,7 +274,7 @@ function moment(st, hass, day) {
 
 const SKIES = { day: "linear-gradient(160deg,#2b76b6,#7fb7dd)", night: "linear-gradient(160deg,#0b1630,#2a4576)", turn: "linear-gradient(160deg,#1c3566 10%,#6b6a92 60%,#e0976f)" };
 const STARS = Array.from({ length: 44 }, (_, i) => `<circle cx="${(i * 97) % 600}" cy="${((i * 53) % 120) + 8}" r="${i % 5 ? 0.8 : 1.4}" fill="#fff" opacity="${(0.3 + (i % 4) * 0.15).toFixed(2)}"/>`).join("");
-const MOON = '<path transform="translate(440 42) scale(1.75)" d="M2-9.5A9.5 9.5 0 1 0 9.5 3 7.5 7.5 0 0 1 2-9.5z" fill="#eef2f8"/>';
+const moonDrawn = (y) => `<path transform="translate(440 ${y}) scale(1.75)" d="M2-9.5A9.5 9.5 0 1 0 9.5 3 7.5 7.5 0 0 1 2-9.5z" fill="#eef2f8"/>`;
 
 /* A line between two parts of the home, its dots moving the way the energy goes. The dots carry on
    where they were when the picture is drawn again. */
@@ -213,8 +283,8 @@ function wire(path, colour, kw, back) {
   return on ? `${line}<path class="wire${back ? " back" : ""}" style="animation-delay:-${Math.round(performance.now() % 1000)}ms" d="${path}" stroke="${colour}" stroke-dasharray="2 16"/>` : line;
 }
 
-function powerPill(x, y, label, value, colour, k) {
-  return `<g transform="translate(${x},${y}) scale(${k})"><rect x="-48" y="-20" width="96" height="40" rx="10" fill="#07101f" fill-opacity=".74"/><text y="-4" text-anchor="middle" font-size="13" fill="#c3cee0">${esc(label)}</text><text y="13" text-anchor="middle" font-size="16" font-weight="700" fill="${colour}">${esc(value)}</text></g>`;
+function powerPill(x, y, label, value, colour, k, w = 96) {
+  return `<g transform="translate(${x},${y}) scale(${k})"><rect x="${-w / 2}" y="-20" width="${w}" height="40" rx="10" fill="#07101f" fill-opacity=".74"/><text y="-4" text-anchor="middle" font-size="13" fill="#c3cee0">${esc(label)}</text><text y="13" text-anchor="middle" font-size="16" font-weight="700" fill="${colour}">${esc(value)}</text></g>`;
 }
 
 const watts = (voice, kw) => (Math.abs(kw) < 0.995 ? `${Math.round(Math.abs(kw) * 100) * 10} W` : voice.kw(Math.abs(kw)));
@@ -229,23 +299,66 @@ function batteryDrawn(charge) {
   return `<g transform="translate(398,166)"><rect x="11" y="-7" width="14" height="7" fill="#e9eef5"/><rect width="36" height="62" rx="6" fill="#0c1526" stroke="#e9eef5" stroke-width="3"/><rect class="level" x="5" y="${(57 - filled).toFixed(1)}" width="26" height="${filled.toFixed(1)}" rx="3" fill="${COLOURS.battery}"/></g>`;
 }
 
+const running = (part) => (part?.kw ?? 0) >= WORKS;
+const GROUND = 216; // where the cars stand, behind the wires to the grid
+
+/* A car, its battery filled as far as it is. One that is not plugged in is faint. */
+function carDrawn(x, size, car, k) {
+  const level = car.level === null ? 0 : Math.min(Math.max(car.level / 100, 0), 1);
+  const body = "M4 18Q4 13 10 12L22 10L32 2H58L70 11L80 14Q84 15 84 20V28Q84 30 82 30H6Q4 30 4 28Z";
+  const words = car.level === null ? "" : `<text x="${(x + 44 * size).toFixed(1)}" y="${(GROUND - 41 * size).toFixed(1)}" text-anchor="middle" font-size="${13 * k}" font-weight="700" fill="#fff">${Math.round(car.level)}%</text>`;
+  return `<g class="car"><g opacity="${car.away ? 0.55 : 1}" transform="translate(${x},${GROUND - 37 * size}) scale(${size})"><path d="${body}" fill="#0c1526"/><rect class="level" x="6" y="13" width="${(76 * level).toFixed(1)}" height="16" rx="3" fill="#1c7f6d"/><path d="${body}" fill="none" stroke="${car.charging ? COLOURS.battery : "#e9eef5"}" stroke-width="2.5"/><path d="M27 10L34 5H44V10ZM48 5H57L63 10H48Z" fill="#7fb0d6"/><circle cx="21" cy="30" r="7" fill="#1b2433" stroke="#e9eef5" stroke-width="2.5"/><circle cx="67" cy="30" r="7" fill="#1b2433" stroke="#e9eef5" stroke-width="2.5"/></g>${words}</g>`;
+}
+
+/* The charger on its post by the house, and up to two cars. The one charging stands beside it. */
+function chargerDrawn(part, k) {
+  const on = running(part), cars = part.cars.length ? part.cars.slice(0, 2) : on ? [{ level: null, charging: true }] : [], size = cars.length > 1 ? 0.66 : 0.9;
+  const width = 88 * size, spots = cars.map((car, i) => carDrawn(206 - width * (i + 1), size, car, k));
+  return `<path d="M220 ${GROUND + 6}V196" stroke="#e9eef5" stroke-width="4"/><rect x="213" y="176" width="14" height="22" rx="4" fill="#0c1526" stroke="#e9eef5" stroke-width="2.5"/><circle cx="220" cy="184" r="2.6" fill="${on ? COLOURS.battery : "#8fa0bd"}"/>${spots.join("")}`;
+}
+
+/* The hot water tank, seen where a window was, and a radiator under the other window. */
+const tankDrawn = (on) => `<rect x="326" y="142" width="42" height="54" rx="3" fill="#24344c"/><rect x="336" y="147" width="22" height="44" rx="8" fill="${on ? COLOURS.heat : "#b9c4d3"}" stroke="#e9eef5" stroke-width="2"/><path d="M341 180H353M341 174H353" stroke="${on ? "#c2410c" : "#66748a"}" stroke-width="2.5"/>`;
+const radiatorDrawn = (on) => `<path d="M247 190V206M254 190V206M261 190V206M268 190V206M275 190V206" stroke="${on ? COLOURS.heat : "#8793a5"}" stroke-width="5" stroke-linecap="round"/>`;
+
+function partsDrawn({ charger, water, heating }, k) {
+  return `${charger ? chargerDrawn(charger, k) : ""}${water ? tankDrawn(running(water)) : ""}${heating ? radiatorDrawn(running(heating)) : ""}`;
+}
+
+function partWires({ charger, water, heating }) {
+  const one = (part, path, colour) => (running(part) ? wire(path, colour, Math.max(part.kw, LEAST)) : "");
+  return one(charger, "M213 190C206 190 214 206 203 206", COLOURS.battery) + one(water, "M314 178C318 168 324 168 334 168", COLOURS.heat) + one(heating, "M296 178C290 184 286 196 278 198", COLOURS.heat);
+}
+
+/* A label for each device that runs: the car beside the grid, the hot water and heating beside the
+   roof. A long name is cut to the room there is. */
+function partPills({ charger, water, heating }, say, phone) {
+  const pills = [], small = phone ? 1.22 : 1, fit = (words, most) => { const n = Math.floor((most - 12) / 7.2); return words.length > n ? `${words.slice(0, n - 1).trimEnd()}…` : words; };
+  const add = (x, y, words, kw, colour, most, right) => { const label = fit(words, most), w = Math.min(Math.max(96, label.length * 7.2 + 12), most); pills.push([right ? 506 - (w * small) / 2 : x, y, label, kw, colour, small, w]); };
+  if (running(charger)) add(148, phone ? 136 : 142, charger.cars.find((car) => car.charging)?.name ?? say("pill_charger"), charger.kw, COLOURS.car, phone ? 104 : 132);
+  const warm = [running(water) && ["pill_water", water], running(heating) && ["pill_heating", heating]].filter(Boolean);
+  warm.forEach(([key, part], i) => add(0, (phone ? 130 : 134) - i * (phone ? 54 : 46), say(key), part.kw, COLOURS.heat, phone ? 106 : 116, true));
+  return pills;
+}
+
 /* The home at the moment of the story. A part the home has no meter for is left out. */
 function powerPicture(st, phone) {
-  const { voice, power, charge } = st, say = (key) => voice.say(key), day = st.light === "day", k = phone ? 1.25 : 1, low = phone ? 243 : 248;
+  const { voice, power, charge, parts = {} } = st, say = (key) => voice.say(key), day = st.light === "day", k = phone ? 1.25 : 1, low = phone ? 243 : 248;
   const { grid = null, solar = null, battery = null, home = null } = power ?? {}, fills = battery !== null && battery >= LEAST;
   const land = day ? ["#4f8a6b", "#3c7256"] : ["#12243f", "#0d1a30"];
+  const sky = phone && running(parts.water) && running(parts.heating) ? 24 : 42; // clear of their two labels
   const cell = `${say(fills ? "pill_charging" : "pill_battery")}${charge === null ? "" : ` ${Math.round(charge)}%`}`;
   const pills = [
     grid !== null && [62, low, say(grid <= -LEAST ? "pill_to_grid" : "pill_grid"), grid, COLOURS.grid],
     st.solar && solar !== null && [305, phone ? 36 : 40, say("pill_solar"), solar, COLOURS.solar],
     home !== null && [phone ? 291 : 305, low, say("pill_home"), home, COLOURS.home],
     st.battery && battery !== null && [phone ? 446 : 420, low, cell, battery, COLOURS.battery],
-  ].filter(Boolean);
+  ].filter(Boolean).concat(partPills(parts, say, phone));
   const said = pills.map(([, , label, kw]) => `${label} ${watts(voice, kw)}`).join(", ");
-  return `<svg class="home${st.old ? " old" : ""}" viewBox="0 0 510 270" preserveAspectRatio="xMaxYMax meet" ${said ? `role="img" aria-label="${esc(said)}"` : 'aria-hidden="true"'}>${st.light === "night" ? STARS + MOON : day ? '<circle cx="440" cy="42" r="22" fill="#ffe28a"/>' : ""}
+  return `<svg class="home${st.old ? " old" : ""}" viewBox="0 0 510 270" preserveAspectRatio="xMaxYMax meet" ${said ? `role="img" aria-label="${esc(said)}"` : 'aria-hidden="true"'}>${st.light === "night" ? STARS + moonDrawn(sky) : day ? `<circle cx="440" cy="${sky}" r="22" fill="#ffe28a"/>` : ""}
 <path d="M-900 205H0Q150 170 300 198T600 190H1500V300H-900Z" fill="${land[0]}"/><path d="M-900 232H0Q180 210 360 228T600 224H1500V300H-900Z" fill="${land[1]}"/>
-<path stroke="${day ? "#eef3f8" : "#8fa0bd"}" stroke-width="3" fill="none" d="M40 228L62 92L84 228M48 180H76M53 148H71M36 112H88M42 92H82M48 180L71 148M76 180L53 148"/>${homeDrawn(day, st.solar)}${st.battery ? batteryDrawn(charge) : ""}
-<g fill="none" stroke-width="4" stroke-linecap="round">${wire("M84 214C140 248 190 248 250 228", COLOURS.line, grid, grid < 0)}${st.solar ? wire("M305 108V180", COLOURS.solar, solar) : ""}${st.battery ? wire("M340 228C360 240 385 236 398 214", COLOURS.battery, battery, !fills) : ""}</g>${pills.map(([x, y, label, kw, colour]) => powerPill(x, y, label, watts(voice, kw), colour, k)).join("")}</svg>`;
+<path stroke="${day ? "#eef3f8" : "#8fa0bd"}" stroke-width="3" fill="none" d="M40 228L62 92L84 228M48 180H76M53 148H71M36 112H88M42 92H82M48 180L71 148M76 180L53 148"/>${homeDrawn(day, st.solar)}${st.battery ? batteryDrawn(charge) : ""}${partsDrawn(parts, k)}
+<g fill="none" stroke-width="4" stroke-linecap="round">${wire("M84 214C140 248 190 248 250 228", COLOURS.line, grid, grid < 0)}${st.solar ? wire("M305 108V180", COLOURS.solar, solar) : ""}${st.battery ? wire("M340 228C360 240 385 236 398 214", COLOURS.battery, battery, !fills) : ""}${partWires(parts)}</g>${pills.map(([x, y, label, kw, colour, size = k, w]) => powerPill(x, y, label, watts(voice, kw), colour, size, w)).join("")}</svg>`;
 }
 
 /* ---- The icon of each page ---- */

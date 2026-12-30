@@ -41,7 +41,7 @@ const of = (state, unit, more = {}) => ({ state: String(state), attributes: { ..
 const states = {
   "s.charge": of(7.2, "kW"), "s.none": of(0, "W"), "s.idle": of(1.4, "W"), "s.desk": of(85, "W"), "s.gone": of("unavailable", "W"), "s.status": of("charging"), "s.waiting": of("awaiting_start"),
   "s.water": of(52, "°C"), "s.set": of(60, "°C"), "s.fridge": of(4, "°C"), "s.freezer": of(-18, "°C"), "s.hot": of(120, "°F"),
-  "s.wash": of("cottons"), "s.left": of(95, "min"), "s.over": of(0, "min"), "s.ends": of(new Date(Date.now() + 25 * 60000).toISOString()),
+  "s.wash": of("cottons"), "s.rests": of("idle"), "s.warm": of(327, "W"), "s.left": of(95, "min"), "s.over": of(0, "min"), "s.ends": of(new Date(Date.now() + 25 * 60000).toISOString()),
   "climate.hall": of("heat", null, { hvac_action: "heating", current_temperature: 20.5, temperature: 21 }),
   "s.blue": of(71, "%"), "s.red": of(64, "%"), "b.on": of("on"), "b.off": of("off"),
 };
@@ -57,6 +57,7 @@ const live = {
   water: say("water", { power: "s.none", temperature: "s.water", target: "s.set" }), fridge: say("fridge", { temperature: "s.fridge", freezer: "s.freezer", power: "s.desk" }),
   washer: say("washer", { status: "s.wash", left: "s.left", power: "s.desk" }), ends: say("dish", { left: "s.ends" }), over: say("dish", { left: "s.over", power: "s.none" }),
   heat: say("heat", { status: "climate.hall", temperature: "climate.hall", target: "climate.hall" }), standby: say("tv", { power: "s.idle" }), desk: say("desk", { power: "s.desk" }), gone: say("desk", { power: "s.gone" }),
+  against: say("vent", { status: "b.off", power: "s.warm" }), socket: say("washer", { status: "b.on", power: "s.idle" }), late: say("dish", { status: "s.rests", power: "s.warm" }), switched: say("light", { status: "b.on" }), resting: say("fridge", { power: "s.none" }),
   car: plain(carNow(hass, voice, blue).words), away: plain(carNow(hass, voice, red).words), level: plain(carNow(hass, voice, car("s.red", "Red")).words),
 };
 
@@ -208,6 +209,16 @@ def test_each_kind_says_what_matters_for_it(told: dict[str, Any]) -> None:
     assert live["desk"] == [True, "On · 85 W"]
     assert live["nothing"] is None
     assert live["gone"] is None
+
+
+def test_the_power_wins_over_a_switch_that_says_otherwise(told: dict[str, Any]) -> None:
+    live = told["live"]
+
+    assert live["against"] == [True, "On · 327 W"]
+    assert live["socket"] == [False, "Standby · 1 W"]  # its plug is on, the machine is not
+    assert live["late"] == [True, "On · 327 W"]
+    assert live["switched"] == [True, "On"]  # nothing measures it
+    assert live["resting"] == [False, "Standby"]
 
 
 def test_the_cars_share_what_the_charger_cost(told: dict[str, Any]) -> None:

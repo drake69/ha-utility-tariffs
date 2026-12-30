@@ -3,7 +3,8 @@
 The card in `frontend/utility-tariffs-dashboard.js` asks for this over two websocket commands.
 `utility_tariffs/board` gives the plans compared over each range held, every whole bill line by
 line, and how this bill splits between what was paid, what selling paid and what the home's own
-energy saved. `utility_tariffs/board_days` gives the days of one earlier bill, when it is opened.
+energy saved, and the devices the picture of the home draws. `utility_tariffs/board_days` gives the
+days of one earlier bill, when it is opened.
 Everything else on the dashboard comes from the entities and from `utility_tariffs/tiles`.
 """
 
@@ -27,6 +28,7 @@ from .const import (
     METER_TARGETS,
     SERVICE_ELECTRICITY,
 )
+from .device_looks import pictured
 from .meter_candidates import candidates
 from .past_bills import SOLD, Home, day_rows, kinds_of, past_bill_days, past_bills, sold_in
 from .plan_search import summary
@@ -200,6 +202,7 @@ async def board_of(
         "dates": _dates(home, book) if home else None,
         "this_bill": _this_bill(coordinator, home, book) if home else None,
         "unset": _unset(hass, coordinator),
+        "drawn": await pictured(hass) if coordinator.service == SERVICE_ELECTRICITY else [],
     }
 
 

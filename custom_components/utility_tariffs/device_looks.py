@@ -16,12 +16,14 @@ from typing import TYPE_CHECKING, Any
 from homeassistant.helpers import entity_registry
 
 from .device_groups import Grouping
+from .device_prefs import DeviceList
 from .device_types import (
     CHARGER,
     FREEZER,
     KINDS,
     LEFT,
     OTHER,
+    PICTURED,
     POWER,
     ROLES,
     TARGET,
@@ -155,6 +157,24 @@ class Looks:
             role: sorted(rows, key=lambda row: row["name"].casefold())
             for role, rows in found.items()
         }
+
+
+async def pictured(hass: HomeAssistant) -> list[dict[str, Any]]:
+    """The devices drawn in the picture of the home, with the part of it each one is.
+
+    One measured inside another of the same part is left out, or its power would count twice."""
+    devices = DeviceList(hass)
+    listed = [device for device in await devices.devices() if not device.hidden]
+    if not listed:
+        return []
+    looks = Looks(hass, await devices.looks())
+    shown = {device.id: looks.of(device.id, device.name) for device in listed}
+    parts = {name: PICTURED[look.kind] for name, look in shown.items() if look.kind in PICTURED}
+    return [
+        {"id": device.id, "part": parts[device.id], "look": shown[device.id].as_dict()}
+        for device in listed
+        if device.id in parts and parts.get(device.inside or "") != parts[device.id]
+    ]
 
 
 def _named(state: State, words: Sequence[str], device: str = "") -> bool:
