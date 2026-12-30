@@ -3,12 +3,15 @@
 Every minute the import and export meters are read. The rise since the last reading is spread over
 the slots it covers, so any plan can later be priced over the same energy. A meter that changes
 less often than that books each step in the minute it appears.
+
+A meter that exists only as a statistic has nothing to read each minute. When one is chosen, every
+meter is read from its statistics, because a half hour booked live is never filled afterwards.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import TYPE_CHECKING
 
 from homeassistant.core import callback
@@ -16,9 +19,10 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import SlotEnergy
+from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 from utility_tariffs_lib.tariff.slots import local_midnight
 
-from .backfill import BackfillResult, Filler, async_read_hours, slot_totals
+from .backfill import BackfillResult, Filler, Hour, async_read_hours, slot_totals
 from .const import (
     CONF_BATTERY_CHARGE_ENERGY,
     CONF_BATTERY_SOC,
@@ -30,6 +34,7 @@ from .const import (
     METER_TARGETS,
 )
 from .energy_store import EnergyStore
+from .history_meter import is_history
 from .meter import Exclusion, RiseTracker, quantity_of
 from .meter_check import LAG_DAYS, home_meter_lags
 
@@ -39,6 +44,7 @@ if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
 POLL = timedelta(minutes=1)
+NEWS_SPAN = timedelta(days=35)  # how far back late or corrected statistics are looked for
 ISSUE_ID = "meter_readings_left_out"
 HOME_LAG_ISSUE = "home_meter_lags"
 # The repair issue stays this long after the last reading that was left out.
@@ -79,7 +85,10 @@ class EnergyAccountant:
         entities = meters.entities
         self._meters = {key: entity for key, entity in entities.items() if key in METER_TARGETS}
         self._soc_entity = entities.get(CONF_BATTERY_SOC)
-        self._trackers = {key: RiseTracker(meters.max_kw) for key in self._meters}
+        self.live = not any(map(is_history, self._meters.values()))
+        live = self._meters if self.live else {}
+        self._trackers = {key: RiseTracker(meters.max_kw) for key in live}
+        self._recent: dict[str, list[Hour]] = {}  # what the statistics last gave, to see news
         self._on_booked = on_booked
         self._max_kw = meters.max_kw
         self._history_start = meters.history_start
@@ -112,12 +121,7 @@ class EnergyAccountant:
         today = dt_util.now().astimezone(tz).date()
         day = first or self._history_start or today - timedelta(days=DEFAULT_HISTORY_DAYS)
         start = local_midnight(max(day, self._counted_since or day), tz)
-        end = dt_util.utcnow().replace(minute=0, second=0, microsecond=0)
-        if start >= end:
-            return BackfillResult()
-        hours = await async_read_hours(
-            self._hass, self._meters, (start, end), (self._unit, self._kwh_per_m3)
-        )
+        hours = await self._async_read_since(start)
         totals = slot_totals(hours, tz, self._max_kw)
         history = self.store.history
         filler = Filler(history, self.store.backfilled, METER_TARGETS, CONF_IMPORT_ENERGY)
@@ -128,14 +132,44 @@ class EnergyAccountant:
             self._on_booked()
         return result
 
+    async def async_has_news(self) -> bool:
+        """Whether the statistics of the last weeks differ from the last time this was asked.
+
+        A utility gives a day's energy late, and sometimes corrects a day it gave before."""
+        found = await self._async_read_since(dt_util.utcnow() - NEWS_SPAN)
+        if found == self._recent:
+            return False
+        self._recent = found
+        return True
+
+    async def _async_read_since(self, start: datetime) -> dict[str, list[Hour]]:
+        """What the meters' statistics hold from *start* to the start of this hour."""
+        end = dt_util.utcnow().replace(minute=0, second=0, microsecond=0)
+        if start >= end:
+            return {}
+        return await async_read_hours(
+            self._hass, self._meters, (start, end), (self._unit, self._kwh_per_m3)
+        )
+
+    def read_to(self) -> datetime | None:
+        """The end of the last half hour the history holds, looking back over the last weeks."""
+        tz = self.store.history.tz
+        today = dt_util.now().astimezone(tz).date()
+        for day in reversed(self.store.history.between(today - NEWS_SPAN, today)):
+            held = [index for index, seconds in enumerate(day.seconds) if seconds > 0]
+            if held:
+                midnight = local_midnight(day.day, tz).astimezone(timezone.utc)
+                return midnight + timedelta(seconds=(held[-1] + 1) * SLOT_SECONDS)
+        return None
+
     def sample(self, now: datetime) -> None:
         """Read every meter once and book what each counted since its last reading."""
         booked = False
-        for key, entity_id in self._meters.items():
+        for key, tracker in self._trackers.items():
             reading = quantity_of(
-                self._hass.states.get(entity_id), self._unit, self._kwh_per_m3
+                self._hass.states.get(self._meters[key]), self._unit, self._kwh_per_m3
             )
-            rise = self._trackers[key].update(reading, now)
+            rise = tracker.update(reading, now)
             if rise is not None:
                 group, name = METER_TARGETS[key]
                 energy = SlotEnergy(**{group: {name: rise.kwh}})

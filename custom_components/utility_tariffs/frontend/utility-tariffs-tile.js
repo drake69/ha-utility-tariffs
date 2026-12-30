@@ -71,7 +71,7 @@ const WORDS = {
     last_title: "Last bill, {from} to {to}", a_day: "A day", days: "{n} days", bought: "Bought",
     bill_to: "Bill to {day}: {amount}", coming: "This bill, heading for {amount}",
     no_bill: "The bill appears here after the first whole day.", no_last: "The last bill appears here after the first whole bill period.",
-    list_today: "Each line shows today, hour by hour.", no_meter: "No meter yet", reading: "Waiting for your meter to move",
+    list_today: "Each line shows today, hour by hour.", no_meter: "No meter yet", reading: "Waiting for your meter to move", late_use: "Your utility gives the energy later",
     spent_sub: "Spent today {amount}", made_sub: "Made today {amount}",
     loading: "Reading your tariff", none: "Add a tariff in Utility Tariffs to see it here.",
     missing: "This tariff is no longer set up.",
@@ -277,8 +277,9 @@ function story(tile, hass, at = null) {
     return { ...base, lead: say("costs", { name }), big: price === null ? "" : voice.price(price), unit: say("per", { unit }), flow: { long: until, short: slot && !base.pill ? say("rate", { band: slot.band }) : untilShort, d: "", colour: LEVELS[slot?.level] || "#dcebf2" }, until: say("add_meter"), untilShort: say("add_meter") };
   }
   if (at !== null) return replayed({ ...base, until, untilShort }, say);
-  if (value("cost_rate") === null && tile.powers.import === undefined) { // just started: no power yet
-    return { ...base, waiting: true, lead: say("costs", { name }), big: price === null ? "" : voice.price(price), unit: say("per", { unit }), flow: { long: until || say("reading"), short: say("reading"), d: "", colour: LEVELS[slot?.level] || "#dcebf2" }, until: say("reading"), untilShort: say("reading") };
+  if (value("cost_rate") === null && tile.powers.import === undefined) { // just started, or read from its history: no power
+    const quiet = say(tile.late ? "late_use" : "reading");
+    return { ...base, waiting: true, lead: say("costs", { name }), big: price === null ? "" : voice.price(price), unit: say("per", { unit }), flow: { long: until || quiet, short: quiet, d: "", colour: LEVELS[slot?.level] || "#dcebf2" }, until: quiet, untilShort: quiet };
   }
   const buy = num(state("cost_rate")?.attributes?.import_power_kw) ?? tile.powers.import ?? 0;
   const sell = num(state("cost_rate")?.attributes?.export_power_kw) ?? tile.powers.export ?? 0;
@@ -306,8 +307,9 @@ function replayed(base, say) {
 /* Gas, water and anything else: what today has cost, and how much was used. */
 function other(base, say) {
   const { voice, tile, name, price, metered } = base, unit = base.per;
-  if (!metered) {
-    return { ...base, known: false, lead: say("costs", { name }), big: price === null ? "" : voice.price(price), unit: say("per", { unit }), flow: { long: "", short: "", d: "", colour: "#dcebf2" }, until: say("add_meter"), untilShort: say("add_meter") };
+  if (!metered || tile.late) {
+    const why = say(metered ? "late_use" : "add_meter");
+    return { ...base, known: base.known && metered, lead: say("costs", { name }), big: price === null ? "" : voice.price(price), unit: say("per", { unit }), flow: { long: "", short: "", d: "", colour: "#dcebf2" }, until: why, untilShort: why };
   }
   const midnight = base.now - voice.local(base.now).hod * HOUR - 60000;
   const rows = (store.used[tile.meters.import] || []).filter((row) => (typeof row.start === "number" ? row.start : Date.parse(row.start)) >= midnight);
@@ -935,7 +937,7 @@ class TariffSheet extends HTMLElement {
       return;
     }
     const phone = window.innerWidth <= 760;
-    const replay = st.known && st.electricity && this.stops().length > 0;
+    const replay = st.known && st.electricity && !st.tile.late && this.stops().length > 0;
     const H = Math.min(740, window.innerHeight - 40) - 56 - (replay ? 52 : 0);
     const size = phone ? { w: Math.min(window.innerWidth, 760), h: 236, s: 1 } : { w: 360, h: Math.max(H, 240), s: 1.9, low: Math.max(H, 240) * 0.52 };
     const pic = scene(st, size);
@@ -958,7 +960,7 @@ class TariffSheet extends HTMLElement {
 
   bodyView(st, tile, hass, board) {
     const say = (key, values) => st.voice.say(key, values);
-    const tabs = [["now", st.electricity], ["today", st.known], ["bill", st.known], ["last", st.known]].filter((tab) => tab[1]).map((tab) => tab[0]);
+    const tabs = [["now", st.electricity], ["today", st.known && !tile.late], ["bill", st.known], ["last", st.known]].filter((tab) => tab[1]).map((tab) => tab[0]);
     const tab = tabs.includes(this.tab) ? this.tab : tabs[0];
     const needs = st.known && tile.cheaper ? `<${board ? 'button type="button" data-do="needs"' : "div"} class="needs">${ICONS.warn}<span><b>${esc(say("needs"))}</b> ${esc(cheaperText(st))}</span></${board ? "button" : "div"}>` : "";
     const info = this.info ? `<p class="info">${esc(say("info", { plan: tile.title }))}</p>` : "";
@@ -973,7 +975,7 @@ class TariffSheet extends HTMLElement {
     const rows = store.tiles.map((tile) => {
       const st = story(tile, this._hass), say = (key, values) => st.voice.say(key, values);
       const service = SERVICES[tile.service] || SERVICES.custom;
-      const sub = st.known ? say(st.spent < 0 ? "made_sub" : "spent_sub", { amount: st.voice.money(Math.abs(st.spent)) }) : st.old ? say("old_short") : say("no_meter");
+      const sub = st.known && st.spent !== null ? say(st.spent < 0 ? "made_sub" : "spent_sub", { amount: st.voice.money(Math.abs(st.spent)) }) : st.old ? say("old_short") : say(st.tile.late ? "late_use" : "no_meter");
       const value = st.known && st.heading !== null ? `${say("heading_short")} ${st.voice.money(st.heading, 0)}` : st.price === null ? "" : `${st.voice.price(st.price)} ${say("per", { unit: st.per })}`;
       return `<button type="button" class="lrow${tile.key === this.key ? " on" : ""}" data-do="pick" data-key="${esc(tile.key)}"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--utt-bar)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${service.d}"/></svg></span><span><b>${esc(st.name)}</b><span class="sub">${esc(sub)}</span></span>${spark(st.hours)}<span class="val">${esc(value)}</span></button>`;
     }).join("");

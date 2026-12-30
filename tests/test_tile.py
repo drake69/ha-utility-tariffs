@@ -262,6 +262,8 @@ console.log(JSON.stringify({
   buying: told(story(tile, hass)), selling: told(story(tile, selling)),
   noMeter: told(story({ ...tile, powers: null, cost_today: null }, hass)),
   waiting: story({ ...tile, powers: {} }, { ...hass, states: { ...hass.states, "sensor.rate": state("unknown") } }),
+  late: story({ ...tile, powers: {}, cost_today: null, late: true }, { ...hass, states: { ...hass.states, "sensor.rate": undefined } }),
+  lateGas: told(story({ ...gas, powers: {}, cost_today: null, late: true }, hass)),
   stepped: told(story(tile, { ...hass, states: { ...hass.states, "sensor.bill": state(40, { projected_bill: 90.4, tier: 2 }) } })),
   old: told(story({ ...tile, out_of_date: "2026-11-14" }, hass)), gas: told(story(gas, hass)),
   next: nextChange(slotsOf(tile), now).s === midnight + 24 * HOUR,
@@ -330,6 +332,15 @@ def test_the_card_waits_for_the_meter_rather_than_say_nothing_is_used(
     assert waiting["waiting"] is True
     assert waiting["lead"] == "Electricity costs"
     assert waiting["until"] == "Waiting for your meter to move"
+
+
+def test_the_card_says_when_the_energy_comes_later(card_run: dict[str, Any]) -> None:
+    late, gas = card_run["late"], card_run["lateGas"]
+
+    assert (late["lead"], late["big"]) == ("Electricity costs", "€0.300")
+    assert late["until"] == gas["until"] == "Your utility gives the energy later"
+    assert late["known"] is gas["known"] is True  # the bill so far is still shown
+    assert (gas["lead"], gas["big"]) == ("Gas costs", "€0.300")
 
 
 def test_a_price_in_steps_has_its_heading_too(card_run: dict[str, Any]) -> None:

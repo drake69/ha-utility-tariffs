@@ -213,6 +213,8 @@
           "house_energy_entity": "Von der ganzen Wohnung verbrauchte Energie",
           "battery_discharge_energy_entity": "Der Batterie entnommene Energie",
           "battery_charge_energy_entity": "In die Batterie geladene Energie",
+          "import_history": "Bezogene Energie, aus einem Verlauf ohne Sensor",
+          "export_history": "Eingespeiste Energie, aus einem Verlauf ohne Sensor",
           "battery_soc_entity": "Batterieladestand (Prozent)",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
@@ -227,6 +229,8 @@
           "house_energy_entity": "Für die Ersparnis erforderlich. Ein Zähler für die gesamte im Haushalt verbrauchte Energie aus Netz, Solaranlage und Batterie.",
           "battery_discharge_energy_entity": "Optional. Zieht den Batterieverschleiß von der Ersparnis ab.",
           "battery_charge_energy_entity": "Optional. Teilt mit dem Entlade-Zähler die Ersparnis auf Solar und Batterie auf.",
+          "import_history": "Für einen Versorger, dessen Integration keinen Sensor anlegt, etwa Opower. Wähle dies oder den Sensor, nicht beides. Die Rechnung ist so spät wie die Zahlen des Versorgers.",
+          "export_history": "Nur wenn dein Versorger die verkaufte Energie in einem eigenen Verlauf liefert.",
           "battery_soc_entity": "Optional. Bewertet zusammen mit der Batteriegröße die in der Batterie gespeicherte Energie.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
@@ -241,6 +245,7 @@
         "description": "Beides ist optional und kann später in den Optionen geändert werden. Ein Zähler ist ein Sensor, der nur steigt, etwa der Gas-Gesamtwert deines Smart Meters, in kWh oder in m³. Ein Gaszähler aus deinem Energie-Dashboard wird vorgeschlagen, wenn er in kWh oder m³ zählt. Ohne Zähler siehst du nur Preise.",
         "data": {
           "import_energy_entity": "Verbrauchtes Gas",
+          "import_history": "Verbrauchtes Gas, aus einem Verlauf ohne Sensor",
           "kwh_per_m3": "Energie in 1 m³ Gas",
           "history_start": "Beginn des Verlaufs",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
@@ -253,6 +258,7 @@
         },
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh / m³, der nur steigt. Wird jede Minute gelesen.",
+          "import_history": "Für einen Versorger, dessen Integration keinen Sensor anlegt, etwa Opower. Wähle dies oder den Sensor, nicht beides. Die Rechnung ist so spät wie die Zahlen des Versorgers.",
           "kwh_per_m3": "Nur für einen Zähler, der das Volumen zählt (m³, ft³ oder CCF). Gas wird pro kWh berechnet, daher wird jeder Zählerstand mit diesem Wert multipliziert. Teile dazu die kWh einer Rechnung durch die abgerechneten m³. Oft liegt der Wert bei etwa 11. Für Stadtgas in Japan, das pro m³ verkauft wird, nimm 12,5.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
@@ -269,6 +275,7 @@
         "description": "Beides ist optional und kann später in den Optionen geändert werden. Ein Zähler ist ein Sensor in m³ oder Litern, der nur steigt, etwa der Gesamtstand deines Wasserzählers. Ein Wasserzähler aus deinem Energie-Dashboard wird vorgeschlagen, wenn er in m³ oder Litern zählt. Ohne Zähler siehst du nur Preise.",
         "data": {
           "import_energy_entity": "Verbrauchtes Wasser",
+          "import_history": "Verbrauchtes Wasser, aus einem Verlauf ohne Sensor",
           "history_start": "Beginn des Verlaufs",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
@@ -280,6 +287,7 @@
         },
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in m³ oder Litern, der nur steigt. Wird jede Minute gelesen.",
+          "import_history": "Für einen Versorger, dessen Integration keinen Sensor anlegt, etwa Opower. Wähle dies oder den Sensor, nicht beides. Die Rechnung ist so spät wie die Zahlen des Versorgers.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
@@ -527,7 +535,9 @@
       "too_many": "Du hast die Grenze von 100 Preisänderungen erreicht. Entferne zuerst alte.",
       "day_in_future": "Wählen Sie heute oder einen früheren Tag.",
       "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein.",
-      "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt."
+      "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt.",
+      "meter_and_history": "Wähle für diesen Zähler den Sensor oder den Verlauf, nicht beides.",
+      "history_unreadable": "Dieser Verlauf kann nicht als Zähler gelesen werden. Wähle einen, der über die Zeit aufsummiert, in einer Einheit, für die der Preis gilt."
     }
   },
   "entity": {
@@ -1076,6 +1086,8 @@
           "import_energy_entity": "Aus dem Netz bezogene Energie",
           "export_energy_entity": "Ins Netz eingespeiste Energie",
           "house_energy_entity": "Von der ganzen Wohnung verbrauchte Energie",
+          "import_history": "Bezogene Energie, aus einem Verlauf ohne Sensor",
+          "export_history": "Eingespeiste Energie, aus einem Verlauf ohne Sensor",
           "history_start": "Beginn des Verlaufs",
           "max_meter_kw": "Größter Anstieg, den ein Zähler zeigen kann (kW)",
           "backfill_now": "Verlauf jetzt auffüllen"
@@ -1084,6 +1096,8 @@
           "import_energy_entity": "Für die Rechnung erforderlich. Wird jede Minute gelesen.",
           "export_energy_entity": "Optional. Schreibt dir gut, was du einspeist.",
           "house_energy_entity": "Für die Ersparnis erforderlich. Ein Zähler für die gesamte im Haushalt verbrauchte Energie aus Netz, Solaranlage und Batterie.",
+          "import_history": "Für einen Versorger, dessen Integration keinen Sensor anlegt, etwa Opower. Wähle dies oder den Sensor, nicht beides. Die Rechnung ist so spät wie die Zahlen des Versorgers.",
+          "export_history": "Nur wenn dein Versorger die verkaufte Energie in einem eigenen Verlauf liefert.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "max_meter_kw": "Optional. Die höchste Leistung, die dein Haushalt beziehen könnte. Ein Zählerstand, der schneller steigt, wird nicht in die Rechnung aufgenommen. Leer lassen für 100 kW.",
           "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler."
@@ -1094,6 +1108,7 @@
         "description": "Ein Zähler ist ein Sensor, der nur steigt, etwa der Gas-Gesamtwert deines Smart Meters, in kWh oder in m³. Lass ihn leer, um nur Preise anzuzeigen.",
         "data": {
           "import_energy_entity": "Verbrauchtes Gas",
+          "import_history": "Verbrauchtes Gas, aus einem Verlauf ohne Sensor",
           "kwh_per_m3": "Energie in 1 m³ Gas",
           "history_start": "Beginn des Verlaufs",
           "backfill_now": "Verlauf jetzt auffüllen",
@@ -1102,6 +1117,7 @@
         },
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh / m³, der nur steigt. Wird jede Minute gelesen.",
+          "import_history": "Für einen Versorger, dessen Integration keinen Sensor anlegt, etwa Opower. Wähle dies oder den Sensor, nicht beides. Die Rechnung ist so spät wie die Zahlen des Versorgers.",
           "kwh_per_m3": "Nur für einen Zähler, der das Volumen zählt (m³, ft³ oder CCF). Gas wird pro kWh berechnet, daher wird jeder Zählerstand mit diesem Wert multipliziert. Teile dazu die kWh einer Rechnung durch die abgerechneten m³. Oft liegt der Wert bei etwa 11. Für Stadtgas in Japan, das pro m³ verkauft wird, nimm 12,5.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler.",
@@ -1114,6 +1130,7 @@
         "description": "Ein Zähler ist ein Sensor in m³ oder Litern, der nur steigt, etwa der Gesamtstand deines Wasserzählers. Lass ihn leer, um nur Preise anzuzeigen.",
         "data": {
           "import_energy_entity": "Verbrauchtes Wasser",
+          "import_history": "Verbrauchtes Wasser, aus einem Verlauf ohne Sensor",
           "history_start": "Beginn des Verlaufs",
           "backfill_now": "Verlauf jetzt auffüllen",
           "typical_amount": "Typical use",
@@ -1121,6 +1138,7 @@
         },
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in m³ oder Litern, der nur steigt. Wird jede Minute gelesen.",
+          "import_history": "Für einen Versorger, dessen Integration keinen Sensor anlegt, etwa Opower. Wähle dies oder den Sensor, nicht beides. Die Rechnung ist so spät wie die Zahlen des Versorgers.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1406,6 +1424,8 @@
           "house_energy_entity": "Von der ganzen Wohnung verbrauchte Energie",
           "battery_discharge_energy_entity": "Der Batterie entnommene Energie",
           "battery_charge_energy_entity": "In die Batterie geladene Energie",
+          "import_history": "Bezogene Energie, aus einem Verlauf ohne Sensor",
+          "export_history": "Eingespeiste Energie, aus einem Verlauf ohne Sensor",
           "battery_soc_entity": "Batterieladestand (Prozent)",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
@@ -1420,6 +1440,8 @@
           "house_energy_entity": "Für die Ersparnis erforderlich. Ein Zähler für die gesamte im Haushalt verbrauchte Energie aus Netz, Solaranlage und Batterie.",
           "battery_discharge_energy_entity": "Optional. Zieht den Batterieverschleiß von der Ersparnis ab.",
           "battery_charge_energy_entity": "Optional. Teilt mit dem Entlade-Zähler die Ersparnis auf Solar und Batterie auf.",
+          "import_history": "Für einen Versorger, dessen Integration keinen Sensor anlegt, etwa Opower. Wähle dies oder den Sensor, nicht beides. Die Rechnung ist so spät wie die Zahlen des Versorgers.",
+          "export_history": "Nur wenn dein Versorger die verkaufte Energie in einem eigenen Verlauf liefert.",
           "battery_soc_entity": "Optional. Bewertet zusammen mit der Batteriegröße die in der Batterie gespeicherte Energie.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
@@ -1434,6 +1456,7 @@
         "description": "Beides ist optional und kann später geändert werden. Ein Gaszähler aus deinem Energie-Dashboard wird vorgeschlagen, wenn er in kWh oder m³ zählt.",
         "data": {
           "import_energy_entity": "Verbrauchtes Gas",
+          "import_history": "Verbrauchtes Gas, aus einem Verlauf ohne Sensor",
           "kwh_per_m3": "Energie in 1 m³ Gas",
           "history_start": "Beginn des Verlaufs",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
@@ -1446,6 +1469,7 @@
         },
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh / m³, der nur steigt. Wird jede Minute gelesen.",
+          "import_history": "Für einen Versorger, dessen Integration keinen Sensor anlegt, etwa Opower. Wähle dies oder den Sensor, nicht beides. Die Rechnung ist so spät wie die Zahlen des Versorgers.",
           "kwh_per_m3": "Nur für einen Zähler, der das Volumen zählt (m³, ft³ oder CCF). Gas wird pro kWh berechnet, daher wird jeder Zählerstand mit diesem Wert multipliziert. Teile dazu die kWh einer Rechnung durch die abgerechneten m³. Oft liegt der Wert bei etwa 11. Für Stadtgas in Japan, das pro m³ verkauft wird, nimm 12,5.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
@@ -1462,6 +1486,7 @@
         "description": "Beides ist optional und kann später geändert werden. Ein Wasserzähler aus deinem Energie-Dashboard wird vorgeschlagen, wenn er in m³ oder Litern zählt.",
         "data": {
           "import_energy_entity": "Verbrauchtes Wasser",
+          "import_history": "Verbrauchtes Wasser, aus einem Verlauf ohne Sensor",
           "history_start": "Beginn des Verlaufs",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
@@ -1473,6 +1498,7 @@
         },
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in m³ oder Litern, der nur steigt. Wird jede Minute gelesen.",
+          "import_history": "Für einen Versorger, dessen Integration keinen Sensor anlegt, etwa Opower. Wähle dies oder den Sensor, nicht beides. Die Rechnung ist so spät wie die Zahlen des Versorgers.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
@@ -1564,7 +1590,9 @@
       "cost_and_day": "Kosten brauchen den Installationstag, und der Tag braucht Kosten. Fülle beide aus oder lass beide leer.",
       "day_in_future": "Wählen Sie heute oder einen früheren Tag.",
       "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein.",
-      "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt."
+      "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt.",
+      "meter_and_history": "Wähle für diesen Zähler den Sensor oder den Verlauf, nicht beides.",
+      "history_unreadable": "Dieser Verlauf kann nicht als Zähler gelesen werden. Wähle einen, der über die Zeit aufsummiert, in einer Einheit, für die der Preis gilt."
     },
     "abort": {
       "cannot_connect": "Der Tarifspeicher konnte nicht gelesen werden. Prüfe die Verbindung und versuche es erneut.",

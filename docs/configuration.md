@@ -20,6 +20,7 @@ with a line saying what is set now. Open a page, change it and you come back to 
 | --- | --- |
 | Window length | Minutes in the cheapest and dearest windows, 30 to 720 in steps of 30 (default 120) |
 | Energy imported, exported, used by the home, taken out of the battery | Sensors in kWh that only ever rise. The import meter switches the bill on |
+| Imported energy, exported energy, from a history with no sensor | For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor for a meter, not both. Gas and water have the import one. See [a meter with no sensor](features.md#a-meter-with-no-sensor) |
 | Battery charge, size and wear per kWh | Used with the home meter to value the energy the battery holds |
 | Cost of the solar system, cost of the battery, and the day each was installed | Optional. For the [payback date](features.md#when-solar-and-a-battery-pay-for-themselves). A cost needs its day and a day needs its cost |
 | Connected load (kW) | Only for a tariff that charges per kW of connected (sanctioned) load, as some in India do. Find it on your bill or supply agreement. Without it that tariff shows prices but no bill, and its bill service reports that the load is missing |

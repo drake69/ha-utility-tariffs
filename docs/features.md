@@ -422,6 +422,24 @@ The `utility_tariffs.backfill` action runs the fill again. Use it after you add 
 Give `start` to fill from a later day than the one in the options. It replaces what an earlier fill
 wrote and answers with `half_hours_filled`, `first_day` and `last_day`.
 
+### A meter with no sensor
+
+Some utilities give your use on their website a day or more later. An integration that reads it, such
+as Opower, writes long-term statistics and makes no sensor. Choose that history on the **Energy
+meters** page, in **Imported energy, from a history with no sensor**. Gas and water have the same
+box. If the Energy dashboard already uses it, setup suggests it.
+
+- The bill runs as late as the utility's figures. **Bill so far** has `meter_read_to`, the end of the
+  last half hour it holds. The days not given yet cost only the standing charge until they come, and
+  `projected_bill` counts them at the pace of the days before.
+- The history is looked at every hour, and a day the utility adds or corrects is filled in.
+- A figure for a whole day is spread evenly over the day. On a plan with one price that is exact. On
+  a plan with day and night rates it is not, so choose an hourly history where there is one. A figure
+  for a month or a whole bill is left out.
+- There is no power to show, so there is no **Cost rate** and no replay of today, and the tile shows
+  the price now.
+- When one meter is a history, every meter is read from its statistics and none live.
+
 ## Bill summary
 
 The `utility_tariffs.bill_summary` action returns the bill so far as a self-contained HTML page in

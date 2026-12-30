@@ -3,6 +3,16 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## Unreleased
+
+**Added**
+
+- **A bill without a meter sensor.** Opower and similar integrations write your use as a history and make no sensor, so there was nothing to choose as a meter. The **Energy meters** page now has a box for that history, for electricity, gas and water. The bill runs as late as your utility's figures, and each day is added when it comes. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#a-meter-with-no-sensor).
+
+**Changed**
+
+- The projected bill now counts days with nothing recorded yet, up to today, at the recent pace. It used to count them as days with no use.
+
 ## 1.12.0b3
 
 This beta puts a cost on each run of a device, says when solar and a battery pay for themselves, and compares plans fairly for a home that exports. Tell us if a run starts or ends at the wrong time, or if a plan is priced in a way you don't expect.

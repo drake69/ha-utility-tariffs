@@ -42,18 +42,15 @@ from .const import (
     ONE_METER_SERVICES,
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
-    SERVICE_GAS,
     SERVICES,
 )
 from .energy_suggest import energy_dashboard_meters, one_meter_dashboard_meter
 from .manual import priced_in
 from .migrate import ENTRY_VERSION
 from .option_fields import (
-    _bill_fields,
-    _meter_fields,
-    _one_meter_fields,
     _saved_setup,
-    gas_meter_errors,
+    setup_fields,
+    setup_meters,
 )
 from .options_flow import TariffOptionsFlow
 from .plan_memory import plans_to_remember
@@ -198,24 +195,17 @@ class UtilityTariffsConfigFlow(
         self, step_id: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
         priced = priced_in({**self._pending[2], CONF_SERVICE: self._service})
+        errors: dict[str, str] = {}
         if user_input is not None:
-            gas = self._service == SERVICE_GAS
-            if gas and (errors := gas_meter_errors(self.hass, user_input, priced)):
-                meter = _one_meter_fields(user_input, self._service, priced)
-                return self.async_show_form(
-                    step_id=step_id,
-                    data_schema=_schema({**meter, **_bill_fields(user_input)}),
-                    errors=errors,
-                )
-            return self._save(*self._pending, options=_saved_setup(user_input))
-        if self._service in ONE_METER_SERVICES:
-            suggested = await one_meter_dashboard_meter(self.hass, self._service)
-            meter = _one_meter_fields(suggested, self._service, priced)
-            fields = {**meter, **_bill_fields(suggested)}
+            shown, errors = await setup_meters(self.hass, user_input, self._service, priced)
+            if not errors:
+                return self._save(*self._pending, options=_saved_setup(shown))
+        elif self._service in ONE_METER_SERVICES:
+            shown = await one_meter_dashboard_meter(self.hass, self._service)
         else:
-            suggested = await energy_dashboard_meters(self.hass)
-            fields = {**_meter_fields(suggested), **_bill_fields(suggested)}
-        return self.async_show_form(step_id=step_id, data_schema=_schema(fields))
+            shown = await energy_dashboard_meters(self.hass)
+        fields = setup_fields(shown, self._service, priced)
+        return self.async_show_form(step_id=step_id, data_schema=_schema(fields), errors=errors)
 
     async def _plan_ready(
         self, unique: str, title: str, plan: dict[str, Any]
