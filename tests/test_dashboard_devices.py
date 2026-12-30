@@ -21,6 +21,7 @@ from custom_components.utility_tariffs.strategy import (
     DEVICES_PATH,
     POWER_FILE,
     TILE_FILE,
+    USES_FILE,
     WORDS_FOLDER,
 )
 from tests.support.fuel import setup_fuel
@@ -137,7 +138,7 @@ def told(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         pytest.skip("node is not installed")
     folder = tmp_path_factory.mktemp("devices")
     (folder / "package.json").write_text('{"type": "module"}', encoding="utf-8")
-    for file in (TILE_FILE, POWER_FILE, DEVICES_FILE, BOARD_FILE):
+    for file in (TILE_FILE, POWER_FILE, DEVICES_FILE, USES_FILE, BOARD_FILE):
         shutil.copy(file, folder / file.name)
     harness = folder / "run.js"
     harness.write_text(HARNESS, encoding="utf-8")

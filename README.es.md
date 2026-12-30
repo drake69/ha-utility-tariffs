@@ -132,6 +132,7 @@ coste y de crédito por exportación que incluyen el término fijo.
 | **Ahorros** | Cuánto ahorraron la energía solar y una batería en este periodo de facturación |
 | **Planes más baratos** | Tu última factura recalculada con todos los demás planes de tu país y zona |
 | **Gas** | Un plan de gas junto a tu plan de electricidad, con su propio precio, factura y dispositivo |
+| **En qué se fue el agua, el gas o el gasóleo** | Cada aparato de agua, la calefacción y el agua caliente por separado, los días que quedan en el depósito y cómo gastar menos |
 | **Lo que cuesta cada aparato** | Cada enchufe inteligente u otro medidor de aparato, calculado hora a hora, con el origen de su energía, para hoy, 7 días, cualquier factura o un año. Se añaden, se nombran y se ocultan desde el panel |
 | **Panel de Energía** | Entidades de precio y estadísticas de coste y compensación con el término fijo incluido |
 | **Tus propias tarifas** | Precios fijos, de día y noche, punta y por horario escritos por ti, para un plan que el repositorio no tiene, y suministros propios con precio por kWh, metro cúbico, litro, kilogramo o unidad, cada uno con sus cambios de precio con fecha, su factura y su pestaña en el panel |

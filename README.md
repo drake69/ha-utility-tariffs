@@ -136,6 +136,7 @@ standing charge.
 | **Gas** | One gas plan beside your electricity plan, with its own price, bill and device |
 | **Water** | One water plan, with stepped prices, a meter in m³ or litres and bills of two months or longer |
 | **Selling price** | Pick the export tariff you sell with, and the day that contract started, where the store holds export tariffs |
+| **What used your water, gas or oil** | Each water device, heating and hot water apart, days left in the oil tank, and ways to use less |
 | **What each device cost** | Each smart plug or other device meter priced hour by hour, with what powered it, over today, 7 days, any bill or a year. Added, named and hidden from the dashboard |
 | **Energy dashboard** | Price entities, and cost and compensation statistics with the standing charge in them |
 | **Your own tariffs** | Flat, day and night, peak and timed rates typed in for a plan the store does not hold, and utilities of your own priced per kWh, cubic metre, litre, kilogram or item, each with its own dated price changes, bill and dashboard tab |

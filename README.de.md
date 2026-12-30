@@ -136,6 +136,7 @@ Kosten und Einspeisevergütung, die den Grundpreis enthalten.
 | **Einsparungen** | Was Solar und eine Batterie in diesem Abrechnungszeitraum gespart haben |
 | **Günstigere Tarife** | Deine letzte Rechnung, neu bewertet unter jedem anderen Tarif in deinem Land und Gebiet |
 | **Gas** | Ein Gastarif neben deinem Stromtarif, mit eigenem Preis, eigener Rechnung und eigenem Gerät |
+| **Wofür Wasser, Gas oder Öl verbraucht wurde** | Jedes Wassergerät, Heizung und Warmwasser getrennt, wie lange der Öltank reicht, und wie du weniger verbrauchst |
 | **Kosten jedes Geräts** | Jede smarte Steckdose und jeder andere Gerätezähler Stunde für Stunde berechnet, mit der Herkunft des Stroms, für heute, 7 Tage, jede Rechnung oder ein Jahr. Im Dashboard hinzufügen, benennen und ausblenden |
 | **Energie-Dashboard** | Preisentitäten sowie Kosten- und Vergütungsstatistiken mit dem Grundpreis darin |
 | **Deine eigenen Tarife** | Feste, Tag-/Nacht-, Spitzen- und zeitgesteuerte Preise, von dir eingegeben, für einen Tarif, den der Speicher nicht enthält, und eigene Güter, abgerechnet pro kWh, Kubikmeter, Liter, Kilogramm oder Stück, jeweils mit eigenen Preisänderungen mit Datum, eigener Rechnung und eigenem Dashboard-Tab |

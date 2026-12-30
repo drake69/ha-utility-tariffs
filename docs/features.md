@@ -415,6 +415,53 @@ Costs go back as far as both your meters' history and the device's long-term sta
 Assistant keeps those by the hour, so where a price changes on the half hour, a device's hour is
 shared between the two prices as the home's was.
 
+## What used your water, gas or oil
+
+The dashboard page of a water, gas, heating oil or LPG tariff, and of a custom utility counted in
+kWh, says what the last 10 days went on. It needs an import meter that is a sensor. A
+[history with no sensor](#a-meter-with-no-sensor) comes too late to be split by the hour.
+
+![What used your heating oil, the tank and ways to use less](images/oil-uses.png)
+
+### Water devices
+
+Add a shower, a washing machine or a garden tap with its own water meter as a water device in the
+Energy dashboard's settings. The page then shows what each one took and cost, how many times it ran
+and how much it took each time. What no device counted is the **Rest of the home**.
+
+### Heating and hot water
+
+One meter counts the whole home, so its use is split by what the boiler was doing in each half hour.
+With the boiler at rest, the use goes under **Everything else**, such as cooking. When Home Assistant
+has a boiler whose entities say when it heats rooms and when it heats water, it is found by itself.
+Otherwise an administrator opens **Set up your boiler** at the end of the page:
+
+| Setting | What it is for |
+| --- | --- |
+| On while it heats the rooms | An on/off sensor, a switch or a thermostat |
+| On while it heats water | An on/off sensor or a switch |
+| Is hot water kept in a tank? | The lowest flow temperature suggested, and whether electricity is cheaper |
+| Temperature of the water sent to the radiators | The advice on the flow temperature |
+| Temperature outside | The comparison with the weather |
+| Level of the tank, and what it holds | How long the tank lasts, for heating oil and LPG |
+
+Any of them can stay empty. These choices are this integration's own, and nothing else changes.
+
+### Ways to use less
+
+| Advice | When it shows |
+| --- | --- |
+| Water never stopped at night | Water ran in every hour from 01:00 to 05:00, three nights or more in a row |
+| Turn the heating's flow down | The boiler sends its water out well above 65 °C, or 60 °C when you said there is no hot water tank |
+| Which is the cheaper way to heat water | You said hot water is kept in a tank, and an electricity tariff is followed too. The boiler is taken to be 85% efficient |
+| More, or less, than the weather explains | The last 14 days against at least 21 days before, each day judged by how cold it was |
+| Order oil | 60 days or fewer are left. The date leaves two weeks for the delivery |
+| The tank fell while the burner was off | It lost 1% or more in a rest of the burner, twice or more in 10 days |
+
+A hot water tank has to stay hot enough to keep bacteria from growing, so no flow temperature under
+65 °C is suggested where a boiler may fill one. The flow temperature advice gives no saving, because
+the home's own readings cannot show one.
+
 ## Energy dashboard
 
 The import price and export price sensors can be used as the "entity with the current price" for

@@ -19,7 +19,7 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
 - `dashboard.py` keeps the views, titles and paths of the examples and puts one card in each
   (`CARD_PAGES` says which page), so a saved address still opens. A new path needs a row there.
 - It works nothing out about a tariff. A figure is an entity's, or part of the `utility_tariffs/tiles`,
-  `board`, `board_days`, `devices`, `device_more` or `device_ways` answer. Say so on the page when there is none.
+  `board`, `board_days`, `devices`, `device_more`, `device_ways` or `uses` answer. Say so on the page when there is none.
 - The picture and the replay are in `frontend/utility-tariffs-power.js`. Power is the meters' 5-minute
   statistics (`powerSteps` evens out a meter that counts in tenths or reports each half hour) and the
   level is the sensor's history. A home without a meter leaves that part out, and with no 5-minute
@@ -28,15 +28,17 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
 - What is said of a device by its kind is in `frontend/utility-tariffs-devices.js`: the icon, the live
   line, the cars, the advice and the choices. A live line carries `data-live` and is written again in
   place (`relive`), so a power that moves each second never redraws the page.
+- What water, gas and oil went on is in `frontend/utility-tariffs-uses.js`, on the one page of those
+  tariffs. A new script goes in the list in `utility-tariffs-strategy.js` and in the page tests' copies.
 - A bill on a price feed can wait for published prices (`half_hours_waiting`). Show the count beside
   its total, and never fill the gap with a guess.
 - Every mark in a chart carries its value in a `data-tip`, and `Readout` shows it on a point, a tap or
   an arrow key. Never a `<title>`: a phone cannot show one.
 - A word goes in `WORDS.en` in the script and in every `frontend/words/<language>.json`, with the
   same `{values}`. `tests/test_dashboard_card.py` checks that and draws every page in every language.
-- The card writes two things: the list of devices, through `utility_tariffs/devices_change`, and the
-  last days of bills, through `utility_tariffs/bill_end_save` and `bill_end_remove`. Both are for
-  administrators. The Energy dashboard's own settings change with the list of devices, so keep every
+- The card writes three things: the list of devices, through `utility_tariffs/devices_change`, the
+  last days of bills, through `utility_tariffs/bill_end_save` and `bill_end_remove`, and what a boiler
+  or a tank is read from, through `utility_tariffs/uses_change`. All are for administrators. The Energy dashboard's own settings change with the list of devices, so keep every
   field you do not set. News from Home Assistant must not redraw the card under someone typing (`redraw`).
 - Text from Home Assistant goes through `esc`. No wildlife in a picture.
 - To test the replay, give a throwaway Home Assistant a day of `StatisticsShortTerm` rows and level states.

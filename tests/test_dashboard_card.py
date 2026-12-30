@@ -24,6 +24,7 @@ from custom_components.utility_tariffs.strategy import (
     DEVICES_FILE,
     POWER_FILE,
     TILE_FILE,
+    USES_FILE,
     WORD_LANGUAGES,
     WORDS_FOLDER,
     WORDS_PATH,
@@ -318,7 +319,7 @@ def card_run(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         pytest.skip("node is not installed")
     folder = tmp_path_factory.mktemp("card")
     (folder / "package.json").write_text('{"type": "module"}', encoding="utf-8")
-    for file in (TILE_FILE, POWER_FILE, DEVICES_FILE, BOARD_FILE):
+    for file in (TILE_FILE, POWER_FILE, DEVICES_FILE, USES_FILE, BOARD_FILE):
         shutil.copy(file, folder / file.name)
     harness = folder / "run.js"
     harness.write_text(HARNESS, encoding="utf-8")
