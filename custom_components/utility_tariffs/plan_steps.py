@@ -46,8 +46,9 @@ from .const import (
     SERVICE_GAS,
     SERVICE_WATER,
 )
-from .country_reason import reason_for
+from .country_reason import PAIRED, reason_for
 from .helper.store_access import TariffStoreAccess
+from .labels import async_labels
 from .manual import CountryDefaults, priced_in, problem_with
 from .manual_templates import BLANK, TEMPLATES, Template, timed_period, typed_shape
 from .store import store_access
@@ -346,7 +347,11 @@ class PlanSteps(TimedRateSteps):
         """What the store says is missing for this country, as a read-only line, or empty."""
         row = (await access.async_countries()).get(self._chosen[CONF_COUNTRY], {})
         reason = reason_for(row, self.hass.config.language)
-        return f"\n\n**{self._chosen[CONF_COUNTRY]}:** {reason}" if reason else ""
+        if not reason:
+            return ""
+        whole = {True: "whole_bill", PAIRED: "whole_bill_pair"}.get(row.get("complete_bill", ""))
+        label = f"{(await async_labels(self.hass)).text(whole)} " if whole else ""
+        return f"\n\n**{self._chosen[CONF_COUNTRY]}:** {label}{reason}"
 
     async def async_step_area(
         self, user_input: dict[str, Any] | None = None

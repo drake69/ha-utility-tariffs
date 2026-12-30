@@ -1981,6 +1981,8 @@
         "rank_of": "{rank} de {count}",
         "on_record": "{count} registados",
         "none_on_record": "Nenhum registado",
+        "whole_bill": "Cada plano aqui inclui todos os encargos da fatura.",
+        "whole_bill_pair": "Um plano de rede e um plano de fornecimento incluem juntos todos os encargos da fatura.",
         "summary_cheapest": "O seu tarifário é o mais barato dos {count} comparados.",
         "summary_top": "O seu tarifário é o número {rank} dos {count} comparados, entre os {top} melhores.",
         "summary_above": "O seu tarifário é o número {rank} dos {count} comparados, {gap} acima do mais barato.",

@@ -2,7 +2,32 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Any
+
+PAIRED = "paired"  # `complete_bill` of a country whose bill is a network and a supply plan
+
+
+@dataclass(frozen=True)
+class CountryStatus:
+    """What the store says of a country. Every field is None when it says nothing."""
+
+    availability: str | None = None  # "available" or "partial"
+    reason: str | None = None  # what is missing, for a partial country
+    whole_bill: bool | None = None  # whether the plan or the pair holds every charge on the bill
+
+
+def status_of(row: dict[str, Any] | None, language: str, *, paired: bool) -> CountryStatus:
+    """The status of the country in *row*, for a home on one plan or on a pair of plans.
+
+    A partial country can still hold whole bills, when only suppliers or areas are missing. The
+    store marks it with `complete_bill`: true for every plan, or "paired" when it takes a network
+    plan and a supply plan together."""
+    if not row:
+        return CountryStatus()
+    availability, complete = row.get("availability"), row.get("complete_bill")
+    whole = availability == "available" or complete is True or (complete == PAIRED and paired)
+    return CountryStatus(availability, reason_for(row, language), whole)
 
 
 def reason_for(row: dict[str, Any] | None, language: str) -> str | None:

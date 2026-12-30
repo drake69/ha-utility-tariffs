@@ -227,10 +227,12 @@ def slot_rows(data: TariffData, now: datetime, hours: int = FORECAST_HOURS) -> l
 
 def band_prices(definition: TariffDefinition) -> dict[str, float | None]:
     """The price of one more kWh in each import band, with every tax and discount in."""
-    return {
-        band: _price(price)
-        for band, price in marginal_prices(definition).import_prices.items()
-    }
+    return price_by_band(marginal_prices(definition).import_prices)
+
+
+def price_by_band(prices: Mapping[str, Decimal]) -> dict[str, float | None]:
+    """The prices as an attribute shows them."""
+    return {band: _price(price) for band, price in prices.items()}
 
 
 def rate_rows(

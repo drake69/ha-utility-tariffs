@@ -36,7 +36,7 @@ from .const import (
     CONF_SWITCH_DAY,
     CONF_TARIFF,
 )
-from .country_reason import reason_for
+from .country_reason import CountryStatus, status_of
 from .manual import definition_from, priced_in
 from .plan_memory import PastPlan
 
@@ -131,17 +131,15 @@ class PlanReader:
         entry = self._fuel.data
         return entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF]
 
-    async def country_status(self, language: str) -> tuple[str | None, str | None]:
+    async def country_status(self, language: str) -> CountryStatus:
         """How complete the store says this country is, and why. Nothing for own rates."""
         if CONF_MANUAL in self._fuel.data:
-            return None, None
+            return CountryStatus()
         try:
             row = (await self._access.async_countries()).get(self._fuel.data[CONF_COUNTRY])
         except STORE_ERRORS:
-            return None, None
-        if not row:
-            return None, None
-        return row.get("availability"), reason_for(row, language)
+            return CountryStatus()
+        return status_of(row, language, paired=CONF_SUPPLY_TARIFF in self._fuel.data)
 
     def supply_keys(self) -> tuple[str, str, str, str] | None:
         """Country, provider, tariff and area of the supply plan, or None without one."""

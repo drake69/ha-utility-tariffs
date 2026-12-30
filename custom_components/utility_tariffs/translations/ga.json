@@ -1981,6 +1981,8 @@
         "rank_of": "{rank} as {count}",
         "on_record": "{count} ar taifead",
         "none_on_record": "Dada ar taifead",
+        "whole_bill": "Tá gach muirear ar an mbille i ngach plean anseo.",
+        "whole_bill_pair": "Tá gach muirear ar an mbille i bplean líonra agus plean soláthair le chéile.",
         "summary_cheapest": "Is é do phlean an ceann is saoire den {count} a cuireadh i gcomparáid.",
         "summary_top": "Tá do phlean ag uimhir {rank} den {count} a cuireadh i gcomparáid, sa {top} is fearr.",
         "summary_above": "Tá do phlean ag uimhir {rank} den {count} a cuireadh i gcomparáid, {gap} os cionn an chinn is saoire.",

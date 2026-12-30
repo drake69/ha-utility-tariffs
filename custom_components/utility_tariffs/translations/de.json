@@ -1981,6 +1981,8 @@
         "rank_of": "{rank} von {count}",
         "on_record": "{count} erfasst",
         "none_on_record": "Keine erfasst",
+        "whole_bill": "Jeder Tarif hier enthält alle Posten der Rechnung.",
+        "whole_bill_pair": "Ein Netztarif und ein Liefertarif enthalten zusammen alle Posten der Rechnung.",
         "summary_cheapest": "Ihr Tarif ist der günstigste der {count} verglichenen.",
         "summary_top": "Ihr Tarif ist Nummer {rank} der {count} verglichenen, unter den besten {top}.",
         "summary_above": "Ihr Tarif ist Nummer {rank} der {count} verglichenen, {gap} über dem günstigsten.",

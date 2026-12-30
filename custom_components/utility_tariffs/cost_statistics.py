@@ -27,6 +27,8 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 from homeassistant.util import slugify
 from utility_tariffs_lib.tariff import (
+    PeriodRules,
+    PriceSlot,
     PriceStep,
     Revision,
     band_at,
@@ -35,14 +37,14 @@ from utility_tariffs_lib.tariff import (
     price_steps,
     price_timeline,
     priced_by_usage,
-    series_names,
     series_runs,
     standing_charge_per_day,
 )
 from utility_tariffs_lib.tariffstore import StoreError
 
+from .bill import in_step
 from .bill_period import period_dates, period_rules
-from .const import CONF_AREA, CONF_COUNTRY, CONF_MANUAL, CONF_PROVIDER, CONF_TARIFF, DOMAIN
+from .const import CONF_AREA, CONF_COUNTRY, DOMAIN
 from .cost_hours import (
     CostBasis,
     HourCost,
@@ -52,7 +54,10 @@ from .cost_hours import (
     running_sum,
     unpriced_kwh,
 )
-from .price_rebuild import revisions_since
+from .pair import merge_slots
+from .plan_reader import feed_names
+from .price_rebuild import first_priced_day, plans_followed, revisions_since
+from .tier import add_steps
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -61,6 +66,7 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 _VERSION = 1
+PAIRED = "paired"  # saved with the totals: they hold both plans of a pair
 _EARLIEST = date(2000, 1, 1)
 # A day with no price holds the checkpoint back for this many days, so a feed that was late is
 # repriced when it catches up. A day that never gets a price must not hold it for ever.
@@ -104,7 +110,7 @@ class CostStatistics:
     async def async_refresh(self) -> Written:
         """Write the hours since the saved checkpoint, or everything when there is none."""
         saved = await self._store.async_load()
-        if not saved:
+        if not saved or self._half_priced(saved):
             return await self.async_rebuild()
         try:
             day = date.fromisoformat(saved["day"])
@@ -112,6 +118,12 @@ class CostStatistics:
         except (KeyError, ValueError, TypeError):
             return await self.async_rebuild()
         return await self._write(day, base)
+
+    def _half_priced(self, saved: dict[str, Any]) -> bool:
+        """Whether the totals saved of a pair hold the energy of the network plan alone, as an
+        earlier version wrote them."""
+        data = self._coordinator.data
+        return data is not None and data.paired and not saved.get(PAIRED)
 
     async def async_rebuild(self) -> Written:
         """Write every hour the history holds, from a total of nothing."""
@@ -129,19 +141,19 @@ class CostStatistics:
         days = history.between(first, today)
         if not days:
             return Written()
-        first = await self._first_priced_day(days[0].day, today)
+        first = await first_priced_day(coordinator, days[0].day, today)
         days = history.between(first, today)
         found = await self._price_slots(first, today)
         if found is None:
             # The whole history could not be priced, but the bill period may still be.
             await self._refresh_export_credit()
             return Written()
-        prices, missing, revisions = found
+        prices, missing, plans = found
         basis = CostBasis(
             prices,
             _standing(data),
             dt_util.utcnow().replace(minute=0, second=0, microsecond=0),
-            self._tiers(revisions, days[0].day),
+            self._tiers(plans, days[0].day),
         )
         checkpoint_day = _checkpoint_day(today, missing, {d.day for d in days})
         checkpoint_at = datetime.combine(checkpoint_day, time.min, zone)
@@ -155,7 +167,9 @@ class CostStatistics:
             sums[flow] = _total_before(rows, checkpoint_at, base[flow])
             written += len(rows)
             unpriced += unpriced_kwh(days, flow, basis)
-        await self._store.async_save({"day": checkpoint_day.isoformat(), **sums})
+        await self._store.async_save(
+            {"day": checkpoint_day.isoformat(), **sums, PAIRED: data.paired}
+        )
         self._report_unpriced(unpriced)
         _LOGGER.info("Wrote %d hours of cost statistics for %s", written, coordinator.fuel.title)
         await self._refresh_export_credit()
@@ -178,58 +192,35 @@ class CostStatistics:
                 unpriced,
             )
 
-    def _tiers(self, revisions: list[Revision], first: date) -> TierBasis | None:
-        """Price import by the block each kWh fell in, or None when the plan has no blocks.
+    def _tiers(self, plans: list[list[Revision]], first: date) -> TierBasis | None:
+        """Price import by the block each kWh fell in, or None when no plan has blocks.
 
         The count of the first day's bill period starts from what the history holds before it.
         """
         coordinator = self._coordinator
         accountant, data = coordinator.accountant, coordinator.data
-        if accountant is None or data is None or data.on_a_feed:
+        definitions = [revision.definition for revisions in plans for revision in revisions]
+        if accountant is None or data is None or feed_names(definitions):
             return None
-        if not any(priced_by_usage(r.definition.total) for r in revisions):
+        if not any(priced_by_usage(definition.total) for definition in definitions):
             return None
-        rules = period_rules(coordinator.fuel.options, data.is_holiday)
+        rules = self._rules(data)
         start_day, months, month = period_dates(data.definition, rules)
 
         def period_first(day: date) -> date:
             return bill_period_bounds(start_day, day, months, month)[0]
 
-        cache: dict[tuple[int, str], tuple[PriceStep, ...] | None] = {}
-
-        def steps_at(moment: datetime) -> tuple[PriceStep, ...] | None:
-            day = moment.astimezone(data.definition.timezone).date()
-            revision = next((r for r in reversed(revisions) if r.first_day <= day), revisions[0])
-            definition = revision.definition
-            band = band_at(definition, moment, data.is_holiday)
-            key = (id(definition), band)
-            if key not in cache:
-                cache[key] = price_steps(definition, moment, rules)
-            return cache[key]
-
+        tables = _Tables(plans, rules)
         history = accountant.store.history
         begin = period_first(first)
         before = history.between(begin, first - timedelta(days=1)) if begin < first else []
         carried = sum(day.total("import") for day in before)
-        return TierBasis(steps_at, period_first, float(carried))
+        return TierBasis(tables.at, period_first, float(carried))
 
-    async def _first_priced_day(self, first: date, today: date) -> date:
-        """*first*, or the day the plan's first revision starts when that is later.
-
-        A history can reach back before the store holds the plan, and the days before it have
-        no price. They are left out, so the days that can be priced still are.
-        """
-        coordinator = self._coordinator
-        entry = coordinator.fuel.data
-        if CONF_MANUAL in entry or coordinator.data is None:
-            return first
-        where = (entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF])
-        try:
-            await coordinator.access.async_definition(*where, first, area=entry[CONF_AREA])
-        except StoreError:
-            starts = await coordinator.access.async_revision_starts(*where, first, today)
-            return starts[0][0] if starts else first
-        return first
+    def _rules(self, data: TariffData) -> PeriodRules:
+        """The dates of the bill. A pair's are one bill's, as `in_step` settles them."""
+        options = self._coordinator.fuel.options
+        return period_rules(in_step(data, options) if data.paired else options, data.is_holiday)
 
     async def _refresh_export_credit(self) -> None:
         """Price the export recorded since the bill period began, for the Export credit sensor."""
@@ -239,7 +230,7 @@ class CostStatistics:
             return
         definition = data.definition
         today = dt_util.now().astimezone(definition.timezone).date()
-        rules = period_rules(coordinator.fuel.options, data.is_holiday)
+        rules = self._rules(data)
         day, months, month = period_dates(definition, rules)
         first, _next = bill_period_bounds(day, today, months, month)
         days = accountant.store.history.between(first, today)
@@ -275,37 +266,80 @@ class CostStatistics:
 
     async def _price_slots(
         self, first: date, today: date
-    ) -> tuple[tuple[Any, ...], list[date], list[Revision]] | None:
-        """The prices from *first* to the end of today, under the revision in force each day.
+    ) -> tuple[tuple[PriceSlot, ...], list[date], list[list[Revision]]] | None:
+        """The prices from *first* to the end of today, under the revision in force each day. A
+        network plan and a supply plan are priced one by one and added.
 
-        With them, the days a price feed has no file for, and the revisions the prices follow.
+        With them, the days a price feed has no file for, and the revisions of each plan.
         """
         coordinator = self._coordinator
-        data = coordinator.data
-        if data is None:
+        if coordinator.data is None:
             return None
-        entry = coordinator.fuel.data
+        missing: set[date] = set()
+        plans, slots = [], []
         try:
-            revisions = await revisions_since(coordinator, first, today)
-            names = tuple(dict.fromkeys(n for r in revisions for n in series_names(r.definition)))
-            runs = {}
-            missing: set[date] = set()
-            for name in names:
-                docs, gaps = await coordinator.prices.async_days(
-                    entry[CONF_COUNTRY], feed_of(name), entry[CONF_AREA], first, today
-                )
-                missing.update(gaps)
-                runs[name] = series_runs(docs)
-            zone = data.definition.timezone
-            start = datetime.combine(first, time.min, zone)
-            end = datetime.combine(today + timedelta(days=1), time.min, zone)
-            timeline = await self._hass.async_add_executor_job(
-                price_timeline, revisions, start, end, runs, data.is_holiday
-            )
-            return tuple(timeline), sorted(missing), revisions
+            for plan in plans_followed(coordinator):
+                revisions = await revisions_since(coordinator, first, today, plan)
+                area = plan[3] if plan else coordinator.fuel.data[CONF_AREA]
+                runs, gaps = await self._published(revisions, area, (first, today))
+                missing |= gaps
+                plans.append(revisions)
+                slots.append(await self._timeline(revisions, runs, (first, today)))
         except (StoreError, OSError, ValueError, KeyError, TypeError) as err:
             _LOGGER.warning("Cost statistics skipped, the prices could not be read: %s", err)
             return None
+        both = slots[0] if len(slots) == 1 else merge_slots(slots[0], slots[1])
+        return both, sorted(missing), plans
+
+    async def _published(
+        self, revisions: list[Revision], area: str, days: tuple[date, date]
+    ) -> tuple[dict[str, Any], set[date]]:
+        """The published prices of each series the revisions read, and the days with no file."""
+        coordinator = self._coordinator
+        runs: dict[str, Any] = {}
+        missing: set[date] = set()
+        for name in feed_names([r.definition for r in revisions]):
+            docs, gaps = await coordinator.prices.async_days(
+                coordinator.fuel.data[CONF_COUNTRY], feed_of(name), area, *days
+            )
+            missing.update(gaps)
+            runs[name] = series_runs(docs)
+        return runs, missing
+
+    async def _timeline(
+        self, revisions: list[Revision], runs: dict[str, Any], days: tuple[date, date]
+    ) -> tuple[PriceSlot, ...]:
+        data = self._coordinator.data
+        zone = data.definition.timezone
+        start = datetime.combine(days[0], time.min, zone)
+        end = datetime.combine(days[1] + timedelta(days=1), time.min, zone)
+        return await self._hass.async_add_executor_job(
+            price_timeline, revisions, start, end, runs, data.is_holiday
+        )
+
+
+class _Tables:
+    """The price steps in force at a moment, each table worked out once. A pair's are added."""
+
+    def __init__(self, plans: list[list[Revision]], rules: PeriodRules) -> None:
+        self._plans = plans
+        self._rules = rules
+        self._held: dict[tuple[int, str], tuple[PriceStep, ...] | None] = {}
+
+    def at(self, moment: datetime) -> tuple[PriceStep, ...] | None:
+        """None where a plan's price is not a step table, so the price of the band is used."""
+        tables = [self._table(revisions, moment) for revisions in self._plans]
+        held = [table for table in tables if table is not None]
+        return add_steps(held) if len(held) == len(tables) else None
+
+    def _table(self, revisions: list[Revision], moment: datetime) -> tuple[PriceStep, ...] | None:
+        day = moment.astimezone(revisions[0].definition.timezone).date()
+        revision = next((r for r in reversed(revisions) if r.first_day <= day), revisions[0])
+        definition = revision.definition
+        key = (id(definition), band_at(definition, moment, self._rules.is_holiday))
+        if key not in self._held:
+            self._held[key] = price_steps(definition, moment, self._rules)
+        return self._held[key]
 
 
 def _checkpoint_day(today: date, missing: list[date], recorded: set[date]) -> date:

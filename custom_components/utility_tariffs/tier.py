@@ -9,10 +9,10 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
+from utility_tariffs_lib.tariff import PriceStep
+
 if TYPE_CHECKING:
     from collections.abc import Sequence
-
-    from utility_tariffs_lib.tariff import PriceStep
 
 
 @dataclass(frozen=True)
@@ -25,6 +25,17 @@ class TierPosition:
     used: Decimal  # kWh imported in the bill period
     left: Decimal | None  # kWh before the next step, None on the last
     next_price: Decimal | None  # per kWh at the next step, None on the last
+
+
+def add_steps(plans: Sequence[Sequence[PriceStep]]) -> tuple[PriceStep, ...]:
+    """The steps of a network plan and a supply plan as one table: each kWh costs both prices."""
+    starts = sorted({step.from_kwh for steps in plans for step in steps})
+    return tuple(
+        PriceStep(start, sum(
+            ([s for s in steps if s.from_kwh <= start][-1].price for steps in plans), Decimal(0)
+        ))
+        for start in starts
+    )
 
 
 def tier_position(steps: Sequence[PriceStep], used: Decimal) -> TierPosition | None:

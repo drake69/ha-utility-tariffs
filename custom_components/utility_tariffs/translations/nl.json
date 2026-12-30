@@ -1981,6 +1981,8 @@
         "rank_of": "{rank} van {count}",
         "on_record": "{count} geregistreerd",
         "none_on_record": "Geen geregistreerd",
+        "whole_bill": "Elk plan hier bevat alle kosten op de rekening.",
+        "whole_bill_pair": "Een netplan en een leveringsplan bevatten samen alle kosten op de rekening.",
         "summary_cheapest": "Uw contract is het goedkoopste van de {count} vergeleken.",
         "summary_top": "Uw contract is nummer {rank} van de {count} vergeleken, in de top {top}.",
         "summary_above": "Uw contract is nummer {rank} van de {count} vergeleken, {gap} boven het goedkoopste.",

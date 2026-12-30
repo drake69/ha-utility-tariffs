@@ -1981,6 +1981,8 @@
         "rank_of": "{rank} sur {count}",
         "on_record": "{count} enregistrés",
         "none_on_record": "Aucun enregistré",
+        "whole_bill": "Chaque offre proposée ici contient tous les frais de la facture.",
+        "whole_bill_pair": "Une offre de réseau et une offre de fourniture contiennent ensemble tous les frais de la facture.",
         "summary_cheapest": "Votre offre est la moins chère des {count} comparées.",
         "summary_top": "Votre offre est numéro {rank} des {count} comparées, dans les {top} premières.",
         "summary_above": "Votre offre est numéro {rank} des {count} comparées, {gap} au-dessus de la moins chère.",

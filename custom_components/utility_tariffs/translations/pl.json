@@ -1981,6 +1981,8 @@
         "rank_of": "{rank} z {count}",
         "on_record": "Zapisane: {count}",
         "none_on_record": "Brak zapisów",
+        "whole_bill": "Każdy plan tutaj zawiera wszystkie opłaty z rachunku.",
+        "whole_bill_pair": "Plan sieciowy i plan sprzedaży razem zawierają wszystkie opłaty z rachunku.",
         "summary_cheapest": "Twój plan jest najtańszy spośród porównywanych: {count}.",
         "summary_top": "Twój plan jest na miejscu {rank} z {count} porównywanych, w czołówce: {top}.",
         "summary_above": "Twój plan jest na miejscu {rank} z {count} porównywanych, o {gap} droższy niż najtańszy.",

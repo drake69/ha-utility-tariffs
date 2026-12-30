@@ -154,11 +154,13 @@ async def test_a_history_before_the_first_revision_still_gives_the_export_credit
     real = cost_statistics.revisions_since
     calls: list[date] = []
 
-    async def refuse_the_whole_history(coordinator: object, first: date, last: date) -> object:
+    async def refuse_the_whole_history(
+        coordinator: object, first: date, last: date, plan: object = None
+    ) -> object:
         calls.append(first)
         if len(calls) == 1:  # the run over the whole history
             raise StoreError("no revision is in force on 2026-07-24")
-        return await real(coordinator, first, last)  # type: ignore[arg-type]
+        return await real(coordinator, first, last, plan)  # type: ignore[arg-type]
 
     monkeypatch.setattr(cost_statistics, "revisions_since", refuse_the_whole_history)
 

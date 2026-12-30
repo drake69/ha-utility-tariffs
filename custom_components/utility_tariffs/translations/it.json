@@ -1981,6 +1981,8 @@
         "rank_of": "{rank} su {count}",
         "on_record": "{count} registrati",
         "none_on_record": "Nessuno registrato",
+        "whole_bill": "Ogni piano qui contiene tutte le voci della bolletta.",
+        "whole_bill_pair": "Un piano di rete e un piano di fornitura contengono insieme tutte le voci della bolletta.",
         "summary_cheapest": "La tua offerta è la più economica delle {count} confrontate.",
         "summary_top": "La tua offerta è la numero {rank} delle {count} confrontate, tra le prime {top}.",
         "summary_above": "La tua offerta è la numero {rank} delle {count} confrontate, {gap} sopra la più economica.",

@@ -1981,6 +1981,8 @@
         "rank_of": "{rank} af {count}",
         "on_record": "{count} registreret",
         "none_on_record": "Ingen registreret",
+        "whole_bill": "Hver plan her indeholder alle beløb på regningen.",
+        "whole_bill_pair": "En nettarif og en elleveringsplan indeholder tilsammen alle beløb på regningen.",
         "summary_cheapest": "Din aftale er den billigste af de {count} sammenlignede.",
         "summary_top": "Din aftale er nummer {rank} af de {count} sammenlignede, i top {top}.",
         "summary_above": "Din aftale er nummer {rank} af de {count} sammenlignede, {gap} over den billigste.",
