@@ -1,10 +1,11 @@
-"""The devices to cost: the Energy dashboard's own list, with what is hidden here kept beside it.
+"""The devices to cost: the Energy dashboard's own list, with our own settings kept beside it.
 
 Home Assistant's Energy dashboard holds the list of individual devices, with a name for each and
 what it is measured inside. This reads that list and writes to it, so a device is added once and
 both show it. Every change reads the list fresh and keeps every device and field it does not
-change. Hiding a sensor, or leaving a whole device out, is this integration's own setting and never
-touches the Energy dashboard.
+change. Hiding a sensor, leaving a whole device out, and what is shown with a device (its kind, its
+other readings and its cars) are this integration's own settings and never touch the Energy
+dashboard.
 """
 
 from __future__ import annotations
@@ -81,6 +82,25 @@ class DeviceList:
         saved: Any = (await self._manager()).data or {}
         return [dict(row) for row in saved.get(_LIST, [])]
 
+    async def looks(self) -> dict[str, dict[str, Any]]:
+        """What someone chose to show with each device, by its sensor (`device_looks`)."""
+        found: dict[str, dict[str, Any]] = (await self._store.async_load() or {}).get("looks", {})
+        return found
+
+    async def look(self, sensor: str, **chosen: Any) -> None:
+        """Keep what someone chose to show with a device of the list."""
+        if sensor not in {row["stat_consumption"] for row in await self._rows()}:
+            raise UnknownDevice(f"{sensor} is not in the list")
+        held = await self._store.async_load() or {}
+        looks = held.get("looks", {})
+        looks = {**looks, sensor: {**looks.get(sensor, {}), **chosen}}
+        await self._store.async_save({**held, "looks": looks})
+
+    async def car(self, sensor: str, level: str, *, here: bool) -> None:
+        """Add the car with that battery level to a charger, or take it away."""
+        cars = [car for car in (await self.looks()).get(sensor, {}).get("cars", []) if car != level]
+        await self.look(sensor, cars=[*cars, level] if here else cars)
+
     async def _kept(self, what: str) -> set[str]:
         """The sensors `hidden` here, or the devices `left_out`."""
         return set((await self._store.async_load() or {}).get(what, []))
@@ -91,17 +111,25 @@ class DeviceList:
 
     async def devices(self) -> list[Device]:
         hidden, left_out = await self._kept("hidden"), await self._kept("left_out")
-        homes = Grouping(self._hass)
+        rows, homes = await self._rows(), Grouping(self._hass)
         return [
             Device(
                 row["stat_consumption"],
-                row.get("name") or homes.name(row["stat_consumption"]),
+                row.get("name") or self._own_name(row["stat_consumption"], rows),
                 row.get("included_in_stat"),
                 row["stat_consumption"] in hidden
                 or homes.of(row["stat_consumption"]).id in left_out,
             )
-            for row in await self._rows()
+            for row in rows
         ]
+
+    def _own_name(self, sensor: str, rows: Sequence[dict[str, Any]]) -> str:
+        """The name of a device nobody named: the Home Assistant device's, which a person knows it
+        by, or the sensor's own where two sensors of one device are in the list."""
+        homes = Grouping(self._hass)
+        home = homes.of(sensor)
+        beside = [row for row in rows if homes.of(row["stat_consumption"]).id == home.id]
+        return home.name if len(beside) < 2 else homes.name(sensor)  # noqa: PLR2004
 
     def _name(self, sensor: str) -> str:
         return Grouping(self._hass).name(sensor)
@@ -192,13 +220,13 @@ class DeviceList:
         await self.hide(sensor, hidden=False)
 
     async def rename(self, sensor: str, name: str) -> None:
-        """Give a device a name. An empty one, or the sensor's own, goes back to the sensor's."""
+        """Give a device a name. An empty one, or its own, goes back to its own."""
         rows = await self._rows()
         row = next((row for row in rows if row["stat_consumption"] == sensor), None)
         if row is None:
             raise UnknownDevice(f"{sensor} is not in the list")
         row.pop("name", None)
-        if name and name != self._name(sensor):
+        if name and name != self._own_name(sensor, rows):
             row["name"] = name
         await self._save(rows)
 

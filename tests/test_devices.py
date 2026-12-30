@@ -11,8 +11,7 @@ import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.components.energy.data import async_get_manager
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import area_registry, device_registry, entity_registry
-from pytest_homeassistant_custom_component.common import MockConfigEntry, MockUser
+from pytest_homeassistant_custom_component.common import MockUser
 from pytest_homeassistant_custom_component.components.recorder.common import (
     async_wait_recording_done,
 )
@@ -35,6 +34,7 @@ from tests.support.devices import (
     OVEN,
     grid_source,
     list_devices,
+    plug_in,
     record_hours,
     show_sensor,
 )
@@ -316,33 +316,12 @@ def _shown(listed: dict[str, Any]) -> dict[str, tuple[str, list[str]]]:
     }
 
 
-def _plug(hass: HomeAssistant, name: str, *sensors: str, **more: Any) -> tuple[str, list[str]]:
-    """A device with an energy sensor for each name given: its id and theirs."""
-    entry = MockConfigEntry(domain="plugs")
-    entry.add_to_hass(hass)
-    area = area_registry.async_get(hass).async_get_or_create("Utility room")
-    device = device_registry.async_get(hass).async_get_or_create(
-        config_entry_id=entry.entry_id, identifiers={("plugs", name)}, name=name
-    )
-    device_registry.async_get(hass).async_update_device(device.id, area_id=area.id)
-    ids = []
-    for sensor in sensors:
-        row = entity_registry.async_get(hass).async_get_or_create(
-            "sensor", more.get("platform", "plugs"), f"{name} {sensor}", device_id=device.id,
-            original_name=sensor, has_entity_name=True,
-            suggested_object_id=f"{name} {sensor}",
-        )
-        show_sensor(hass, row.entity_id, f"{name} {sensor}")
-        ids.append(row.entity_id)
-    return device.id, ids
-
-
 async def test_a_device_is_one_choice_however_many_sensors_it_has(
     hass: HomeAssistant, asking: tuple[Any, Callable[..., Any]]
 ) -> None:
     _coordinator, ask = asking
-    plug, [energy, today] = _plug(hass, "Dryer plug", "energy", "Dryer plug energy today")
-    _plug(hass, "Tariff", "Used", platform="utility_tariffs")  # a sensor of our own is no device
+    plug, [energy, today] = plug_in(hass, "Dryer plug", "energy", "Dryer plug energy today")
+    plug_in(hass, "Tariff", "Used", platform="utility_tariffs")  # a sensor of our own is no device
 
     listed = await ask("devices_list")
     assert _shown(listed) == {
@@ -366,7 +345,7 @@ async def test_a_device_left_out_counts_in_the_rest_and_comes_back_as_it_was(
     hass: HomeAssistant, asking: tuple[Any, Callable[..., Any]]
 ) -> None:
     _coordinator, ask = asking
-    strip, [one, two] = _plug(hass, "Strip", "Socket 1", "Socket 2")
+    strip, [one, two] = plug_in(hass, "Strip", "Socket 1", "Socket 2")
     await ask("devices_change", change="take", device=strip)
     await ask("devices_change", change="hide", device=two)
     before = (await async_get_manager(hass)).data["device_consumption"]
