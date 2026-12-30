@@ -3,6 +3,15 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## Unreleased
+
+**Added**
+
+- **Gas rates per MJ.** Your own gas rates can be typed per MJ, as Australian and New Zealand bills print them. The sensors show the price per kWh.
+- **The heating value of your gas.** A gas meter that counts volume can be set with the heating value and the pressure or correction factor of your bill, so you no longer work out the kWh in 1 m³ yourself. Give the first day of the bill as well, and the use since that day is counted again. See [the settings page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#a-gas-meter-that-counts-volume).
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+
 ## 1.12.0b3
 
 This beta puts a cost on each run of a device, says when solar and a battery pay for themselves, and compares plans fairly for a home that exports. Tell us if a run starts or ends at the wrong time, or if a plan is priced in a way you don't expect.

@@ -80,7 +80,7 @@
         },
         "data_description": {
           "template": "Só os nomes e as horas são preenchidos. Pode juntar mais tarifas horárias depois.",
-          "price_unit": "A que unidade se refere o preço do fornecedor. Escolha metro cúbico se a fatura cobrar por m³."
+          "price_unit": "A que unidade se refere o preço do seu fornecedor. Escolha MJ ou metros cúbicos se a fatura cobrar por MJ ou por m³."
         }
       },
       "manual": {
@@ -242,6 +242,8 @@
         "data": {
           "import_energy_entity": "Gás consumido",
           "kwh_per_m3": "Energia em 1 m³ de gás",
+          "heating_value": "Poder calorífico",
+          "pressure_factor": "Fator de pressão ou de correção",
           "history_start": "Início do histórico",
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
@@ -254,6 +256,8 @@
         "data_description": {
           "import_energy_entity": "Necessário para a fatura. Um sensor em kWh / m³ que só aumenta. Lido a cada minuto.",
           "kwh_per_m3": "Apenas para um contador que mede volume (m³, ft³ ou CCF). O gás é cobrado por kWh, por isso cada leitura é multiplicada por este valor. Para o encontrar, divida os kWh de uma fatura pelos m³ cobrados. Costuma rondar 11. Para o gás canalizado no Japão, vendido por m³, use 12,5.",
+          "heating_value": "Os MJ em 1 m³ de gás, se a sua fatura os indicar em vez da energia acima. Costuma estar entre 38 e 40. A fatura pode chamar-lhe PCS ou HV.",
+          "pressure_factor": "Só com um poder calorífico. A fatura pode chamar-lhe PCF ou correção de volume. Deixe vazio se a sua fatura não o tiver.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas do contador quando o plano começa. Deixe vazio para o último ano.",
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
@@ -526,7 +530,9 @@
       "day_used": "Já começa uma alteração de preço neste dia. Edite essa ou escolha outro dia.",
       "too_many": "Atingiu o limite de 100 alterações de preço. Remova primeiro as antigas.",
       "day_in_future": "Escolha hoje ou um dia anterior.",
-      "gas_needs_factor": "Este contador mede o gás em volume. Indique a energia em 1 m³ de gás, da sua fatura.",
+      "gas_needs_factor": "Este contador mede o gás em volume. Indique a energia em 1 m³ de gás ou o poder calorífico, da sua fatura.",
+      "gas_needs_heating_value": "Um fator de pressão ou de correção precisa também de um poder calorífico.",
+      "gas_figure_not_started": "A energia em 1 m³ de gás pode aplicar-se a partir de hoje ou antes, não depois.",
       "gas_needs_volume": "O seu preço é por m³, por isso escolha um contador que meça o gás em volume."
     }
   },
@@ -1095,6 +1101,9 @@
         "data": {
           "import_energy_entity": "Gás consumido",
           "kwh_per_m3": "Energia em 1 m³ de gás",
+          "heating_value": "Poder calorífico",
+          "pressure_factor": "Fator de pressão ou de correção",
+          "gas_figure_from": "Esta energia aplica-se desde",
           "history_start": "Início do histórico",
           "backfill_now": "Preencher o histórico agora",
           "typical_amount": "Typical use",
@@ -1103,6 +1112,9 @@
         "data_description": {
           "import_energy_entity": "Necessário para a fatura. Um sensor em kWh / m³ que só aumenta. Lido a cada minuto.",
           "kwh_per_m3": "Apenas para um contador que mede volume (m³, ft³ ou CCF). O gás é cobrado por kWh, por isso cada leitura é multiplicada por este valor. Para o encontrar, divida os kWh de uma fatura pelos m³ cobrados. Costuma rondar 11. Para o gás canalizado no Japão, vendido por m³, use 12,5.",
+          "heating_value": "Os MJ em 1 m³ de gás, se a sua fatura os indicar em vez da energia acima. Costuma estar entre 38 e 40. A fatura pode chamar-lhe PCS ou HV.",
+          "pressure_factor": "Só com um poder calorífico. A fatura pode chamar-lhe PCF ou correção de volume. Deixe vazio se a sua fatura não o tiver.",
+          "gas_figure_from": "O primeiro dia da fatura que tem estes valores. O consumo desde esse dia é contado de novo. Deixe vazio para que um valor alterado se aplique a partir de hoje.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas dos seus contadores quando o plano começa. Deixe vazio para o último ano.",
           "backfill_now": "Lê as estatísticas dos seus contadores e preenche as meias horas sem registo, desde o início do histórico ou, se não, o último ano. Acontece ao guardar. Requer o contador de importação.",
           "typical_amount": "Opcional. Usado para uma fatura estimada quando não há contador. Em kWh, como na sua fatura.",
@@ -1273,7 +1285,7 @@
         },
         "data_description": {
           "template": "Só os nomes e as horas são preenchidos. Pode juntar mais tarifas horárias depois.",
-          "price_unit": "A que unidade se refere o preço do fornecedor. Escolha metro cúbico se a fatura cobrar por m³."
+          "price_unit": "A que unidade se refere o preço do seu fornecedor. Escolha MJ ou metros cúbicos se a fatura cobrar por MJ ou por m³."
         }
       },
       "manual": {
@@ -1435,6 +1447,8 @@
         "data": {
           "import_energy_entity": "Gás consumido",
           "kwh_per_m3": "Energia em 1 m³ de gás",
+          "heating_value": "Poder calorífico",
+          "pressure_factor": "Fator de pressão ou de correção",
           "history_start": "Início do histórico",
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
@@ -1447,6 +1461,8 @@
         "data_description": {
           "import_energy_entity": "Necessário para a fatura. Um sensor em kWh / m³ que só aumenta. Lido a cada minuto.",
           "kwh_per_m3": "Apenas para um contador que mede volume (m³, ft³ ou CCF). O gás é cobrado por kWh, por isso cada leitura é multiplicada por este valor. Para o encontrar, divida os kWh de uma fatura pelos m³ cobrados. Costuma rondar 11. Para o gás canalizado no Japão, vendido por m³, use 12,5.",
+          "heating_value": "Os MJ em 1 m³ de gás, se a sua fatura os indicar em vez da energia acima. Costuma estar entre 38 e 40. A fatura pode chamar-lhe PCS ou HV.",
+          "pressure_factor": "Só com um poder calorífico. A fatura pode chamar-lhe PCF ou correção de volume. Deixe vazio se a sua fatura não o tiver.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas do contador quando o plano começa. Deixe vazio para o último ano.",
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
@@ -1563,7 +1579,9 @@
       "meter_reused": "{entity} está escolhido para mais de um contador. Dê a cada contador o seu próprio sensor. O contador de toda a casa deve contar toda a energia que a casa usou, incluindo solar e bateria, não só a da rede.",
       "cost_and_day": "Um custo precisa do dia de instalação, e o dia precisa de um custo. Preencha os dois ou deixe os dois vazios.",
       "day_in_future": "Escolha hoje ou um dia anterior.",
-      "gas_needs_factor": "Este contador mede o gás em volume. Indique a energia em 1 m³ de gás, da sua fatura.",
+      "gas_needs_factor": "Este contador mede o gás em volume. Indique a energia em 1 m³ de gás ou o poder calorífico, da sua fatura.",
+      "gas_needs_heating_value": "Um fator de pressão ou de correção precisa também de um poder calorífico.",
+      "gas_figure_not_started": "A energia em 1 m³ de gás pode aplicar-se a partir de hoje ou antes, não depois.",
       "gas_needs_volume": "O seu preço é por m³, por isso escolha um contador que meça o gás em volume."
     },
     "abort": {
@@ -2043,6 +2061,7 @@
     "price_unit": {
       "options": {
         "kwh": "Um kWh",
+        "mj": "Um MJ",
         "m3": "Um metro cúbico (m³)"
       }
     }

@@ -24,6 +24,7 @@ from utility_tariffs_lib.tariff.slots import SlotDay, SlotEnergy, local_midnight
 from utility_tariffs_lib.timeutil import elapsed_seconds
 
 from .const import DOMAIN
+from .gas_energy import GasEnergy
 
 if TYPE_CHECKING:
     from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant
@@ -32,6 +33,7 @@ _LOGGER = logging.getLogger(__name__)
 _VERSION = 1
 _SAVE_DELAY_SECONDS = 15
 _SET_ASIDE = "other_zone_days"
+_GAS = "gas_figures"
 
 
 def storage_key(entry_id: str) -> str:
@@ -50,6 +52,8 @@ class EnergyStore:
         self.backfilled: dict[date, set[int]] = {}
         # Saved days this time zone cannot read, kept as they were.
         self._set_aside: list[dict[str, Any]] = []
+        # The energy in a cubic metre the history was counted with, for a gas meter by volume.
+        self.gas: GasEnergy | None = None
         self._loaded = False
         self._saved_slot: tuple[object, int] | None = None
 
@@ -63,11 +67,13 @@ class EnergyStore:
             _LOGGER.warning("Could not restore the energy history, starting fresh: %s", err)
             self.history = SlotHistory(self._tz)
             self.backfilled = {}
+            self.gas = None
         finally:
             self._loaded = True
 
     def _restore(self, data: dict[str, Any]) -> None:
         """Read what this time zone can of the saved days and set the rest aside."""
+        self.gas = GasEnergy.from_storage(data.get(_GAS))
         # The set aside days come first, so a day of the zone in use wins its date.
         saved = [*data.get(_SET_ASIDE, []), *_with_marks(data)]
         readable = [day for day in saved if _reads(day, self._tz)]
@@ -85,6 +91,23 @@ class EnergyStore:
                 "Kept %d saved energy days that cannot be read in %s",
                 len(self._set_aside), self._tz,
             )
+
+    def count_gas(self, gas: GasEnergy | None) -> bool:
+        """Count the import again with *gas*, and keep it as what the history is counted with.
+
+        A history saved with no figure is taken as counted with this one. Says whether any day
+        changed. None is a meter that counts energy, whose history stays as it is.
+        """
+        before, self.gas = self.gas, gas
+        if before is None or gas is None or before == gas:
+            return False
+        changed = False
+        for day in self.history.between(date.min, date.max):
+            share = gas.on(day.day) / before.on(day.day)
+            if share != 1 and "import" in day.flows:
+                day.flows["import"] = [kwh * share for kwh in day.flows["import"]]
+                changed = True
+        return changed
 
     def record(self, energy: SlotEnergy, start: datetime, end: datetime) -> None:
         """Book energy used from *start* to *end*, and queue a save when a new half hour began."""
@@ -140,6 +163,8 @@ class EnergyStore:
         kept = [day for day in self._set_aside if day["date"] >= oldest]
         if kept:
             payload[_SET_ASIDE] = kept
+        if self.gas is not None:
+            payload[_GAS] = self.gas.to_storage()
         return payload
 
 

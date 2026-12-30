@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from typing import Any
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -38,7 +39,7 @@ from custom_components.utility_tariffs.const import (
     DOMAIN,
     METER_TARGETS,
 )
-from tests.support.fuel import NOON, coordinator_of, options_of, setup_fuel
+from tests.support.fuel import GAS, NOON, coordinator_of, options_of, setup_fuel
 from tests.support.manual import BASE
 
 DUBLIN = ZoneInfo("Europe/Dublin")
@@ -354,7 +355,8 @@ async def test_gas_volume_statistics_are_read_as_kwh(hass: HomeAssistant) -> Non
     await _import_volume(hass)
 
     hours = await async_read_hours(
-        hass, {CONF_IMPORT_ENERGY: METER}, (FIRST, FIRST + timedelta(hours=2)), ("kWh", 11.0)
+        hass, {CONF_IMPORT_ENERGY: METER}, (FIRST, FIRST + timedelta(hours=2)),
+        ("kWh", lambda _: 11.0),
     )
 
     assert [hour.kwh for hour in hours[CONF_IMPORT_ENERGY]][-1] == pytest.approx(22.0)
@@ -396,3 +398,36 @@ async def test_days_on_a_plan_in_another_unit_are_not_filled(  # noqa: PLR0913
 
     history = coordinator_of(entry, service).accountant.store.history
     assert (history.get(DAY) is not None) is filled
+
+
+async def test_filled_gas_use_is_counted_again_before_the_meter_reports(
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+    use_store: Callable[..., Path],
+    hass_storage: dict[str, Any],
+) -> None:
+    """A meter with no state yet: its statistics say it counts volume."""
+    freezer.move_to(NOON)
+    await _import_volume(hass)
+    options = {CONF_IMPORT_ENERGY: METER, CONF_KWH_PER_M3: 11.0}
+    entry = await setup_fuel(hass, GAS, options=options)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    used = _day_total(entry)
+
+    figures = [{"from": None, CONF_KWH_PER_M3: 11.0}, {"from": DAY.isoformat(), CONF_KWH_PER_M3: 10.0}]
+    changed = {**options, CONF_KWH_PER_M3: 10.0, "gas_figures": figures}
+    subentry = next(iter(entry.subentries.values()))
+    hass.config_entries.async_update_subentry(
+        entry, subentry, data={**subentry.data, **changed}
+    )
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert used == pytest.approx(33.0)
+    assert _day_total(entry) == pytest.approx(30.0)
+
+
+def _day_total(entry: Any) -> float:
+    day = coordinator_of(entry, "gas").accountant.store.history.get(DAY)
+    assert day is not None
+    return sum(kwh or 0 for kwh in day.flows["import"])

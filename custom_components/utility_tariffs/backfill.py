@@ -13,6 +13,7 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone, tzinfo
+from functools import partial
 from typing import TYPE_CHECKING
 
 from homeassistant.components.recorder.statistics import get_metadata, statistics_during_period
@@ -23,10 +24,10 @@ from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 from utility_tariffs_lib.tariff.slots import SlotDay, local_midnight
 from utility_tariffs_lib.timeutil import elapsed_seconds
 
-from .units import GAS_VOLUME_UNITS, STATISTIC_UNITS, meter_factor
+from .units import GAS_VOLUME_UNITS, STATISTIC_UNITS
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping
+    from collections.abc import Callable, Iterable, Mapping
     from typing import Any
 
     from homeassistant.core import HomeAssistant
@@ -200,12 +201,13 @@ async def async_read_hours(
     hass: HomeAssistant,
     entities: Mapping[str, str],
     span: tuple[datetime, datetime],
-    read_as: tuple[str, float | None],
+    read_as: tuple[str, Callable[[datetime], float] | None],
 ) -> dict[str, list[Hour]]:
     """The hourly change of each meter from the long-term statistics, in the tariff's unit.
 
-    *entities* maps a series key to the meter's entity id. An hour the recorder has no figure for
-    is left out, so it leaves its half hours unread rather than counting them as zero.
+    *entities* maps a series key to the meter's entity id. *read_as* is that unit and, for gas
+    counted by volume, what gives the kWh in a cubic metre at a time. An hour the recorder has no
+    figure for is left out, so its half hours stay unread rather than counting as zero.
     """
     if "recorder" not in hass.config.components:
         return {}
@@ -213,37 +215,48 @@ async def async_read_hours(
     unit, kwh_per_m3 = read_as
     recorder = get_instance(hass)
     units = STATISTIC_UNITS[unit]
-    factors: dict[str, float] = {}
+    by_volume: set[str] = set()
     if kwh_per_m3:
         units = {**units, "volume": "m\u00b3"}
-        factors = await recorder.async_add_executor_job(_gas_factors, hass, ids, kwh_per_m3)
+        by_volume = await recorder.async_add_executor_job(_by_volume, hass, ids)
     rows = await recorder.async_add_executor_job(
         statistics_during_period, hass, *span, ids, "hour", units, {"change"}
     )
     return {
-        key: _hours(rows.get(entity_id, []), factors.get(entity_id, 1.0))
+        key: _hours(rows.get(entity_id, []), kwh_per_m3 if entity_id in by_volume else None)
         for key, entity_id in entities.items()
     }
 
 
-def _gas_factors(hass: HomeAssistant, ids: set[str], kwh_per_m3: float) -> dict[str, float]:
-    """The kWh in a cubic metre, for each meter whose statistics are kept by volume.
+async def async_statistic_unit(hass: HomeAssistant, entity_id: str) -> str | None:
+    """The unit a meter's statistics are kept in, or None when it has none."""
+    if "recorder" not in hass.config.components:
+        return None
+    held = await get_instance(hass).async_add_executor_job(
+        partial(get_metadata, hass, statistic_ids={entity_id})
+    )
+    return held[entity_id][1]["unit_of_measurement"] if entity_id in held else None
+
+
+def _by_volume(hass: HomeAssistant, ids: set[str]) -> set[str]:
+    """The meters whose statistics are kept by volume.
 
     Read from the statistics themselves: a meter may not be available yet when the fill runs.
     """
-    one_cubic_metre = meter_factor("kWh", "m\u00b3", kwh_per_m3) or 1.0
     return {
-        statistic_id: one_cubic_metre
+        statistic_id
         for statistic_id, (_, about) in get_metadata(hass, statistic_ids=ids).items()
         if about["unit_of_measurement"] in GAS_VOLUME_UNITS
     }
 
 
-def _hours(rows: Iterable[Mapping[str, Any]], factor: float = 1.0) -> list[Hour]:
+def _hours(
+    rows: Iterable[Mapping[str, Any]], factor: Callable[[datetime], float] | None = None
+) -> list[Hour]:
     found = []
     for row in rows:
         change = row.get("change")
         if change is not None:
             start = datetime.fromtimestamp(row["start"], timezone.utc)
-            found.append(Hour(start, float(change) * factor))
+            found.append(Hour(start, float(change) * (factor(start) if factor else 1.0)))
     return found

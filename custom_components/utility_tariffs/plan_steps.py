@@ -40,6 +40,7 @@ from .const import (
     CONF_SUPPLY_PROVIDER,
     CONF_SUPPLY_TARIFF,
     CONF_TARIFF,
+    CONF_TYPED_UNIT,
     DOMAIN,
     PRICE_UNITS,
     SERVICE_ELECTRICITY,
@@ -53,6 +54,7 @@ from .manual import CountryDefaults, priced_in, problem_with
 from .manual_templates import BLANK, TEMPLATES, Template, timed_period, typed_shape
 from .store import store_access
 from .timed_rate_steps import TimedRateSteps
+from .typed_unit import as_saved, as_typed
 from .units import shown_unit
 
 # What a plan stores, replaced when the plan changes. The rest of a fuel's settings is kept.
@@ -447,9 +449,10 @@ class PlanSteps(TimedRateSteps):
         self._prefill = dict(self._saved_rates() or {})
         if country := self._chosen.get(CONF_COUNTRY):
             self._prefill["country"] = country
-        self._price_unit = priced_in(
+        self._price_unit = self._prefill.get(CONF_TYPED_UNIT) or priced_in(
             {CONF_MANUAL: self._prefill, CONF_SERVICE: self._service}
         )
+        self._prefill = as_typed(self._prefill)
         self._template = TEMPLATES[BLANK]
         self._defaults = CountryDefaults(
             self._prefill["country"], self.hass.config.currency,
@@ -472,7 +475,9 @@ class PlanSteps(TimedRateSteps):
             }
             if exports := self._prefill.get("export_periods"):
                 rates["export_periods"] = exports
-            if self._price_unit != "kWh":
+            if self._price_unit == "MJ":
+                rates[CONF_TYPED_UNIT] = "MJ"
+            elif self._price_unit != "kWh":
                 rates[CONF_QUANTITY_UNIT] = self._price_unit
             errors = self._rates_problem(rates)
             if not errors:
@@ -504,7 +509,7 @@ class PlanSteps(TimedRateSteps):
     ) -> ConfigFlowResult:
         title = self._manual[CONF_NAME]
         unique = "manual" if self._service == SERVICE_ELECTRICITY else f"{self._service}/manual"
-        return await self._plan_ready(unique, title, {CONF_MANUAL: self._manual})
+        return await self._plan_ready(unique, title, {CONF_MANUAL: as_saved(self._manual)})
 
 
 def _template_choice() -> Any:

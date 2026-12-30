@@ -80,7 +80,7 @@
         },
         "data_description": {
           "template": "Es werden nur Namen und Zeiten ausgefüllt. Weitere zeitabhängige Preise kannst du danach hinzufügen.",
-          "price_unit": "Worauf sich der Preis deines Anbieters bezieht. Wähle Kubikmeter, wenn die Rechnung pro m³ abrechnet."
+          "price_unit": "Worauf sich der Preis deines Anbieters bezieht. Wähle MJ oder Kubikmeter, wenn die Rechnung pro MJ oder m³ abrechnet."
         }
       },
       "manual": {
@@ -242,6 +242,8 @@
         "data": {
           "import_energy_entity": "Verbrauchtes Gas",
           "kwh_per_m3": "Energie in 1 m³ Gas",
+          "heating_value": "Brennwert",
+          "pressure_factor": "Druck- oder Korrekturfaktor",
           "history_start": "Beginn des Verlaufs",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
@@ -254,6 +256,8 @@
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh / m³, der nur steigt. Wird jede Minute gelesen.",
           "kwh_per_m3": "Nur für einen Zähler, der das Volumen zählt (m³, ft³ oder CCF). Gas wird pro kWh berechnet, daher wird jeder Zählerstand mit diesem Wert multipliziert. Teile dazu die kWh einer Rechnung durch die abgerechneten m³. Oft liegt der Wert bei etwa 11. Für Stadtgas in Japan, das pro m³ verkauft wird, nimm 12,5.",
+          "heating_value": "Die MJ in 1 m³ Gas, wenn deine Rechnung sie statt der Energie oben angibt. Oft sind es etwa 38 bis 40. Auf Englisch heißt der Wert HV oder calorific value.",
+          "pressure_factor": "Nur zusammen mit einem Brennwert. Manchmal heißt er Zustandszahl oder PCF. Lass das Feld leer, wenn deine Rechnung keinen hat.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
@@ -526,7 +530,9 @@
       "day_used": "Am selben Tag beginnt bereits eine Preisänderung. Bearbeite diese oder wähle einen anderen Tag.",
       "too_many": "Du hast die Grenze von 100 Preisänderungen erreicht. Entferne zuerst alte.",
       "day_in_future": "Wählen Sie heute oder einen früheren Tag.",
-      "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein.",
+      "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas oder den Brennwert aus deiner Rechnung ein.",
+      "gas_needs_heating_value": "Ein Druck- oder Korrekturfaktor braucht auch einen Brennwert.",
+      "gas_figure_not_started": "Die Energie in 1 m³ Gas kann ab heute oder früher gelten, nicht später.",
       "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt."
     }
   },
@@ -1095,6 +1101,9 @@
         "data": {
           "import_energy_entity": "Verbrauchtes Gas",
           "kwh_per_m3": "Energie in 1 m³ Gas",
+          "heating_value": "Brennwert",
+          "pressure_factor": "Druck- oder Korrekturfaktor",
+          "gas_figure_from": "Diese Energie gilt ab",
           "history_start": "Beginn des Verlaufs",
           "backfill_now": "Verlauf jetzt auffüllen",
           "typical_amount": "Typical use",
@@ -1103,6 +1112,9 @@
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh / m³, der nur steigt. Wird jede Minute gelesen.",
           "kwh_per_m3": "Nur für einen Zähler, der das Volumen zählt (m³, ft³ oder CCF). Gas wird pro kWh berechnet, daher wird jeder Zählerstand mit diesem Wert multipliziert. Teile dazu die kWh einer Rechnung durch die abgerechneten m³. Oft liegt der Wert bei etwa 11. Für Stadtgas in Japan, das pro m³ verkauft wird, nimm 12,5.",
+          "heating_value": "Die MJ in 1 m³ Gas, wenn deine Rechnung sie statt der Energie oben angibt. Oft sind es etwa 38 bis 40. Auf Englisch heißt der Wert HV oder calorific value.",
+          "pressure_factor": "Nur zusammen mit einem Brennwert. Manchmal heißt er Zustandszahl oder PCF. Lass das Feld leer, wenn deine Rechnung keinen hat.",
+          "gas_figure_from": "Der erste Tag der Rechnung mit diesen Werten. Der Verbrauch seit diesem Tag wird neu gezählt. Leer lassen, damit ein geänderter Wert ab heute gilt.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler.",
           "typical_amount": "Optional. Wird für eine geschätzte Rechnung verwendet, wenn es keinen Zähler gibt. In kWh, wie auf deiner Rechnung.",
@@ -1273,7 +1285,7 @@
         },
         "data_description": {
           "template": "Es werden nur Namen und Zeiten ausgefüllt. Weitere zeitabhängige Preise kannst du danach hinzufügen.",
-          "price_unit": "Worauf sich der Preis deines Anbieters bezieht. Wähle Kubikmeter, wenn die Rechnung pro m³ abrechnet."
+          "price_unit": "Worauf sich der Preis deines Anbieters bezieht. Wähle MJ oder Kubikmeter, wenn die Rechnung pro MJ oder m³ abrechnet."
         }
       },
       "manual": {
@@ -1435,6 +1447,8 @@
         "data": {
           "import_energy_entity": "Verbrauchtes Gas",
           "kwh_per_m3": "Energie in 1 m³ Gas",
+          "heating_value": "Brennwert",
+          "pressure_factor": "Druck- oder Korrekturfaktor",
           "history_start": "Beginn des Verlaufs",
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
@@ -1447,6 +1461,8 @@
         "data_description": {
           "import_energy_entity": "Für die Rechnung erforderlich. Ein Sensor in kWh / m³, der nur steigt. Wird jede Minute gelesen.",
           "kwh_per_m3": "Nur für einen Zähler, der das Volumen zählt (m³, ft³ oder CCF). Gas wird pro kWh berechnet, daher wird jeder Zählerstand mit diesem Wert multipliziert. Teile dazu die kWh einer Rechnung durch die abgerechneten m³. Oft liegt der Wert bei etwa 11. Für Stadtgas in Japan, das pro m³ verkauft wird, nimm 12,5.",
+          "heating_value": "Die MJ in 1 m³ Gas, wenn deine Rechnung sie statt der Energie oben angibt. Oft sind es etwa 38 bis 40. Auf Englisch heißt der Wert HV oder calorific value.",
+          "pressure_factor": "Nur zusammen mit einem Brennwert. Manchmal heißt er Zustandszahl oder PCF. Lass das Feld leer, wenn deine Rechnung keinen hat.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken des Zählers aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
@@ -1563,7 +1579,9 @@
       "meter_reused": "{entity} ist für mehr als einen Zähler gewählt. Gib jedem Zähler einen eigenen Sensor. Der Zähler für das ganze Haus muss die gesamte Energie zählen, die das Haus verbraucht hat, auch von Solar und Batterie, nicht nur den Bezug aus dem Netz.",
       "cost_and_day": "Kosten brauchen den Installationstag, und der Tag braucht Kosten. Fülle beide aus oder lass beide leer.",
       "day_in_future": "Wählen Sie heute oder einen früheren Tag.",
-      "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas aus deiner Rechnung ein.",
+      "gas_needs_factor": "Dieser Zähler zählt Gas nach Volumen. Trage die Energie in 1 m³ Gas oder den Brennwert aus deiner Rechnung ein.",
+      "gas_needs_heating_value": "Ein Druck- oder Korrekturfaktor braucht auch einen Brennwert.",
+      "gas_figure_not_started": "Die Energie in 1 m³ Gas kann ab heute oder früher gelten, nicht später.",
       "gas_needs_volume": "Dein Preis gilt pro m³, wähle also einen Zähler, der das Gasvolumen zählt."
     },
     "abort": {
@@ -2043,6 +2061,7 @@
     "price_unit": {
       "options": {
         "kwh": "Eine kWh",
+        "mj": "Ein MJ",
         "m3": "Einen Kubikmeter (m³)"
       }
     }

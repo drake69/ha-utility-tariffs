@@ -201,17 +201,27 @@ A home cannot choose its water supplier, so water has no plan ranking or saving 
 
 ## A gas meter that counts volume
 
-Gas prices are shown per kWh, also where your supplier charges by volume. If your gas meter counts m³, ft³ or CCF, choose it on the Gas meter page
-and fill in **Energy in 1 m³ of gas**. Divide the kWh on a bill by the m³ it charged for, for
-example 1100 kWh for 100 m³ is 11. Japanese city gas bills show only m³: the Japanese plans in the
-store are converted at 12.5, so use 12.5 and a price per m³ is the price shown per kWh times 12.5.
-A typical use is typed in kWh, so multiply the m³ by the same figure. The figure changes a little from bill to bill, so update it now
-and then. A change applies to use from then on.
+Gas prices are shown per kWh, also where your supplier charges by volume or per MJ. If your gas meter counts m³, ft³ or CCF, choose it on the Gas
+meter page and say how much energy is in 1 m³ of gas. There are two ways, so use the one your bill gives:
+
+- **Energy in 1 m³ of gas**, in kWh. Divide the kWh on a bill by the m³ it charged for, for example 1100 kWh for 100 m³ is 11.
+- **Heating value** in MJ, and **Pressure or correction factor** if the bill has one. For example 36 MJ and a factor of 1.1 is
+  36 × 1.1 ÷ 3.6 = 11 kWh. Bills also call them HV or calorific value, and PCF or volume correction.
+
+Fill in one of the two. If you change both on the same page, the heating value counts.
+
+The figure changes a little from bill to bill. When a bill arrives, type its figures and, in **This energy starts on**, the first day of
+that bill. The use since that day is counted again, up to the day of the next figure you gave. Leave the day empty and a changed figure starts today. The first figure
+you give is for every day. To correct one, give its day again with the right figure. Clearing the energy and the heating value forgets every figure.
+
+Japanese city gas bills show only m³: the Japanese plans in the store are converted at 12.5, so use 12.5 and a price per m³ is the price shown per
+kWh times 12.5. A typical use is typed in kWh, so multiply the m³ by the same figure.
 
 ## Units of typed-in rates
 
-Own gas rates are per kWh or per m³, as you choose on the template page. With per m³, choose the gas
-meter that counts volume, and no conversion figure is needed. Own water rates are per m³. A utility
+Own gas rates are per kWh, MJ or m³, as you choose on the template page. Rates per MJ are typed and edited per MJ. The sensors show them per
+kWh, which is 3.6 times the price per MJ. A meter that counts volume needs the figures above for a price per kWh or MJ, and none for a price per
+m³. Own water rates are per m³. A utility
 of your own is per kWh, m³, litre, kilogram or item counted. For another unit, such as a therm or a
 gallon, choose **Items counted** and use a sensor that counts that unit.
 

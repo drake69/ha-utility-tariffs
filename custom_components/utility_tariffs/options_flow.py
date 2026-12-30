@@ -34,6 +34,7 @@ from homeassistant.helpers.selector import (
     SelectSelectorConfig,
     SelectSelectorMode,
 )
+from homeassistant.util import dt as dt_util
 
 from .backfill import async_fill_history
 from .const import (
@@ -59,6 +60,9 @@ from .const import (
     CONF_EXPORT_ENERGY,
     CONF_EXPORT_SINCE,
     CONF_EXPORT_TARIFF,
+    CONF_GAS_FIGURES,
+    CONF_GAS_FROM,
+    CONF_HEATING_VALUE,
     CONF_HISTORY_START,
     CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
@@ -66,6 +70,7 @@ from .const import (
     CONF_MANUAL,
     CONF_MAX_METER_KW,
     CONF_PAST_PLANS,
+    CONF_PRESSURE_FACTOR,
     CONF_REFRESH_NOW,
     CONF_SERVICE,
     CONF_SIGNED_UP_ON,
@@ -88,6 +93,7 @@ from .const import (
 from .correction import DEFAULT_MODE, MODES
 from .energy_suggest import energy_dashboard_meters, one_meter_dashboard_meter
 from .fuel import Fuel
+from .gas_energy import with_figure
 from .manual import priced_in
 from .meter_check import reused_meter
 from .option_fields import (
@@ -120,10 +126,13 @@ _METER_KEYS = (CONF_IMPORT_ENERGY, CONF_EXPORT_ENERGY, CONF_HOUSE_ENERGY, CONF_H
 _ONE_METER_KEYS = (
     CONF_IMPORT_ENERGY,
     CONF_KWH_PER_M3,
+    CONF_GAS_FIGURES,
     CONF_HISTORY_START,
     CONF_TYPICAL_AMOUNT,
     CONF_TYPICAL_PER,
 )
+# What the gas page asks for that becomes one of the saved figures.
+_FIGURE_KEYS = (CONF_HEATING_VALUE, CONF_PRESSURE_FACTOR, CONF_GAS_FROM)
 _BATTERY_KEYS = (
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_BATTERY_CHARGE_ENERGY,
@@ -535,14 +544,18 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         priced = priced_in({**self._plan_of(service), CONF_SERVICE: service})
         if service == SERVICE_GAS and user_input:
             if errors := gas_meter_errors(self.hass, user_input, priced):
-                typed = {**self._options_of(service), **_answers(user_input, _ONE_METER_KEYS)}
-                meter = _one_meter_fields(typed, service, priced)
+                asked = (*_ONE_METER_KEYS, *_FIGURE_KEYS)
+                typed = {**self._options_of(service), **_answers(user_input, asked)}
+                meter = _one_meter_fields(typed, service, priced, dated=True)
                 return self.async_show_form(
                     step_id=f"meters_{service}",
                     data_schema=_schema({**meter, vol.Optional(CONF_BACKFILL_NOW): bool}),
                     errors=errors,
                 )
-        fields = _one_meter_fields(self._options_of(service), service, priced)
+        saved = self._options_of(service)
+        if user_input is not None and service == SERVICE_GAS and priced == "kWh":
+            user_input = {**user_input, **with_figure(saved, user_input, dt_util.now().date())}
+        fields = _one_meter_fields(saved, service, priced, dated=True)
         return await self._meters_page(f"meters_{service}", fields, _ONE_METER_KEYS, user_input)
 
     async def _meters_page(
