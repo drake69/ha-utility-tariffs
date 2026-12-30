@@ -7,6 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Upgrading**
 
+- This version needs a newer tariff library. If a repair asks you to restart Home Assistant once more after the update, do.
 - On a network plan and a supply plan, the hourly import cost for the Energy dashboard was too low: it left out the energy price of the supply plan. The whole history is written again when Home Assistant starts, so past days on that dashboard go up to what they really cost.
 
 **Added**
@@ -18,6 +19,9 @@ Each release has a section here. The release workflow publishes the section for 
 
 - **Your grid meters are suggested again.** On Home Assistant 2026.5 and later, setup did not suggest the import and export meters you chose in the Energy dashboard.
 - **A network plan and a supply plan are added everywhere.** The hourly import cost, the cheap electricity sensors, the ways to pay less and **Tariff price changes** followed the network plan alone. So did the price of the next kWh on a plan with price steps.
+- **Export by time of day counts when plans are compared.** A plan that lists no export price was priced at your export rate for the rest of the day. It now gets your timed export prices too, which can change which plan is cheapest.
+- **Export is paid on every plan compared.** A plan that lists no export price was meant to get yours and was paid nothing, so it looked dearer than it is for a home that exports.
+- **The lines of other plans cover your bill.** With rates typed in and a bill that does not start on the 1st, the bill line by line on another plan covered the wrong days.
 
 The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
 
