@@ -957,6 +957,18 @@
       },
       "water_import_price_percent_of_highest": {
         "name": "Vandpris som andel af dagens højeste"
+      },
+      "device_cost_today": {
+        "name": "{device}: pris i dag"
+      },
+      "device_cost_bill": {
+        "name": "{device}: pris på denne regning"
+      },
+      "device_cost_last_run": {
+        "name": "{device}: pris for seneste kørsel"
+      },
+      "day_class_forecast": {
+        "name": "Prognose for dagtype"
       }
     },
     "binary_sensor": {

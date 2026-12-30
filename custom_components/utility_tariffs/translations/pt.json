@@ -957,6 +957,18 @@
       },
       "water_import_price_percent_of_highest": {
         "name": "Preço da água como parte do mais alto de hoje"
+      },
+      "device_cost_today": {
+        "name": "{device}: custo de hoje"
+      },
+      "device_cost_bill": {
+        "name": "{device}: custo nesta fatura"
+      },
+      "device_cost_last_run": {
+        "name": "{device}: custo da última utilização"
+      },
+      "day_class_forecast": {
+        "name": "Previsão do tipo de dia"
       }
     },
     "binary_sensor": {

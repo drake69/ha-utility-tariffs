@@ -348,6 +348,8 @@
   "dev_powered": "De onde veio a energia",
   "dev_ran": "Quando funcionou",
   "dev_ran_note": "Um dia médio, hora a hora.",
+  "dev_runs": "Últimas utilizações",
+  "dev_runs_note": "Uma utilização termina após meia hora de repouso. Ficam guardadas cerca de 10 dias.",
   "dev_free": "Grátis",
   "dev_more": "Mostrar mais {n}",
   "dev_fewer": "Mostrar menos",

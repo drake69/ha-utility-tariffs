@@ -37,7 +37,9 @@ from .const import (
     SERVICE_WATER,
 )
 from .coordinator import TariffConfigEntry, TariffCoordinator, TariffData
+from .day_class_forecast import day_class_forecast_sensors
 from .day_class_sensor import day_class_sensors
+from .device_sensor import async_setup_device_sensors
 from .entity import AddEntities, TariffEntity, per_fuel
 from .estimate_sensor import estimate_sensors
 from .forecast import band_prices
@@ -342,6 +344,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
     add_peak_entity(coordinator, add, "sensor")
     add(info_sensors(coordinator))
     add(day_class_sensors(coordinator))
+    add(day_class_forecast_sensors(coordinator))
     async_setup_band_sensors(coordinator, add)
     add(estimate_sensors(coordinator))
     add([
@@ -358,6 +361,8 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         add([LastBillSensor(coordinator)])
         if coordinator.service in (SERVICE_CUSTOM, SERVICE_WATER):
             return  # the rest compares store plans, or reads the meter as power
+        if coordinator.service == SERVICE_ELECTRICITY:
+            async_setup_device_sensors(coordinator, add)
         add([PlanRankSensor(coordinator), CheapestPlanSavingSensor(coordinator)])
         add([CostRateSensor(coordinator)])
         add(cost_window_sensors(coordinator))

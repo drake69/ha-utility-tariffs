@@ -76,7 +76,7 @@ Object.assign(WORDS.en, {
   dev_note: "Each kWh is priced when it was used.", dev_note_solar: "Each kWh is priced when it was used. Solar is free.", dev_note_both: "Each kWh is priced when it was used. Solar is free, and battery energy costs what filling the battery cost.",
   dev_note_plain: "Priced as if every kWh came from the grid. Choose a meter for the whole home to add the rest of the home, solar and the battery.", dev_waiting: "Some of these days still wait for a price and are left out.",
   dev_hours: "Hour by hour", dev_days: "Day by day", dev_bills: "Bill by bill", dev_yours: "Your devices", dev_rest: "Rest of the home", dev_others: "Everything else",
-  dev_powered: "What powered it", dev_ran: "When it ran", dev_ran_note: "An average day, hour by hour.", dev_free: "Free", dev_more: "Show {n} more", dev_fewer: "Show fewer",
+  dev_powered: "What powered it", dev_ran: "When it ran", dev_ran_note: "An average day, hour by hour.", dev_runs: "Last times it ran", dev_runs_note: "A run ends after half an hour of rest. Runs are held for about 10 days.", dev_free: "Free", dev_more: "Show {n} more", dev_fewer: "Show fewer",
   dev_sums: "How this adds up to {amount}", dev_stored: "Put into the battery and still there", dev_taken: "Came out of the battery from before", dev_battery_sold: "Battery energy you sold", dev_other: "Standing charge and other charges",
   dev_sum_week: "Spent in the last 7 days", dev_sum_year: "Your last {n} bills",
   dev_done: "Done", dev_how: "Add a device to see what it costs. Leave out the ones you don’t need, and they count in the rest of the home.", dev_new: "New devices found: {n}", dev_in: "In your costs", dev_in_note: "Tap one to rename it, choose its sensors or leave it out.", dev_none: "None yet. Add the ones you want to see.", dev_none_found: "Home Assistant has no sensor yet that counts what a device uses.",
@@ -128,7 +128,19 @@ const boards = {
 
 /* What `utility_tariffs/devices` said about each range, and the list to choose devices from. */
 const devices = {
-  held: {}, asked: {}, lists: {},
+  held: {}, asked: {}, lists: {}, ran: {},
+
+  /* The last times one device ran, read when it is opened: undefined until then. */
+  runs(hass, key, device) {
+    const id = `${key} ${device}`, now = Date.now(), held = this.ran[id];
+    if (now - (held?.asked ?? 0) >= 290000) {
+      this.ran[id] = { asked: now, runs: held?.runs };
+      hass.callWS({ type: "utility_tariffs/device_runs", key, device })
+        .then((runs) => { this.ran[id].runs = runs; store.tell(); })
+        .catch((err) => console.error("Utility Tariffs: could not read when a device ran", err));
+    }
+    return this.ran[id].runs;
+  },
 
   /* The costs over a range: undefined while they are read, null when that failed. */
   costs(hass, key, range, end = null) {
@@ -494,7 +506,15 @@ function devChart(view, costs, picked) {
   return `<h3>${esc(title)}</h3>${chart("0 0 400 160", `${title}, ${keys[0][1]}`, `${scale(top, (v) => 136 - (v / top) * 112, moneyScale(voice))}${marks}${label}<path d="M40 136.5H392" class="axis"/>${ends}`)}<div class="keys">${keys.map(([tone, word]) => `<span><i style="background:var(--utt-${tone})"></i>${esc(word)}</span>`).join("")}</div>`;
 }
 
-/* What opens under a device: what powered it, and when it ran. */
+/* The last times a device ran, with what each run cost. */
+function devRuns(view, d) {
+  const runs = d.id === REST ? [] : devices.runs(view.hass, view.tile.key, d.id) ?? [], { voice } = view;
+  if (!runs.length) return "";
+  const row = (run) => { const start = Date.parse(run.start), end = Date.parse(run.end); return [`${voice.day(start)}, ${voice.clock(start)} – ${voice.clock(end)}`, voice.amount(run.kwh, "kWh"), voice.money(run.cost)]; };
+  return `<h3>${view.text("dev_runs")}</h3><div>${rowsOf(runs.map(row))}</div>${view.note("dev_runs_note")}`;
+}
+
+/* What opens under a device: what powered it, when it ran and what each run cost. */
 function devMore(view, costs, d) {
   const { voice } = view, grid = (key) => (costs.one_rate && key.startsWith("grid") ? "grid_only" : key);
   const parts = d.sources.filter((part) => part.kwh >= d.kwh * 0.005 || !near(part.cost));
@@ -504,7 +524,7 @@ function devMore(view, costs, d) {
   const facts = [[view.say("each_cost", { unit: "kWh" }), "", voice.price(d.cost / d.kwh)]];
   if (costs.days > 1) facts.unshift([view.say("a_day"), "", `${voice.amount(d.kwh / costs.days, "kWh")}, ${voice.money(d.cost / costs.days)}`]);
   if (d.without - d.cost >= 0.005) facts.push([view.say(view.kit("dev_row_without", "dev_row_without_solar")), "", voice.money(d.without)]);
-  return `<div class="devmore">${mix}${when}<div>${rowsOf(facts)}</div></div>`;
+  return `<div class="devmore">${mix}${when}${devRuns(view, d)}<div>${rowsOf(facts)}</div></div>`;
 }
 
 function devRow(view, costs, d, most) {

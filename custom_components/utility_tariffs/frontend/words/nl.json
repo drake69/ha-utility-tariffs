@@ -348,6 +348,8 @@
   "dev_powered": "Waar de stroom vandaan kwam",
   "dev_ran": "Wanneer het aanstond",
   "dev_ran_note": "Een gemiddelde dag, uur voor uur.",
+  "dev_runs": "Laatste keren dat het draaide",
+  "dev_runs_note": "Een keer eindigt na een half uur rust. Ze blijven ongeveer 10 dagen bewaard.",
   "dev_free": "Gratis",
   "dev_more": "Nog {n} tonen",
   "dev_fewer": "Minder tonen",

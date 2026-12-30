@@ -957,6 +957,18 @@
       },
       "water_import_price_percent_of_highest": {
         "name": "Praghas uisce mar sciar den ceann is airde inniu"
+      },
+      "device_cost_today": {
+        "name": "{device}: costas inniu"
+      },
+      "device_cost_bill": {
+        "name": "{device}: costas ar an mbille seo"
+      },
+      "device_cost_last_run": {
+        "name": "{device}: costas an úsáid dheireanach"
+      },
+      "day_class_forecast": {
+        "name": "Réamhaisnéis ar chineál an lae"
       }
     },
     "binary_sensor": {

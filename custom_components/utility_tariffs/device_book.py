@@ -48,6 +48,7 @@ from .device_costs import (
 )
 from .device_prefs import Device
 from .device_prices import DayPricer
+from .device_runs import Run, hour_rates, runs_of
 from .past_bills import Home, kinds_of, rows_in, sold_in, span_of
 from .priced import revised_bill_now
 from .units import MAX_RISE_PER_HOUR, STATISTIC_UNITS
@@ -59,6 +60,7 @@ TODAY, WEEK, BILL, YEAR = "today", "week", "bill", "year"
 RANGES = (TODAY, WEEK, BILL, YEAR)
 YEAR_BILLS = 12
 _HOUR = timedelta(hours=1)
+RUN_DAYS = 10  # Home Assistant keeps the five-minute statistics this long unless told otherwise
 _FRESH_DAYS = 2  # today and yesterday, whose last hour may not be in the statistics yet
 
 
@@ -166,6 +168,24 @@ async def _read(
     period: Literal["5minute", "hour"],
 ) -> dict[str, dict[datetime, float]]:
     """The kWh of each device by the hour, from the statistics Home Assistant keeps."""
+    return {
+        device: _by_hour(steps)
+        for device, steps in (await _steps(coordinator, devices, span, period)).items()
+    }
+
+
+def _by_hour(steps: Hours) -> dict[datetime, float]:
+    hours: dict[datetime, float] = {}
+    for moment, kwh in steps.items():
+        hours[_top(moment)] = hours.get(_top(moment), 0.0) + kwh
+    return hours
+
+
+async def _steps(
+    coordinator: TariffCoordinator, devices: Sequence[str], span: tuple[datetime, datetime],
+    period: Literal["5minute", "hour"],
+) -> dict[str, dict[datetime, float]]:
+    """The kWh of each device in each step of the statistics."""
     hass, most = coordinator.hass, _most(coordinator)
     if not devices or "recorder" not in hass.config.components:
         return {}
@@ -175,13 +195,12 @@ async def _read(
     )
     found: dict[str, dict[datetime, float]] = {}
     for device, changes in rows.items():
-        hours = found.setdefault(device, {})
+        steps = found.setdefault(device, {})
         for row in changes:
             kwh = row.get("change")
             if kwh is None or not 0 <= kwh <= most:
                 continue  # a reset or a jump
-            hour = _top(datetime.fromtimestamp(row["start"], timezone.utc))
-            hours[hour] = hours.get(hour, 0.0) + float(kwh)
+            steps[datetime.fromtimestamp(row["start"], timezone.utc)] = float(kwh)
     return found
 
 
@@ -340,10 +359,39 @@ async def _costs(
     days = [day for day in await run(book.days, home, now) if span.first <= day.day <= span.last]
     if len(days) < sum(span.first <= day.day <= span.last for day in held):
         span = replace(span, total=None)  # a day waits for its prices, so the parts cannot add up
-    shown = [device.id for device in devices if not device.hidden]
-    inside = holders({d.id: d.inside for d in devices if d.inside}, shown)
+    shown, inside = _shown(devices)
     hours = await book.hours(coordinator, shown, held[0].day, now)
     return await run(_work_out, days, span, (hours, inside), book.kit)
+
+
+def _shown(devices: Sequence[Device]) -> tuple[list[str], dict[str, str]]:
+    """The devices with a cost of their own, and which of them is measured inside which."""
+    shown = [device.id for device in devices if not device.hidden]
+    return shown, holders({d.id: d.inside for d in devices if d.inside}, shown)
+
+
+async def device_runs(
+    coordinator: TariffCoordinator, devices: Sequence[Device], wanted: Sequence[str]
+) -> dict[str, list[Run]]:
+    """The finished runs of the last days of each device *wanted* that is shown."""
+    home = home_of(coordinator)
+    if home is None:
+        return {}
+    async with coordinator.held("device_lock", asyncio.Lock):
+        return await _runs(coordinator, home, devices, wanted)
+
+
+async def _runs(
+    coordinator: TariffCoordinator, home: Home, devices: Sequence[Device], wanted: Sequence[str],
+) -> dict[str, list[Run]]:
+    now, book = dt_util.utcnow(), coordinator.held("device_book", DeviceBook)
+    since = _top(now) - timedelta(days=RUN_DAYS)
+    days = await coordinator.hass.async_add_executor_job(book.days, home, now)
+    shown, inside = _shown(devices)
+    steps = apart(await _steps(coordinator, shown, (since, now), "5minute"), inside)
+    cells = [cell for day in days for cell in day.cells if cell.hour >= since]
+    rates = hour_rates(cells, {name: _by_hour(found) for name, found in steps.items()}, book.kit)
+    return {name: runs_of(steps[name], rates, now) for name in wanted if name in steps}
 
 
 def _work_out(
