@@ -3,19 +3,6 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## Unreleased
-
-**Upgrading**
-
-- This version needs tariff library 0.23.0. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more.
-
-**Added**
-
-- **Bills that end early or late.** Open **Bills** on the dashboard and tap a bill under **Your bill dates** to give its real last day. That bill, the next one and the forecast follow it, worked out from the history you already hold. Give the bill's total as well and it is compared with your meter. The actions `set_bill_end` and `remove_bill_end` do the same. If your bills always start on the same day, nothing changes. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#bills-that-end-early-or-late).
-- **Bills counted in days.** For a supplier that bills every 28 days, or any number from 20 to 366, give the days in one bill and the first day of any bill on the Bills page under **Configure**.
-
-The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
-
 ## 1.12.0b4
 
 This beta knows what each device is. It shows what matters for it, which car is charging and what each car cost, and when to run a device to pay less. Tell us if a device is guessed wrong, if a charge went to the wrong car, or if advice makes no sense for your home.
@@ -23,6 +10,7 @@ This beta knows what each device is. It shows what matters for it, which car is 
 **Upgrading**
 
 - Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+- This version needs tariff library 0.23.0. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more.
 
 **Added**
 
@@ -34,6 +22,8 @@ This beta knows what each device is. It shows what matters for it, which car is 
 - **A bill without a meter sensor.** Opower and similar integrations write your use as a history and make no sensor, so there was nothing to choose as a meter. The **Energy meters** page now has a box for that history, for electricity, gas and water. The bill runs as late as your utility's figures, and each day is added when it comes. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#a-meter-with-no-sensor).
 - **Gas rates per MJ.** Your own gas rates can be typed per MJ, as Australian and New Zealand bills print them. The sensors show the price per kWh.
 - **The heating value of your gas.** A gas meter that counts volume can be set with the heating value and the pressure or correction factor of your bill, so you no longer work out the kWh in 1 m³ yourself. Give the first day of the bill as well, and the use since that day is counted again. See [the settings page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#a-gas-meter-that-counts-volume).
+- **Bills that end early or late.** Open **Bills** on the dashboard and tap a bill under **Your bill dates** to give its real last day. That bill, the next one and the forecast follow it, worked out from the history you already hold. Give the bill's total as well and it is compared with your meter. The actions `set_bill_end` and `remove_bill_end` do the same. If your bills always start on the same day, nothing changes. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#bills-that-end-early-or-late).
+- **Bills counted in days.** For a supplier that bills every 28 days, or any number from 20 to 366, give the days in one bill and the first day of any bill on the Bills page under **Configure**.
 
 **Changed**
 
