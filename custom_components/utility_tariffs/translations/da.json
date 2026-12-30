@@ -904,6 +904,12 @@
       "saving_365_days": {
         "name": "Besparelse, seneste 365 dage"
       },
+      "solar_payback": {
+        "name": "Solceller tjent ind"
+      },
+      "battery_payback": {
+        "name": "Batteri tjent ind"
+      },
       "water_import_price": {
         "name": "Vandpris"
       },
@@ -1034,6 +1040,7 @@
           "meters_gas": "Gasmåler",
           "meters_water": "Vandmåler",
           "battery": "Batteri",
+          "payback": "Tilbagebetaling",
           "store": "Tarifdatabase",
           "done": "Færdig"
         },
@@ -1045,6 +1052,7 @@
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
+          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Luk Konfigurer. Alt, hvad der vises her, er allerede gemt."
         }
@@ -1135,6 +1143,22 @@
           "battery_soc_entity": "Valgfrit. Sammen med batteriets størrelse værdisættes den energi, batteriet indeholder.",
           "battery_capacity_kwh": "Valgfrit. Batteriets anvendelige størrelse.",
           "battery_wear_per_kwh": "Valgfrit. Hvad hver kWh taget ud af batteriet koster i slid, i tarifens valuta."
+        }
+      },
+      "payback": {
+        "title": "Hvad solceller og batteri kostede",
+        "description": "Valgfrit. Med en pris og installationsdagen viser en sensor den dag, hvor solcellerne eller batteriet efter prognosen har tjent sig ind. Den er ukendt, indtil et år er registreret med udstyret på plads. Den kræver måleren for hele hjemmet og for batteriet begge batterimålere. Har du betalt én pris for begge, så del den.",
+        "data": {
+          "solar_cost": "Pris for solcelleanlægget",
+          "solar_installed_on": "Solceller installeret den",
+          "battery_cost": "Pris for batteriet",
+          "battery_installed_on": "Batteri installeret den"
+        },
+        "data_description": {
+          "solar_cost": "Det, du betalte efter eventuelt tilskud, i tariffens valuta.",
+          "solar_installed_on": "Dagen, hvor solcellerne begyndte at virke.",
+          "battery_cost": "Det, du betalte efter eventuelt tilskud, i tariffens valuta.",
+          "battery_installed_on": "Dagen, hvor batteriet begyndte at virke."
         }
       },
       "bills": {
@@ -1537,6 +1561,7 @@
       "unknown_plan": "Vælg en plan fra listen.",
       "backfill_needs_meter": "Vælg først importmåleren. Opfyldningen læser dens statistik.",
       "meter_reused": "{entity} er valgt til mere end én måler. Giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet brugte, også fra sol og batteri, ikke kun det fra nettet.",
+      "cost_and_day": "En pris kræver installationsdagen, og dagen kræver en pris. Udfyld begge, eller lad begge være tomme.",
       "day_in_future": "Vælg i dag eller en tidligere dag.",
       "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
       "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen."
@@ -1981,6 +2006,8 @@
         "rank_of": "{rank} af {count}",
         "on_record": "{count} registreret",
         "none_on_record": "Ingen registreret",
+        "whole_bill": "Hver plan her indeholder alle beløb på regningen.",
+        "whole_bill_pair": "En nettarif og en elleveringsplan indeholder tilsammen alle beløb på regningen.",
         "summary_cheapest": "Din aftale er den billigste af de {count} sammenlignede.",
         "summary_top": "Din aftale er nummer {rank} af de {count} sammenlignede, i top {top}.",
         "summary_above": "Din aftale er nummer {rank} af de {count} sammenlignede, {gap} over den billigste.",

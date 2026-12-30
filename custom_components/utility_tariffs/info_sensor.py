@@ -18,8 +18,9 @@ from homeassistant.util import dt as dt_util
 from .const import CONF_MANUAL
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
-from .forecast import band_prices
+from .forecast import price_by_band
 from .freshness import STATUS_CURRENT, STATUS_ENDED, STATUS_WITHDRAWN, STATUSES
+from .pair_bands import bands_now
 
 
 class _Diagnostic(TariffEntity):
@@ -124,6 +125,7 @@ class TariffSummarySensor(_Diagnostic, SensorEntity):
             "country": definition.country,
             "country_availability": data.country_availability,
             "country_reason": data.country_reason,
+            "whole_bill": data.whole_bill,
             "region": definition.region,
             "currency": definition.currency,
             "revision": definition.revision,
@@ -134,7 +136,9 @@ class TariffSummarySensor(_Diagnostic, SensorEntity):
             "complete": definition.complete,
             "own_rates": CONF_MANUAL in self.coordinator.fuel.data,
             "price_feeds": list(data.feeds),
-            "import_prices": band_prices(definition),
+            "import_prices": price_by_band(
+                bands_now(data, dt_util.now().astimezone(definition.timezone).date()).prices
+            ),
             "prices_last_read": None if data.read_at is None else data.read_at.isoformat(),
             "store_offline": self.coordinator.access.offline,
         }

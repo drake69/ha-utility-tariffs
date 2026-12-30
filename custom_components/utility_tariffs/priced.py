@@ -25,17 +25,19 @@ from .bill import (
 )
 from .bill_days import DaySavings
 from .bill_period import period_rules
+from .in_force import views_of
+from .plan_reader import feed_names
 from .projection import Projection, from_the_grid, projection
 from .rolling import WindowFigure, cost_over, saving_over, window_span
 from .savings import Savings, battery_saving, saving_so_far
-from .tier import TierPosition, tier_position
+from .tier import TierPosition, add_steps, tier_position
 
 _LOGGER = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     from utility_tariffs_lib.tariff import DateRange, PeriodBill, RevisedBill
 
-    from .coordinator import TariffCoordinator
+    from .coordinator import TariffCoordinator, TariffData
 
 
 def _priced[T](coordinator: TariffCoordinator, name: str, work: Callable[[], T]) -> T | None:
@@ -68,6 +70,15 @@ def bill_now(coordinator: TariffCoordinator) -> PeriodBill | None:
     )
 
 
+def _by_usage(data: TariffData) -> bool:
+    """Whether the price of a kWh follows the use, on the plan or on either plan of a pair. A
+    supply plan on a price feed is priced by its feed."""
+    if data.pair is None:
+        return priced_by_usage(data.definition.total)
+    plans = (data.definition, data.pair.definition)
+    return not feed_names(plans) and any(priced_by_usage(plan.total) for plan in plans)
+
+
 def import_price_now(coordinator: TariffCoordinator) -> Decimal | None:
     """The price of the next kWh where it depends on the kWh the bill period already holds.
 
@@ -75,12 +86,17 @@ def import_price_now(coordinator: TariffCoordinator) -> Decimal | None:
     feed, or no import meter to count the period's kWh with.
     """
     accountant, data = coordinator.accountant, coordinator.data
-    if accountant is None or data.on_a_feed or not priced_by_usage(data.definition.total):
+    if accountant is None or data.on_a_feed or not _by_usage(data):
         return None
     history, options = accountant.store.history, coordinator.fuel.options
 
     def work() -> Decimal | None:
-        price = next_kwh_price_now(history, data, options, dt_util.now())
+        prices = [
+            next_kwh_price_now(history, view, own, dt_util.now())
+            for view, own in views_of(data, options)
+        ]
+        known = [price for price in prices if price is not None]
+        price = sum(known, Decimal(0)) if len(known) == len(prices) else None
         bill = bill_now(coordinator)
         _LOGGER.debug(
             "Price of the next kWh on %s is %s: %s kWh counted in the bill period from %s",
@@ -100,15 +116,19 @@ def tier_now(coordinator: TariffCoordinator) -> TierPosition | None:
     """
     bill = bill_now(coordinator)
     data = coordinator.data
-    if bill is None or data.on_a_feed or not priced_by_usage(data.definition.total):
+    if bill is None or data.on_a_feed or not _by_usage(data):
         return None
     now, options = dt_util.now(), coordinator.fuel.options
 
     def work() -> TierPosition | None:
-        steps = price_steps(data.definition, now, period_rules(options, data.is_holiday))
-        if steps is None:
+        steps = [
+            price_steps(view.definition, now, period_rules(own, data.is_holiday))
+            for view, own in views_of(data, options)
+        ]
+        held = [table for table in steps if table is not None]
+        if len(held) < len(steps):
             return None
-        return tier_position(steps, sum(bill.import_kwh_by_band.values(), Decimal(0)))
+        return tier_position(add_steps(held), sum(bill.import_kwh_by_band.values(), Decimal(0)))
 
     return coordinator.once("tier", work)
 

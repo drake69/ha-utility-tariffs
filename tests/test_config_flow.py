@@ -95,6 +95,24 @@ async def test_a_partial_country_shows_its_reason_as_text_on_the_plan_page(
     assert "Only the energy price is held." in result["description_placeholders"]["country_note"]
 
 
+async def test_a_partial_country_with_whole_bills_says_so_before_the_reason(
+    hass: HomeAssistant, use_store: Callable[..., Path], tmp_path: Path
+) -> None:
+    from tests.support.fixtures import country
+
+    block = {**country(), "availability": "partial", "reason": "Two suppliers are held.",
+             "complete_bill": True}
+    folder = write_store(tmp_path / "whole", {"p/plan/1.json": tariff()}, block)
+    build_store(folder)
+    use_store(folder_reader(folder))
+    result = await _start(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"country": "IE"})
+
+    assert result["description_placeholders"]["country_note"].endswith(
+        "Each plan here holds every charge on the bill. Two suppliers are held."
+    )
+
+
 async def test_a_partial_country_shows_its_reason_in_the_home_language_when_the_store_has_it(
     hass: HomeAssistant, use_store: Callable[..., Path], tmp_path: Path
 ) -> None:
@@ -437,18 +455,36 @@ async def test_setup_asks_for_the_meters_and_bill_dates_and_keeps_them_as_option
     await hass.config_entries.async_unload(result["result"].entry_id)
 
 
+@pytest.mark.parametrize(
+    "grids",
+    [
+        pytest.param([{
+            "flow_from": [{"stat_energy_from": "sensor.grid_in"}],
+            "flow_to": [{"stat_energy_to": "sensor.grid_out"}],
+        }], id="lists of meters, as an older Home Assistant saves them"),
+        pytest.param([{
+            "stat_energy_from": "sensor.grid_in", "stat_energy_to": "sensor.grid_out",
+        }], id="one import and one export meter, from Home Assistant 2026.5"),
+        pytest.param([
+            {"stat_energy_from": None, "stat_energy_to": "sensor.grid_out"},
+            {"stat_energy_from": "sensor.grid_in", "stat_energy_to": None},
+            {"stat_energy_from": "sensor.second_in", "stat_energy_to": "sensor.second_out"},
+        ], id="a source for each meter, and the first of each kind is taken"),
+        pytest.param([{
+            "flow_from": [], "flow_to": [], "stat_energy_from": "sensor.grid_in",
+            "stat_energy_to": "sensor.grid_out",
+        }], id="empty lists beside the meters"),
+    ],
+)
 async def test_the_meters_are_suggested_from_the_energy_dashboard(
-    hass: HomeAssistant, use_store: Callable[..., Path], monkeypatch: pytest.MonkeyPatch
+    hass: HomeAssistant, use_store: Callable[..., Path], monkeypatch: pytest.MonkeyPatch,
+    grids: list[dict[str, object]],
 ) -> None:
     from types import SimpleNamespace
 
     saved = {
         "energy_sources": [
-            {
-                "type": "grid",
-                "flow_from": [{"stat_energy_from": "sensor.grid_in"}],
-                "flow_to": [{"stat_energy_to": "sensor.grid_out"}],
-            },
+            *({"type": "grid", **grid} for grid in grids),
             {"type": "battery", "stat_energy_from": "sensor.battery_out"},
             {"type": "solar", "stat_energy_from": "sensor.solar"},
         ]

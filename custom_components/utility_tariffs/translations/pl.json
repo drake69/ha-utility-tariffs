@@ -904,6 +904,12 @@
       "saving_365_days": {
         "name": "Oszczędność, ostatnie 365 dni"
       },
+      "solar_payback": {
+        "name": "Zwrot kosztu fotowoltaiki"
+      },
+      "battery_payback": {
+        "name": "Zwrot kosztu baterii"
+      },
       "water_import_price": {
         "name": "Cena wody"
       },
@@ -1034,6 +1040,7 @@
           "meters_gas": "Licznik gazu",
           "meters_water": "Wodomierz",
           "battery": "Akumulator",
+          "payback": "Zwrot kosztów",
           "store": "Magazyn taryf",
           "done": "Gotowe"
         },
@@ -1045,6 +1052,7 @@
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
+          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Zamknij Konfiguruj. Wszystko, co tu widać, jest już zapisane."
         }
@@ -1135,6 +1143,22 @@
           "battery_soc_entity": "Opcjonalnie. Razem z pojemnością akumulatora wycenia energię w nim zgromadzoną.",
           "battery_capacity_kwh": "Opcjonalnie. Użyteczna pojemność akumulatora.",
           "battery_wear_per_kwh": "Opcjonalnie. Koszt zużycia akumulatora na każdą kWh z niego pobraną, w walucie taryfy."
+        }
+      },
+      "payback": {
+        "title": "Ile kosztowały fotowoltaika i bateria",
+        "description": "Opcjonalne. Po podaniu kosztu i dnia montażu czujnik pokazuje dzień, w którym według prognozy fotowoltaika lub bateria się zwróci. Pozostaje nieznany, dopóki nie ma roku zapisów z działającą instalacją. Potrzebny jest licznik całego domu, a dla baterii oba jej liczniki. Jeśli zapłacono jedną cenę za obie rzeczy, podziel ją.",
+        "data": {
+          "solar_cost": "Koszt fotowoltaiki",
+          "solar_installed_on": "Data montażu fotowoltaiki",
+          "battery_cost": "Koszt baterii",
+          "battery_installed_on": "Data montażu baterii"
+        },
+        "data_description": {
+          "solar_cost": "Kwota zapłacona po odliczeniu dotacji, w walucie taryfy.",
+          "solar_installed_on": "Dzień, w którym fotowoltaika zaczęła działać.",
+          "battery_cost": "Kwota zapłacona po odliczeniu dotacji, w walucie taryfy.",
+          "battery_installed_on": "Dzień, w którym bateria zaczęła działać."
         }
       },
       "bills": {
@@ -1537,6 +1561,7 @@
       "unknown_plan": "Wybierz plan z listy.",
       "backfill_needs_meter": "Najpierw wybierz licznik poboru. Uzupełnianie odczytuje jego statystyki.",
       "meter_reused": "{entity} wybrano dla więcej niż jednego licznika. Daj każdemu licznikowi własny czujnik. Licznik całego domu musi liczyć całą energię zużytą w domu, także ze słońca i baterii, nie tylko z sieci.",
+      "cost_and_day": "Koszt wymaga dnia montażu, a dzień wymaga kosztu. Wypełnij oba pola albo zostaw oba puste.",
       "day_in_future": "Wybierz dzisiaj lub wcześniejszy dzień.",
       "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku.",
       "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo."
@@ -1981,6 +2006,8 @@
         "rank_of": "{rank} z {count}",
         "on_record": "Zapisane: {count}",
         "none_on_record": "Brak zapisów",
+        "whole_bill": "Każdy plan tutaj zawiera wszystkie opłaty z rachunku.",
+        "whole_bill_pair": "Plan sieciowy i plan sprzedaży razem zawierają wszystkie opłaty z rachunku.",
         "summary_cheapest": "Twój plan jest najtańszy spośród porównywanych: {count}.",
         "summary_top": "Twój plan jest na miejscu {rank} z {count} porównywanych, w czołówce: {top}.",
         "summary_above": "Twój plan jest na miejscu {rank} z {count} porównywanych, o {gap} droższy niż najtańszy.",

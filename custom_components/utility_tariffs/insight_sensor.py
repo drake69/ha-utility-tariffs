@@ -7,16 +7,16 @@ A tariff priced from a feed has no bands to read a past price from, so they stay
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import date, timedelta
 from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import band_at, standing_charge_per_day
+from utility_tariffs_lib.tariff import DateRange, TariffDefinition, standing_charge_per_day
 
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
-from .forecast import band_prices
+from .forecast import price_by_band
 from .insights import (
     MIN_DAYS,
     MONTH_DAYS,
@@ -35,6 +35,7 @@ from .insights import (
     spend_summary,
     week_costs,
 )
+from .pair_bands import bands_now, bands_of, revisions_met
 from .priced import bill_now
 from .units import shown_unit
 
@@ -60,14 +61,11 @@ def recent(coordinator: TariffCoordinator) -> Recent | None:
     accountant, data = coordinator.accountant, coordinator.data
     if accountant is None or data.on_a_feed:
         return None
-    prices = {
-        band: float(price) for band, price in data.marginal.import_prices.items()
-    }
-    if not prices:
+    today = dt_util.now().astimezone(data.definition.timezone).date()
+    bands = bands_now(data, today)
+    if not bands.prices:
         return None
-    definition, is_holiday = data.definition, data.is_holiday
-    rates = Rates(prices, lambda moment: band_at(definition, moment, is_holiday))
-    today = dt_util.now().astimezone(definition.timezone).date()
+    rates = Rates({band: float(price) for band, price in bands.prices.items()}, bands.band_of)
     held = accountant.store.history.between(
         today - timedelta(days=WINDOW_DAYS), today - timedelta(days=1)
     )
@@ -187,17 +185,30 @@ class TariffHistorySensor(TariffEntity, SensorEntity):
     def __init__(self, coordinator: TariffCoordinator) -> None:
         super().__init__(coordinator, "tariff_history")
 
+    def _sets(self) -> list[tuple[date, tuple[TariffDefinition, ...]]]:
+        """Each day the prices changed, with the plan's prices or those of both plans of a pair."""
+        data = self.coordinator.data
+        if data.pair is None:
+            return [(revision.first_day, (revision.definition,)) for revision in data.history]
+        return [*revisions_met(data.history, data.pair.history)]
+
     def _rows(self) -> list[dict[str, Any]]:
         """Each set of prices with the day it started. A revision that moved no price is not one."""
+        return self.coordinator.once("tariff_history", self._work_out)
+
+    def _work_out(self) -> list[dict[str, Any]]:
         rows: list[dict[str, Any]] = []
-        for revision in self.coordinator.data.history:
+        for first_day, plans in self._sets():
+            bands = bands_of(
+                plans, self.coordinator.data.is_holiday, DateRange(first_day, first_day)
+            )
             prices = {
-                "import_prices": band_prices(revision.definition),
-                "standing_charge": float(standing_charge_per_day(revision.definition)),
+                "import_prices": price_by_band(bands.prices),
+                "standing_charge": float(sum(map(standing_charge_per_day, plans))),
             }
             if rows and all(rows[-1][key] == value for key, value in prices.items()):
                 continue
-            rows.append({"from": revision.first_day.isoformat(), **prices})
+            rows.append({"from": first_day.isoformat(), **prices})
         return rows
 
     @property

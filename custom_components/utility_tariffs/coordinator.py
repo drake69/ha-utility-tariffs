@@ -55,6 +55,7 @@ from .const import (
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
 )
+from .country_reason import CountryStatus
 from .day_classes import DayClasses, EventCalendar, class_lists, classes_on
 from .discounts import DiscountEnd, discount_end, with_discounts
 from .export_plan import export_of
@@ -130,6 +131,8 @@ class TariffData:
     own_revisions: tuple[Revision, ...] = ()  # every set of own rates by its first day, else none
     day_classes: DayClasses | None = None  # today's and tomorrow's class, if the plan has them
     priced_on: date | None = None  # the last day priced, when the prices held are out of date
+    # True when the store says the plan, or the pair of plans, holds every charge on the bill
+    whole_bill: bool | None = None
     # The published prices of each series the plans of the recorded days read, to price the bills
     series: Mapping[str, Sequence[PriceSeries]] = field(default_factory=dict)
 
@@ -435,8 +438,8 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
                 await self._store_plan(today)
             )
         definition = revisions[0].definition  # today's, with any discount that ended already gone
-        availability, reason = (
-            (None, None) if self.service == SERVICE_CUSTOM
+        country = (
+            CountryStatus() if self.service == SERVICE_CUSTOM
             else await self.reader.country_status(self.hass.config.language)
         )
         names = feed_names([r.definition for r in revisions])
@@ -458,7 +461,8 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         classes = await self._day_classes(definition, is_holiday, today)
         return TariffData(
             definition, slots, holidays_known, is_holiday, tuple(revisions),
-            tuple(feed_of(name) for name in names), end, self._read_time(), availability, reason,
+            tuple(feed_of(name) for name in names), end, self._read_time(),
+            country.availability, country.reason,
             period,
             await self.reader.history(definition, today, names),
             past_plans,
@@ -466,7 +470,8 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             self._own_revisions(entry),
             classes,
             min(filter(None, (priced_on, pair.priced_on if pair else None)), default=None),
-            runs,
+            whole_bill=country.whole_bill,
+            series=runs,
         )
 
     async def _day_classes(

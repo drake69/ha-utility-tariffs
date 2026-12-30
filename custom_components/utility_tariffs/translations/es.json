@@ -904,6 +904,12 @@
       "saving_365_days": {
         "name": "Ahorro, últimos 365 días"
       },
+      "solar_payback": {
+        "name": "Solar amortizada"
+      },
+      "battery_payback": {
+        "name": "Batería amortizada"
+      },
       "water_import_price": {
         "name": "Precio del agua"
       },
@@ -1034,6 +1040,7 @@
           "meters_gas": "Contador de gas",
           "meters_water": "Contador de agua",
           "battery": "Batería",
+          "payback": "Amortización",
           "store": "Repositorio de tarifas",
           "done": "Hecho"
         },
@@ -1045,6 +1052,7 @@
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
+          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Cierra Configurar. Todo lo que se muestra aquí ya está guardado."
         }
@@ -1135,6 +1143,22 @@
           "battery_soc_entity": "Opcional. Con el tamaño de la batería, valora la energía que almacena.",
           "battery_capacity_kwh": "Opcional. Tamaño útil de la batería.",
           "battery_wear_per_kwh": "Opcional. Lo que cuesta en desgaste cada kWh extraído de la batería, en la moneda de la tarifa."
+        }
+      },
+      "payback": {
+        "title": "Lo que costaron la solar y la batería",
+        "description": "Opcional. Con un coste y el día de instalación, un sensor da el día en que se prevé que la solar o la batería se haya amortizado. Es desconocido hasta que haya un año registrado con el equipo instalado. Necesita el contador de toda la casa y, para la batería, sus dos contadores. Si pagaste un solo precio por ambas, divídelo.",
+        "data": {
+          "solar_cost": "Coste de la instalación solar",
+          "solar_installed_on": "Solar instalada el",
+          "battery_cost": "Coste de la batería",
+          "battery_installed_on": "Batería instalada el"
+        },
+        "data_description": {
+          "solar_cost": "Lo que pagaste después de cualquier ayuda, en la moneda de la tarifa.",
+          "solar_installed_on": "El día en que la solar empezó a funcionar.",
+          "battery_cost": "Lo que pagaste después de cualquier ayuda, en la moneda de la tarifa.",
+          "battery_installed_on": "El día en que la batería empezó a funcionar."
         }
       },
       "bills": {
@@ -1537,6 +1561,7 @@
       "unknown_plan": "Elige un plan de la lista.",
       "backfill_needs_meter": "Elige primero el contador de importación. El relleno lee sus estadísticas.",
       "meter_reused": "{entity} está elegido para más de un contador. Da a cada contador su propio sensor. El contador de toda la casa debe contar toda la energía que usó la casa, incluidas la solar y la batería, no solo la que vino de la red.",
+      "cost_and_day": "Un coste necesita el día de instalación, y el día necesita un coste. Rellena los dos o deja los dos vacíos.",
       "day_in_future": "Elija hoy o un día anterior.",
       "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura.",
       "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen."
@@ -1981,6 +2006,8 @@
         "rank_of": "{rank} de {count}",
         "on_record": "{count} registrados",
         "none_on_record": "Ninguno registrado",
+        "whole_bill": "Cada plan de aquí incluye todos los cargos de la factura.",
+        "whole_bill_pair": "Un plan de red y un plan de suministro incluyen juntos todos los cargos de la factura.",
         "summary_cheapest": "Su tarifa es la más barata de las {count} comparadas.",
         "summary_top": "Su tarifa es la número {rank} de las {count} comparadas, entre las {top} mejores.",
         "summary_above": "Su tarifa es la número {rank} de las {count} comparadas, {gap} por encima de la más barata.",

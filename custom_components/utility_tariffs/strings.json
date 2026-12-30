@@ -904,6 +904,12 @@
       "saving_365_days": {
         "name": "Saving, last 365 days"
       },
+      "solar_payback": {
+        "name": "Solar pays for itself"
+      },
+      "battery_payback": {
+        "name": "Battery pays for itself"
+      },
       "water_import_price": {
         "name": "Water price"
       },
@@ -1034,6 +1040,7 @@
           "meters_gas": "Gas meter",
           "meters_water": "Water meter",
           "battery": "Battery",
+          "payback": "Payback",
           "store": "Tariff store",
           "done": "Done"
         },
@@ -1045,6 +1052,7 @@
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
+          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Close Configure. Everything shown here is already saved."
         }
@@ -1135,6 +1143,22 @@
           "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
           "battery_capacity_kwh": "Optional. Usable size of the battery.",
           "battery_wear_per_kwh": "Optional. What each kWh taken out of the battery costs in wear, in the tariff's currency."
+        }
+      },
+      "payback": {
+        "title": "What solar and the battery cost",
+        "description": "Optional. With a cost and the day it was installed, a sensor gives the day solar or the battery is forecast to have paid for itself. It stays unknown until a year is recorded with the equipment in place. It needs the whole home meter, and for the battery both battery meters. If you paid one price for both, split it.",
+        "data": {
+          "solar_cost": "Cost of the solar system",
+          "solar_installed_on": "Solar installed on",
+          "battery_cost": "Cost of the battery",
+          "battery_installed_on": "Battery installed on"
+        },
+        "data_description": {
+          "solar_cost": "What you paid after any grant, in the tariff's currency.",
+          "solar_installed_on": "The day solar started to work.",
+          "battery_cost": "What you paid after any grant, in the tariff's currency.",
+          "battery_installed_on": "The day the battery started to work."
         }
       },
       "bills": {
@@ -1537,6 +1561,7 @@
       "unknown_plan": "Choose a plan from the list.",
       "backfill_needs_meter": "Choose the import meter first. The fill reads its statistics.",
       "meter_reused": "{entity} is chosen for more than one meter. Give each meter its own sensor. The whole home meter must count all the energy the home used, including solar and battery, not only what came from the grid.",
+      "cost_and_day": "A cost needs the day it was installed, and the day needs a cost. Fill in both, or leave both empty.",
       "day_in_future": "Choose today or an earlier day.",
       "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, from your bill.",
       "gas_needs_volume": "Your price is per m³, so choose a meter that counts gas by volume."
@@ -1981,6 +2006,8 @@
         "rank_of": "{rank} of {count}",
         "on_record": "{count} on record",
         "none_on_record": "None on record",
+        "whole_bill": "Each plan here holds every charge on the bill.",
+        "whole_bill_pair": "A network plan and a supply plan together hold every charge on the bill.",
         "summary_cheapest": "Your plan is the cheapest of the {count} compared.",
         "summary_top": "Your plan is number {rank} of the {count} compared, in the top {top}.",
         "summary_above": "Your plan is number {rank} of the {count} compared, {gap} above the cheapest.",

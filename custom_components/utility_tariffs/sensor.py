@@ -53,6 +53,8 @@ from .info_sensor import info_sensors
 from .insight_sensor import PossibleSavingSensor, TariffHistorySensor, UnitCostSensor
 from .last_bill_sensor import LastBillSensor
 from .manual import changes_of
+from .payback_sensor import KEYS as PAYBACK_KEYS
+from .payback_sensor import payback_sensors
 from .peak_sensor import add_peak_entity
 from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
 from .price_attributes import band_price_parts, price_attributes
@@ -371,24 +373,39 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         add(CheapShareSensor(coordinator, description) for description in CHEAP_SHARE_SENSORS)
         add([CheapRatingSensor(coordinator), PossibleSavingSensor(coordinator)])
         if coordinator.fuel.options.get(CONF_HOUSE_ENERGY):
-            add([SavingsSensor(coordinator), SavingsShareSensor(coordinator)])
-            add([UnitCostSensor(coordinator)])
-            add(saving_window_sensors(coordinator))
-            if coordinator.fuel.options.get(CONF_BATTERY_DISCHARGE_ENERGY) and (
-                coordinator.fuel.options.get(CONF_BATTERY_CHARGE_ENERGY)
-            ):
-                add([SolarSavingsSensor(coordinator), BatterySavingsSensor(coordinator)])
-                return
-    _remove_savings_split(coordinator)
+            _add_savings_sensors(coordinator, add)
+    if not _splits_savings(coordinator):
+        _remove_entities(
+            coordinator, ("solar_savings_this_period", "battery_savings_this_period")
+        )
 
 
-def _remove_savings_split(coordinator: TariffCoordinator) -> None:
-    """Remove the solar and battery savings entities left over from before their meters were set.
+def _splits_savings(coordinator: TariffCoordinator) -> bool:
+    """Whether the meters that part the battery's saving from the solar saving are set."""
+    keys = (CONF_HOUSE_ENERGY, CONF_BATTERY_DISCHARGE_ENERGY, CONF_BATTERY_CHARGE_ENERGY)
+    return coordinator.accountant is not None and all(map(coordinator.fuel.options.get, keys))
 
-    Without them Home Assistant keeps listing each as unavailable and "no longer provided".
+
+def _add_savings_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
+    """What needs the use of the whole home."""
+    add([SavingsSensor(coordinator), SavingsShareSensor(coordinator)])
+    add([UnitCostSensor(coordinator)])
+    add(saving_window_sensors(coordinator))
+    if _splits_savings(coordinator):
+        add([SolarSavingsSensor(coordinator), BatterySavingsSensor(coordinator)])
+    payback = payback_sensors(coordinator)
+    add(payback)
+    kept = {sensor.translation_key for sensor in payback}
+    _remove_entities(coordinator, tuple(k for k in PAYBACK_KEYS.values() if k not in kept))
+
+
+def _remove_entities(coordinator: TariffCoordinator, keys: tuple[str, ...]) -> None:
+    """Remove entities left over from before a meter or a cost was cleared.
+
+    Without this Home Assistant keeps listing each as unavailable and "no longer provided".
     """
     registry = er.async_get(coordinator.hass)
-    for key in ("solar_savings_this_period", "battery_savings_this_period"):
+    for key in keys:
         entity_id = registry.async_get_entity_id("sensor", DOMAIN, f"{coordinator.fuel.key}_{key}")
         if entity_id is not None:
             registry.async_remove(entity_id)

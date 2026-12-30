@@ -1,8 +1,8 @@
 """How much of the electricity imported was used at cheap times.
 
 A half hour is cheap when it falls in the tariff's lowest import band. The band of each half hour
-comes from the engine (`band_at`) and the price of a band from `marginal_prices`, so no price is
-multiplied by energy here. A tariff whose bands all cost the same has nothing cheap to use, so its
+and the price of each come from the engine through `pair_bands`, so no price is multiplied by energy
+here. A tariff whose bands all cost the same has nothing cheap to use, so its
 share is 0, which is a figure and not an unknown.
 """
 
@@ -12,15 +12,14 @@ from dataclasses import dataclass
 from datetime import timedelta, timezone
 from typing import TYPE_CHECKING
 
-from utility_tariffs_lib.tariff import band_at
 from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping, Sequence
-    from datetime import date
+    from datetime import datetime
     from decimal import Decimal
 
-    from utility_tariffs_lib.tariff import SlotDay, TariffDefinition
+    from utility_tariffs_lib.tariff import SlotDay
 
 
 @dataclass(frozen=True)
@@ -65,10 +64,7 @@ def add_shares(shares: Sequence[CheapShare]) -> CheapShare:
 
 
 def cheap_share(
-    days: Sequence[SlotDay],
-    definition: TariffDefinition,
-    is_holiday: Callable[[date], bool],
-    cheap: frozenset[str],
+    days: Sequence[SlotDay], band_of: Callable[[datetime], str], cheap: frozenset[str]
 ) -> CheapShare:
     """The imported energy of *days* that fell in a cheap band, and all of it."""
     cheap_kwh = total_kwh = 0.0
@@ -79,6 +75,6 @@ def cheap_share(
                 continue
             slot_start = start + timedelta(seconds=index * SLOT_SECONDS)
             total_kwh += kwh
-            if band_at(definition, slot_start, is_holiday) in cheap:
+            if band_of(slot_start) in cheap:
                 cheap_kwh += kwh
     return CheapShare(cheap_kwh, total_kwh)

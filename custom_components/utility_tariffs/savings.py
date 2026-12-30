@@ -149,7 +149,7 @@ def battery_saving(
     days = history.between(first.priced_from or first.first_day, through)
     if not any(day.total("battery_discharge") for day in days):
         return Decimal(0)
-    without = SlotHistory.from_days(history.tz, [_without_battery(day) for day in days])
+    without = SlotHistory.from_days(history.tz, [without_battery(day) for day in days])
     total = sum(
         (
             price_period_revised(without, plan.plans, through, plan.rules).total
@@ -161,7 +161,7 @@ def battery_saving(
     return difference + saving.stored_energy_value - saving.battery_wear
 
 
-def _without_battery(day: SlotDay) -> SlotDay:
+def without_battery(day: SlotDay) -> SlotDay:
     """The day's grid flows if the battery had not charged or discharged."""
     flows = dict(day.flows)
     zeros = [0.0] * len(day.flows["import"])

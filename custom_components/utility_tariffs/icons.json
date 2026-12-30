@@ -90,6 +90,12 @@
       },
       "day_class_forecast": {
         "default": "mdi:calendar-question"
+      },
+      "solar_payback": {
+        "default": "mdi:solar-power-variant"
+      },
+      "battery_payback": {
+        "default": "mdi:home-battery-outline"
       }
     },
     "binary_sensor": {

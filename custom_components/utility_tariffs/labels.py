@@ -23,6 +23,8 @@ ENGLISH = {
     "rank_of": "{rank} of {count}",
     "on_record": "{count} on record",
     "none_on_record": "None on record",
+    "whole_bill": "Each plan here holds every charge on the bill.",
+    "whole_bill_pair": "A network plan and a supply plan together hold every charge on the bill.",
     "summary_cheapest": "Your plan is the cheapest of the {count} compared.",
     "summary_top": "Your plan is number {rank} of the {count} compared, in the top {top}.",
     "summary_above": (

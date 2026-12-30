@@ -27,8 +27,8 @@ async def energy_dashboard_meters(hass: HomeAssistant) -> dict[str, str]:
     found: dict[str, str] = {}
     for source in sources:
         if source.get("type") == "grid":
-            _first(found, CONF_IMPORT_ENERGY, source.get("flow_from"), "stat_energy_from")
-            _first(found, CONF_EXPORT_ENERGY, source.get("flow_to"), "stat_energy_to")
+            _first(found, CONF_IMPORT_ENERGY, source, ("flow_from", "stat_energy_from"))
+            _first(found, CONF_EXPORT_ENERGY, source, ("flow_to", "stat_energy_to"))
         elif source.get("type") == "battery":
             found.setdefault(CONF_BATTERY_DISCHARGE_ENERGY, source.get("stat_energy_from", ""))
             found.setdefault(CONF_BATTERY_CHARGE_ENERGY, source.get("stat_energy_to", ""))
@@ -61,8 +61,16 @@ async def _sources(hass: HomeAssistant) -> list[dict[str, Any]]:
     return list(saved.get("energy_sources", []))
 
 
-def _first(found: dict[str, str], key: str, flows: Any, field: str) -> None:
-    """Keep the first flow's meter for *key*."""
-    if flows:
-        found.setdefault(key, flows[0].get(field, ""))
+def _first(
+    found: dict[str, str], key: str, source: dict[str, Any], where: tuple[str, str]
+) -> None:
+    """Keep the first meter found for *key*.
+
+    A grid source names its meters itself. One saved by an older Home Assistant holds them in
+    lists, `flow_from` and `flow_to`. A source with only an export meter names no import meter."""
+    flows, field = where
+    meters = [source.get(field), *(flow.get(field) for flow in source.get(flows) or [])]
+    meter = next((name for name in meters if name), None)
+    if meter:
+        found.setdefault(key, meter)
 

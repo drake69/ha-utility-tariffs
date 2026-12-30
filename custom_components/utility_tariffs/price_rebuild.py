@@ -24,7 +24,8 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import Revision, price_timeline
+from utility_tariffs_lib.tariff import PriceSlot, Revision, price_timeline
+from utility_tariffs_lib.tariffstore import StoreError
 
 from .const import (
     CONF_AREA,
@@ -39,6 +40,7 @@ from .const import (
 from .correction import DEFAULT_MODE, MODE_AUTO, MODE_NEVER, detect, snapshot
 from .export_plan import export_of
 from .manual import revisions_between, revisions_of
+from .pair import merge_slots
 from .price_history import hourly_prices
 
 if TYPE_CHECKING:
@@ -48,6 +50,7 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 _VERSION = 1
+SEEN = ("seen", "seen_supply")  # where the checksums of each plan of the home are saved
 ISSUE_CORRECTED = "tariff_corrected"
 # The sensors whose statistics are prices the tariff file decides.
 PRICE_SENSORS: tuple[tuple[str, Literal["import", "export"]], ...] = (
@@ -85,17 +88,19 @@ class PriceRebuilder:
         entry = fuel.data
         if CONF_MANUAL in entry:
             return
-        rows = await self._coordinator.access.async_revision_rows(
-            entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF]
-        )
         held = await self._store.async_load() or {}
-        found = detect(held.get("seen", {}), rows)
         pending = date.fromisoformat(held["pending"]) if held.get("pending") else None
-        if found is not None:
-            pending = found.first_day if pending is None else min(pending, found.first_day)
+        own = (entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], entry[CONF_AREA])
+        seen: dict[str, dict[str, str]] = {}
+        for name, plan in zip(SEEN, plans_followed(self._coordinator), strict=False):
+            rows = await self._coordinator.access.async_revision_rows(*(plan or own)[:3])
+            found = detect(held.get(name, {}), rows)
+            if found is not None:
+                pending = found.first_day if pending is None else min(pending, found.first_day)
+            seen[name] = snapshot(rows)
         pending = await self._act(pending)
         await self._store.async_save(
-            {"seen": snapshot(rows), "pending": None if pending is None else pending.isoformat()}
+            {**seen, "pending": None if pending is None else pending.isoformat()}
         )
 
     async def _act(self, pending: date | None) -> date | None:
@@ -128,12 +133,10 @@ class PriceRebuilder:
         zone = data.definition.timezone
         today = dt_util.now().astimezone(zone).date()
         first_day = min(first_day, today)
-        revisions = await self._revisions(first_day, today)
+        first_day = await first_priced_day(coordinator, first_day, today)
         end = dt_util.utcnow().replace(minute=0, second=0, microsecond=0)
         start = datetime.combine(first_day, datetime.min.time(), zone)
-        slots = await self._hass.async_add_executor_job(
-            price_timeline, revisions, start, end, {}, data.is_holiday
-        )
+        slots = await self._slots(first_day, (start, end))
         sensors = hours = 0
         for key, flow in PRICE_SENSORS:
             written = await self._write(key, hourly_prices(slots, flow), end)
@@ -145,8 +148,18 @@ class PriceRebuilder:
         )
         return Rebuilt(hours, sensors, first_day)
 
-    async def _revisions(self, first_day: date, today: date) -> list[Revision]:
-        return await revisions_since(self._coordinator, first_day, today)
+    async def _slots(
+        self, first_day: date, span: tuple[datetime, datetime]
+    ) -> tuple[PriceSlot, ...]:
+        """The prices of the plan over *span*, or of both plans of a pair added."""
+        coordinator = self._coordinator
+        found = []
+        for plan in plans_followed(coordinator):
+            revisions = await revisions_since(coordinator, first_day, span[1].date(), plan)
+            found.append(await self._hass.async_add_executor_job(
+                price_timeline, revisions, *span, {}, coordinator.data.is_holiday
+            ))
+        return found[0] if len(found) == 1 else merge_slots(found[0], found[1])
 
     async def _write(self, key: str, prices: list[Any], end: datetime) -> int:
         """Replace the hours of one price sensor. A sensor with no history here is left alone."""
@@ -181,6 +194,42 @@ async def _recorder_metadata(hass: HomeAssistant, entity_id: str) -> StatisticMe
 
 
 __all__ = ["ISSUE_CORRECTED", "PriceRebuilder", "Rebuilt"]
+
+type PlanKeys = tuple[str, str, str, str]  # country, provider, tariff, area
+
+
+def plans_followed(coordinator: TariffCoordinator) -> list[PlanKeys | None]:
+    """What `revisions_since` reads for each plan the home is billed on: None for the followed
+    plan, and the keys of the supply plan of a pair."""
+    supply = coordinator.reader.supply_keys()
+    return [None] if supply is None else [None, supply]
+
+
+async def first_priced_day(coordinator: TariffCoordinator, first: date, today: date) -> date:
+    """*first*, or the first day the plan, or both plans of a pair, have prices when that is later.
+
+    A history can reach back before the store holds the plan, and the days before it have
+    no price. They are left out, so the days that can be priced still are.
+    """
+    entry = coordinator.fuel.data
+    if CONF_MANUAL in entry:
+        return first
+    own = (entry[CONF_COUNTRY], entry[CONF_PROVIDER], entry[CONF_TARIFF], entry[CONF_AREA])
+    for plan in plans_followed(coordinator):
+        first = max(first, await _begins(coordinator, plan or own, first, today))
+    return first
+
+
+async def _begins(
+    coordinator: TariffCoordinator, plan: PlanKeys, first: date, today: date
+) -> date:
+    where, area = plan[:3], plan[3]
+    try:
+        await coordinator.access.async_definition(*where, first, area=area)
+    except StoreError:
+        starts = await coordinator.access.async_revision_starts(*where, first, today)
+        return starts[0][0] if starts else first
+    return first
 
 
 async def revisions_since(

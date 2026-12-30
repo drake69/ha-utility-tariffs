@@ -904,6 +904,12 @@
       "saving_365_days": {
         "name": "Besparing, laatste 365 dagen"
       },
+      "solar_payback": {
+        "name": "Zonnepanelen terugverdiend"
+      },
+      "battery_payback": {
+        "name": "Batterij terugverdiend"
+      },
       "water_import_price": {
         "name": "Waterprijs"
       },
@@ -1034,6 +1040,7 @@
           "meters_gas": "Gasmeter",
           "meters_water": "Watermeter",
           "battery": "Batterij",
+          "payback": "Terugverdientijd",
           "store": "Tarievenarchief",
           "done": "Klaar"
         },
@@ -1045,6 +1052,7 @@
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
           "battery": "{battery_summary}",
+          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Sluit Configureren. Alles wat hier staat, is al opgeslagen."
         }
@@ -1135,6 +1143,22 @@
           "battery_soc_entity": "Optioneel. Waardeert samen met de batterijgrootte de energie die de batterij bevat.",
           "battery_capacity_kwh": "Optioneel. Bruikbare grootte van de batterij.",
           "battery_wear_per_kwh": "Optioneel. Wat elke uit de batterij gehaalde kWh aan slijtage kost, in de valuta van het tarief."
+        }
+      },
+      "payback": {
+        "title": "Wat zonnepanelen en de batterij kostten",
+        "description": "Optioneel. Met de kosten en de installatiedag geeft een sensor de dag waarop de zonnepanelen of de batterij zich naar verwachting hebben terugverdiend. Die blijft onbekend tot er een jaar is vastgelegd met de installatie in gebruik. De meter voor het hele huis is nodig, en voor de batterij beide batterijmeters. Heb je één prijs voor beide betaald, verdeel die dan.",
+        "data": {
+          "solar_cost": "Kosten van de zonnepanelen",
+          "solar_installed_on": "Zonnepanelen geïnstalleerd op",
+          "battery_cost": "Kosten van de batterij",
+          "battery_installed_on": "Batterij geïnstalleerd op"
+        },
+        "data_description": {
+          "solar_cost": "Wat je na aftrek van subsidie hebt betaald, in de valuta van het tarief.",
+          "solar_installed_on": "De dag waarop de zonnepanelen begonnen te werken.",
+          "battery_cost": "Wat je na aftrek van subsidie hebt betaald, in de valuta van het tarief.",
+          "battery_installed_on": "De dag waarop de batterij begon te werken."
         }
       },
       "bills": {
@@ -1537,6 +1561,7 @@
       "unknown_plan": "Kies een contract uit de lijst.",
       "backfill_needs_meter": "Kies eerst de afnamemeter. Het vullen leest de statistieken ervan.",
       "meter_reused": "{entity} is voor meer dan één meter gekozen. Geef elke meter zijn eigen sensor. De meter voor het hele huis moet alle energie tellen die het huis gebruikte, ook van zon en batterij, niet alleen wat van het net kwam.",
+      "cost_and_day": "Kosten hebben de installatiedag nodig, en de dag heeft kosten nodig. Vul beide in of laat beide leeg.",
       "day_in_future": "Kies vandaag of een eerdere dag.",
       "gas_needs_factor": "Deze meter telt gas in volume. Vul de energie in 1 m³ gas in, van je rekening.",
       "gas_needs_volume": "Je prijs is per m³, kies dus een meter die gas in volume telt."
@@ -1981,6 +2006,8 @@
         "rank_of": "{rank} van {count}",
         "on_record": "{count} geregistreerd",
         "none_on_record": "Geen geregistreerd",
+        "whole_bill": "Elk plan hier bevat alle kosten op de rekening.",
+        "whole_bill_pair": "Een netplan en een leveringsplan bevatten samen alle kosten op de rekening.",
         "summary_cheapest": "Uw contract is het goedkoopste van de {count} vergeleken.",
         "summary_top": "Uw contract is nummer {rank} van de {count} vergeleken, in de top {top}.",
         "summary_above": "Uw contract is nummer {rank} van de {count} vergeleken, {gap} boven het goedkoopste.",
