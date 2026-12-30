@@ -166,14 +166,23 @@ def best_times(data: TariffData, now: datetime) -> list[dict[str, Any]]:
     return rows
 
 
+def live_of(coordinator: TariffCoordinator) -> bool:
+    """Whether today's energy is known as it is used. True too when there is no meter at all."""
+    return coordinator.accountant is None or coordinator.accountant.live
+
+
+def _today_known(coordinator: TariffCoordinator) -> bool:
+    return coordinator.accountant is not None and coordinator.accountant.live
+
+
 def _cost_today(coordinator: TariffCoordinator) -> float | None:
-    figure = cost_window_now(coordinator, 1) if coordinator.accountant is not None else None
+    figure = cost_window_now(coordinator, 1) if _today_known(coordinator) else None
     return None if figure is None else float(figure.total)
 
 
 def _saved_today(coordinator: TariffCoordinator) -> float | None:
     """What solar and the battery saved today, with a house meter."""
-    figure = saving_window_now(coordinator, 1) if coordinator.accountant is not None else None
+    figure = saving_window_now(coordinator, 1) if _today_known(coordinator) else None
     return None if figure is None else float(figure.total)
 
 
@@ -226,6 +235,7 @@ def tile_of(hass: HomeAssistant, coordinator: TariffCoordinator) -> dict[str, An
         "out_of_date": None if data.priced_on is None else data.priced_on.isoformat(),
         "prices": price_rows(coordinator, now),
         "powers": powers(coordinator),
+        "late": not live_of(coordinator),  # the meter is read from a history that comes later
         "cost_today": _cost_today(coordinator),
         "best_times": best_times(data, now) if electricity else [],
         "saved_today": _saved_today(coordinator),

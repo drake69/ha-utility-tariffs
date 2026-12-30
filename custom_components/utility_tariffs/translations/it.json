@@ -213,6 +213,8 @@
           "house_energy_entity": "Energia usata dall'intera casa",
           "battery_discharge_energy_entity": "Energia prelevata dalla batteria",
           "battery_charge_energy_entity": "Energia immessa nella batteria",
+          "import_history": "Energia prelevata, da uno storico senza sensore",
+          "export_history": "Energia immessa, da uno storico senza sensore",
           "battery_soc_entity": "Carica della batteria (percentuale)",
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
@@ -227,6 +229,8 @@
           "house_energy_entity": "Necessario per i risparmi. Un contatore di tutta l'energia usata dalla casa, da rete, fotovoltaico e batteria.",
           "battery_discharge_energy_entity": "Facoltativo. Toglie l'usura della batteria dai risparmi.",
           "battery_charge_energy_entity": "Facoltativo. Con il contatore di scarica, divide il risparmio tra solare e batteria.",
+          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
+          "export_history": "Solo se il fornitore dà l'energia venduta in uno storico a parte.",
           "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
@@ -241,6 +245,7 @@
         "description": "Entrambi sono facoltativi e si possono modificare in seguito nelle opzioni. Un contatore è un sensore che può solo aumentare, come il totale del gas del tuo contatore intelligente, in kWh o in m³. Viene suggerito un contatore del gas della tua dashboard Energia quando conta in kWh o m³. Senza contatore vedi solo i prezzi.",
         "data": {
           "import_energy_entity": "Gas consumato",
+          "import_history": "Gas consumato, da uno storico senza sensore",
           "kwh_per_m3": "Energia in 1 m³ di gas",
           "heating_value": "Potere calorifico",
           "pressure_factor": "Fattore di pressione o di correzione",
@@ -255,6 +260,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh / m³ che può solo aumentare. Letto ogni minuto.",
+          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
           "kwh_per_m3": "Solo per un contatore che misura il volume (m³, ft³ o CCF). Il gas si paga al kWh, quindi ogni lettura è moltiplicata per questo valore. Per trovarlo, dividi i kWh di una bolletta per i m³ addebitati. Spesso è circa 11. Per il gas di città in Giappone, venduto al m³, usa 12,5.",
           "heating_value": "I MJ in 1 m³ di gas, se la bolletta li riporta al posto dell'energia qui sopra. Spesso sono tra 38 e 40. La bolletta può chiamarlo PCS o HV.",
           "pressure_factor": "Solo insieme a un potere calorifico. La bolletta può chiamarlo coefficiente C o PCF. Lascia vuoto se la bolletta non lo riporta.",
@@ -273,6 +279,7 @@
         "description": "Entrambi sono facoltativi e si possono modificare in seguito nelle opzioni. Un contatore è un sensore in m³ o litri che può solo aumentare, come il totale del tuo contatore dell'acqua. Viene suggerito un contatore dell'acqua della tua dashboard Energia quando conta in m³ o litri. Senza contatore vedi solo i prezzi.",
         "data": {
           "import_energy_entity": "Acqua consumata",
+          "import_history": "Acqua consumata, da uno storico senza sensore",
           "history_start": "Inizio dello storico",
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
@@ -284,6 +291,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in m³ o litri che può solo aumentare. Letto ogni minuto.",
+          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche del contatore quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
@@ -533,7 +541,9 @@
       "gas_needs_factor": "Questo contatore misura il gas a volume. Inserisci l'energia di 1 m³ di gas o il potere calorifico, dalla bolletta.",
       "gas_needs_heating_value": "Un fattore di pressione o di correzione richiede anche un potere calorifico.",
       "gas_figure_not_started": "L'energia in 1 m³ di gas può valere da oggi o da prima, non da dopo.",
-      "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume."
+      "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume.",
+      "meter_and_history": "Scegli il sensore o lo storico per questo contatore, non entrambi.",
+      "history_unreadable": "Questo storico non può essere letto come un contatore. Scegline uno che si accumula nel tempo, in un'unità a cui si applica il prezzo."
     }
   },
   "entity": {
@@ -1082,6 +1092,8 @@
           "import_energy_entity": "Energia prelevata dalla rete",
           "export_energy_entity": "Energia immessa in rete",
           "house_energy_entity": "Energia usata dall'intera casa",
+          "import_history": "Energia prelevata, da uno storico senza sensore",
+          "export_history": "Energia immessa, da uno storico senza sensore",
           "history_start": "Inizio dello storico",
           "max_meter_kw": "Massimo aumento che un contatore può mostrare (kW)",
           "backfill_now": "Riempi lo storico ora"
@@ -1090,6 +1102,8 @@
           "import_energy_entity": "Necessario per la bolletta. Letto ogni minuto.",
           "export_energy_entity": "Facoltativo. Accredita ciò che immetti.",
           "house_energy_entity": "Necessario per i risparmi. Un contatore di tutta l'energia usata dalla casa, da rete, fotovoltaico e batteria.",
+          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
+          "export_history": "Solo se il fornitore dà l'energia venduta in uno storico a parte.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "max_meter_kw": "Facoltativo. La massima potenza che la tua casa potrebbe assorbire. Una lettura del contatore che sale più in fretta di così viene esclusa dalla bolletta. Lascia vuoto per 100 kW.",
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo."
@@ -1100,6 +1114,7 @@
         "description": "Un contatore è un sensore che può solo aumentare, come il totale del gas del tuo contatore intelligente, in kWh o in m³. Lascialo vuoto per mostrare solo i prezzi.",
         "data": {
           "import_energy_entity": "Gas consumato",
+          "import_history": "Gas consumato, da uno storico senza sensore",
           "kwh_per_m3": "Energia in 1 m³ di gas",
           "heating_value": "Potere calorifico",
           "pressure_factor": "Fattore di pressione o di correzione",
@@ -1111,6 +1126,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh / m³ che può solo aumentare. Letto ogni minuto.",
+          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
           "kwh_per_m3": "Solo per un contatore che misura il volume (m³, ft³ o CCF). Il gas si paga al kWh, quindi ogni lettura è moltiplicata per questo valore. Per trovarlo, dividi i kWh di una bolletta per i m³ addebitati. Spesso è circa 11. Per il gas di città in Giappone, venduto al m³, usa 12,5.",
           "heating_value": "I MJ in 1 m³ di gas, se la bolletta li riporta al posto dell'energia qui sopra. Spesso sono tra 38 e 40. La bolletta può chiamarlo PCS o HV.",
           "pressure_factor": "Solo insieme a un potere calorifico. La bolletta può chiamarlo coefficiente C o PCF. Lascia vuoto se la bolletta non lo riporta.",
@@ -1126,6 +1142,7 @@
         "description": "Un contatore è un sensore in m³ o litri che può solo aumentare, come il totale del tuo contatore dell'acqua. Lascialo vuoto per mostrare solo i prezzi.",
         "data": {
           "import_energy_entity": "Acqua consumata",
+          "import_history": "Acqua consumata, da uno storico senza sensore",
           "history_start": "Inizio dello storico",
           "backfill_now": "Riempi lo storico ora",
           "typical_amount": "Typical use",
@@ -1133,6 +1150,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in m³ o litri che può solo aumentare. Letto ogni minuto.",
+          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1418,6 +1436,8 @@
           "house_energy_entity": "Energia usata dall'intera casa",
           "battery_discharge_energy_entity": "Energia prelevata dalla batteria",
           "battery_charge_energy_entity": "Energia immessa nella batteria",
+          "import_history": "Energia prelevata, da uno storico senza sensore",
+          "export_history": "Energia immessa, da uno storico senza sensore",
           "battery_soc_entity": "Carica della batteria (percentuale)",
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
@@ -1432,6 +1452,8 @@
           "house_energy_entity": "Necessario per i risparmi. Un contatore di tutta l'energia usata dalla casa, da rete, fotovoltaico e batteria.",
           "battery_discharge_energy_entity": "Facoltativo. Toglie l'usura della batteria dai risparmi.",
           "battery_charge_energy_entity": "Facoltativo. Con il contatore di scarica, divide il risparmio tra solare e batteria.",
+          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
+          "export_history": "Solo se il fornitore dà l'energia venduta in uno storico a parte.",
           "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
@@ -1446,6 +1468,7 @@
         "description": "Entrambi sono facoltativi e si possono modificare in seguito. Viene suggerito un contatore del gas della tua dashboard Energia quando conta in kWh o m³.",
         "data": {
           "import_energy_entity": "Gas consumato",
+          "import_history": "Gas consumato, da uno storico senza sensore",
           "kwh_per_m3": "Energia in 1 m³ di gas",
           "heating_value": "Potere calorifico",
           "pressure_factor": "Fattore di pressione o di correzione",
@@ -1460,6 +1483,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in kWh / m³ che può solo aumentare. Letto ogni minuto.",
+          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
           "kwh_per_m3": "Solo per un contatore che misura il volume (m³, ft³ o CCF). Il gas si paga al kWh, quindi ogni lettura è moltiplicata per questo valore. Per trovarlo, dividi i kWh di una bolletta per i m³ addebitati. Spesso è circa 11. Per il gas di città in Giappone, venduto al m³, usa 12,5.",
           "heating_value": "I MJ in 1 m³ di gas, se la bolletta li riporta al posto dell'energia qui sopra. Spesso sono tra 38 e 40. La bolletta può chiamarlo PCS o HV.",
           "pressure_factor": "Solo insieme a un potere calorifico. La bolletta può chiamarlo coefficiente C o PCF. Lascia vuoto se la bolletta non lo riporta.",
@@ -1478,6 +1502,7 @@
         "description": "Entrambi sono facoltativi e si possono modificare in seguito. Viene suggerito un contatore dell'acqua della tua dashboard Energia quando conta in m³ o litri.",
         "data": {
           "import_energy_entity": "Acqua consumata",
+          "import_history": "Acqua consumata, da uno storico senza sensore",
           "history_start": "Inizio dello storico",
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
@@ -1489,6 +1514,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in m³ o litri che può solo aumentare. Letto ogni minuto.",
+          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche del contatore quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
@@ -1582,7 +1608,9 @@
       "gas_needs_factor": "Questo contatore misura il gas a volume. Inserisci l'energia di 1 m³ di gas o il potere calorifico, dalla bolletta.",
       "gas_needs_heating_value": "Un fattore di pressione o di correzione richiede anche un potere calorifico.",
       "gas_figure_not_started": "L'energia in 1 m³ di gas può valere da oggi o da prima, non da dopo.",
-      "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume."
+      "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume.",
+      "meter_and_history": "Scegli il sensore o lo storico per questo contatore, non entrambi.",
+      "history_unreadable": "Questo storico non può essere letto come un contatore. Scegline uno che si accumula nel tempo, in un'unità a cui si applica il prezzo."
     },
     "abort": {
       "cannot_connect": "Impossibile leggere l'archivio delle tariffe. Controlla la connessione e riprova.",

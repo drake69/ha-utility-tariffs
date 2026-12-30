@@ -14,6 +14,7 @@ from .const import (
     SERVICE_GAS,
     SERVICE_WATER,
 )
+from .history_meter import is_history, statistic_unit
 from .units import GAS_VOLUME_UNITS
 
 
@@ -46,6 +47,8 @@ async def one_meter_dashboard_meter(hass: HomeAssistant, service: str) -> dict[s
     """The Energy dashboard's gas or water meter, when it counts in a unit the bill reads."""
     for source in await _sources(hass):
         entity = source.get("stat_energy_from", "") if source.get("type") == service else ""
+        if is_history(entity) and await statistic_unit(hass, entity) in _UNITS[service]:
+            return {CONF_IMPORT_ENERGY: entity}
         state = hass.states.get(entity) if entity else None
         if state is not None and state.attributes.get("unit_of_measurement") in _UNITS[service]:
             return {CONF_IMPORT_ENERGY: entity}

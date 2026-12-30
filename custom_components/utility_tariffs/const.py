@@ -141,6 +141,9 @@ COMPARE_LONGEST = "longest"
 COMPARE_BILLS = (1, 3, 6, 12)
 
 CONF_IMPORT_ENERGY = "import_energy_entity"  # the user's meter: kWh imported, only ever rising
+# Boxes on the meter pages for a statistic with no sensor. What is chosen is saved as the meter.
+CONF_IMPORT_HISTORY = "import_history"
+CONF_EXPORT_HISTORY = "export_history"
 CONF_EXPORT_TARIFF = "export_tariff"  # "country/provider/tariff" picked to sell power
 CONF_EXPORT_SINCE = "export_started_on"  # the day the sell contract began
 CONF_EXPORT_ENERGY = "export_energy_entity"  # the user's meter: kWh exported, only ever rising

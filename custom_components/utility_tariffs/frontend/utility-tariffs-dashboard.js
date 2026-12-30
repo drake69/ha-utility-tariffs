@@ -303,7 +303,7 @@ function priceCard(view, full) {
 /* Today hour by hour, with the lines the day is made of. */
 function todayCard(view, more = true) {
   const { st, voice } = view;
-  if (!st.known || (view.tile.dynamic && st.spent === null)) return "";
+  if (!st.known || view.tile.late || (view.tile.dynamic && st.spent === null)) return "";
   const bill = view.of("bill_so_far"), today = voice.local(st.now).day;
   const lines = st.at === null ? (bill.days || []).find((day) => day.date === today)?.lines ?? {} : {};
   const inside = new Set((bill.lines || []).filter((line) => line.included).map((line) => line.line));
@@ -1181,7 +1181,7 @@ class TariffDashboard extends HTMLElement {
     if (day && this.at !== null && this.at < day.first) { this.stop(); this.at = null; } // midnight passed
     const st = moment(story(tile, hass, this.at), hass, day), view = new View(this, tile, st), phone = (this.width || 1200) < 700;
     const pages = !st.electricity ? [] : st.metered ? PAGES : ["overview", "prices"], page = pages.includes(this.page) ? this.page : "overview";
-    const stops = page === "overview" && st.known && st.electricity && st.hours.some((v) => v !== null) ? momentsOf(hass, day) : [], top = banner(view, page, phone ? this.width || 390 : Math.min((this.width || 1200) - 48, 1152), stops.length);
+    const stops = page === "overview" && st.known && st.electricity && !st.tile.late && st.hours.some((v) => v !== null) ? momentsOf(hass, day) : [], top = banner(view, page, phone ? this.width || 390 : Math.min((this.width || 1200) - 48, 1152), stops.length);
     const index = this.at === null ? stops.length : (stops.findIndex((stop) => stop >= this.at) + stops.length + 1) % (stops.length + 1), clock = this.at === null ? view.say("now") : st.voice.clock(this.at);
     // The pages tell whole hours, so between them only the picture and its figures change.
     const hour = this.at === null ? null : Math.round(this.at - (st.hod % 1) * HOUR), same = keepSlider && hour !== null && hour === this.hour;

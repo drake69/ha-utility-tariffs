@@ -115,6 +115,7 @@
   "list_today": "Każda linia pokazuje dzisiejszy dzień, godzina po godzinie.",
   "no_meter": "Brak licznika",
   "reading": "Oczekiwanie na odczyt licznika",
+  "late_use": "Dostawca podaje zużycie później",
   "spent_sub": "Wydano dziś {amount}",
   "made_sub": "Zarobiono dziś {amount}",
   "loading": "Odczytywanie taryfy",

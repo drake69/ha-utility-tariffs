@@ -24,6 +24,7 @@ from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 from utility_tariffs_lib.tariff.slots import SlotDay, local_midnight
 from utility_tariffs_lib.timeutil import elapsed_seconds
 
+from .history_meter import is_history, spans_of
 from .units import GAS_VOLUME_UNITS, STATISTIC_UNITS
 
 if TYPE_CHECKING:
@@ -222,10 +223,23 @@ async def async_read_hours(
     rows = await recorder.async_add_executor_job(
         statistics_during_period, hass, *span, ids, "hour", units, {"change"}
     )
-    return {
+    found = {
         key: _hours(rows.get(entity_id, []), kwh_per_m3 if entity_id in by_volume else None)
         for key, entity_id in entities.items()
     }
+    return {
+        key: spread_days(hours) if is_history(entities[key]) else hours
+        for key, hours in found.items()
+    }
+
+
+def spread_days(hours: list[Hour]) -> list[Hour]:
+    """Each figure of a statistic as hours, a figure for a whole day spread evenly over it."""
+    found = []
+    for hour, span in zip(hours, spans_of([row.start for row in hours]), strict=True):
+        count = 0 if span is None else round(span.total_seconds() / HOUR_SECONDS)
+        found += [Hour(hour.start + timedelta(hours=n), hour.kwh / count) for n in range(count)]
+    return found
 
 
 async def async_statistic_unit(hass: HomeAssistant, entity_id: str) -> str | None:
