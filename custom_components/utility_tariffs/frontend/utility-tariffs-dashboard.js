@@ -85,6 +85,11 @@ Object.assign(WORDS.en, {
   dev_shared_title: "Shared with the Energy dashboard", dev_shared: "A device you add or rename here changes in Home Assistant’s Energy dashboard too. Leaving one out changes nothing there. To remove one there, open its settings.", dev_energy: "Open Energy settings",
   dev_cancel: "Cancel", dev_inside_ask: "Is it measured inside another device?", dev_alone: "No, on its own", dev_inside: "Inside {name}",
   dev_costs: "Costs in the Energy dashboard", dev_costs_note: "Have the Energy dashboard show your plan’s costs for the grid too.", dev_costs_use: "Use my plan’s costs", dev_costs_ours: "The Energy dashboard uses your plan’s costs.", dev_costs_ask: "This replaces the cost chosen there now: {what}.", dev_replace: "Replace", dev_not_saved: "That was not saved. Try again.",
+  dates_title: "Your bill dates", dates_note: "A bill can end a few days early or late. When yours comes, give its last day here and every figure follows it. The other bills stay estimated.",
+  dates_estimated: "Estimated", dates_confirmed: "From your bill", dates_running: "Running now, estimated", dates_last: "Last day of this bill", dates_total: "Total on the bill, if you want to compare it",
+  dates_save: "Save", dates_back: "Go back to the estimate", dates_preview: "{span}, {n} days. Your meter makes it {amount}.", dates_part: "{span}, {n} days. Your meter recorded only {share} of it, so there is no total to compare.",
+  billed_more: "Your bill is {amount} more than your meter makes it ({percent}).", billed_less: "Your bill is {amount} less than your meter makes it ({percent}).", billed_same: "Your bill matches your meter.",
+  dates_ask: "Has your bill come? It was due to end on {day}. Check its last day.", dates_future: "That day has not come yet. Choose today or an earlier day.", dates_outside: "That day belongs to another bill. Choose a day within this one.",
   look: "Look", look_new: "New look", look_new_note: "One card for each tariff, with its pages in a row of buttons.",
   look_classic: "Classic look", look_classic_note: "The earlier dashboard, made of standard cards.",
 });
@@ -126,6 +131,16 @@ const boards = {
   },
 };
 
+/* The last day of a bill: `preview`, `save` or `remove`. A saved change moves every bill after it. */
+async function billEnd(hass, key, what, asked) {
+  const found = await hass.callWS({ type: `utility_tariffs/bill_end_${what}`, key, ...asked });
+  if (what === "preview") return found;
+  for (const id of Object.keys(boards.days)) if (id.startsWith(`${key} `)) delete boards.days[id];
+  devices.forget(key);
+  await Promise.all([store.refresh(hass, true), boards.refresh(hass, key, true)]);
+  return found;
+}
+
 /* What `utility_tariffs/devices` said about each range, and the list to choose devices from. */
 const devices = {
   held: {}, asked: {}, lists: {}, ran: {},
@@ -166,6 +181,10 @@ const devices = {
   /* Make one change. Every range is read again, as a change moves money between the rows. */
   async change(hass, key, change) {
     this.lists[key] = await hass.callWS({ type: "utility_tariffs/devices_change", key, ...change });
+    this.forget(key);
+  },
+
+  forget(key) {
     for (const id of Object.keys(this.asked)) if (id.startsWith(`${key} `)) { delete this.asked[id]; delete this.held[id]; }
   },
 };
@@ -661,7 +680,59 @@ function oldBillCard(view, bill) {
   const gap = before && before.whole && bill.whole ? bill.total - before.total : null;
   const day = `${view.say("days_note", { n: bill.days, amount: voice.money(bill.total / Math.max(bill.days, 1)) })} ${!before ? view.say("first_held") : gap === null || near(gap) ? "" : view.say(gap > 0 ? "more_than" : "less_than", { amount: voice.money(Math.abs(gap)) })}`;
   const plan = bill.plan && bill.plan !== view.tile.title ? view.note("plan_then", { plan: bill.plan }) : "";
-  return card(view.say("bill_for", { span: view.span(bill.start, bill.end) }), `<p class="note">${esc(day)}</p>${partNote(view, bill)}${waitNote(view, bill.waiting)}${table(view.say("bill_for", { span: view.span(bill.start, bill.end) }), heads, rows, [view.say("total"), voice.amount(bill.kwh, view.unit), voice.money(bill.total), before && voice.money(before.total)].filter((cell) => cell !== null))}${bill.price_changed ? view.note("changed_note") : ""}${plan}`, { aside: stepper(view) });
+  return card(view.say("bill_for", { span: view.span(bill.start, bill.end) }), `<p class="note">${esc(day)}</p>${billedNote(view, bill)}${partNote(view, bill)}${waitNote(view, bill.waiting)}${table(view.say("bill_for", { span: view.span(bill.start, bill.end) }), heads, rows, [view.say("total"), voice.amount(bill.kwh, view.unit), voice.money(bill.total), before && voice.money(before.total)].filter((cell) => cell !== null))}${bill.price_changed ? view.note("changed_note") : ""}${plan}`, { aside: stepper(view) });
+}
+
+/* ---- The dates of each bill ---- */
+
+/* The bill whose last day is being given. `end` is the last day it has now, and `day` and `amount`
+   are what was typed. */
+const freshDates = () => ({ end: null, day: "", amount: "", preview: null, failed: null, busy: false, all: false });
+const datesOf = (view) => (view.card.dates ??= freshDates());
+
+/* The total on the bill set against the meters, once both are known. */
+function billedNote(view, bill) {
+  if (bill.difference === null || bill.difference === undefined) return "";
+  if (near(bill.difference)) return view.note("billed_same");
+  const percent = bill.difference_percent === null ? "–" : `${view.voice.number(Math.abs(bill.difference_percent))}%`;
+  return view.note(bill.difference > 0 ? "billed_more" : "billed_less", { amount: view.voice.money(Math.abs(bill.difference)), percent });
+}
+
+const DATE_FAULTS = { bill_end_future: "dates_future", bill_end_outside: "dates_outside" };
+
+function previewOf(view) {
+  const { preview: bill, failed } = datesOf(view);
+  if (failed) return `<p class="note warn">${view.text(DATE_FAULTS[failed] ?? "dev_not_saved")}</p>`;
+  if (!bill) return "";
+  const values = { span: view.span(bill.start, bill.end), n: bill.days };
+  if (!bill.whole) return view.note("dates_part", { ...values, share: `${Math.round(bill.coverage * 100)}%` });
+  return `${view.note("dates_preview", { ...values, amount: view.voice.money(bill.total) })}${waitNote(view, bill.waiting)}${billedNote(view, bill)}`;
+}
+
+function dateForm(view, bill) {
+  const { day, amount, busy } = datesOf(view), latest = view.board.dates.today;
+  return `<div class="asking"><label for="bill-day">${view.text("dates_last")}</label><input type="date" id="bill-day" data-bill="day" min="${esc(bill.start)}" max="${esc(latest)}" value="${esc(day)}"><label for="bill-amount">${view.text("dates_total")}</label><input type="number" id="bill-amount" data-bill="amount" step="any" inputmode="decimal" autocomplete="off" value="${esc(amount)}"><div class="preview" id="bill-preview" aria-live="polite">${previewOf(view)}</div><div class="two">${button("datesave", "", view.text("dates_save"), "yes", busy ? "disabled" : "")}${bill.confirmed ? button("dateback", bill.end, view.text("dates_back"), "", busy ? "disabled" : "") : ""}${button("dateopen", bill.end, view.text("dev_cancel"))}</div></div>`;
+}
+
+/* Each bill with where its last day comes from, the one that is running first. */
+function datesCard(view) {
+  const dates = view.board?.dates;
+  if (!dates) return "";
+  const held = datesOf(view), bills = [{ ...dates, running: true }, ...view.bills.toReversed()], shown = held.all ? bills : bills.slice(0, FIRST_ROWS), left = bills.length - FIRST_ROWS;
+  const rows = shown.map((bill) => {
+    const open = held.end === bill.end, from = view.text(bill.confirmed ? "dates_confirmed" : bill.running ? "dates_running" : "dates_estimated");
+    const words = `<span><b>${esc(view.span(bill.start, bill.end))}</b><span class="soft">${from}</span></span>`;
+    return `<div class="picked">${isAdmin(view) ? button("dateopen", bill.end, `${words}${CHEVRON}`, "opens", `aria-expanded="${open}"`) : `<div class="opens">${words}</div>`}${open && isAdmin(view) ? dateForm(view, bill) : ""}</div>`;
+  }).join("");
+  const more = left > 0 ? wide("dateall", held.all ? view.say("dev_fewer") : view.say("dev_more", { n: left })) : "";
+  return card(view.say("dates_title"), `<span id="dates"></span>${isAdmin(view) ? view.note("dates_note") : ""}<div>${rows}</div>${more}`);
+}
+
+/* Asked only of someone who gave a last day before, about the bill that should have closed. */
+function dateAsk(view, what = "dateask") {
+  const end = view.board?.dates?.ask;
+  if (!end || !isAdmin(view)) return "";
+  return `<button type="button" class="needs" data-do="${what}" data-v="${what === "page" ? "bills" : esc(end)}">${ICONS.warn}<span>${view.text("dates_ask", { day: view.voice.day(end) })}</span>${CHEVRON}</button>`;
 }
 
 /* Up from the line is what each day cost, down from it what selling paid that day. */
@@ -736,16 +807,16 @@ function rivals(range) {
 const spanWords = (view, bills) => view.say(bills === 1 ? "span_1" : "span_n", { n: bills });
 
 function rangeButtons(view) {
-  const found = view.board.comparison, most = 12 / found.months, held = found.ranges.map((range) => range.bills);
+  const found = view.board.comparison, most = found.year, held = found.ranges.map((range) => range.bills);
   const shown = [...new Set([...RANGES.filter((n) => n <= most), ...held])].sort((a, b) => a - b);
-  const label = (n) => (n === 1 ? view.say("over_1") : n * found.months === 12 ? view.say("over_year") : view.say("over_n", { n }));
+  const label = (n) => (n === 1 ? view.say("over_1") : n === found.year ? view.say("over_year") : view.say("over_n", { n }));
   return `<div role="group" aria-label="${view.text("compare_over")}" class="overs">${shown.map((n) => `<button type="button" data-do="over" data-v="${n}" aria-pressed="${n === found.over}" ${held.includes(n) && found.select ? "" : "disabled"}>${esc(label(n))}</button>`).join("")}</div>`;
 }
 
 function rangeNote(view) {
-  const { ranges, longest, months } = view.board.comparison, best = (range) => range.cheapest ?? view.say("your_plan"), first = best(ranges[0]), last = best(ranges.at(-1));
+  const { ranges, longest, year } = view.board.comparison, best = (range) => range.cheapest ?? view.say("your_plan"), first = best(ranges[0]), last = best(ranges.at(-1));
   const flips = ranges.length < 2 ? "" : first === last && ranges.every((range) => best(range) === first) ? view.say("same_best") : first === last ? "" : view.say("flips", { first, last, n: longest });
-  return [flips, longest * months < 12 ? view.say("more_later") : "", view.say("range_needs")].filter(Boolean).join(" ");
+  return [flips, longest < year ? view.say("more_later") : "", view.say("range_needs")].filter(Boolean).join(" ");
 }
 
 function ranksCard(view) {
@@ -799,11 +870,11 @@ const DRAW = {
   overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), bestCard(view, 3, true), topDevicesCard(view)) + unsetCard(view),
   prices: (view) => grid(priceCard(view, true), bestCard(view, 5, false), ratesCard(view), changesCard(view)),
   home: (view) => grid(devicesCard(view), savedCard(view), sourcesCard(view), savedDaysCard(view), useCard(view), todayCard(view, false), heatCard(view)) + unsetCard(view),
-  bills: (view) => loose(linesCard(view), stackOf(daysCard(view), stackCard(view))),
+  bills: (view) => dateAsk(view) + loose(stackOf(linesCard(view), datesCard(view)), stackOf(daysCard(view), stackCard(view))),
   plan: (view) => loose(stackOf(ranksCard(view), waysCard(view)), switchCard(view)),
   // Gas, water and a utility of your own have one meter, so everything fits one page.
-  one: (view) => loose(...(view.st.known
-    ? [linesCard(view), stackOf(view.st.hours.some((v) => v !== null) ? todayCard(view, false) : "", daysCard(view), stackCard(view)), stackOf(ranksCard(view), waysCard(view)), switchCard(view)]
+  one: (view) => dateAsk(view) + loose(...(view.st.known
+    ? [stackOf(linesCard(view), datesCard(view)), stackOf(view.st.hours.some((v) => v !== null) ? todayCard(view, false) : "", daysCard(view), stackCard(view)), stackOf(ranksCard(view), waysCard(view)), switchCard(view)]
     : [estimateCard(view)]), ratesCard(view), changesCard(view)),
 };
 
@@ -886,7 +957,7 @@ details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-wei
 .tick{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:4px 0;cursor:pointer}.tick .soft{display:block;font-size:14px;line-height:19px;overflow-wrap:anywhere}.asking .tick input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--utt-bar)}
 .named{display:flex;flex-direction:column;gap:4px}.named.in{margin-left:34px}.named label,.asking>label:not(.tick){font-size:15px;color:var(--utt-soft)}
 .plainb,.two button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--utt-line);border-radius:10px;background:transparent;font-weight:600}.two .yes{border-color:transparent;background:var(--primary-text-color,#16202b);color:var(--utt-card)}.two{display:flex;flex-wrap:wrap;gap:8px}
-.asking input,.asking select{width:100%;font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--utt-line);border-radius:10px;background:var(--utt-card);color:inherit}
+.preview{display:flex;flex-direction:column;gap:6px;min-height:46px}.asking input,.asking select{width:100%;font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--utt-line);border-radius:10px;background:var(--utt-card);color:inherit}
 .plain{padding:40px 24px;text-align:center;color:var(--utt-soft)}
 .phone .wrap{padding:0 0 28px}.phone .banner{border-radius:0}.phone .wrap>.body{padding:0 16px}.body{display:flex;flex-direction:column;gap:16px}
 .phone .words{left:20px;top:12px}.phone .lead{font-size:17px;line-height:22px}.phone .big{font-size:42px}.phone .unit{font-size:18px}.phone .flowrow{font-size:16px;line-height:23px;max-width:74%}.phone .until{font-size:15px}
@@ -899,7 +970,7 @@ details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-wei
 class TariffDashboard extends HTMLElement {
   constructor() {
     super();
-    Object.assign(this, { bill: null, at: null, playing: null, page: null, folds: new Set(), dev: freshDevices() });
+    Object.assign(this, { bill: null, at: null, playing: null, page: null, folds: new Set(), dev: freshDevices(), dates: freshDates() });
   }
 
   static getStubConfig() { return { tariff: "electricity" }; }
@@ -995,6 +1066,7 @@ class TariffDashboard extends HTMLElement {
     if (what === "play") this.play();
     if (what === "energy") go(ENERGY);
     if (what.startsWith("dev")) this.devClicked(what, v);
+    if (what.startsWith("date")) this.dateClicked(what, v);
   }
 
   /* Draw for news from Home Assistant, but not under someone typing, with a choice open or holding
@@ -1003,6 +1075,7 @@ class TariffDashboard extends HTMLElement {
     if (this.playing) return;
     if (this.at !== null) { this.draw(true); return; }
     const typing = this.shadowRoot?.activeElement?.matches?.("input[type=text], select");
+    if (this.dates.end && (this.page === "bills" || this.tile()?.service !== "electricity")) return;
     if (this.dev.choosing && (this.dev.asking || typing) && this.page === "home") return;
     this.draw();
   }
@@ -1022,6 +1095,67 @@ class TariffDashboard extends HTMLElement {
     if (what === "devcosts") this.useCosts(v === "replace");
     this.draw();
     return undefined;
+  }
+
+  dateClicked(what, v) {
+    const { dates } = this;
+    if (what === "datesave") return this.changeDate("save");
+    if (what === "dateback") return this.changeDate("remove", v);
+    if (what === "dateall") dates.all = !dates.all;
+    if (what === "dateopen" && dates.end === v) this.dates = { ...freshDates(), all: dates.all };
+    else if (what === "dateopen" || what === "dateask") return this.openDate(v);
+    this.draw();
+    return undefined;
+  }
+
+  /* Open a bill with the last day and the total it has now. */
+  openDate(end) {
+    const { bills, dates } = boards.held[this.tile().key], bill = bills.find((one) => one.end === end) ?? dates;
+    this.dates = { ...freshDates(), all: this.dates.all, end, day: end < dates.today ? end : dates.today, amount: bill.billed ?? "" };
+    this.draw();
+    const form = this.shadowRoot.querySelector("#bill-day");
+    form?.scrollIntoView({ block: "center" });
+    form?.focus({ preventScroll: true });
+    this.previewDate();
+  }
+
+  asked() {
+    const { end, day, amount } = this.dates;
+    return { last_day: day, replaces: end, ...(amount === "" || amount === null ? {} : { amount: Number(amount) }) };
+  }
+
+  /* Say what the bill would be with what is typed. Only that line changes, not the form under a hand. */
+  async previewDate() {
+    const { dates } = this;
+    if (!dates.day) return;
+    const asked = this.asked(), number = dates.number = (dates.number ?? 0) + 1;
+    let answer = { preview: null, failed: null };
+    try {
+      answer.preview = await billEnd(this._hass, this.tile().key, "preview", asked);
+    } catch (err) {
+      answer.failed = err?.code ?? "failed";
+    }
+    if (this.dates !== dates || dates.number !== number) return; // another day was typed meanwhile
+    Object.assign(dates, answer);
+    const line = this.shadowRoot.querySelector("#bill-preview");
+    if (line) line.innerHTML = previewOf(new View(this, this.tile(), story(this.tile(), this._hass, null)));
+  }
+
+  /* Save the last day typed, or go back to the estimate. The bill that was open is followed. */
+  async changeDate(what, end) {
+    const { dates } = this;
+    if (what === "save" && !dates.day) return;
+    dates.busy = true;
+    this.draw();
+    try {
+      await billEnd(this._hass, this.tile().key, what, what === "save" ? this.asked() : { last_day: end });
+      this.dates = { ...freshDates(), all: dates.all };
+      if (this.bill === dates.end) this.bill = what === "save" ? dates.day : null;
+    } catch (err) {
+      console.error("Utility Tariffs: could not save the bill's last day", err);
+      Object.assign(dates, { busy: false, preview: null, failed: err?.code ?? "failed" });
+    }
+    this.draw();
   }
 
   /* Open or close the page that chooses devices, and stay with the card, which changes height. */
@@ -1064,7 +1198,8 @@ class TariffDashboard extends HTMLElement {
 
   /* A name is saved when it is left, and a holder when it is picked. */
   async changed(event) {
-    const { name, group } = event.target.dataset, value = event.target.value.trim();
+    const { name, group, bill } = event.target.dataset, value = event.target.value.trim();
+    if (bill) { this.dates[bill] = value; await this.previewDate(); return; }
     if (name) {
       const sensor = this.sensor(name);
       if (value) sensor.name = value;
@@ -1109,6 +1244,7 @@ class TariffDashboard extends HTMLElement {
   }
 
   dragged(event) {
+    if (event.target.dataset.bill) this.dates[event.target.dataset.bill] = event.target.value; // a draw keeps what is typed
     if (event.target.dataset.do !== "slide") return;
     const stops = this.stops(), i = Number(event.target.value);
     this.stop();
@@ -1148,7 +1284,7 @@ class TariffDashboard extends HTMLElement {
     const line = (text, what, page = "") => `<button type="button" class="needs" data-do="${what}" data-v="${page}">${ICONS.warn}<span><b>${view.text("needs")}</b> ${esc(text)}</span>${CHEVRON}</button>`;
     if (view.st.old) return line(view.say("needs_old"), "repairs");
     if (!view.st.metered) return line(view.say("needs_meter"), "settings");
-    return view.tile.cheaper ? line(cheaperText(view.st), "page", "plan") : "";
+    return dateAsk(view, "page") || (view.tile.cheaper ? line(cheaperText(view.st), "page", "plan") : "");
   }
 
   body(view, page) { return `${page === "overview" ? this.needs(view) : ""}${DRAW[view.st.electricity ? page : "one"](view)}`; }
@@ -1256,4 +1392,4 @@ if (typeof document !== "undefined") {
   const again = setInterval(() => { define(); if (++tries > 300) clearInterval(again); }, 100);
 }
 
-export { View, DRAW, boards, devices, freshDevices, bannerWords, rangeOf, rangeNote, TariffDashboard, DashboardEditor };
+export { View, DRAW, boards, devices, freshDevices, freshDates, bannerWords, rangeOf, rangeNote, TariffDashboard, DashboardEditor };

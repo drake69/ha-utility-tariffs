@@ -15,13 +15,12 @@ from utility_tariffs_lib.tariff import (
     SavingsOptions,
     SlotDay,
     SlotHistory,
-    bill_period_bounds,
     definition_savings_revised,
     price_period_revised,
 )
 
 from .bill import joined
-from .bill_period import period_dates
+from .bill_period import bill_bounds
 from .const import CONF_BATTERY_CAPACITY, CONF_BATTERY_WEAR
 from .coordinator import TariffData
 from .in_force import InForce, in_force
@@ -126,8 +125,7 @@ def saving_so_far(
 
 def _first_day(plan: InForce, day: date) -> date:
     """The first day of the bill period that holds *day*."""
-    start_day, months, start_month = period_dates(plan.plans[-1].definition, plan.rules)
-    return bill_period_bounds(start_day, day, months, start_month)[0]
+    return bill_bounds(plan.plans[-1].definition, plan.rules, day)[0]
 
 
 def battery_saving(

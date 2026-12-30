@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import replace
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
@@ -13,7 +13,7 @@ from homeassistant.core import HomeAssistant
 from utility_tariffs_lib.tariff import PriceSlot, price_period
 from utility_tariffs_lib.tariffstore import folder_reader
 
-from custom_components.utility_tariffs.bill import supply_view
+from custom_components.utility_tariffs.bill import bill_so_far, supply_view
 from custom_components.utility_tariffs.bill_days import day_bill
 from custom_components.utility_tariffs.const import CONF_IMPORT_ENERGY
 from custom_components.utility_tariffs.pair import merge_slots
@@ -150,3 +150,7 @@ async def test_a_day_of_a_pair_is_the_two_plans_priced_for_it(
 
     assert paired.priced.total == own.priced.total + supply.priced.total
     assert set(paired.priced.root.children) == {"network", "supply"}
+
+    read = {"bill_ends": [{"last_day": "2026-11-09", "amount": None}]}
+    bill = bill_so_far(history, coordinator.data, read, datetime(2026, 11, 14, 12, tzinfo=UTC))
+    assert (bill.first_day, bill.next_first_day) == (date(2026, 11, 10), date(2026, 12, 10))

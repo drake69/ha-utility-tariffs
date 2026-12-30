@@ -8,9 +8,12 @@ Each release has a section here. The release workflow publishes the section for 
 **Upgrading**
 
 - On a network plan and a supply plan, the hourly import cost for the Energy dashboard was too low: it left out the energy price of the supply plan. The whole history is written again when Home Assistant starts, so past days on that dashboard go up to what they really cost.
+- This version needs tariff library 0.23.0. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more.
 
 **Added**
 
+- **Bills that end early or late.** Open **Bills** on the dashboard and tap a bill under **Your bill dates** to give its real last day. That bill, the next one and the forecast follow it, worked out from the history you already hold. Give the bill's total as well and it is compared with your meter. The actions `set_bill_end` and `remove_bill_end` do the same. If your bills always start on the same day, nothing changes. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#bills-that-end-early-or-late).
+- **Bills counted in days.** For a supplier that bills every 28 days, or any number from 20 to 366, give the days in one bill and the first day of any bill on the Bills page under **Configure**.
 - **When solar and the battery pay for themselves.** Type what each cost and the day it was installed under **Configure > Payback**, and a sensor gives the day it is forecast to have paid for itself. It uses the saving of the last 365 days, so it stays unknown until a year is recorded. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#when-solar-and-a-battery-pay-for-themselves).
 - **A note where plans hold the whole bill.** In a country where only some suppliers or areas are missing, the plan page now says that each plan listed holds every charge on the bill. **Tariff summary** has it as `whole_bill`.
 

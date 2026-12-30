@@ -28,21 +28,20 @@ from utility_tariffs_lib.tariff import (
     Revision,
     SlotHistory,
     TariffDefinition,
+    bill_dates,
     price_period,
 )
 from utility_tariffs_lib.tariffranking import (
     Candidate,
     DayRange,
     SearchResult,
-    Unit,
     Usage,
-    Window,
-    ranges,
+    bill_ranges,
     search,
     with_export_rate,
 )
 
-from .bill_period import period_dates, period_rules
+from .bill_period import period_rules
 from .const import (
     COMPARE_BILLS,
     COMPARE_LONGEST,
@@ -74,7 +73,8 @@ _LOG = logging.getLogger(__name__)
 RANK_HOUR = 0
 RANK_MINUTE = 30  # after the day's slots are final
 ISSUE_ID = "cheaper_plan"
-BILLS_IN_A_YEAR = 12  # plans are compared over a year at most, so each season counts once
+MONTHS_IN_A_YEAR = 12
+DAYS_IN_A_YEAR = 365  # plans are compared over a year at most, so each season counts once
 WHOLE_BILL = 0.95  # the share of a period's half hours a bill needs to count as a whole bill
 
 
@@ -97,7 +97,8 @@ class PlanRanker:
         self.rankings: dict[int, PlanRanking] = {}
         # Each range line by line on each plan its ranking lists, by plan name.
         self.range_lines: dict[int, dict[str, list[dict[str, Any]]]] = {}
-        self.months = 1  # in one bill, so that a reader can tell a year of bills
+        self.months = 1  # in one bill
+        self.bills_in_year = MONTHS_IN_A_YEAR  # so that a reader can tell a year of bills
 
     @property
     def ranking(self) -> PlanRanking | None:
@@ -127,6 +128,14 @@ class PlanRanker:
         """Suggest again, or not, once another range was chosen."""
         if self.compared is not None:
             self._report(self.compared)
+
+    async def async_rank_again(self) -> None:
+        """Price every plan again now, and show the result."""
+        try:
+            await self.async_refresh(dt_util.now().date())
+        except (ValueError, OSError, KeyError, TypeError) as err:
+            _LOG.warning("The plan ranking could not be worked out: %s", err)
+        self._coordinator.async_update_listeners()
 
     async def async_refresh(self, today: date) -> PlanRanking | None:
         """Price every plan again. Returns the new ranking, or None when none could be made."""
@@ -187,10 +196,13 @@ class PlanRanker:
 
     def _year(self, through: date, rules: PeriodRules) -> Sequence[DayRange]:
         """The whole bills of the last year, the oldest first."""
-        start_day, months, _month = period_dates(self._coordinator.data.definition, rules)
-        self.months = months
-        window = Window(Unit.BILLS, BILLS_IN_A_YEAR // months)
-        return ranges(window, through, start_day, months)
+        dates = bill_dates(self._coordinator.data.definition, rules)
+        self.months = dates.months
+        self.bills_in_year = (
+            MONTHS_IN_A_YEAR // dates.months if dates.every_days is None
+            else max(1, round(DAYS_IN_A_YEAR / dates.every_days))
+        )
+        return bill_ranges(self.bills_in_year, through, dates)
 
     async def _rank(
         self, compared: _Comparison, spans: Sequence[DayRange]
@@ -255,20 +267,15 @@ class PlanRanker:
         entry = self._coordinator.fuel
         hass = self._coordinator.hass
 
-        async def run() -> None:
-            try:
-                await self.async_refresh(dt_util.now().date())
-            except (ValueError, OSError, KeyError, TypeError) as err:
-                _LOG.warning("The plan ranking could not be worked out: %s", err)
-            self._coordinator.async_update_listeners()
-
         @callback
-        def daily(_now: object) -> None:
-            entry.async_create_background_task(hass, run(), "utility_tariffs plan ranking")
+        def rank(_now: object = None) -> None:
+            entry.async_create_background_task(
+                hass, self.async_rank_again(), "utility_tariffs plan ranking"
+            )
 
-        entry.async_create_background_task(hass, run(), "utility_tariffs plan ranking")
+        rank()
         entry.async_on_unload(
-            async_track_time_change(hass, daily, hour=RANK_HOUR, minute=RANK_MINUTE, second=0)
+            async_track_time_change(hass, rank, hour=RANK_HOUR, minute=RANK_MINUTE, second=0)
         )
         entry.async_on_unload(lambda: ir.async_delete_issue(hass, DOMAIN, ISSUE_ID))
 

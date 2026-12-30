@@ -403,5 +403,22 @@
   "run_solar": "Solar versorgt Ihr Haus",
   "run_battery": "Die Batterie versorgt Ihr Haus",
   "run_grid": "Das Netz versorgt Ihr Haus",
-  "run_quiet": "In Ihrem Haus ist es ruhig"
+  "run_quiet": "In Ihrem Haus ist es ruhig",
+  "dates_title": "Ihre Rechnungsdaten",
+  "dates_note": "Eine Rechnung kann ein paar Tage früher oder später enden. Wenn Ihre kommt, geben Sie hier ihren letzten Tag an, und alle Zahlen richten sich danach. Die anderen Rechnungen bleiben geschätzt.",
+  "dates_estimated": "Geschätzt",
+  "dates_confirmed": "Von Ihrer Rechnung",
+  "dates_running": "Läuft gerade, geschätzt",
+  "dates_last": "Letzter Tag dieser Rechnung",
+  "dates_total": "Rechnungsbetrag, wenn Sie ihn vergleichen möchten",
+  "dates_save": "Speichern",
+  "dates_back": "Zurück zur Schätzung",
+  "dates_preview": "{span}, {n} Tage. Laut Ihrem Zähler sind es {amount}.",
+  "dates_part": "{span}, {n} Tage. Ihr Zähler hat nur {share} davon erfasst, daher gibt es keinen Betrag zum Vergleichen.",
+  "billed_more": "Ihre Rechnung ist {amount} höher, als Ihr Zähler ergibt ({percent}).",
+  "billed_less": "Ihre Rechnung ist {amount} niedriger, als Ihr Zähler ergibt ({percent}).",
+  "billed_same": "Ihre Rechnung stimmt mit Ihrem Zähler überein.",
+  "dates_ask": "Ist Ihre Rechnung da? Sie sollte am {day} enden. Prüfen Sie ihren letzten Tag.",
+  "dates_future": "Dieser Tag liegt in der Zukunft. Wählen Sie heute oder einen früheren Tag.",
+  "dates_outside": "Dieser Tag gehört zu einer anderen Rechnung. Wählen Sie einen Tag innerhalb dieser Rechnung."
 }

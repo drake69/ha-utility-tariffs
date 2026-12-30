@@ -24,7 +24,7 @@ from utility_tariffs_lib.tariff import (
     start_month_of,
 )
 
-from .bill_period import plan_rules
+from .bill_period import bill_starts, plan_rules
 from .const import CONF_BILL_MONTHS, CONF_BILL_START_DAY, CONF_BILL_START_MONTH
 from .coordinator import TariffData
 from .plan_memory import plans_between
@@ -65,7 +65,10 @@ def network_view(data: TariffData) -> TariffData:
 
 def in_step(data: TariffData, options: Mapping[str, Any]) -> dict[str, Any]:
     """The bill dates the household set, else the supply plan's, so both plans bill the same
-    days, as the bill is one document."""
+    days, as the bill is one document.
+
+    Where real bills say which day is usual, the supply plan's own day is no longer needed, and
+    would count as a day the household chose."""
     assert data.pair is not None  # noqa: S101  only called for a pair
     definition = data.pair.definition
     own = {
@@ -73,6 +76,8 @@ def in_step(data: TariffData, options: Mapping[str, Any]) -> dict[str, Any]:
         CONF_BILL_MONTHS: months_of(definition),
         CONF_BILL_START_MONTH: start_month_of(definition),
     }
+    if bill_starts(options):
+        del own[CONF_BILL_START_DAY]
     return {**options, **{key: value for key, value in own.items() if not options.get(key)}}
 
 
@@ -254,6 +259,13 @@ def last_bill(
     previous = _across_plans(history, data, options, (last_day, ()))
     held = previous is not None and previous.coverage > 0 and is_priced(previous)
     return previous if held else None
+
+
+def bill_through(
+    history: SlotHistory, data: TariffData, options: Mapping[str, Any], last_day: date
+) -> RevisedBill | None:
+    """The bill that holds *last_day*, through that day, priced as an earlier bill is."""
+    return _across_plans(history, data, options, (last_day, ()))
 
 
 def earlier_bills(

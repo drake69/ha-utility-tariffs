@@ -184,6 +184,67 @@ check_bill:
       selector:
         boolean:
 
+set_bill_end:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    service:
+      default: electricity
+      selector:
+        select:
+          options:
+            - electricity
+            - gas
+            - water
+            - custom
+          translation_key: service
+    utility:
+      example: LPG tank
+      selector:
+        text:
+    last_day:
+      required: true
+      selector:
+        date:
+    amount:
+      selector:
+        number:
+          min: -1000000
+          max: 1000000
+          step: any
+    replaces:
+      selector:
+        date:
+
+remove_bill_end:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    service:
+      default: electricity
+      selector:
+        select:
+          options:
+            - electricity
+            - gas
+            - water
+            - custom
+          translation_key: service
+    utility:
+      example: LPG tank
+      selector:
+        text:
+    last_day:
+      required: true
+      selector:
+        date:
+
 get_prices:
   fields:
     config_entry_id:

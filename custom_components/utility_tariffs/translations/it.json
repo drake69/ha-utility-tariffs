@@ -1170,6 +1170,8 @@
           "conditions": "Cosa ha o fa",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
+          "bill_days": "Giorni in una bolletta",
+          "bill_from": "Primo giorno di una di queste bollette",
           "connected_load_kw": "Potenza impegnata (kW)"
         },
         "data_description": {
@@ -1178,6 +1180,8 @@
           "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
+          "bill_days": "Solo se il tuo fornitore conta i giorni, per esempio una bolletta ogni 28 giorni. Sostituisce il giorno del mese e i mesi qui sopra. Lascia vuoto per bollette a mesi.",
+          "bill_from": "Va bene una bolletta qualsiasi. Le altre si contano da quella, prima e dopo.",
           "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
         }
       },
@@ -1492,6 +1496,8 @@
           "conditions": "Cosa ha o fa",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
+          "bill_days": "Giorni in una bolletta",
+          "bill_from": "Primo giorno di una di queste bollette",
           "connected_load_kw": "Potenza impegnata (kW)"
         },
         "data_description": {
@@ -1500,6 +1506,8 @@
           "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
+          "bill_days": "Solo se il tuo fornitore conta i giorni, per esempio una bolletta ogni 28 giorni. Sostituisce il giorno del mese e i mesi qui sopra. Lascia vuoto per bollette a mesi.",
+          "bill_from": "Va bene una bolletta qualsiasi. Le altre si contano da quella, prima e dopo.",
           "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
         }
       },
@@ -1564,7 +1572,8 @@
       "cost_and_day": "Un costo richiede il giorno di installazione, e il giorno richiede un costo. Compila entrambi o lascia entrambi vuoti.",
       "day_in_future": "Scegli oggi o un giorno precedente.",
       "gas_needs_factor": "Questo contatore misura il gas a volume. Inserisci l'energia di 1 m³ di gas, dalla bolletta.",
-      "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume."
+      "gas_needs_volume": "Il tuo prezzo è al m³, quindi scegli un contatore che misura il gas a volume.",
+      "bill_from_needed": "Indica il primo giorno di una delle tue bollette, così le altre si contano da lì."
     },
     "abort": {
       "cannot_connect": "Impossibile leggere l'archivio delle tariffe. Controlla la connessione e riprova.",
@@ -1712,6 +1721,58 @@
         "notify": {
           "name": "Notifica",
           "description": "Crea una notifica quando la bolletta differisce più della soglia."
+        }
+      }
+    },
+    "set_bill_end": {
+      "name": "Imposta l'ultimo giorno di una bolletta",
+      "description": "Salva l'ultimo giorno di una bolletta arrivata. Quella bolletta, la successiva e la previsione lo seguono, e quelle dopo restano stimate in base al giorno abituale.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa in cui cercare."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare: elettricità, gas o acqua. Elettricità se omesso."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Ultimo giorno",
+          "description": "L'ultimo giorno della bolletta, incluso."
+        },
+        "amount": {
+          "name": "Importo",
+          "description": "Il totale della bolletta, da confrontare con i tuoi contatori. Facoltativo."
+        },
+        "replaces": {
+          "name": "Al posto di",
+          "description": "L'ultimo giorno che questa bolletta ha adesso, se è lontano da quello giusto. Facoltativo."
+        }
+      }
+    },
+    "remove_bill_end": {
+      "name": "Togli l'ultimo giorno di una bolletta",
+      "description": "Dimentica un ultimo giorno salvato, così quella bolletta torna a essere stimata.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa in cui cercare."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare: elettricità, gas o acqua. Elettricità se omesso."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Ultimo giorno",
+          "description": "L'ultimo giorno salvato da dimenticare."
         }
       }
     },
@@ -2101,6 +2162,15 @@
     },
     "file_not_allowed": {
       "message": "Home Assistant non può leggere {file}. Mettilo nella cartella www o media della configurazione, o aggiungi la sua cartella a allowlist_external_dirs."
+    },
+    "bill_end_future": {
+      "message": "Quel giorno non è ancora arrivato. Scegli oggi o un giorno precedente."
+    },
+    "bill_end_outside": {
+      "message": "Quel giorno appartiene a un'altra bolletta. Scegli un giorno di questa."
+    },
+    "bill_end_not_saved": {
+      "message": "Nessuna bolletta è salvata con quell'ultimo giorno."
     }
   },
   "issues": {

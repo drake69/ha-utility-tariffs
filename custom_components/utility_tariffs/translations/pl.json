@@ -1170,6 +1170,8 @@
           "conditions": "Co masz lub robisz",
           "bill_months": "Liczba miesięcy w jednym rachunku",
           "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
+          "bill_days": "Liczba dni w jednym rachunku",
+          "bill_from": "Pierwszy dzień jednego z tych rachunków",
           "connected_load_kw": "Moc przyłączeniowa (kW)"
         },
         "data_description": {
@@ -1178,6 +1180,8 @@
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
+          "bill_days": "Tylko gdy dostawca liczy dni, na przykład rachunek co 28 dni. Zastępuje dzień miesiąca i liczbę miesięcy powyżej. Zostaw puste przy rachunkach miesięcznych.",
+          "bill_from": "Wystarczy dowolny rachunek. Pozostałe są liczone od niego, wstecz i do przodu.",
           "connected_load_kw": "Tylko dla taryfy, która nalicza opłatę za kW mocy przyłączeniowej (umownej). Znajdziesz ją na rachunku lub w umowie. Bez niej ta taryfa nie pokaże rachunku."
         }
       },
@@ -1492,6 +1496,8 @@
           "conditions": "Co masz lub robisz",
           "bill_months": "Liczba miesięcy w jednym rachunku",
           "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
+          "bill_days": "Liczba dni w jednym rachunku",
+          "bill_from": "Pierwszy dzień jednego z tych rachunków",
           "connected_load_kw": "Moc przyłączeniowa (kW)"
         },
         "data_description": {
@@ -1500,6 +1506,8 @@
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
+          "bill_days": "Tylko gdy dostawca liczy dni, na przykład rachunek co 28 dni. Zastępuje dzień miesiąca i liczbę miesięcy powyżej. Zostaw puste przy rachunkach miesięcznych.",
+          "bill_from": "Wystarczy dowolny rachunek. Pozostałe są liczone od niego, wstecz i do przodu.",
           "connected_load_kw": "Tylko dla taryfy, która nalicza opłatę za kW mocy przyłączeniowej (umownej). Znajdziesz ją na rachunku lub w umowie. Bez niej ta taryfa nie pokaże rachunku."
         }
       },
@@ -1564,7 +1572,8 @@
       "cost_and_day": "Koszt wymaga dnia montażu, a dzień wymaga kosztu. Wypełnij oba pola albo zostaw oba puste.",
       "day_in_future": "Wybierz dzisiaj lub wcześniejszy dzień.",
       "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku.",
-      "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo."
+      "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo.",
+      "bill_from_needed": "Podaj pierwszy dzień jednego z rachunków, aby można było od niego policzyć pozostałe."
     },
     "abort": {
       "cannot_connect": "Nie udało się odczytać magazynu taryf. Sprawdź połączenie i spróbuj ponownie.",
@@ -1712,6 +1721,58 @@
         "notify": {
           "name": "Powiadom",
           "description": "Utwórz powiadomienie, gdy rachunek różni się o więcej niż próg."
+        }
+      }
+    },
+    "set_bill_end": {
+      "name": "Ustaw ostatni dzień rachunku",
+      "description": "Zapisuje ostatni dzień rachunku, który przyszedł. Ten rachunek, następny i prognoza się do niego dostosują, a późniejsze są nadal szacowane według zwykłego dnia.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Ostatni dzień",
+          "description": "Ostatni dzień rachunku, włącznie."
+        },
+        "amount": {
+          "name": "Kwota",
+          "description": "Suma na rachunku, do porównania z licznikami. Opcjonalnie."
+        },
+        "replaces": {
+          "name": "Zamiast",
+          "description": "Ostatni dzień, który ten rachunek ma teraz, gdy jest daleko od właściwego. Opcjonalnie."
+        }
+      }
+    },
+    "remove_bill_end": {
+      "name": "Usuń ostatni dzień rachunku",
+      "description": "Zapomina zapisany ostatni dzień, więc ten rachunek jest znowu szacowany.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Ostatni dzień",
+          "description": "Zapisany ostatni dzień do zapomnienia."
         }
       }
     },
@@ -2101,6 +2162,15 @@
     },
     "file_not_allowed": {
       "message": "Home Assistant nie może odczytać {file}. Umieść go w folderze www lub media konfiguracji albo dodaj jego folder do allowlist_external_dirs."
+    },
+    "bill_end_future": {
+      "message": "Ten dzień jeszcze nie nadszedł. Wybierz dzisiaj lub wcześniejszy dzień."
+    },
+    "bill_end_outside": {
+      "message": "Ten dzień należy do innego rachunku. Wybierz dzień z tego rachunku."
+    },
+    "bill_end_not_saved": {
+      "message": "Nie ma zapisanego rachunku z takim ostatnim dniem."
     }
   },
   "issues": {

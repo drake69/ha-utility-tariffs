@@ -1170,6 +1170,8 @@
           "conditions": "What you have or do",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
+          "bill_days": "Days in one bill",
+          "bill_from": "First day of one of those bills",
           "connected_load_kw": "Connected load (kW)"
         },
         "data_description": {
@@ -1178,6 +1180,8 @@
           "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
+          "bill_days": "Only when your supplier counts days, such as a bill every 28 days. It replaces the day of the month and the months above. Leave empty for bills by the month.",
+          "bill_from": "Any one bill will do. The others are counted from it, before and after.",
           "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
         }
       },
@@ -1492,6 +1496,8 @@
           "conditions": "What you have or do",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
+          "bill_days": "Days in one bill",
+          "bill_from": "First day of one of those bills",
           "connected_load_kw": "Connected load (kW)"
         },
         "data_description": {
@@ -1500,6 +1506,8 @@
           "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
+          "bill_days": "Only when your supplier counts days, such as a bill every 28 days. It replaces the day of the month and the months above. Leave empty for bills by the month.",
+          "bill_from": "Any one bill will do. The others are counted from it, before and after.",
           "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
         }
       },
@@ -1564,7 +1572,8 @@
       "cost_and_day": "A cost needs the day it was installed, and the day needs a cost. Fill in both, or leave both empty.",
       "day_in_future": "Choose today or an earlier day.",
       "gas_needs_factor": "This meter counts gas by volume. Fill in the energy in 1 m³ of gas, from your bill.",
-      "gas_needs_volume": "Your price is per m³, so choose a meter that counts gas by volume."
+      "gas_needs_volume": "Your price is per m³, so choose a meter that counts gas by volume.",
+      "bill_from_needed": "Give the first day of one of your bills, so the others can be counted from it."
     },
     "abort": {
       "cannot_connect": "The tariff store could not be read. Check the connection and try again.",
@@ -1712,6 +1721,58 @@
         "notify": {
           "name": "Notify",
           "description": "Create a notification when the bill differs by more than the threshold."
+        }
+      }
+    },
+    "set_bill_end": {
+      "name": "Set a bill's last day",
+      "description": "Saves the last day of a bill that came. That bill, the next one and the forecast follow it, and later bills are still estimated from the usual day.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff to search."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Last day",
+          "description": "The last day of the bill, included."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "The total on the bill, to compare with your meters. Optional."
+        },
+        "replaces": {
+          "name": "In place of",
+          "description": "The last day this bill has now, when it is far from the right one. Optional."
+        }
+      }
+    },
+    "remove_bill_end": {
+      "name": "Remove a bill's last day",
+      "description": "Forgets a last day you saved, so that bill is estimated again.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff to search."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Last day",
+          "description": "The saved last day to forget."
         }
       }
     },
@@ -2101,6 +2162,15 @@
     },
     "file_not_allowed": {
       "message": "Home Assistant may not read {file}. Put it in the www or media folder of your configuration, or add its folder to allowlist_external_dirs."
+    },
+    "bill_end_future": {
+      "message": "That day has not come yet. Choose today or an earlier day."
+    },
+    "bill_end_outside": {
+      "message": "That day belongs to another bill. Choose a day within this one."
+    },
+    "bill_end_not_saved": {
+      "message": "No bill is saved with that last day."
     }
   },
   "issues": {

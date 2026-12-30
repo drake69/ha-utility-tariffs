@@ -11,7 +11,9 @@ from utility_tariffs_lib.tariff import RevisedBill
 
 from .bill import earlier_bills, waiting_attributes
 from .bill_days import DayRows
+from .bill_ends import against_meters, saved_ends
 from .bill_lines import revised_lines
+from .bill_period import dates_mark
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .plan_memory import name_on
@@ -73,9 +75,15 @@ class LastBillSensor(TariffEntity, SensorEntity):
         first, latest = bill.pieces[0][1], bill.latest
         pieces = [piece for _, piece in bill.pieces]
         bills = self._bills(bill)
+        last_day = latest.next_first_day - timedelta(days=1)
+        saved = saved_ends(self.coordinator.fuel.options)
+        billed = saved.get(last_day)
         return {
             "period_start": first.first_day.isoformat(),
-            "period_end": (latest.next_first_day - timedelta(days=1)).isoformat(),
+            "period_end": last_day.isoformat(),
+            "dates_confirmed": last_day in saved,
+            "billed": billed,
+            **against_meters(bill, billed),
             "days_priced": sum(piece.days for piece in pieces),
             "days_in_period": latest.period_days,
             "coverage": round(bill.coverage, 3),
@@ -96,10 +104,14 @@ class LastBillSensor(TariffEntity, SensorEntity):
         if accountant is None:
             return []
         data = self.coordinator.data
-        key = (last.latest.through, float(last.total), id(data.definition), len(data.past_plans))
+        options = self.coordinator.fuel.options
+        key = (
+            last.latest.through, float(last.total), id(data.definition), len(data.past_plans),
+            dates_mark(options),
+        )
         if self._earlier[0] != key:
             bills = earlier_bills(
-                accountant.store.history, data, self.coordinator.fuel.options, dt_util.now()
+                accountant.store.history, data, options, dt_util.now()
             )
             self._earlier = (key, with_days([self._summary(bill) for bill in reversed(bills)]))
         return self._earlier[1]

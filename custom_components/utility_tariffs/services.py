@@ -23,6 +23,7 @@ from utility_tariffs_lib.tariff import (
 from .backfill import Filler
 from .bill import bill_so_far
 from .bill_check import check_period, difference
+from .bill_ends import BillEnd, BillEndRefused, async_remove_end, async_save_end
 from .bill_summary import render_bill_html
 from .const import (
     ALL_SERVICES,
@@ -49,6 +50,8 @@ if TYPE_CHECKING:
 SERVICE_FIND_WINDOW = "find_window"
 SERVICE_FIND_CHEAPEST_SLOTS = "find_cheapest_slots"
 SERVICE_CHECK_BILL = "check_bill"
+SERVICE_SET_BILL_END = "set_bill_end"
+SERVICE_REMOVE_BILL_END = "remove_bill_end"
 SERVICE_GET_PRICES = "get_prices"
 SERVICE_BILL_SUMMARY = "bill_summary"
 SERVICE_BACKFILL = "backfill"
@@ -109,6 +112,26 @@ CHECK_BILL_SCHEMA: Any = vol.Schema(
             vol.Coerce(float), vol.Range(min=0, max=1000)
         ),
         vol.Optional("notify", default=False): cv.boolean,
+    }
+)
+
+SET_BILL_END_SCHEMA: Any = vol.Schema(
+    {
+        vol.Required(ATTR_ENTRY): cv.string,
+        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+        vol.Optional(ATTR_UTILITY): cv.string,
+        vol.Required("last_day"): cv.date,
+        vol.Optional("amount"): vol.Coerce(Decimal),
+        vol.Optional("replaces"): cv.date,
+    }
+)
+
+REMOVE_BILL_END_SCHEMA: Any = vol.Schema(
+    {
+        vol.Required(ATTR_ENTRY): cv.string,
+        vol.Optional(ATTR_SERVICE, default=SERVICE_ELECTRICITY): vol.In(ALL_SERVICES),
+        vol.Optional(ATTR_UTILITY): cv.string,
+        vol.Required("last_day"): cv.date,
     }
 )
 
@@ -368,6 +391,27 @@ def _notify_gap(hass: HomeAssistant, reply: dict[str, Any], first: date, last: d
     )
 
 
+async def _set_bill_end(call: ServiceCall) -> ServiceResponse:
+    """Save the last day of a bill that came. Every bill and estimate then follows it."""
+    coordinator = _coordinator(call)
+    if coordinator.accountant is None:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_meter")
+    end = BillEnd(call.data["last_day"], call.data.get("amount"))
+    try:
+        bill = await async_save_end(coordinator, end, call.data.get("replaces"))
+    except BillEndRefused as err:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key=err.key) from err
+    return {**bill, "currency": coordinator.data.definition.currency}
+
+
+async def _remove_bill_end(call: ServiceCall) -> None:
+    """Forget a saved last day, so that bill is estimated again."""
+    try:
+        await async_remove_end(_coordinator(call), call.data["last_day"])
+    except BillEndRefused as err:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key=err.key) from err
+
+
 async def _get_prices(call: ServiceCall) -> ServiceResponse:
     """The held prices that overlap the range, cut to it. Defaults to the next 24 hours."""
     data = _coordinator(call).data
@@ -583,6 +627,16 @@ def async_register_services(hass: HomeAssistant) -> None:
         _check_bill,
         schema=CHECK_BILL_SCHEMA,
         supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_SET_BILL_END,
+        _set_bill_end,
+        schema=SET_BILL_END_SCHEMA,
+        supports_response=SupportsResponse.OPTIONAL,
+    )
+    hass.services.async_register(
+        DOMAIN, SERVICE_REMOVE_BILL_END, _remove_bill_end, schema=REMOVE_BILL_END_SCHEMA
     )
     hass.services.async_register(
         DOMAIN,

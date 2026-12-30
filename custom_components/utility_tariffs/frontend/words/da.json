@@ -403,5 +403,22 @@
   "run_solar": "Solen driver dit hjem",
   "run_battery": "Batteriet driver dit hjem",
   "run_grid": "Nettet driver dit hjem",
-  "run_quiet": "Dit hjem er stille"
+  "run_quiet": "Dit hjem er stille",
+  "dates_title": "Datoerne for dine regninger",
+  "dates_note": "En regning kan slutte et par dage før eller efter. Når din kommer, så angiv dens sidste dag her, og alle tal følger med. De andre regninger er stadig anslået.",
+  "dates_estimated": "Anslået",
+  "dates_confirmed": "Fra din regning",
+  "dates_running": "Løber nu, anslået",
+  "dates_last": "Sidste dag i denne regning",
+  "dates_total": "Regningens samlede beløb, hvis du vil sammenligne",
+  "dates_save": "Gem",
+  "dates_back": "Tilbage til anslået",
+  "dates_preview": "{span}, {n} dage. Ifølge din måler er det {amount}.",
+  "dates_part": "{span}, {n} dage. Din måler har kun registreret {share} af den, så der er intet beløb at sammenligne med.",
+  "billed_more": "Din regning er {amount} højere, end din måler viser ({percent}).",
+  "billed_less": "Din regning er {amount} lavere, end din måler viser ({percent}).",
+  "billed_same": "Din regning passer med din måler.",
+  "dates_ask": "Er din regning kommet? Den skulle slutte {day}. Tjek dens sidste dag.",
+  "dates_future": "Den dag er ikke kommet endnu. Vælg i dag eller en tidligere dag.",
+  "dates_outside": "Den dag hører til en anden regning. Vælg en dag i denne."
 }

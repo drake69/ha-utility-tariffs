@@ -1170,6 +1170,8 @@
           "conditions": "Ce que vous avez ou faites",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
+          "bill_days": "Jours par facture",
+          "bill_from": "Premier jour de l'une de ces factures",
           "connected_load_kw": "Puissance raccordée (kW)"
         },
         "data_description": {
@@ -1178,6 +1180,8 @@
           "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
+          "bill_days": "Seulement si votre fournisseur compte en jours, par exemple une facture tous les 28 jours. Remplace le jour du mois et les mois ci-dessus. Laissez vide pour des factures au mois.",
+          "bill_from": "N'importe quelle facture convient. Les autres sont comptées à partir d'elle, avant et après.",
           "connected_load_kw": "Uniquement pour un tarif facturé par kW de puissance raccordée (souscrite). Vous la trouverez sur votre facture ou votre contrat de fourniture. Sans elle, ce tarif n'affiche aucune facture."
         }
       },
@@ -1492,6 +1496,8 @@
           "conditions": "Ce que vous avez ou faites",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
+          "bill_days": "Jours par facture",
+          "bill_from": "Premier jour de l'une de ces factures",
           "connected_load_kw": "Puissance raccordée (kW)"
         },
         "data_description": {
@@ -1500,6 +1506,8 @@
           "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
+          "bill_days": "Seulement si votre fournisseur compte en jours, par exemple une facture tous les 28 jours. Remplace le jour du mois et les mois ci-dessus. Laissez vide pour des factures au mois.",
+          "bill_from": "N'importe quelle facture convient. Les autres sont comptées à partir d'elle, avant et après.",
           "connected_load_kw": "Uniquement pour un tarif facturé par kW de puissance raccordée (souscrite). Vous la trouverez sur votre facture ou votre contrat de fourniture. Sans elle, ce tarif n'affiche aucune facture."
         }
       },
@@ -1564,7 +1572,8 @@
       "cost_and_day": "Un coût demande le jour d'installation, et le jour demande un coût. Remplissez les deux ou laissez les deux vides.",
       "day_in_future": "Choisissez aujourd'hui ou un jour antérieur.",
       "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz, d'après votre facture.",
-      "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume."
+      "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume.",
+      "bill_from_needed": "Indiquez le premier jour de l'une de vos factures, pour compter les autres à partir de lui."
     },
     "abort": {
       "cannot_connect": "La base de tarifs n'a pas pu être lue. Vérifiez la connexion et réessayez.",
@@ -1712,6 +1721,58 @@
         "notify": {
           "name": "Notifier",
           "description": "Crée une notification quand la facture s'écarte de plus que le seuil."
+        }
+      }
+    },
+    "set_bill_end": {
+      "name": "Fixer le dernier jour d'une facture",
+      "description": "Enregistre le dernier jour d'une facture reçue. Cette facture, la suivante et la prévision le suivent, et les factures d'après restent estimées d'après le jour habituel.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Le tarif à explorer."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Quel tarif utiliser : électricité, gaz ou eau. Électricité si omis."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Dernier jour",
+          "description": "Le dernier jour de la facture, inclus."
+        },
+        "amount": {
+          "name": "Montant",
+          "description": "Le total de la facture, à comparer avec vos compteurs. Facultatif."
+        },
+        "replaces": {
+          "name": "À la place de",
+          "description": "Le dernier jour que cette facture a maintenant, s'il est loin du bon. Facultatif."
+        }
+      }
+    },
+    "remove_bill_end": {
+      "name": "Retirer le dernier jour d'une facture",
+      "description": "Oublie un dernier jour enregistré, et cette facture est de nouveau estimée.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Le tarif à explorer."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Quel tarif utiliser : électricité, gaz ou eau. Électricité si omis."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "last_day": {
+          "name": "Dernier jour",
+          "description": "Le dernier jour enregistré à oublier."
         }
       }
     },
@@ -2101,6 +2162,15 @@
     },
     "file_not_allowed": {
       "message": "Home Assistant ne peut pas lire {file}. Placez-le dans le dossier www ou media de votre configuration, ou ajoutez son dossier à allowlist_external_dirs."
+    },
+    "bill_end_future": {
+      "message": "Ce jour n'est pas encore arrivé. Choisissez aujourd'hui ou un jour antérieur."
+    },
+    "bill_end_outside": {
+      "message": "Ce jour appartient à une autre facture. Choisissez un jour de celle-ci."
+    },
+    "bill_end_not_saved": {
+      "message": "Aucune facture n'est enregistrée avec ce dernier jour."
     }
   },
   "issues": {

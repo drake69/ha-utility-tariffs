@@ -165,7 +165,8 @@ async def test_a_tariff_with_no_meter_has_an_empty_board(
     board = await board_of(hass, coordinator, BillBook())
 
     assert board == {
-        "key": coordinator.fuel.key, "comparison": None, "bills": [], "this_bill": None,
+        "key": coordinator.fuel.key, "comparison": None, "bills": [], "dates": None,
+        "this_bill": None,
         "unset": [],
     }
 

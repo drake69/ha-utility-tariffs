@@ -22,13 +22,12 @@ from utility_tariffs_lib.tariff import (
     SlotHistory,
     added_day,
     added_savings,
-    bill_period_bounds,
     priced_by_usage,
 )
 
 from .bill import add_bills
 from .bill_lines import line_amounts
-from .bill_period import period_dates, period_rules
+from .bill_period import bill_bounds, dates_mark, period_rules
 from .coordinator import TariffData
 from .in_force import in_force
 
@@ -78,6 +77,7 @@ class DayCache:
     """
 
     _data: TariffData | None = None  # held, so that its identity cannot be another's
+    _dates: tuple[Any, ...] = ()  # the bill dates, as a day carries a share of its bill's charges
     _kept: dict[date, tuple[Mark, Any]] = field(default_factory=dict)
 
     def rows(
@@ -89,8 +89,9 @@ class DayCache:
     ) -> list[dict[str, Any]]:
         """What *work* gives for each recorded day of *span*, without the days it gives None."""
         data, options = priced
-        if self._data is not data:
-            self._data, self._kept = data, {}
+        dates = dates_mark(options)
+        if self._data is not data or self._dates != dates:
+            self._data, self._dates, self._kept = data, dates, {}
         kept: dict[date, tuple[Mark, Any]] = {}
         for day, mark in _marks(history, data, options, span):
             held = self._kept.get(day)
@@ -110,8 +111,8 @@ def _marks(
         plans.append(data.pair.definition)
     stepped = any(priced_by_usage(plan.total) for plan in plans)
     if stepped:
-        dates = period_dates(data.definition, period_rules(options, data.is_holiday))
-        first = bill_period_bounds(dates[0], first, dates[1], dates[2])[0]
+        rules = period_rules(options, data.is_holiday)
+        first = bill_bounds(data.definition, rules, first)[0]
     counted: Mark = (0.0, 0.0)
     found = []
     for day in history.between(first, last):

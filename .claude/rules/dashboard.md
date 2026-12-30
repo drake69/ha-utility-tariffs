@@ -31,9 +31,10 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
   an arrow key. Never a `<title>`: a phone cannot show one.
 - A word goes in `WORDS.en` in the script and in every `frontend/words/<language>.json`, with the
   same `{values}`. `tests/test_dashboard_card.py` checks that and draws every page in every language.
-- The one thing the card writes is the list of devices, through `utility_tariffs/devices_change`. It
-  is for administrators, and the Energy dashboard's own settings change with it, so keep every field
-  you do not set. News from Home Assistant must not redraw the card under someone typing (`redraw`).
+- The card writes two things: the list of devices, through `utility_tariffs/devices_change`, and the
+  last days of bills, through `utility_tariffs/bill_end_save` and `bill_end_remove`. Both are for
+  administrators. The Energy dashboard's own settings change with the list of devices, so keep every
+  field you do not set. News from Home Assistant must not redraw the card under someone typing (`redraw`).
 - Text from Home Assistant goes through `esc`. No wildlife in a picture.
 - To test the replay, give a throwaway Home Assistant a day of `StatisticsShortTerm` rows and level states.
 - Look at a change at 390 and 1280 wide, in both themes, and at German, Polish and Irish on a phone.

@@ -403,5 +403,22 @@
   "run_solar": "De zon voedt uw huis",
   "run_battery": "De batterij voedt uw huis",
   "run_grid": "Het net voedt uw huis",
-  "run_quiet": "Uw huis is in rust"
+  "run_quiet": "Uw huis is in rust",
+  "dates_title": "De data van uw rekeningen",
+  "dates_note": "Een rekening kan een paar dagen eerder of later eindigen. Komt de uwe binnen, vul dan hier de laatste dag in en alle cijfers volgen. De andere rekeningen blijven geschat.",
+  "dates_estimated": "Geschat",
+  "dates_confirmed": "Van uw rekening",
+  "dates_running": "Loopt nu, geschat",
+  "dates_last": "Laatste dag van deze rekening",
+  "dates_total": "Totaal van de rekening, als u het wilt vergelijken",
+  "dates_save": "Opslaan",
+  "dates_back": "Terug naar de schatting",
+  "dates_preview": "{span}, {n} dagen. Volgens uw meter is het {amount}.",
+  "dates_part": "{span}, {n} dagen. Uw meter heeft er maar {share} van geregistreerd, dus er is geen totaal om te vergelijken.",
+  "billed_more": "Uw rekening is {amount} hoger dan uw meter aangeeft ({percent}).",
+  "billed_less": "Uw rekening is {amount} lager dan uw meter aangeeft ({percent}).",
+  "billed_same": "Uw rekening klopt met uw meter.",
+  "dates_ask": "Is uw rekening binnen? Die zou op {day} eindigen. Controleer de laatste dag.",
+  "dates_future": "Die dag moet nog komen. Kies vandaag of een eerdere dag.",
+  "dates_outside": "Die dag hoort bij een andere rekening. Kies een dag binnen deze."
 }
