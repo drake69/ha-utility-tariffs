@@ -252,7 +252,7 @@ With no discount that ends, nothing changes.
 This re-prices what you used. It is not a forecast, it never switches your plan, and it does not
 know exit fees, contract terms or whether you qualify for a plan. A plan the store marks as closed
 to new customers is not compared, unless it is the one you follow. A plan that lists no export price
-is priced with your plan's export rate. Plans that hold only other areas, or cannot be read, are
+is priced with what your plan pays for export, prices by time of day included. Plans that hold only other areas, or cannot be read, are
 left out and counted. To follow a plan, use Reconfigure.
 
 The dashboard also compares plans over your last 3, 6 and 12 bills, as each is recorded, because one

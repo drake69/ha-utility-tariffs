@@ -13,9 +13,8 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
-from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.core import callback
@@ -38,7 +37,7 @@ from utility_tariffs_lib.tariffranking import (
     Usage,
     bill_ranges,
     search,
-    with_export_rate,
+    with_export_prices,
 )
 
 from .bill_period import period_rules
@@ -181,8 +180,12 @@ class PlanRanker:
         """The followed plan and the plans found, each with the price stages of a year ahead."""
         data, options = self._coordinator.data, self._coordinator.fuel.options
         definition = data.definition
-        export = Decimal(definition.export_prices.base.price)
-        others = [Candidate(c.key, c.label, c.definition, export) for c in found.candidates]
+        # A plan that lists no export price is paid what the household is paid now, by time of day.
+        paid = definition.export_prices
+        others = [
+            Candidate(c.key, c.label, c.definition, export_prices=paid)
+            for c in found.candidates
+        ]
         held = conditions_of(options)
         plans = {CURRENT: stages(data.revisions or (Revision(today, definition),), today)}
         for other in others:
@@ -190,9 +193,15 @@ class PlanRanker:
         return _Comparison(
             [Candidate(CURRENT, "Your plan", definition), *others],
             plans,
-            period_rules(options, data.is_holiday),
+            self._bill_dates(period_rules(options, data.is_holiday)),
             (found.other_area + found.unreadable, found.other_kind),
         )
+
+    def _bill_dates(self, rules: PeriodRules) -> PeriodRules:
+        """*rules* with every date filled in from the followed plan, so that another plan is priced
+        over the household's bills and never over those of its own start day."""
+        day, months, month = period_dates(self._coordinator.data.definition, rules)
+        return replace(rules, start_day=day, months=months, start_month=month)
 
     def _year(self, through: date, rules: PeriodRules) -> Sequence[DayRange]:
         """The whole bills of the last year, the oldest first."""
@@ -231,7 +240,7 @@ class PlanRanker:
         priced = {
             c.label: c.definition
             if c.key == CURRENT
-            else with_export_rate(c.definition, c.export_rate or Decimal(0))
+            else with_export_prices(c.definition, compared.candidates[0].definition.export_prices)
             for c in compared.candidates
         }
         listed = {p.name: priced[p.name] for p in ranking.plans if p.name in priced}
