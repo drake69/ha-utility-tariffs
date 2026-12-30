@@ -10,6 +10,7 @@ import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.const import EVENT_HOMEASSISTANT_FINAL_WRITE, EVENT_HOMEASSISTANT_STOP
 from homeassistant.core import CoreState, HomeAssistant
+from pytest_homeassistant_custom_component.common import flush_store
 
 from custom_components.utility_tariffs.const import DOMAIN
 from custom_components.utility_tariffs.energy_store import storage_key
@@ -39,11 +40,13 @@ async def test_use_booked_since_the_last_save_is_kept_when_home_assistant_stops(
     use_store: Callable[..., Path],
     hass_storage: dict[str, Any],
 ) -> None:
-    entry, _ = await import_meter_setup(hass, freezer)
+    entry, accountant = await import_meter_setup(hass, freezer)
     key = storage_key(subentry_id(entry))
     for reading in (101.0, 102.0, 103.0):  # all in the half hour from noon
         set_meter(hass, METER, reading)
         await pass_minute(hass, freezer)
+        # The first queues a save. Write it now, as a slow machine can take minutes to get to it.
+        await flush_store(accountant.store._store)
     assert _imported(hass_storage, key) == pytest.approx(1.0)  # only the first was queued
 
     await _stop(hass)

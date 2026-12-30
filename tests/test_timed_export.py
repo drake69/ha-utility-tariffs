@@ -3,18 +3,22 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
+from utility_tariffs_lib.tariff import SlotEnergy
 
-from custom_components.utility_tariffs.const import DOMAIN
+from custom_components.utility_tariffs.const import CONF_IMPORT_ENERGY, DOMAIN
 from custom_components.utility_tariffs.manual import uses_holidays
 from tests.options_support import open_menu
-from tests.support.fuel import NOON, setup_fuel, state_of, subentry_of
+from tests.support.fuel import NOON, coordinator_of, setup_fuel, state_of, subentry_of
+from tests.support.history import DUBLIN, fill_october
 from tests.support.manual import BASE, flow_step, to_base_form
+from tests.support.meters import METER, set_meter
 
 EVENING = {"name": "Evening", "rate": 0.03, "start": "16:00:00", "end": "21:00:00"}
 TOP_UP = {"name": "Top up", "rate": 0.15, "start": "18:00:00", "end": "20:00:00"}
@@ -151,3 +155,36 @@ async def test_a_name_already_used_is_refused_with_the_reason(
 def test_a_holiday_rule_on_an_export_price_counts() -> None:
     assert not uses_holidays({**RATES, "export_periods": [EVENING]})
     assert uses_holidays({**RATES, "export_periods": [{**EVENING, "holidays": "weekend"}]})
+
+
+async def test_plans_with_no_export_price_are_ranked_with_the_timed_export_prices(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    set_meter(hass, METER, 100.0)
+    rates = {**RATES, "export_rate": 0.01, "export_periods": [{**TOP_UP, "rate": 0.60}]}
+    entry = await setup_fuel(
+        hass, {"manual": rates, "name": "Mine", "entity_key": "manual"},
+        options={CONF_IMPORT_ENERGY: METER},
+    )
+    coordinator = coordinator_of(entry)
+    fill_october(coordinator)
+    for day in range(1, 32):
+        start = datetime(2026, 10, day, 18, tzinfo=DUBLIN)
+        coordinator.accountant.store.history.record(
+            SlotEnergy({"export": 4.0}), start, start + timedelta(minutes=30)
+        )
+
+    await coordinator.ranker.async_refresh(date(2026, 11, 14))
+
+    ranking = coordinator.ranker.ranking
+    # Flat is paid the same 0.60 for the evening export, so its cheaper import makes it cheapest.
+    # At the 0.01 of the rest of the day it would come second.
+    assert ranking.cheapest == "P Energy Flat"
+    lines = coordinator.ranker.range_lines[1]
+    exported = {name: min(line["paid"] for line in plan) for name, plan in lines.items()}
+    assert exported["P Energy Flat"] == exported["Your plan"] == -64.8
+    # Both are priced over the same bill, 31 days from the 5th, though Flat's own begins on the 1st.
+    standing = {name: line["paid"] for name, plan in lines.items() for line in plan
+                if line["line"] == "Standing"}
+    assert standing == {"P Energy Flat": 15.5, "Your plan": 18.6}

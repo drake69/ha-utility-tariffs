@@ -3,14 +3,21 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## Unreleased
+## 1.12.0b3
+
+This beta puts a cost on each run of a device, says when solar and a battery pay for themselves, and compares plans fairly for a home that exports. Tell us if a run starts or ends at the wrong time, or if a plan is priced in a way you don't expect.
 
 **Upgrading**
 
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+- This version needs a newer tariff library. If a repair asks you to restart Home Assistant once more after the update, do.
 - On a network plan and a supply plan, the hourly import cost for the Energy dashboard was too low: it left out the energy price of the supply plan. The whole history is written again when Home Assistant starts, so past days on that dashboard go up to what they really cost.
 
 **Added**
 
+- **What each run cost.** Tap a device on **Your home** to see the last five times it ran, with the energy and the cost of each: a wash, a charge, a dinner. A run ends after half an hour of rest. A device that starts by itself all day, such as a fridge, is not listed.
+- **Sensors for each device.** Every device in your costs has a sensor for its cost today, on this bill and on its last run. They are off, so turn on the ones you want on the page of the electricity tariff. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#sensors-for-a-device).
+- **A forecast of the Tempo colours.** On EDF's Tempo plans, a **Day class forecast** sensor gives the likely colour of the days not announced yet, with the chance of each. It is off until you turn it on, and it is an estimate from Open DPE (CC BY 4.0). Prices and bills still use only the official colours.
 - **When solar and the battery pay for themselves.** Type what each cost and the day it was installed under **Configure > Payback**, and a sensor gives the day it is forecast to have paid for itself. It uses the saving of the last 365 days, so it stays unknown until a year is recorded. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#when-solar-and-a-battery-pay-for-themselves).
 - **A note where plans hold the whole bill.** In a country where only some suppliers or areas are missing, the plan page now says that each plan listed holds every charge on the bill. **Tariff summary** has it as `whole_bill`.
 
@@ -18,22 +25,9 @@ Each release has a section here. The release workflow publishes the section for 
 
 - **Your grid meters are suggested again.** On Home Assistant 2026.5 and later, setup did not suggest the import and export meters you chose in the Energy dashboard.
 - **A network plan and a supply plan are added everywhere.** The hourly import cost, the cheap electricity sensors, the ways to pay less and **Tariff price changes** followed the network plan alone. So did the price of the next kWh on a plan with price steps.
-
-The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
-
-## 1.12.0b3
-
-This beta puts a cost on each run of a device, and gives each device sensors you can turn on. Tell us if a run starts or ends at the wrong time, or if a device you know ran is not listed.
-
-**Upgrading**
-
-- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
-
-**Added**
-
-- **What each run cost.** Tap a device on **Your home** to see the last five times it ran, with the energy and the cost of each: a wash, a charge, a dinner. A run ends after half an hour of rest. A device that starts by itself all day, such as a fridge, is not listed.
-- **Sensors for each device.** Every device in your costs has a sensor for its cost today, on this bill and on its last run. They are off, so turn on the ones you want on the page of the electricity tariff. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#sensors-for-a-device).
-- **A forecast of the Tempo colours.** On EDF's Tempo plans, a **Day class forecast** sensor gives the likely colour of the days not announced yet, with the chance of each. It is off until you turn it on, and it is an estimate from Open DPE (CC BY 4.0). Prices and bills still use only the official colours.
+- **Export by time of day counts when plans are compared.** A plan that lists no export price was priced at your export rate for the rest of the day. It now gets your timed export prices too, which can change which plan is cheapest.
+- **Export is paid on every plan compared.** A plan that lists no export price was meant to get yours and was paid nothing, so it looked dearer than it is for a home that exports.
+- **The lines of other plans cover your bill.** With rates typed in and a bill that does not start on the 1st, the bill line by line on another plan covered the wrong days.
 
 The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
 
