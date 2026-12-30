@@ -83,6 +83,18 @@ class DayPricer:
             for index, (definition, rules) in enumerate(plans)
         ]))
 
+    def sold(self, day: SlotDay) -> list[float]:
+        """What one more kWh sold in each half hour paid. 0 where the plan pays nothing."""
+        begin = day.start.astimezone(timezone.utc)
+        moments = [begin + _SLOT * index for index in range(day.slot_count)]
+        paid = [0.0] * day.slot_count
+        for plan in in_force(self.data, self.options, day.day, self.today):
+            starts, slots = self._curve(*plan.on(day.day), day)
+            for index, moment in enumerate(moments):
+                slot = _slot_at(moment, starts, slots)
+                paid[index] += 0.0 if slot is None else float(slot.export_price)
+        return paid
+
     def _plan(
         self, definition: TariffDefinition, rules: PeriodRules, day: SlotDay, count: tuple[int, str]
     ) -> list[float | None]:
@@ -163,8 +175,15 @@ def _series(day: SlotDay, name: str) -> Sequence[float]:
 def _price_at(
     moment: datetime, starts: list[datetime], slots: Sequence[PriceSlot]
 ) -> float | None:
+    slot = _slot_at(moment, starts, slots)
+    return None if slot is None else float(slot.import_price)
+
+
+def _slot_at(
+    moment: datetime, starts: list[datetime], slots: Sequence[PriceSlot]
+) -> PriceSlot | None:
     at = bisect_right(starts, moment) - 1
-    return None if at < 0 or moment >= slots[at].end else float(slots[at].import_price)
+    return None if at < 0 or moment >= slots[at].end else slots[at]
 
 
 def _added(plans: Sequence[Sequence[float | None]]) -> list[float | None]:

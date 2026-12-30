@@ -3,16 +3,29 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## Unreleased
+## 1.12.0b4
+
+This beta knows what each device is. It shows what matters for it, which car is charging and what each car cost, and when to run a device to pay less. Tell us if a device is guessed wrong, if a charge went to the wrong car, or if advice makes no sense for your home.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
 
 **Added**
 
+- **An icon and a live line for each device.** Hot water shows its temperature, a washing machine the time left, a heat pump the room and its target. The kind is guessed from the name. Change it, or pick another sensor, by opening the device under **Choose devices**.
+- **Your cars, inside their charger.** Add the battery level of each car to the charger, and it says which one is charging or plugged in, what each took and cost, and the cost for each 100 km or 100 miles when the odometer is known. Only the charger counts in the bill. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#cars-and-their-charger).
+- **When to run a device.** A device that ran at a dearer time says when to start it and what that would have saved, from your own runs and the prices of those days. A new card on **Your home**, **What your devices could save**, lists them all. Washing machines, dryers and dishwashers are only suggested for hours you are likely up, which you can change. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#when-to-run-a-device).
+- **More to watch for.** A fridge that uses more than it did, a heat pump that starts too often, a hot water tank that cools quickly, a screen left on at night, and what ran together at the peak on a plan that charges for it.
+- **The temperature of the hot water through the day**, with the times it was heated.
 - **A bill without a meter sensor.** Opower and similar integrations write your use as a history and make no sensor, so there was nothing to choose as a meter. The **Energy meters** page now has a box for that history, for electricity, gas and water. The bill runs as late as your utility's figures, and each day is added when it comes. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#a-meter-with-no-sensor).
 - **Gas rates per MJ.** Your own gas rates can be typed per MJ, as Australian and New Zealand bills print them. The sensors show the price per kWh.
 - **The heating value of your gas.** A gas meter that counts volume can be set with the heating value and the pressure or correction factor of your bill, so you no longer work out the kWh in 1 m³ yourself. Give the first day of the bill as well, and the use since that day is counted again. See [the settings page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#a-gas-meter-that-counts-volume).
 
 **Changed**
 
+- In the list of devices, the energy is now under the cost, to make room for what the device is doing.
+- A device with no name of its own in the Energy dashboard shows its Home Assistant name instead of the sensor's.
 - The projected bill now counts days with nothing recorded yet, up to today, at the recent pace. It used to count them as days with no use.
 
 The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.

@@ -310,11 +310,51 @@ three that cost most today. It needs an import meter.
 Tap a device to see what powered it, when it ran, and what it would have cost without solar and the
 battery. **How this adds up** goes from the devices to the bill, line by line.
 
+Each device has an icon and says what it is doing now, when Home Assistant knows: a hot water tank its
+temperature, a washing machine the time left, a heat pump the room and what it is set to.
+
 An opened device also lists the last times it ran, with what each run cost: a wash, a charge, a
 dinner. A run starts when the device uses more than it does on standby, and ends after half an hour
 of rest. A device that never rests for half an hour has no runs. One that starts more than eight
 times a day, such as a fridge, is not listed either. Runs come from Home Assistant's 5-minute
 statistics, which it keeps for 10 days unless you changed that.
+
+### Cars and their charger
+
+Only the charger costs money, so your cars are listed inside it. Under **Choose devices**, open the
+charger and add the battery level of each car. The charger's row then says which car is charging or
+plugged in, and the charger, once opened, says what each car took and cost.
+
+- A charge goes to the car whose battery filled while the charger ran. When none did, or two did
+  alike, it is listed as **Not known which car**.
+- The cost for each 100 km (or 100 miles) needs the car's odometer in Home Assistant and at least 50
+  driven. It is left out when more than a tenth of the energy went to no known car, and it never
+  counts charging away from home.
+- One charger that serves several cars counts once in your bill, whatever the cars add up to.
+
+### When to run a device
+
+An opened device can carry advice, and **What your devices could save** on **Your home** lists every
+saving found in the last 10 days, largest first.
+
+![What your devices could save](images/device-savings.png)
+
+| Device | What it can say |
+| --- | --- |
+| Washing machine, dryer, dishwasher | The time to start it, or that tomorrow is dry enough to dry outside |
+| Car charger, hot water, pool pump | The time to start, or the cheapest hours when prices change each day |
+| Heating, cooling | To warm or cool the home before the dearer rate starts, and that it starts and stops too often |
+| Fridge, freezer | That it uses more than it did, which often means a worn seal |
+| Television, computer | That it was left on at night, and what standby costs |
+| Any, on a plan that charges for the highest power | What ran together at the peak |
+
+- A saving is worked out from your own runs, priced again at another time of the same days. It counts
+  the export pay you would have lost by using your own solar. It is what you would have saved, not a
+  forecast.
+- Fire services advise against running washing machines, dryers and dishwashers while you sleep, so
+  the times suggested for them are from 06:00 to 23:00. Change the hours under **Choose devices**, or
+  choose **Any time**.
+- On a plan with one price all day, no time is better than another, so none is suggested.
 
 ### Choose the devices
 
@@ -332,6 +372,11 @@ than one only when they measure different things, or the same energy is counted 
 
 Tap a device in your costs to rename it, change its sensors, or say that it is measured inside another
 device, such as a plug behind a circuit meter, so that its energy is counted once.
+
+An opened device also says **What is it?** The kind is guessed from its name and decides the icon, the
+readings and the advice. Below it are the readings to show with it, filled in when they are found. You
+can pick a sensor of another device, such as a thermometer on the hot water tank. These choices are
+kept by this integration and never change the Energy dashboard.
 
 The list is the Energy dashboard's own list of individual devices. A device added or renamed in one
 place is there in the other, and one you already set up is there from the start. Leaving a device out,

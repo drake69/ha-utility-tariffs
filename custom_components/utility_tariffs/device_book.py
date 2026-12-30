@@ -29,6 +29,7 @@ from .const import (
     CONF_HOUSE_ENERGY,
     CONF_MAX_METER_KW,
 )
+from .device_cars import use_of
 from .device_costs import (
     SOLAR,
     SOURCES,
@@ -46,6 +47,7 @@ from .device_costs import (
     split,
     to_cents,
 )
+from .device_looks import CarParts
 from .device_prefs import Device
 from .device_prices import DayPricer
 from .device_runs import Run, hour_rates, runs_of
@@ -60,6 +62,7 @@ TODAY, WEEK, BILL, YEAR = "today", "week", "bill", "year"
 RANGES = (TODAY, WEEK, BILL, YEAR)
 YEAR_BILLS = 12
 _HOUR = timedelta(hours=1)
+type Fleets = Mapping[str, Sequence[CarParts]]  # the cars that charge at each charger
 RUN_DAYS = 10  # Home Assistant keeps the five-minute statistics this long unless told otherwise
 _FRESH_DAYS = 2  # today and yesterday, whose last hour may not be in the statistics yet
 
@@ -327,14 +330,18 @@ def _tally(tally: Tally, cost: float, days: int) -> dict[str, Any]:
 
 
 async def device_costs(
-    coordinator: TariffCoordinator, devices: Sequence[Device], asked: tuple[str, date | None]
+    coordinator: TariffCoordinator, devices: Sequence[Device], asked: tuple[str, date | None],
+    fleets: Fleets | None = None,
 ) -> dict[str, Any] | None:
-    """What each device shown cost over the range asked for, or None when nothing is recorded."""
+    """What each device shown cost over the range asked for, or None when nothing is recorded.
+
+    A charger named in *fleets* also has what each of its cars took and cost.
+    """
     home = home_of(coordinator)
     if home is None:
         return None
     async with coordinator.held("device_lock", asyncio.Lock):
-        result = await _costs(coordinator, home, devices, asked)
+        result = await _costs(coordinator, home, (devices, fleets or {}), asked)
     if result is None:
         return None
     names = {device.id: device.name for device in devices}
@@ -345,9 +352,10 @@ async def device_costs(
 
 
 async def _costs(
-    coordinator: TariffCoordinator, home: Home, devices: Sequence[Device],
+    coordinator: TariffCoordinator, home: Home, listed: tuple[Sequence[Device], Fleets],
     asked: tuple[str, date | None],
 ) -> dict[str, Any] | None:
+    devices, fleets = listed
     run, now = coordinator.hass.async_add_executor_job, dt_util.now()
     bills = coordinator.held("bill_book", BillBook)
     book = coordinator.held("device_book", DeviceBook)
@@ -361,7 +369,40 @@ async def _costs(
         span = replace(span, total=None)  # a day waits for its prices, so the parts cannot add up
     shown, inside = _shown(devices)
     hours = await book.hours(coordinator, shown, held[0].day, now)
-    return await run(_work_out, days, span, (hours, inside), book.kit)
+    result = await run(_work_out, days, span, (hours, inside), book.kit)
+    await _add_cars(coordinator, result, fleets, (days, apart(hours, inside), book.kit))
+    return result
+
+
+async def _add_cars(
+    coordinator: TariffCoordinator, result: dict[str, Any], fleets: Fleets,
+    worked: tuple[Sequence[HomeDay], Mapping[str, Hours], Kit],
+) -> None:
+    """Give each charger's row what each of its cars took, and what went into no car we know."""
+    days, hours, kit = worked
+    if not fleets or not days:
+        return
+    cells = [cell for day in days for cell in day.cells]
+    span = cells[0].hour - _HOUR, cells[-1].hour + _HOUR * 2
+    every = [car for cars in fleets.values() for car in cars]
+    levels = await levels_of(coordinator, [car.id for car in every], span, "hour")
+    went = await driven(coordinator, [car.odometer for car in every if car.odometer], span)
+    rates = hour_rates(cells, hours, kit)
+    for row in result["devices"]:
+        cars = fleets.get(row["id"], ())
+        mine = {car.id: levels.get(car.id, []) for car in cars}
+        used = use_of(mine, hours.get(row["id"], {}), rates, mine)
+        row["cars"] = [
+            {"id": car.id, "kwh": round(used[car.id].kwh, 3), "cost": round(used[car.id].cost, 2),
+             "driven": round(went.get(car.odometer or "", 0.0)),
+             "unit": _unit_of(coordinator, car.odometer)}
+            for car in cars
+        ]
+
+
+def _unit_of(coordinator: TariffCoordinator, odometer: str | None) -> str:
+    state = coordinator.hass.states.get(odometer) if odometer else None
+    return "km" if state is None else str(state.attributes.get("unit_of_measurement", "km"))
 
 
 def _shown(devices: Sequence[Device]) -> tuple[list[str], dict[str, str]]:
@@ -384,6 +425,26 @@ async def device_runs(
 async def _runs(
     coordinator: TariffCoordinator, home: Home, devices: Sequence[Device], wanted: Sequence[str],
 ) -> dict[str, list[Run]]:
+    traces = await traces_of(coordinator, home, devices)
+    return {name: traces.runs(name) for name in wanted if name in traces.steps}
+
+
+@dataclass(frozen=True)
+class Traces:
+    """What each device shown took in each five minutes of the last days, and what a kWh cost."""
+
+    steps: Mapping[str, Hours]
+    rates: Mapping[datetime, float]
+    now: datetime
+
+    def runs(self, device: str) -> list[Run]:
+        return runs_of(self.steps.get(device, {}), self.rates, self.now)
+
+
+async def traces_of(
+    coordinator: TariffCoordinator, home: Home, devices: Sequence[Device]
+) -> Traces:
+    """Read the five-minute statistics. The caller holds the lock of the devices."""
     now, book = dt_util.utcnow(), coordinator.held("device_book", DeviceBook)
     since = _top(now) - timedelta(days=RUN_DAYS)
     days = await coordinator.hass.async_add_executor_job(book.days, home, now)
@@ -391,7 +452,62 @@ async def _runs(
     steps = apart(await _steps(coordinator, shown, (since, now), "5minute"), inside)
     cells = [cell for day in days for cell in day.cells if cell.hour >= since]
     rates = hour_rates(cells, {name: _by_hour(found) for name, found in steps.items()}, book.kit)
-    return {name: runs_of(steps[name], rates, now) for name in wanted if name in steps}
+    return Traces(steps, rates, now)
+
+
+async def past_hours(
+    coordinator: TariffCoordinator, home: Home, devices: Sequence[Device], since: datetime
+) -> tuple[dict[str, dict[datetime, float]], dict[datetime, float]]:
+    """What each device shown took in each hour from *since*, and what a kWh cost in each."""
+    now, book = dt_util.now(), coordinator.held("device_book", DeviceBook)
+    days = await coordinator.hass.async_add_executor_job(book.days, home, now)
+    held = home.history.between(date.min, date.max)
+    shown, inside = _shown(devices)
+    read = await book.hours(coordinator, shown, held[0].day, now)
+    hours = {
+        device: {hour: kwh for hour, kwh in found.items() if hour >= since}
+        for device, found in apart(read, inside).items()
+    }
+    cells = [cell for day in days for cell in day.cells if cell.hour >= since]
+    return hours, hour_rates(cells, hours, book.kit)
+
+
+async def levels_of(
+    coordinator: TariffCoordinator, sensors: Sequence[str], span: tuple[datetime, datetime],
+    period: Literal["5minute", "hour"],
+) -> dict[str, list[tuple[datetime, float]]]:
+    """The average of each battery level or temperature in each step of the statistics."""
+    hass = coordinator.hass
+    if not sensors or "recorder" not in hass.config.components:
+        return {}
+    rows = await get_instance(hass).async_add_executor_job(
+        statistics_during_period, hass, *span, set(sensors), period, None, {"mean"},
+    )
+    return {
+        sensor: [
+            (datetime.fromtimestamp(row["start"], timezone.utc), float(mean))
+            for row in found if (mean := row.get("mean")) is not None
+        ]
+        for sensor, found in rows.items()
+    }
+
+
+async def driven(
+    coordinator: TariffCoordinator, odometers: Sequence[str], span: tuple[datetime, datetime]
+) -> dict[str, float]:
+    """How far each odometer went over a range, in its own unit."""
+    hass = coordinator.hass
+    if not odometers or "recorder" not in hass.config.components:
+        return {}
+    rows = await get_instance(hass).async_add_executor_job(
+        statistics_during_period, hass, *span, set(odometers), "day", None, {"mean", "change"},
+    )
+    found = {}
+    for sensor, days in rows.items():
+        means = [mean for day in days if (mean := day.get("mean")) is not None]
+        moved = [change for day in days if (change := day.get("change")) is not None]
+        found[sensor] = sum(moved) if moved else means[-1] - means[0] if means else 0.0
+    return found
 
 
 def _work_out(
