@@ -141,7 +141,7 @@ if (typeof document !== "undefined" && typeof window.setTimeout === "function") 
 // The tariff tile and the card the dashboard is drawn with ship beside this script. They are loaded
 // from here so the page needs only the one resource.
 if (typeof document !== "undefined") {
-  for (const file of ["utility-tariffs-tile.js", "utility-tariffs-power.js", "utility-tariffs-dashboard.js"]) {
+  for (const file of ["utility-tariffs-tile.js", "utility-tariffs-power.js", "utility-tariffs-devices.js", "utility-tariffs-dashboard.js"]) {
     import(`/utility_tariffs/${file}`).catch((err) => {
       trace.errors.push(String(err));
       console.error(`Utility Tariffs: could not load ${file}`, err);

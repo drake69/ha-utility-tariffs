@@ -165,9 +165,9 @@ async def test_a_thermostat_gives_the_temperature_and_what_it_is_set_to(
 
 
 async def test_a_fridge_shows_both_its_temperatures(hass: HomeAssistant, ask: Ask) -> None:
-    device, [energy] = plug_in(hass, "Fridge", "Energy")
-    cold = beside(hass, device, "sensor.fr_freezer", "-18", "Freezer temperature", **WARM)
-    cool = beside(hass, device, "sensor.fr_fridge", "4", "Compartment temperature", **WARM)
+    device, [energy] = plug_in(hass, "Fridge freezer", "Energy")
+    cool = beside(hass, device, "sensor.fridge_freezer_top", "4", "Top temperature", **WARM)
+    cold = beside(hass, device, "sensor.fridge_freezer_low", "-18", "Freezer temperature", **WARM)
     await list_devices(hass, {"stat_consumption": energy})
 
     assert (await _look(ask, energy))["shows"] == {"temperature": cool, "freezer": cold}
@@ -211,8 +211,8 @@ async def test_each_car_costs_what_went_into_it(hass: HomeAssistant, ask: Ask) -
         "plugged": "binary_sensor.blue_plug",
     }
     assert row["cars"] == [
-        {"id": blue, "kwh": 12.0, "cost": 1.8, "driven": 150},  # at the night rate, 0.15
-        {"id": red, "kwh": 0.0, "cost": 0.0, "driven": 0},
+        {"id": blue, "kwh": 12.0, "cost": 1.8, "driven": 150, "unit": "km"},  # at the night rate, 0.15
+        {"id": red, "kwh": 0.0, "cost": 0.0, "driven": 0, "unit": "km"},
     ]
     assert row["cost"] == pytest.approx(1.8 + 6 * 0.3)
 

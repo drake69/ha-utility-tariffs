@@ -104,7 +104,7 @@ class Looks:
             )
         shows = {}
         for role in KINDS[kind].roles:
-            found = chosen.get(role) if role in chosen else _best(role, beside)
+            found = chosen.get(role) if role in chosen else _best(role, beside, home.name)
             if found:
                 shows[role] = found
         cars = chosen.get("cars", []) if kind == CHARGER else []
@@ -157,9 +157,12 @@ class Looks:
         }
 
 
-def _named(state: State, words: Sequence[str]) -> bool:
-    """Whether the entity's name or id holds one of the words."""
+def _named(state: State, words: Sequence[str], device: str = "") -> bool:
+    """Whether the entity's name or id holds one of the words, leaving out the *device*'s own name:
+    every sensor of a "Fridge freezer" has freezer in its name."""
     name = plain(f"{state.name} {state.entity_id.partition('.')[2]}")
+    if own := plain(device).strip():
+        name = name.replace(f" {own} ", " ")
     return any(word in name for word in words)
 
 
@@ -197,27 +200,30 @@ def _fits(role: str, state: State) -> bool:
     )
 
 
-def _best(role: str, beside: Sequence[State]) -> str | None:
+def _best(role: str, beside: Sequence[State], device: str) -> str | None:
     """The entity of the same device that most likely is *role*, or None when none stands out."""
     fits = [state for state in beside if _fits(role, state)]
+    def said(state: State, words: Sequence[str]) -> bool:
+        return _named(state, words, device)
+
     if role == POWER:
         return fits[0].entity_id if fits else None
     if role == LEFT:
-        return next((s.entity_id for s in fits if _named(s, _LEFT_WORDS)), None)
+        return next((s.entity_id for s in fits if said(s, _LEFT_WORDS)), None)
     if role == FREEZER:
-        return next((s.entity_id for s in fits if _named(s, ("freezer",))), None)
+        return next((s.entity_id for s in fits if said(s, ("freezer",))), None)
     thermostat = next((s.entity_id for s in fits if s.domain in _THERMOSTATS), None)
     if role == TARGET:
-        return next((s.entity_id for s in fits if _named(s, _TARGET_WORDS)), thermostat)
+        return next((s.entity_id for s in fits if said(s, _TARGET_WORDS)), thermostat)
     if role == WARM:
         # A sensor before a thermostat: only a sensor has a history to draw.
         sensors = (s for s in fits if s.domain == "sensor")
         return next(
-            (s.entity_id for s in sensors if not _named(s, (*_TARGET_WORDS, "freezer", "outdoor",
-                                                            "outside", "chip", "device temp"))),
+            (s.entity_id for s in sensors if not said(s, (*_TARGET_WORDS, "freezer", "outdoor",
+                                                           "outside", "chip", "device temp"))),
             thermostat,
         )
-    worded = (s.entity_id for s in fits if s.domain == "sensor" and _named(s, _STATUS_WORDS))
+    worded = (s.entity_id for s in fits if s.domain == "sensor" and said(s, _STATUS_WORDS))
     return next(worded, None) or next(
         (s.entity_id for domain in _STATUS_DOMAINS for s in fits if s.domain == domain), None
     )

@@ -394,9 +394,15 @@ async def _add_cars(
         used = use_of(mine, hours.get(row["id"], {}), rates, mine)
         row["cars"] = [
             {"id": car.id, "kwh": round(used[car.id].kwh, 3), "cost": round(used[car.id].cost, 2),
-             "driven": round(went.get(car.odometer or "", 0.0))}
+             "driven": round(went.get(car.odometer or "", 0.0)),
+             "unit": _unit_of(coordinator, car.odometer)}
             for car in cars
         ]
+
+
+def _unit_of(coordinator: TariffCoordinator, odometer: str | None) -> str:
+    state = coordinator.hass.states.get(odometer) if odometer else None
+    return "km" if state is None else str(state.attributes.get("unit_of_measurement", "km"))
 
 
 def _shown(devices: Sequence[Device]) -> tuple[list[str], dict[str, str]]:
