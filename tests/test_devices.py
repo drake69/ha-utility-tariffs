@@ -11,7 +11,8 @@ import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.components.energy.data import async_get_manager
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockUser
+from homeassistant.helpers import area_registry, device_registry, entity_registry
+from pytest_homeassistant_custom_component.common import MockConfigEntry, MockUser
 from pytest_homeassistant_custom_component.components.recorder.common import (
     async_wait_recording_done,
 )
@@ -302,6 +303,114 @@ async def asking(
     return coordinator, ask
 
 
+def _rows(listed: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every sensor of the answer that is in the Energy dashboard's list."""
+    return [row for group in listed["groups"] for row in group["sensors"] if row["listed"]]
+
+
+def _shown(listed: dict[str, Any]) -> dict[str, tuple[str, list[str]]]:
+    """Each device by name: where it is, and the names its sensors have in the costs."""
+    return {
+        group["name"]: (group["where"], [row["name"] for row in group["sensors"] if row["on"]])
+        for group in listed["groups"]
+    }
+
+
+def _plug(hass: HomeAssistant, name: str, *sensors: str, **more: Any) -> tuple[str, list[str]]:
+    """A device with an energy sensor for each name given: its id and theirs."""
+    entry = MockConfigEntry(domain="plugs")
+    entry.add_to_hass(hass)
+    area = area_registry.async_get(hass).async_get_or_create("Utility room")
+    device = device_registry.async_get(hass).async_get_or_create(
+        config_entry_id=entry.entry_id, identifiers={("plugs", name)}, name=name
+    )
+    device_registry.async_get(hass).async_update_device(device.id, area_id=area.id)
+    ids = []
+    for sensor in sensors:
+        row = entity_registry.async_get(hass).async_get_or_create(
+            "sensor", more.get("platform", "plugs"), f"{name} {sensor}", device_id=device.id,
+            original_name=sensor, has_entity_name=True,
+            suggested_object_id=f"{name} {sensor}",
+        )
+        show_sensor(hass, row.entity_id, f"{name} {sensor}")
+        ids.append(row.entity_id)
+    return device.id, ids
+
+
+async def test_a_device_is_one_choice_however_many_sensors_it_has(
+    hass: HomeAssistant, asking: tuple[Any, Callable[..., Any]]
+) -> None:
+    _coordinator, ask = asking
+    plug, [energy, today] = _plug(hass, "Dryer plug", "energy", "Dryer plug energy today")
+    _plug(hass, "Tariff", "Used", platform="utility_tariffs")  # a sensor of our own is no device
+
+    listed = await ask("devices_list")
+    assert _shown(listed) == {
+        "Dryer plug": ("new", []), "Heater": ("new", []), "Oven": ("new", []),
+    }
+    [group] = [group for group in listed["groups"] if group["id"] == plug]
+    assert group["area"] == "Utility room"
+    assert [row["short"] for row in group["sensors"]] == ["Energy", "Energy today"]
+
+    listed = await ask("devices_change", change="take", device=plug)
+    assert _shown(listed)["Dryer plug"] == ("in", ["Dryer plug"])
+    data = (await async_get_manager(hass)).data
+    assert data is not None
+    assert data["device_consumption"] == [{"stat_consumption": energy, "name": "Dryer plug"}]
+
+    listed = await ask("devices_change", change="add", device=today)
+    assert _shown(listed)["Dryer plug"] == ("in", ["Dryer plug", "Dryer plug Dryer plug energy today"])
+
+
+async def test_a_device_left_out_counts_in_the_rest_and_comes_back_as_it_was(
+    hass: HomeAssistant, asking: tuple[Any, Callable[..., Any]]
+) -> None:
+    _coordinator, ask = asking
+    strip, [one, two] = _plug(hass, "Strip", "Socket 1", "Socket 2")
+    await ask("devices_change", change="take", device=strip)
+    await ask("devices_change", change="hide", device=two)
+    before = (await async_get_manager(hass)).data["device_consumption"]
+
+    listed = await ask("devices_change", change="leave", device=strip)
+    assert _shown(listed)["Strip"] == ("out", [])
+    assert [device.hidden for device in await DeviceList(hass).devices()] == [True, True]
+    assert (await async_get_manager(hass)).data["device_consumption"] == before
+
+    listed = await ask("devices_change", change="take", device=strip)
+    assert _shown(listed)["Strip"] == ("in", ["Strip Socket 1"])
+
+    await ask("devices_change", change="hide", device=one)  # now all of it is hidden
+    assert _shown(await ask("devices_list"))["Strip"][0] == "out"
+    listed = await ask("devices_change", change="take", device=strip)
+    assert _shown(listed)["Strip"] == ("in", ["Strip Socket 1", "Strip Socket 2"])
+
+
+async def test_a_device_nobody_wants_is_not_offered_again(
+    asking: tuple[Any, Callable[..., Any]]
+) -> None:
+    _coordinator, ask = asking
+
+    await ask("devices_change", change="leave", device=OVEN)
+    assert _shown(await ask("devices_list"))["Oven"] == ("out", [])
+    assert _shown(await ask("devices_change", change="take", device=OVEN))["Oven"] == ("in", ["Oven"])
+    for change in ("take", "leave"):
+        assert await ask("devices_change", change=change, device="gone") == "not_found"
+
+
+async def test_a_sensor_is_put_inside_another_and_taken_out(
+    hass: HomeAssistant, asking: tuple[Any, Callable[..., Any]]
+) -> None:
+    _coordinator, ask = asking
+    await list_devices(hass, {"stat_consumption": OVEN}, {"stat_consumption": HEATER})
+
+    listed = await ask("devices_change", change="inside", device=HEATER, inside=OVEN)
+    assert {row["id"]: row["inside"] for row in _rows(listed)} == {OVEN: None, HEATER: OVEN}
+    for sensor, holder in ((OVEN, HEATER), (OVEN, OVEN), (OVEN, "sensor.none"), ("sensor.none", OVEN)):
+        assert await ask("devices_change", change="inside", device=sensor, inside=holder) == "not_found"
+    listed = await ask("devices_change", change="inside", device=HEATER)
+    assert [row["inside"] for row in _rows(listed)] == [None, None]
+
+
 async def test_a_device_is_added_named_and_hidden_from_the_dashboard(
     hass: HomeAssistant, asking: tuple[Any, Callable[..., Any]]
 ) -> None:
@@ -313,8 +422,9 @@ async def test_a_device_is_added_named_and_hidden_from_the_dashboard(
     await list_devices(hass, other, device_consumption_water=water)
 
     listed = await ask("devices_list")
-    assert [row["id"] for row in listed["found"]] == [HEATER, OVEN]  # and none of the meters
-    assert [row["name"] for row in listed["devices"]] == ["Kept"]
+    assert _shown(listed) == {  # and none of the meters
+        "Heater": ("new", []), "Oven": ("new", []), "sensor.kept": ("in", ["Kept"]),
+    }
 
     await ask("devices_change", change="add", device=OVEN, name=" Big oven ", inside="sensor.kept")
     await ask("devices_change", change="add", device=HEATER, name="Heater")
@@ -329,12 +439,11 @@ async def test_a_device_is_added_named_and_hidden_from_the_dashboard(
     assert data["device_consumption_water"] == water
 
     listed = await ask("devices_change", change="name", device=OVEN, name="")
-    assert listed["found"] == []
-    assert [(row["name"], row["hidden"]) for row in listed["devices"]] == [
-        ("Kept", False), ("Oven", False), ("Heater", True),
-    ]
+    assert _shown(listed) == {
+        "Heater": ("out", []), "Oven": ("in", ["Oven"]), "sensor.kept": ("in", ["Kept"]),
+    }
     listed = await ask("devices_change", change="show", device=HEATER)
-    assert not any(row["hidden"] for row in listed["devices"])
+    assert all(row["on"] for row in _rows(listed))
 
 
 async def test_a_device_that_cannot_be_added_or_named_is_refused(

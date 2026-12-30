@@ -291,14 +291,24 @@ battery. **How this adds up** goes from the devices to the bill, line by line.
 
 ### Choose the devices
 
-Press **Choose devices** on the card. The page lists the sensors in Home Assistant that count
-energy. Add one, give it a name, and say if it is measured inside another device, such as a plug
-behind a circuit meter, so that its energy is counted once. Only an administrator can do this.
+Press **Choose devices** on the card. Only an administrator can do this. The page lists the devices
+in Home Assistant that count energy, each with one choice:
+
+- **Add** gives the device its own cost.
+- **Leave out** puts it away, under **Left out** at the end. What it used counts in the rest of the
+  home. You can add it back at any time.
+
+Many devices have several energy sensors that count the same energy, such as a total, today and this
+month. **Add** picks the one that looks like the running total, from its name and its reading, or
+every socket of a power strip. A device with several sensors then opens, so you can check. Tick more
+than one only when they measure different things, or the same energy is counted twice.
+
+Tap a device in your costs to rename it, change its sensors, or say that it is measured inside another
+device, such as a plug behind a circuit meter, so that its energy is counted once.
 
 The list is the Energy dashboard's own list of individual devices. A device added or renamed in one
-place is there in the other, and one you already set up is there from the start. Turning a device off
-hides it from this card alone, and its cost then counts in the rest of the home. Remove a device in
-the Energy dashboard's settings.
+place is there in the other, and one you already set up is there from the start. Leaving a device out,
+or taking a tick away, changes only this card. Remove a device in the Energy dashboard's settings.
 
 The page also has **Use my plan's costs**, when the Energy dashboard's grid connection reads the same
 import meter. It picks the [cost statistics](#cost-and-compensation-statistics) there for you, and

@@ -3,12 +3,13 @@
 Home Assistant's Energy dashboard holds the list of individual devices, with a name for each and
 what it is measured inside. This reads that list and writes to it, so a device is added once and
 both show it. Every change reads the list fresh and keeps every device and field it does not
-change. Hiding a device is this integration's own setting and never touches the Energy dashboard.
+change. Hiding a sensor, or leaving a whole device out, is this integration's own setting and never
+touches the Energy dashboard.
 """
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
@@ -22,6 +23,7 @@ from .const import (
     METER_TARGETS,
 )
 from .cost_statistics import statistic_id
+from .device_groups import Grouping, inside_of, suggested
 from .meter import KWH_PER_UNIT
 
 if TYPE_CHECKING:
@@ -57,15 +59,8 @@ class Device:
 
     id: str  # the statistic the energy is read from, which is the sensor's entity id
     name: str
-    own_name: str  # the name with none typed
     inside: str | None  # the device it is measured inside
     hidden: bool
-
-    def as_dict(self) -> dict[str, Any]:
-        return {
-            "id": self.id, "name": self.name, "own_name": self.own_name,
-            "inside": self.inside, "hidden": self.hidden,
-        }
 
 
 class DeviceList:
@@ -86,41 +81,100 @@ class DeviceList:
         saved: Any = (await self._manager()).data or {}
         return [dict(row) for row in saved.get(_LIST, [])]
 
-    async def _hidden(self) -> set[str]:
-        return set((await self._store.async_load() or {}).get("hidden", []))
+    async def _kept(self, what: str) -> set[str]:
+        """The sensors `hidden` here, or the devices `left_out`."""
+        return set((await self._store.async_load() or {}).get(what, []))
+
+    async def _keep(self, what: str, names: Iterable[str]) -> None:
+        held = await self._store.async_load() or {}
+        await self._store.async_save({**held, what: sorted(names)})
 
     async def devices(self) -> list[Device]:
-        hidden = await self._hidden()
+        hidden, left_out = await self._kept("hidden"), await self._kept("left_out")
+        homes = Grouping(self._hass)
         return [
             Device(
                 row["stat_consumption"],
-                row.get("name") or self._name(row["stat_consumption"]),
-                self._name(row["stat_consumption"]),
+                row.get("name") or homes.name(row["stat_consumption"]),
                 row.get("included_in_stat"),
-                row["stat_consumption"] in hidden,
+                row["stat_consumption"] in hidden
+                or homes.of(row["stat_consumption"]).id in left_out,
             )
             for row in await self._rows()
         ]
 
     def _name(self, sensor: str) -> str:
-        state = self._hass.states.get(sensor)
-        return sensor if state is None else state.name
+        return Grouping(self._hass).name(sensor)
 
-    async def found(self, meters: Sequence[str]) -> list[dict[str, str]]:
+    async def _found(self, meters: Sequence[str]) -> list[str]:
         """The sensors that count energy and are not in the list, without the home's *meters*."""
         saved: Any = (await self._manager()).data or {}
         taken = {row["stat_consumption"] for row in saved.get(_LIST, [])} | set(meters)
         for source in saved.get("energy_sources", []):
             taken |= {source.get("stat_energy_from"), source.get("stat_energy_to")}
-        found = [
-            {"id": state.entity_id, "name": state.name}
+        homes = Grouping(self._hass)
+        return [
+            state.entity_id
             for state in self._hass.states.async_all("sensor")
             if state.entity_id not in taken
             and state.attributes.get("device_class") == SensorDeviceClass.ENERGY
             and state.attributes.get("state_class") in _COUNTING
             and state.attributes.get("unit_of_measurement") in KWH_PER_UNIT
+            and homes.platform(state.entity_id) != DOMAIN
         ]
-        return sorted(found, key=lambda row: row["name"].casefold())
+
+    async def groups(self, meters: Sequence[str]) -> list[dict[str, Any]]:
+        """Every device that counts energy, with its sensors and whether it is in the costs.
+
+        A device is `in` with a sensor that counts, `out` when it was left out or all it has in the
+        list is hidden, and `new` until someone says.
+        """
+        listed = {device.id: device for device in await self.devices()}
+        left_out, homes = await self._kept("left_out"), Grouping(self._hass)
+        held: dict[str, dict[str, Any]] = {}
+        for sensor in [*listed, *await self._found(meters)]:
+            home = homes.of(sensor)
+            group = held.setdefault(
+                home.id, {"id": home.id, "name": home.name, "area": home.area, "sensors": []}
+            )
+            device = listed.get(sensor)
+            group["sensors"].append({
+                "id": sensor, "short": homes.reading(sensor).short,
+                "listed": device is not None, "on": device is not None and not device.hidden,
+                "name": device.name if device else homes.name(sensor),
+                "inside": device.inside if device else None,
+            })
+        for group in held.values():
+            group["where"] = _where(group, left_out)
+            group["sensors"].sort(key=lambda sensor: sensor["short"].casefold())
+        return sorted(held.values(), key=lambda group: group["name"].casefold())
+
+    async def take(self, group_id: str, meters: Sequence[str]) -> None:
+        """Put a device in the costs: as it was before, or with the sensors that suit it best."""
+        group = await self._group(group_id, meters)
+        await self._keep("left_out", await self._kept("left_out") - {group_id})
+        sensors = group["sensors"]
+        listed = [sensor["id"] for sensor in sensors if sensor["listed"]]
+        hidden = await self._kept("hidden")
+        if listed and hidden.issuperset(listed):
+            await self._keep("hidden", hidden - set(listed))
+        if listed:
+            return
+        homes = Grouping(self._hass)
+        best = suggested(group["name"], [homes.reading(sensor["id"]) for sensor in sensors])
+        for sensor in best:
+            await self.add(sensor, group["name"] if len(best) == 1 else "", None)
+
+    async def leave(self, group_id: str, meters: Sequence[str]) -> None:
+        """Leave a device out of the costs. What it used counts in the rest of the home."""
+        await self._group(group_id, meters)
+        await self._keep("left_out", await self._kept("left_out") | {group_id})
+
+    async def _group(self, group_id: str, meters: Sequence[str]) -> dict[str, Any]:
+        for group in await self.groups(meters):
+            if group["id"] == group_id:
+                return group
+        raise UnknownDevice(f"{group_id} is not a device that counts energy")
 
     async def add(self, sensor: str, name: str, inside: str | None) -> None:
         rows = await self._rows()
@@ -148,14 +202,28 @@ class DeviceList:
             row["name"] = name
         await self._save(rows)
 
+    async def put_inside(self, sensor: str, holder: str | None) -> None:
+        """Say which device a sensor is measured inside, so its energy is counted once."""
+        rows = await self._rows()
+        by_id = {row["stat_consumption"]: row for row in rows}
+        if sensor not in by_id or (holder is not None and holder not in by_id):
+            raise UnknownDevice(f"{sensor} or {holder} is not in the list")
+        inside = {name: row.get("included_in_stat") for name, row in by_id.items()}
+        if holder is not None and sensor in (holder, *inside_of(holder, inside)):
+            raise UnknownDevice(f"{holder} is itself measured inside {sensor}")
+        by_id[sensor].pop("included_in_stat", None)
+        if holder is not None:
+            by_id[sensor]["included_in_stat"] = holder
+        await self._save(rows)
+
     async def _save(self, rows: list[dict[str, Any]]) -> None:
         await (await self._manager()).async_update(cast(Any, {_LIST: rows}))
 
     async def hide(self, sensor: str, *, hidden: bool) -> None:
-        held = await self._hidden()
+        held = await self._kept("hidden")
         changed = held | {sensor} if hidden else held - {sensor}
         if changed != held:
-            await self._store.async_save({"hidden": sorted(changed)})
+            await self._keep("hidden", changed)
 
     async def async_remove(self) -> None:
         await self._store.async_remove()
@@ -201,6 +269,14 @@ class DeviceList:
             if statistic in ours:
                 source.update({statistic: ours[statistic], entity: None, number: None})
         await manager.async_update(cast(Any, {"energy_sources": sources}))
+
+
+def _where(group: dict[str, Any], left_out: set[str]) -> str:
+    if group["id"] in left_out:
+        return "out"
+    if any(sensor["on"] for sensor in group["sensors"]):
+        return "in"
+    return "out" if any(sensor["listed"] for sensor in group["sensors"]) else "new"
 
 
 def _grid_of(

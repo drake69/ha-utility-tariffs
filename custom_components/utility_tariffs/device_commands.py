@@ -25,13 +25,14 @@ WS_COSTS = f"{DOMAIN}/devices"
 WS_LIST = f"{DOMAIN}/devices_list"
 WS_CHANGE = f"{DOMAIN}/devices_change"
 MAX_NAME = 80
+# `take` and `leave` name a whole device. The rest, except `costs`, name one sensor.
+CHANGES = ("take", "leave", "add", "name", "inside", "hide", "show", "costs")
 
 
 async def list_of(coordinator: TariffCoordinator, devices: DeviceList) -> dict[str, Any]:
     """Everything the page that chooses devices shows."""
     return {
-        "devices": [device.as_dict() for device in await devices.devices()],
-        "found": await devices.found(meters_of(coordinator)),
+        "groups": await devices.groups(meters_of(coordinator)),
         "costs": await devices.costs(coordinator),
     }
 
@@ -42,7 +43,13 @@ async def change(
     """Make the one change asked for."""
     what, sensor = asked["change"], asked.get("device", "")
     name = asked.get("name", "").strip()
-    if what == "add":
+    if what == "take":
+        await devices.take(sensor, meters_of(coordinator))
+    elif what == "leave":
+        await devices.leave(sensor, meters_of(coordinator))
+    elif what == "inside":
+        await devices.put_inside(sensor, asked.get("inside"))
+    elif what == "add":
         await devices.add(sensor, name, asked.get("inside"))
     elif what == "name":
         await devices.rename(sensor, name)
@@ -108,7 +115,7 @@ def register_commands(hass: HomeAssistant) -> None:
     listed: dict[Any, Any] = {vol.Required("type"): WS_LIST, vol.Required("key"): str}
     changed: dict[Any, Any] = {
         vol.Required("type"): WS_CHANGE, vol.Required("key"): str,
-        vol.Required("change"): vol.In(("add", "name", "hide", "show", "costs")),
+        vol.Required("change"): vol.In(CHANGES),
         vol.Optional("device"): str, vol.Optional("inside"): str, vol.Optional("replace"): bool,
         vol.Optional("name"): vol.All(str, vol.Length(max=MAX_NAME)),
     }

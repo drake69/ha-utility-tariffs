@@ -197,18 +197,25 @@ say("today", costsOf("today", { slots: 24, days: 1, bars: hourBars }));
 say("year", costsOf("year", { slots: 2, bars: billBars }));
 say("week", costsOf("week", { house: false, rest: null, bill: null, cost: 10 }));
 const dev = (language, change, more = {}) => drawn(language, "home", { card: { dev: { ...freshDevices(), ...change } }, ...more });
-const listOf = (costs) => ({ devices: [{ id: "sensor.oven", name: "Oven <b>", own_name: "Oven plug", inside: null, hidden: false }, { id: "sensor.grill", name: "Grill", own_name: "Grill", inside: "sensor.oven", hidden: true }], found: [{ id: "sensor.lamp", name: "Lamp" }], costs });
+const row = (id, short, name, more = {}) => ({ id: `sensor.${id}`, short, name, listed: false, on: false, inside: null, ...more });
+const inCosts = { listed: true, on: true };
+const listOf = (costs) => ({ groups: [
+  { id: "oven", name: "Oven plug", area: "Kitchen", where: "in", sensors: [row("oven", "Energy", "Oven <b>", inCosts), row("oven_today", "Energy today", "Oven plug Energy today")] },
+  { id: "pump", name: "Heat pump", area: "", where: "in", sensors: [row("heating", "Heating", "Heating", inCosts), row("water", "Water", "Hot water", { ...inCosts, inside: "sensor.oven" })] },
+  { id: "sensor.grill", name: "Grill", area: "", where: "out", sensors: [row("grill", "Grill", "Grill", { listed: true })] },
+  { id: "sensor.lamp", name: "Lamp", area: "Hall", where: "new", sensors: [row("lamp", "Lamp", "Lamp")] },
+], costs });
 const showing = (language) => {
   devices.lists.e = listOf({ ours: false, replaces: ["My price"] });
   const found = {
     open: dev(language, { open: "sensor.oven" }), rest: dev(language, { open: "rest", range: "year" }), today: dev(language, { range: "today", open: "sensor.car" }),
     old: dev(language, { end: "2026-10-31", open: "sensor.oven" }), bare: dev(language, { range: "week", open: "sensor.oven" }), unread: dev(language, { end: "2026-09-30" }),
-    list: dev(language, { choosing: true }), naming: dev(language, { choosing: true, asking: { what: "name", id: "sensor.oven" }, typed: "Big" }),
-    adding: dev(language, { choosing: true, asking: { what: "add", id: "sensor.lamp" }, inside: "sensor.oven", failed: true }), replacing: dev(language, { choosing: true, asking: { what: "costs" } }),
+    list: dev(language, { choosing: true }), opened: dev(language, { choosing: true, open: "oven" }), several: dev(language, { choosing: true, open: "pump", out: true }),
+    emptied: dev(language, { choosing: true, open: "sensor.grill", failed: true }), replacing: dev(language, { choosing: true, asking: { what: "costs" } }),
   };
   devices.lists.e = listOf({ ours: false, replaces: ["0.3"] });
   found.fixed = dev(language, { choosing: true, asking: { what: "costs" } });
-  devices.lists.e = { devices: [], found: [], costs: { ours: true, replaces: [] } };
+  devices.lists.e = { groups: [], costs: { ours: true, replaces: [] } };
   found.settled = dev(language, { choosing: true });
   devices.lists.e = null;
   found.waiting = dev(language, { choosing: true });
@@ -241,18 +248,30 @@ const looks = { classic: picked({ type }, "classic"), back: picked({ type, look:
 const shownDevices = Object.fromEntries(Object.keys(WORDS).map((language) => [language, showing(language)]));
 const sent = [], element = new TariffDashboard();
 store.tiles = [tile];
-Object.assign(element, { config: { tariff: "e", page: "home" }, page: "home", draw() {}, shadowRoot: { querySelector: () => ({ value: " Lamp ", select() {}, getBoundingClientRect: () => ({ top: 0 }) }) } });
+Object.assign(element, { config: { tariff: "e", page: "home" }, page: "home", draw() {}, shadowRoot: { querySelector: () => ({ focus() {}, getBoundingClientRect: () => ({ top: 0 }) }) } });
 element._hass = { callWS: async ({ type, key, ...rest }) => { sent.push({ type, ...rest }); if (rest.name === "refused") throw new Error("no"); return listOf({ ours: false, replaces: ["My price"] }); } };
 console.error = () => {};
 const settle = () => new Promise((done) => setTimeout(done));
-for (const [what, v] of [["devchoose", ""], ["devask", "sensor.lamp"], ["devsave", "sensor.lamp"], ["devname", "sensor.oven"], ["devsave", "sensor.oven"], ["devhide", "sensor.oven"], ["devhide", "sensor.grill"], ["devcosts", ""], ["devcosts", "replace"]]) {
+const opened = [];
+for (const [what, v] of [["devchoose", ""], ["devtake", "oven"], ["devleave", "oven"], ["devtake", "sensor.lamp"], ["devtick", "sensor.oven_today"], ["devtick", "sensor.oven"], ["devtick", "sensor.grill"], ["devcosts", ""], ["devcosts", "replace"]]) {
   element.devClicked(what, v);
-  if (what === "devask") element.dev.inside = "sensor.oven";
   await settle();
+  opened.push(element.dev.open);
 }
+const typed = (dataset, value) => element.changed({ target: { dataset, value } });
+await typed({ name: "sensor.oven" }, " Big oven ");
+await typed({ group: "pump" }, "sensor.oven");
+await typed({ group: "oven" }, "");
+const drew = [];
+element.draw = () => drew.push(1);
+element.shadowRoot.activeElement = { matches: () => true };
+element.redraw();
+element.shadowRoot.activeElement = null;
+element.redraw();
+element.draw = () => {};
 const left = Object.keys(devices.held);
 await element.changeDevice({ change: "name", device: "sensor.oven", name: "refused" });
-const changes = { sent, left, failed: element.dev.failed };
+const changes = { sent, left, failed: element.dev.failed, opened, drew: drew.length };
 const box = (left, right, top, bottom) => ({ left, right, top, bottom, width: right - left });
 const boxes = [["up", box(0, 10, 50, 100)], ["down", box(0, 10, 100, 120)], ["short", box(12, 22, 99, 100)]];
 const hits = { above: nearest(boxes, 5, 10), below: nearest(boxes, 5, 130), short: nearest(boxes, 17, 10), gap: nearest(boxes, 11.8, 60), far: nearest(boxes, 90, 60) };
@@ -388,37 +407,69 @@ def test_only_an_administrator_is_offered_the_list(card_run: dict[str, Any]) -> 
     assert "Nothing is recorded for this range yet." in states["empty"]["body"]
 
 
-def test_the_list_names_hides_and_adds_devices(card_run: dict[str, Any]) -> None:
+def test_each_device_is_added_or_left_out(card_run: dict[str, Any]) -> None:
+    states = card_run["devices"]["en"]
+    body = states["list"]["body"]
+
+    assert "New devices found: 1 Lamp Hall Leave out Add In your costs" in body
+    assert "Oven plug, Kitchen" in body  # the device's own name, under the one in the costs
+    assert "Heat pump Heating, Hot water" in body
+    assert "Left out: 1" in body and "Grill" not in body
+    assert "sensor." not in body  # no id until a device is opened
+    assert "Grill Add" in states["several"]["body"]
+    assert "Use my plan’s costs" in body
+
+
+def test_an_opened_device_shows_its_sensors(card_run: dict[str, Any]) -> None:
     states = card_run["devices"]["en"]
 
-    assert "sensor.grill. Inside Oven" in states["list"]["body"]
-    assert states["list"]["raw"].count('aria-checked="false"') == 1
-    assert "Use my plan’s costs" in states["list"]["body"]
-    assert 'value="Big" placeholder="Oven plug"' in states["naming"]["raw"]
-    assert '<option value="sensor.oven" selected>' in states["adding"]["raw"]
-    assert "That was not saved. Try again." in states["adding"]["body"]
+    assert "This device has 2 energy sensors." in states["opened"]["body"]
+    assert states["opened"]["raw"].count('type="checkbox"') == 2
+    assert states["opened"]["raw"].count('data-name="') == 1  # a name only for the one ticked
+    # Hot water sits inside the oven, so the oven cannot be put inside it.
+    assert '<option value="sensor.heating"' in states["opened"]["raw"]
+    assert '<option value="sensor.water"' not in states["opened"]["raw"]
+    # One just emptied of ticks stays open, and one sensor needs no tick.
+    assert "Nothing is ticked, so it has no cost of its own." in states["emptied"]["body"]
+    assert 'type="checkbox"' not in states["emptied"]["raw"]
+    assert "That was not saved. Try again." in states["emptied"]["body"]
+
+
+def test_the_costs_are_offered_to_the_energy_dashboard(card_run: dict[str, Any]) -> None:
+    states = card_run["devices"]["en"]
+
     assert "This replaces the cost chosen there now: My price." in states["replacing"]["body"]
     assert "chosen there now: €0.300 per kWh." in states["fixed"]["body"]
     assert "The Energy dashboard uses your plan’s costs." in states["settled"]["body"]
-    assert "None yet. Add the ones you want to see." in states["settled"]["body"]
+    assert "Home Assistant has no sensor yet" in states["settled"]["body"]
 
 
 def test_each_press_sends_its_change(card_run: dict[str, Any]) -> None:
+    changes = card_run["changes"]
     sent = [
         {k: v for k, v in row.items() if k != "type"}
-        for row in card_run["changes"]["sent"] if row["type"].endswith("_change")
+        for row in changes["sent"] if row["type"].endswith("_change")
     ]
 
     assert sent == [
-        {"change": "add", "device": "sensor.lamp", "name": "Lamp", "inside": "sensor.oven"},
-        {"change": "name", "device": "sensor.oven", "name": "Lamp"},
+        {"change": "take", "device": "oven"},
+        {"change": "leave", "device": "oven"},
+        {"change": "take", "device": "sensor.lamp"},
+        {"change": "add", "device": "sensor.oven_today"},
         {"change": "hide", "device": "sensor.oven"},
         {"change": "show", "device": "sensor.grill"},
         {"change": "costs", "replace": True},  # asked for once more, as a cost was chosen there
+        {"change": "name", "device": "sensor.oven", "name": "Big oven"},
+        {"change": "inside", "device": "sensor.heating", "inside": "sensor.oven"},
+        {"change": "inside", "device": "sensor.water", "inside": "sensor.oven"},
+        {"change": "inside", "device": "sensor.oven"},
         {"change": "name", "device": "sensor.oven", "name": "refused"},
     ]
-    assert card_run["changes"]["left"] == []  # every range is read again
-    assert card_run["changes"]["failed"] is True
+    # Only one with several sensors opens when it is added.
+    assert changes["opened"][:4] == [None, "oven", None, None]
+    assert changes["left"] == []  # every range is read again
+    assert changes["failed"] is True
+    assert changes["drew"] == 1  # not under someone typing a name
 
 
 def test_every_bar_has_a_value_to_show(card_run: dict[str, Any]) -> None:
