@@ -62,10 +62,15 @@ KINDS = {
     "cook": Kind("mdi:stove", (STATUS, POWER)),
     "tv": Kind("mdi:television", (STATUS, POWER), night=True),
     "desk": Kind("mdi:desktop-tower-monitor", (POWER,), night=True),
+    "vent": Kind("mdi:hvac", (STATUS, POWER)),
+    "net": Kind("mdi:router-wireless", (POWER,), steady=True),
     "fan": Kind("mdi:fan", (STATUS, POWER), night=True),
     "light": Kind("mdi:lightbulb", (STATUS, POWER), night=True),
     OTHER: Kind("mdi:power-plug", (STATUS, POWER)),
 }
+
+# The part of the picture at the top of the dashboard that each kind is drawn as.
+PICTURED = {CHARGER: "charger", WATER: "water", "heat": "heating", "store": "heating"}
 
 # Parts of words, without accents, that name a kind. The first kind that matches is taken, so a
 # narrow name stands before a wide one: a heat pump dryer is a dryer. A part with a space before or
@@ -88,6 +93,12 @@ _NAMES: tuple[tuple[str, str], ...] = (
     (WATER, "immersion|water heat|hot water|boiler|cylinder| eddi |warmwasser|chauffe eau"
             "|ballon d eau|termo electrico|calentador de agua|scaldabagno|scaldacqua|bojler"
             "|termoacumulador|esquentador|varmtvand|teitheoir uisce| dhw "),
+    # Meant to run all day: told apart so that nobody is advised to turn them off.
+    ("vent", " piv |positive input|mvhr| hrv |heat recovery|ventilation|luftung|lueftung"
+             "|ventilazione|ventilacion|ventilacao|ventilatie|wentylacj|rekuperac| vmc | wtw "
+             "|aerail"),
+    ("net", "router|broadband|modem|network|ethernet|access point| wifi | wi fi |fritz box|server"
+            "| nas |netzwerk|reseau|netwerk"),
     ("store", "storage heat|nachtspeicher|accumulat|acumulador"),
     ("cool", "air con|aircon|airco | ac |a c unit|klimaanlage|climatis|aire acondicionado"
              "|condizionator|klimatyz|ar condicionado|aerchoir"),
@@ -101,9 +112,9 @@ _NAMES: tuple[tuple[str, str], ...] = (
              "|magnetron|piekarnik|mikrofal|czajnik|fogao| ovn |komfur|oigheann"),
     ("tv", " tv |televis|telly|fernseher| media|soundbar|playstation|xbox|console|telewizor"
            "|fjernsyn|teilifis"),
-    ("fan", " fan |ventilat|extractor|lufter| mvhr |wentylat|ventola| hrv "),
+    ("fan", " fan |ventilat|ventilad|extractor|lufter|wentylat|ventola"),
     ("light", "light|lamp|licht|beleuchtung|lumiere|luces| luz |luci |oswietlen| lys |soilse"),
-    ("desk", " pc |computer|desk|office|laptop|monitor|server| nas |printer|buro|bureau|oficina"
+    ("desk", " pc |computer|desk|office|laptop|monitor|printer|buro|bureau|oficina"
              "|ufficio|kantoor|biurko|escritorio|kontor|oifig"),
 )
 _KNOWN = tuple((kind, tuple(parts.split("|"))) for kind, parts in _NAMES)

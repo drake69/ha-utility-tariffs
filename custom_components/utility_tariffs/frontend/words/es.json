@@ -421,7 +421,7 @@
   "kind_cook": "Cocina",
   "kind_tv": "TV y ocio",
   "kind_desk": "Ordenador o escritorio",
-  "kind_fan": "Ventilador o ventilación",
+  "kind_fan": "Ventilador",
   "kind_light": "Iluminación",
   "kind_other": "Otra cosa",
   "live_on": "Encendido",
@@ -578,5 +578,10 @@
   "uset_capacity": "Lo que cabe en el depósito lleno, en {unit}",
   "use_yes": "Sí",
   "use_no": "No",
-  "use_unsure": "No lo sé"
+  "use_unsure": "No lo sé",
+  "pill_charger": "Cargador",
+  "pill_water": "Agua caliente",
+  "pill_heating": "Calefacción",
+  "kind_vent": "Ventilación siempre encendida",
+  "kind_net": "Router, red o servidor"
 }

@@ -421,7 +421,7 @@
   "kind_cook": "Gotowanie",
   "kind_tv": "TV i rozrywka",
   "kind_desk": "Komputer lub biurko",
-  "kind_fan": "Wentylator lub wentylacja",
+  "kind_fan": "Wentylator",
   "kind_light": "Oświetlenie",
   "kind_other": "Coś innego",
   "live_on": "Włączone",
@@ -578,5 +578,10 @@
   "uset_capacity": "Ile mieści pełny zbiornik, w {unit}",
   "use_yes": "Tak",
   "use_no": "Nie",
-  "use_unsure": "Nie wiem"
+  "use_unsure": "Nie wiem",
+  "pill_charger": "Ładowarka",
+  "pill_water": "Ciepła woda",
+  "pill_heating": "Ogrzewanie",
+  "kind_vent": "Wentylacja działająca cały czas",
+  "kind_net": "Router, sieć lub serwer"
 }

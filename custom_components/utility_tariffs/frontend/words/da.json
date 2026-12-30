@@ -421,7 +421,7 @@
   "kind_cook": "Madlavning",
   "kind_tv": "Tv og underholdning",
   "kind_desk": "Computer eller skrivebord",
-  "kind_fan": "Ventilator eller ventilation",
+  "kind_fan": "Ventilator",
   "kind_light": "Belysning",
   "kind_other": "Noget andet",
   "live_on": "Tændt",
@@ -578,5 +578,10 @@
   "uset_capacity": "Hvad den fulde tank rummer, i {unit}",
   "use_yes": "Ja",
   "use_no": "Nej",
-  "use_unsure": "Ved ikke"
+  "use_unsure": "Ved ikke",
+  "pill_charger": "Billader",
+  "pill_water": "Varmt vand",
+  "pill_heating": "Varme",
+  "kind_vent": "Ventilation, der altid kører",
+  "kind_net": "Router, netværk eller server"
 }

@@ -19,6 +19,14 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 - **How long the oil tank lasts**, from its level sensor, and when to order. It also says when the tank falls while the burner is off, which can be a leak.
 - **Ways to use less heat.** A boiler that sends its water out hotter than it needs to, a home that takes more than the weather explains, and whether the boiler or an electric heater is cheaper for a hot water tank. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#what-used-your-water-gas-or-oil).
 
+- **Your charger, cars, hot water and heating in the picture** at the top of the electricity dashboard, live and as you play back the day. The charger shows which car is charging and how full each one is. An immersion or other electric water heater, and heat pumps and electric heaters, light up while they run and say what they draw. They come from the devices you chose. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#devices-in-the-picture).
+- **Two new kinds of device**: ventilation that is always on, and an internet box, network or server. Neither is told to switch off at the plug.
+
+**Fixes**
+
+- A device whose plug or switch said off while it drew power showed "Off · 327 W". The power now decides whether it is on. A washing machine that waits with its plug on says "Standby".
+- An amount under **What your devices could save** no longer breaks over two lines on a phone.
+
 The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
 
 ## 1.12.0b4

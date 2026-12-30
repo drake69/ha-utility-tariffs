@@ -17,6 +17,8 @@ from custom_components.utility_tariffs.device_types import KINDS, ROLES, guess
     ("Storage heater", "store"), ("Swimming pool pump", "pool"), ("Hot tub", "tub"),
     ("E-bike shed", "bike"), ("Bedroom AC", "cool"), ("Oven", "cook"), ("Office lamp", "light"),
     ("Home office", "desk"), ("Living room TV", "tv"), ("Bathroom fan", "fan"),
+    ("Loft PIV", "vent"), ("Lüftungsanlage", "vent"), ("Ventilator", "fan"),
+    ("Home server", "net"), ("Broadband router", "net"),
     ("Level sensor", "other"), ("Forever", "other"), ("Whirlpool washing machine", "washer"),
 ])
 def test_a_name_says_what_a_device_is(name: str, kind: str) -> None:

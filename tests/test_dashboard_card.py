@@ -256,7 +256,7 @@ const shownDevices = Object.fromEntries(Object.keys(WORDS).map((language) => [la
 const sent = [], element = new TariffDashboard();
 store.tiles = [tile];
 Object.assign(element, { config: { tariff: "e", page: "home" }, page: "home", draw() {}, shadowRoot: { querySelector: () => ({ focus() {}, getBoundingClientRect: () => ({ top: 0 }) }) } });
-element._hass = { callWS: async ({ type, key, ...rest }) => { sent.push({ type, ...rest }); if (rest.name === "refused") throw new Error("no"); return listOf({ ours: false, replaces: ["My price"] }); } };
+element._hass = { callWS: async ({ type, key, ...rest }) => { if (type === "utility_tariffs/board") return boards.held.e; sent.push({ type, ...rest }); if (rest.name === "refused") throw new Error("no"); return listOf({ ours: false, replaces: ["My price"] }); } };
 console.error = () => {};
 const settle = () => new Promise((done) => setTimeout(done));
 const opened = [];

@@ -421,7 +421,7 @@
   "kind_cook": "Cuisson",
   "kind_tv": "TV et divertissement",
   "kind_desk": "Ordinateur ou bureau",
-  "kind_fan": "Ventilateur ou ventilation",
+  "kind_fan": "Ventilateur",
   "kind_light": "Éclairage",
   "kind_other": "Autre chose",
   "live_on": "En marche",
@@ -578,5 +578,10 @@
   "uset_capacity": "Contenance de la cuve pleine, en {unit}",
   "use_yes": "Oui",
   "use_no": "Non",
-  "use_unsure": "Je ne sais pas"
+  "use_unsure": "Je ne sais pas",
+  "pill_charger": "Borne",
+  "pill_water": "Eau chaude",
+  "pill_heating": "Chauffage",
+  "kind_vent": "Ventilation toujours en marche",
+  "kind_net": "Box internet, réseau ou serveur"
 }

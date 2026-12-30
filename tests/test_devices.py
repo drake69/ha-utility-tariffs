@@ -27,6 +27,7 @@ from custom_components.utility_tariffs.const import (
 )
 from custom_components.utility_tariffs.cost_statistics import statistic_id
 from custom_components.utility_tariffs.device_book import device_costs
+from custom_components.utility_tariffs.device_looks import pictured
 from custom_components.utility_tariffs.device_prefs import DeviceList
 from tests.support.building import build_store
 from tests.support.devices import (
@@ -517,3 +518,29 @@ async def test_the_list_of_hidden_devices_goes_with_the_integration(
     await hass.config_entries.async_remove(entry.entry_id)
 
     assert [device.hidden for device in await DeviceList(hass).devices()] == [False]
+
+
+async def test_the_picture_draws_the_chargers_and_heaters_that_are_counted(
+    hass: HomeAssistant,
+) -> None:
+    show_sensor(hass, HEATER, "Hall heater")
+    show_sensor(hass, "sensor.heat_pump", "Heat pump")
+    show_sensor(hass, "sensor.tank", "Immersion")
+    show_sensor(hass, "sensor.wallbox", "Wallbox")
+    show_sensor(hass, OVEN, "Oven")
+    assert await pictured(hass) == []
+    await list_devices(
+        hass, {"stat_consumption": "sensor.heat_pump"},
+        {"stat_consumption": HEATER, "included_in_stat": "sensor.heat_pump"},
+        {"stat_consumption": "sensor.tank", "included_in_stat": "sensor.heat_pump"},
+        {"stat_consumption": "sensor.wallbox"}, {"stat_consumption": OVEN},
+    )
+
+    found = {row["id"]: row["part"] for row in await pictured(hass)}
+
+    # The heater is measured inside the heat pump, whose power holds it already.
+    assert found == {
+        "sensor.heat_pump": "heating", "sensor.tank": "water", "sensor.wallbox": "charger",
+    }
+    await DeviceList(hass).hide("sensor.tank", hidden=True)
+    assert "sensor.tank" not in {row["id"] for row in await pictured(hass)}

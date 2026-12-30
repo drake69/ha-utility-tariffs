@@ -31,7 +31,7 @@ NODE = shutil.which("node")
 HARNESS = """
 globalThis.HTMLElement = class {};
 const [, , tileFile, powerFile, boardFile] = process.argv;
-const { story, store } = await import(tileFile);
+const { story, store, Voice } = await import(tileFile);
 const { PAGE_ICONS, balance, dayOf, levelsOf, lightAt, midnightOf, moment, momentsOf, powerPicture, powerSteps, record, runs, sunHours } = await import(powerFile);
 const { TariffDashboard } = await import(boardFile);
 const HOUR = 3600000, STEP = 300000, now = Date.parse("2026-03-10T15:02:00Z"), first = Date.parse("2026-03-10T00:00:00Z");
@@ -89,7 +89,44 @@ out.nothing = dayOf(tile, {}, [], first, "2026-03-10");
 const hass = { ...base, states };
 out.stops = [momentsOf(hass, day).length, momentsOf(hass, null).length];
 
-const { Voice } = await import(tileFile);
+// A charger with two cars, a tank and two heaters. The blue car charged from 1 to 5, the red one at noon.
+const car = (id, name) => ({ id: `${id}.soc`, name, charging: `${id}.on`, plugged: `${id}.plug` });
+const one = (id, part, shows, cars = []) => ({ id, part, look: { shows, cars } });
+const drawn = [one("ev", "charger", { power: "p.ev" }, [car("blue", "Blue"), car("red", "Red")]), one("tank", "water", { power: "p.tank" }), one("hall", "heating", { power: "p.hall" }), one("loft", "heating", {})];
+const said = (list) => list.map(([hour, s]) => ({ s: String(s), lu: (first + hour * HOUR) / 1000 }));
+const level = {
+  "sensor.soc": levels, "blue.soc": said([[-1, 30], [3, 55], [5, 80]]), "red.soc": said([[-1, 40]]), "blue.on": said([[-1, "off"], [1, "on"], [5, "off"]]), "red.on": said([[-1, "off"], [12, "on"]]),
+  "blue.plug": said([[-1, "on"]]), "red.plug": said([[-1, "off"], [11, "on"]]),
+};
+const took = { ...used, ev: add(flat(1, 5, 7.2), flat(12, 13, 3.6)), tank: add(flat(4, 5, 3)), hall: add(flat(7, 9, 1)), loft: add(flat(7, 15, 0.5)) };
+const powered = (p, more = {}) => ({ "p.ev": { state: String(p[0]), attributes: { unit_of_measurement: "kW" } }, "p.tank": { state: String(p[1]), attributes: { unit_of_measurement: "W" } }, "p.hall": { state: String(p[2]), attributes: { unit_of_measurement: "W" } }, "blue.soc": { state: "81" }, "red.soc": { state: "44" }, "blue.on": { state: "off" }, "red.on": { state: "off" }, "blue.plug": { state: "on" }, "red.plug": { state: "off" }, ...more });
+record.asked = {}; record.held = {};
+const requests = [], answer = async (message) => { requests.push(message); return message.type.startsWith("history") ? level : took; };
+await record.refresh({ ...hass, callWS: answer }, tile);
+await record.refresh({ ...hass, callWS: answer }, tile, drawn);
+await record.refresh({ ...hass, callWS: answer }, tile, drawn);
+const full = record.of(tile, new Voice(hass, tile));
+const parts = (h, over = {}, list = drawn, phone = false, held = full) => {
+  const here = { ...hass, states: { ...states, ...over } }, st = moment(story(tile, here, h === null ? null : first + h * HOUR), here, held, list), svg = powerPicture(st, phone);
+  return { kw: Object.fromEntries(Object.entries(st.parts).map(([k, v]) => [k, r2(v.kw)])), cars: st.parts.charger?.cars.map((c) => [c.name, c.level, c.charging, c.away]), said: svg.match(/aria-label="([^"]*)"/)?.[1] ?? "", drawnCars: svg.split('class="car"').length - 1, levels: svg.split('class="level"').length - 1 };
+};
+const silent = [one("ev", "charger", {}, [{ id: "blue.soc", name: "Blue" }, { id: "red.soc", name: "Red" }])]; // only their levels
+// A power that moves draws the picture again, and nothing else.
+const { boards } = await import(boardFile);
+const view = { innerHTML: "" }, painter = new TariffDashboard();
+let draws = 0;
+boards.held.e = { drawn };
+Object.assign(painter, { config: { tariff: "e", page: "overview" }, page: "overview", at: null, shown: ["overview", 1152, 0], _hass: { ...hass, states: { ...states, ...powered([0, 0, 0]) } }, draw() { draws += 1; }, ask() {}, shadowRoot: { querySelector: (which) => (which === ".view" ? view : null) } });
+store.tiles = [tile];
+painter.hass = { ...hass, callWS: async () => ({}), states: { ...painter._hass.states, "p.tank": { state: "2500", attributes: { unit_of_measurement: "W" } } } };
+out.repainted = [view.innerHTML.includes("Hot water 2.5 kW"), draws];
+const single = [one("ev", "charger", { power: "p.ev" }, [{ id: "blue.soc", name: "A very long name for a car", charging: null, plugged: null }])];
+out.devices = {
+  asked: [requests.length, requests[2].statistic_ids.slice(-4), requests[3].entity_ids.length],
+  live: parts(null, powered([7.2, 3000, 4])), rest: parts(null, powered([0, 0, 0])), unread: parts(null), at4: parts(4.5), at12: parts(12.5), at8: parts(8), hourly: parts(8, {}, drawn, false, null),
+  long: parts(null, powered([7.2, 0, 0]), single, true), unknown: parts(null, powered([7.2, 0, 0]), [one("ev", "charger", { power: "p.ev" })]), none: parts(null, {}, []), filling: parts(3, {}, silent),
+};
+
 const zone = (time_zone) => new Voice({ ...base, config: { time_zone } }, tile);
 const start = (time_zone, iso) => new Date(midnightOf(zone(time_zone), Date.parse(iso))).toISOString();
 out.midnights = [start("Europe/Dublin", "2026-03-29T12:07:31Z"), start("Europe/Dublin", "2026-10-25T12:07:31Z"), start("Australia/Sydney", "2026-07-01T01:00:00Z"), start("Europe/Dublin", "2026-01-05T09:30:00Z")];
@@ -287,6 +324,51 @@ def test_the_record_is_asked_for_once_and_kept_for_the_day(told: dict[str, Any])
     assert told["kept"] == 180
     assert told["tomorrow"] is None
     assert told["gas"] == 2
+
+
+def test_the_devices_that_run_are_in_the_live_picture(told: dict[str, Any]) -> None:
+    live, rest = told["devices"]["live"], told["devices"]["rest"]
+
+    # The loft heater has no power sensor, so its last five minutes stand for it.
+    assert live["kw"] == {"charger": 7.2, "water": 3, "heating": 0.5}
+    # Neither car says it is charging, and only the blue one is plugged in.
+    assert live["cars"] == [["Blue", 81, True, False], ["Red", 44, False, True]]
+    for text in ("Blue 7.2 kW", "Hot water 3.0 kW", "Heating 500 W"):
+        assert text in live["said"]
+    assert (live["drawnCars"], live["levels"]) == (2, 3)  # and the battery of the home
+    # At rest the car and the tank are still drawn, with no label.
+    assert rest["drawnCars"] == 2
+    assert "Blue" not in rest["said"] and "Hot water" not in rest["said"]
+
+
+def test_the_replay_shows_what_ran_and_which_car_was_charging(told: dict[str, Any]) -> None:
+    night, noon, morning = (told["devices"][at] for at in ("at4", "at12", "at8"))
+
+    assert night["kw"] == {"charger": 7.2, "water": 3, "heating": 0}
+    assert night["cars"][0] == ["Blue", 55, True, False]
+    assert "Blue 7.2 kW" in night["said"]
+    assert noon["cars"][0] == ["Red", 40, True, False]
+    assert "Red 3.6 kW" in noon["said"]
+    assert "Blue 7.2 kW" in told["devices"]["filling"]["said"]  # only its battery rose
+    assert morning["kw"] == {"charger": 0, "water": 0, "heating": 1.5}
+    assert told["devices"]["hourly"]["kw"] == {}  # no record says what ran then
+
+
+def test_a_power_that_moves_redraws_the_picture_alone(told: dict[str, Any]) -> None:
+    assert told["repainted"] == [True, 0]
+
+
+def test_a_car_is_named_only_when_it_is_known(told: dict[str, Any]) -> None:
+    long, unknown = told["devices"]["long"], told["devices"]["unknown"]
+
+    assert "A very long…" in long["said"]
+    assert "Car charger 7.2 kW" in unknown["said"]
+    assert unknown["drawnCars"] == 1
+    assert told["devices"]["none"]["drawnCars"] == 0
+
+
+def test_the_record_is_read_again_when_the_devices_are_known(told: dict[str, Any]) -> None:
+    assert told["devices"]["asked"] == [4, ["ev", "tank", "hall", "loft"], 7]
 
 
 def test_play_goes_through_the_day_and_can_be_taken_up_again(told: dict[str, Any]) -> None:

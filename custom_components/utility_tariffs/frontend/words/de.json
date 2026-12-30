@@ -421,7 +421,7 @@
   "kind_cook": "Kochen",
   "kind_tv": "TV und Unterhaltung",
   "kind_desk": "Computer oder Schreibtisch",
-  "kind_fan": "Ventilator oder Lüftung",
+  "kind_fan": "Ventilator",
   "kind_light": "Beleuchtung",
   "kind_other": "Etwas anderes",
   "live_on": "Ein",
@@ -578,5 +578,10 @@
   "uset_capacity": "Was der volle Tank fasst, in {unit}",
   "use_yes": "Ja",
   "use_no": "Nein",
-  "use_unsure": "Nicht sicher"
+  "use_unsure": "Nicht sicher",
+  "pill_charger": "Wallbox",
+  "pill_water": "Warmwasser",
+  "pill_heating": "Heizung",
+  "kind_vent": "Lüftung, die immer läuft",
+  "kind_net": "Router, Netzwerk oder Server"
 }

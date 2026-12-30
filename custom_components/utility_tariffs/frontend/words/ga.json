@@ -421,7 +421,7 @@
   "kind_cook": "Cócaireacht",
   "kind_tv": "Teilifís agus siamsaíocht",
   "kind_desk": "Ríomhaire nó deasc",
-  "kind_fan": "Gaothrán nó aeráil",
+  "kind_fan": "Gaothrán",
   "kind_light": "Soilsiú",
   "kind_other": "Rud éigin eile",
   "live_on": "Ar siúl",
@@ -578,5 +578,10 @@
   "uset_capacity": "An méid a choinníonn an tanc lán, i {unit}",
   "use_yes": "Tá",
   "use_no": "Níl",
-  "use_unsure": "Nílim cinnte"
+  "use_unsure": "Nílim cinnte",
+  "pill_charger": "Luchtaire",
+  "pill_water": "Uisce te",
+  "pill_heating": "Téamh",
+  "kind_vent": "Aeráil a bhíonn ar siúl i gcónaí",
+  "kind_net": "Ródaire, líonra nó freastalaí"
 }
