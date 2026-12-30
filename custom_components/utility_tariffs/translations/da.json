@@ -213,6 +213,8 @@
           "house_energy_entity": "Energi brugt af hele hjemmet",
           "battery_discharge_energy_entity": "Energi taget ud af batteriet",
           "battery_charge_energy_entity": "Energi lagt i batteriet",
+          "import_history": "Importeret energi, fra en historik uden sensor",
+          "export_history": "Eksporteret energi, fra en historik uden sensor",
           "battery_soc_entity": "Batteriets opladning (procent)",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
@@ -227,6 +229,8 @@
           "house_energy_entity": "Nødvendig for besparelserne. En måler for al den energi, hjemmet brugte, fra nettet, solen og batteriet.",
           "battery_discharge_energy_entity": "Valgfri. Trækker batterislid fra besparelserne.",
           "battery_charge_energy_entity": "Valgfri. Med afladningsmåleren fordeles besparelsen mellem solenergi og batteriet.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
+          "export_history": "Kun hvis dit forsyningsselskab giver det, du har solgt, i sin egen historik.",
           "battery_soc_entity": "Valgfri. Sammen med batteriets størrelse værdisætter den energien i batteriet.",
           "bill_start_day": "1 til 28. Lad den stå tom for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
@@ -241,6 +245,7 @@
         "description": "Begge dele er valgfrie og kan ændres senere i indstillingerne. En måler er en sensor, der kun stiger, f.eks. din smartmålers samlede gasforbrug, i kWh eller m³. En gasmåler fra dit Energi-dashboard foreslås, når den tæller i kWh eller m³. Uden måler ser du kun priser.",
         "data": {
           "import_energy_entity": "Brugt gas",
+          "import_history": "Brugt gas, fra en historik uden sensor",
           "kwh_per_m3": "Energi i 1 m³ gas",
           "history_start": "Start på historikken",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
@@ -253,6 +258,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
           "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11. For bygas i Japan, der sælges pr. m³, skal du bruge 12,5.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
@@ -269,6 +275,7 @@
         "description": "Begge dele er valgfrie og kan ændres senere i indstillingerne. En måler er en sensor i m³ eller liter, der kun stiger, for eksempel din vandmålers total. En vandmåler fra dit Energi-dashboard foreslås, når den tæller i m³ eller liter. Uden måler ser du kun priser.",
         "data": {
           "import_energy_entity": "Brugt vand",
+          "import_history": "Brugt vand, fra en historik uden sensor",
           "history_start": "Start på historikken",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
@@ -280,6 +287,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i m³ eller liter, der kun stiger. Aflæses hvert minut.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
@@ -527,7 +535,9 @@
       "too_many": "Du har nået grænsen på 100 prisændringer. Fjern gamle først.",
       "day_in_future": "Vælg i dag eller en tidligere dag.",
       "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
-      "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen."
+      "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen.",
+      "meter_and_history": "Vælg sensoren eller historikken til denne måler, ikke begge.",
+      "history_unreadable": "Denne historik kan ikke læses som en måler. Vælg en, der tæller op over tid, i en enhed, som prisen gælder for."
     }
   },
   "entity": {
@@ -1076,6 +1086,8 @@
           "import_energy_entity": "Energi importeret fra nettet",
           "export_energy_entity": "Energi eksporteret til nettet",
           "house_energy_entity": "Energi brugt af hele hjemmet",
+          "import_history": "Importeret energi, fra en historik uden sensor",
+          "export_history": "Eksporteret energi, fra en historik uden sensor",
           "history_start": "Start på historikken",
           "max_meter_kw": "Største stigning, en måler kan vise (kW)",
           "backfill_now": "Udfyld historik nu"
@@ -1084,6 +1096,8 @@
           "import_energy_entity": "Nødvendig for regningen. Aflæses hvert minut.",
           "export_energy_entity": "Valgfrit. Krediterer det, du eksporterer.",
           "house_energy_entity": "Nødvendig for besparelserne. En måler for al den energi, hjemmet brugte, fra nettet, solceller og batteri.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
+          "export_history": "Kun hvis dit forsyningsselskab giver det, du har solgt, i sin egen historik.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "max_meter_kw": "Valgfrit. Den højeste effekt, dit hjem kan trække. En måleraflæsning, der stiger hurtigere end dette, udelades af regningen. Lad feltet stå tomt for 100 kW.",
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren."
@@ -1094,6 +1108,7 @@
         "description": "En måler er en sensor, der kun stiger, f.eks. din smartmålers samlede gasforbrug, i kWh eller m³. Lad den stå tom for kun at vise priser.",
         "data": {
           "import_energy_entity": "Brugt gas",
+          "import_history": "Brugt gas, fra en historik uden sensor",
           "kwh_per_m3": "Energi i 1 m³ gas",
           "history_start": "Start på historikken",
           "backfill_now": "Udfyld historik nu",
@@ -1102,6 +1117,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
           "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11. For bygas i Japan, der sælges pr. m³, skal du bruge 12,5.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
@@ -1114,6 +1130,7 @@
         "description": "En måler er en sensor i m³ eller liter, der kun stiger, for eksempel din vandmålers total. Lad den stå tom for kun at vise priser.",
         "data": {
           "import_energy_entity": "Brugt vand",
+          "import_history": "Brugt vand, fra en historik uden sensor",
           "history_start": "Start på historikken",
           "backfill_now": "Udfyld historik nu",
           "typical_amount": "Typical use",
@@ -1121,6 +1138,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i m³ eller liter, der kun stiger. Aflæses hvert minut.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1406,6 +1424,8 @@
           "house_energy_entity": "Energi brugt af hele hjemmet",
           "battery_discharge_energy_entity": "Energi taget ud af batteriet",
           "battery_charge_energy_entity": "Energi lagt i batteriet",
+          "import_history": "Importeret energi, fra en historik uden sensor",
+          "export_history": "Eksporteret energi, fra en historik uden sensor",
           "battery_soc_entity": "Batteriets opladning (procent)",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
@@ -1420,6 +1440,8 @@
           "house_energy_entity": "Nødvendig for besparelserne. En måler for al den energi, hjemmet brugte, fra nettet, solceller og batteri.",
           "battery_discharge_energy_entity": "Valgfrit. Trækker batterislid fra besparelserne.",
           "battery_charge_energy_entity": "Valgfri. Med afladningsmåleren fordeles besparelsen mellem solenergi og batteriet.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
+          "export_history": "Kun hvis dit forsyningsselskab giver det, du har solgt, i sin egen historik.",
           "battery_soc_entity": "Valgfrit. Sammen med batteriets størrelse værdisættes den energi, batteriet indeholder.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
@@ -1434,6 +1456,7 @@
         "description": "Begge dele er valgfrie og kan ændres senere. En gasmåler fra dit Energi-dashboard foreslås, når den tæller i kWh eller m³.",
         "data": {
           "import_energy_entity": "Brugt gas",
+          "import_history": "Brugt gas, fra en historik uden sensor",
           "kwh_per_m3": "Energi i 1 m³ gas",
           "history_start": "Start på historikken",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
@@ -1446,6 +1469,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i kWh / m³, der kun stiger. Aflæses hvert minut.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
           "kwh_per_m3": "Kun til en måler, der tæller volumen (m³, ft³ eller CCF). Gas prissættes pr. kWh, så hver aflæsning ganges med dette tal. Find det ved at dividere kWh på en regning med de m³, den opkrævede. Det er ofte omkring 11. For bygas i Japan, der sælges pr. m³, skal du bruge 12,5.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
@@ -1462,6 +1486,7 @@
         "description": "Begge dele er valgfrie og kan ændres senere. En vandmåler fra dit Energi-dashboard foreslås, når den tæller i m³ eller liter.",
         "data": {
           "import_energy_entity": "Brugt vand",
+          "import_history": "Brugt vand, fra en historik uden sensor",
           "history_start": "Start på historikken",
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
@@ -1473,6 +1498,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i m³ eller liter, der kun stiger. Aflæses hvert minut.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
@@ -1564,7 +1590,9 @@
       "cost_and_day": "En pris kræver installationsdagen, og dagen kræver en pris. Udfyld begge, eller lad begge være tomme.",
       "day_in_future": "Vælg i dag eller en tidligere dag.",
       "gas_needs_factor": "Denne måler tæller gas i volumen. Udfyld energien i 1 m³ gas, fra din regning.",
-      "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen."
+      "gas_needs_volume": "Din pris er pr. m³, så vælg en måler, der tæller gas i volumen.",
+      "meter_and_history": "Vælg sensoren eller historikken til denne måler, ikke begge.",
+      "history_unreadable": "Denne historik kan ikke læses som en måler. Vælg en, der tæller op over tid, i en enhed, som prisen gælder for."
     },
     "abort": {
       "cannot_connect": "Tarifdatabasen kunne ikke læses. Tjek forbindelsen, og prøv igen.",

@@ -213,6 +213,8 @@
           "house_energy_entity": "Energía consumida por toda la vivienda",
           "battery_discharge_energy_entity": "Energía extraída de la batería",
           "battery_charge_energy_entity": "Energía introducida en la batería",
+          "import_history": "Energía importada, de un historial sin sensor",
+          "export_history": "Energía exportada, de un historial sin sensor",
           "battery_soc_entity": "Carga de la batería (porcentaje)",
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
@@ -227,6 +229,8 @@
           "house_energy_entity": "Necesario para los ahorros. Un contador de toda la energía que consumió la vivienda, de la red, la solar y la batería.",
           "battery_discharge_energy_entity": "Opcional. Resta el desgaste de la batería de los ahorros.",
           "battery_charge_energy_entity": "Opcional. Con el contador de descarga, reparte el ahorro entre la solar y la batería.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
+          "export_history": "Solo si tu compañía da lo que has vendido en un historial propio.",
           "battery_soc_entity": "Opcional. Con el tamaño de la batería, valora la energía que almacena.",
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
@@ -241,6 +245,7 @@
         "description": "Ambos son opcionales y se pueden cambiar más tarde en las opciones. Un contador es un sensor que solo sube, como el total de gas de tu contador inteligente, en kWh o en m³. Se sugiere un contador de gas de tu panel de Energía cuando cuenta en kWh o m³. Sin contador solo ves los precios.",
         "data": {
           "import_energy_entity": "Gas consumido",
+          "import_history": "Gas consumido, de un historial sin sensor",
           "kwh_per_m3": "Energía en 1 m³ de gas",
           "history_start": "Inicio del historial",
           "bill_start_day": "Día del mes en que empieza una factura",
@@ -253,6 +258,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necesario para la factura. Un sensor en kWh / m³ que solo sube. Se lee cada minuto.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
           "kwh_per_m3": "Solo para un contador que mide volumen (m³, ft³ o CCF). El gas se cobra por kWh, así que cada lectura se multiplica por este valor. Para hallarlo, divide los kWh de una factura entre los m³ cobrados. Suele rondar 11. Para el gas ciudad de Japón, que se vende por m³, usa 12,5.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
@@ -269,6 +275,7 @@
         "description": "Ambos son opcionales y se pueden cambiar más tarde en las opciones. Un contador es un sensor en m³ o litros que solo sube, como el total de tu contador de agua. Se sugiere un contador de agua de tu panel de Energía cuando cuenta en m³ o litros. Sin contador solo ves los precios.",
         "data": {
           "import_energy_entity": "Agua consumida",
+          "import_history": "Agua consumida, de un historial sin sensor",
           "history_start": "Inicio del historial",
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
@@ -280,6 +287,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necesario para la factura. Un sensor en m³ o litros que solo sube. Se lee cada minuto.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
@@ -527,7 +535,9 @@
       "too_many": "Has llegado al límite de 100 cambios de precio. Quita primero los antiguos.",
       "day_in_future": "Elija hoy o un día anterior.",
       "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura.",
-      "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen."
+      "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen.",
+      "meter_and_history": "Elige el sensor o el historial para este contador, no ambos.",
+      "history_unreadable": "Este historial no se puede leer como un contador. Elige uno que se acumule con el tiempo, en una unidad a la que se aplique el precio."
     }
   },
   "entity": {
@@ -1076,6 +1086,8 @@
           "import_energy_entity": "Energía importada de la red",
           "export_energy_entity": "Energía exportada a la red",
           "house_energy_entity": "Energía consumida por toda la vivienda",
+          "import_history": "Energía importada, de un historial sin sensor",
+          "export_history": "Energía exportada, de un historial sin sensor",
           "history_start": "Inicio del historial",
           "max_meter_kw": "Mayor subida que puede mostrar un contador (kW)",
           "backfill_now": "Rellenar el historial ahora"
@@ -1084,6 +1096,8 @@
           "import_energy_entity": "Necesario para la factura. Se lee cada minuto.",
           "export_energy_entity": "Opcional. Abona lo que exportas.",
           "house_energy_entity": "Necesario para los ahorros. Un contador de toda la energía que consumió la vivienda, de la red, la solar y la batería.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
+          "export_history": "Solo si tu compañía da lo que has vendido en un historial propio.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas de tus contadores cuando empieza el plan. Déjalo vacío para el último año.",
           "max_meter_kw": "Opcional. La máxima potencia que podría consumir tu vivienda. Una lectura del contador que suba más rápido que esto se deja fuera de la factura. Déjalo vacío para 100 kW.",
           "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación."
@@ -1094,6 +1108,7 @@
         "description": "Un contador es un sensor que solo sube, como el total de gas de tu contador inteligente, en kWh o en m³. Déjalo vacío para mostrar solo los precios.",
         "data": {
           "import_energy_entity": "Gas consumido",
+          "import_history": "Gas consumido, de un historial sin sensor",
           "kwh_per_m3": "Energía en 1 m³ de gas",
           "history_start": "Inicio del historial",
           "backfill_now": "Rellenar el historial ahora",
@@ -1102,6 +1117,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necesario para la factura. Un sensor en kWh / m³ que solo sube. Se lee cada minuto.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
           "kwh_per_m3": "Solo para un contador que mide volumen (m³, ft³ o CCF). El gas se cobra por kWh, así que cada lectura se multiplica por este valor. Para hallarlo, divide los kWh de una factura entre los m³ cobrados. Suele rondar 11. Para el gas ciudad de Japón, que se vende por m³, usa 12,5.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas de tus contadores cuando empieza el plan. Déjalo vacío para el último año.",
           "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación.",
@@ -1114,6 +1130,7 @@
         "description": "Un contador es un sensor en m³ o litros que solo sube, como el total de tu contador de agua. Déjalo vacío para mostrar solo los precios.",
         "data": {
           "import_energy_entity": "Agua consumida",
+          "import_history": "Agua consumida, de un historial sin sensor",
           "history_start": "Inicio del historial",
           "backfill_now": "Rellenar el historial ahora",
           "typical_amount": "Typical use",
@@ -1121,6 +1138,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necesario para la factura. Un sensor en m³ o litros que solo sube. Se lee cada minuto.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas de tus contadores cuando empieza el plan. Déjalo vacío para el último año.",
           "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1406,6 +1424,8 @@
           "house_energy_entity": "Energía consumida por toda la vivienda",
           "battery_discharge_energy_entity": "Energía extraída de la batería",
           "battery_charge_energy_entity": "Energía introducida en la batería",
+          "import_history": "Energía importada, de un historial sin sensor",
+          "export_history": "Energía exportada, de un historial sin sensor",
           "battery_soc_entity": "Carga de la batería (porcentaje)",
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
@@ -1420,6 +1440,8 @@
           "house_energy_entity": "Necesario para los ahorros. Un contador de toda la energía que consumió la vivienda, de la red, la solar y la batería.",
           "battery_discharge_energy_entity": "Opcional. Resta el desgaste de la batería de los ahorros.",
           "battery_charge_energy_entity": "Opcional. Con el contador de descarga, reparte el ahorro entre la solar y la batería.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
+          "export_history": "Solo si tu compañía da lo que has vendido en un historial propio.",
           "battery_soc_entity": "Opcional. Con el tamaño de la batería, valora la energía que almacena.",
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
@@ -1434,6 +1456,7 @@
         "description": "Ambos son opcionales y se pueden cambiar más tarde. Se sugiere un contador de gas de tu panel de Energía cuando cuenta en kWh o m³.",
         "data": {
           "import_energy_entity": "Gas consumido",
+          "import_history": "Gas consumido, de un historial sin sensor",
           "kwh_per_m3": "Energía en 1 m³ de gas",
           "history_start": "Inicio del historial",
           "bill_start_day": "Día del mes en que empieza una factura",
@@ -1446,6 +1469,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necesario para la factura. Un sensor en kWh / m³ que solo sube. Se lee cada minuto.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
           "kwh_per_m3": "Solo para un contador que mide volumen (m³, ft³ o CCF). El gas se cobra por kWh, así que cada lectura se multiplica por este valor. Para hallarlo, divide los kWh de una factura entre los m³ cobrados. Suele rondar 11. Para el gas ciudad de Japón, que se vende por m³, usa 12,5.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
@@ -1462,6 +1486,7 @@
         "description": "Ambos son opcionales y se pueden cambiar más tarde. Se sugiere un contador de agua de tu panel de Energía cuando cuenta en m³ o litros.",
         "data": {
           "import_energy_entity": "Agua consumida",
+          "import_history": "Agua consumida, de un historial sin sensor",
           "history_start": "Inicio del historial",
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
@@ -1473,6 +1498,7 @@
         },
         "data_description": {
           "import_energy_entity": "Necesario para la factura. Un sensor en m³ o litros que solo sube. Se lee cada minuto.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
@@ -1564,7 +1590,9 @@
       "cost_and_day": "Un coste necesita el día de instalación, y el día necesita un coste. Rellena los dos o deja los dos vacíos.",
       "day_in_future": "Elija hoy o un día anterior.",
       "gas_needs_factor": "Este contador mide el gas por volumen. Indica la energía de 1 m³ de gas, según tu factura.",
-      "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen."
+      "gas_needs_volume": "Tu precio es por m³, así que elige un contador que mida el gas por volumen.",
+      "meter_and_history": "Elige el sensor o el historial para este contador, no ambos.",
+      "history_unreadable": "Este historial no se puede leer como un contador. Elige uno que se acumule con el tiempo, en una unidad a la que se aplique el precio."
     },
     "abort": {
       "cannot_connect": "No se pudo leer el repositorio de tarifas. Comprueba la conexión e inténtalo de nuevo.",

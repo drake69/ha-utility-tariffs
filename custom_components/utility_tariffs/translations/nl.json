@@ -213,6 +213,8 @@
           "house_energy_entity": "Door het hele huis verbruikte energie",
           "battery_discharge_energy_entity": "Uit de batterij gehaalde energie",
           "battery_charge_energy_entity": "Energie in de batterij geladen",
+          "import_history": "Afgenomen energie, uit een geschiedenis zonder sensor",
+          "export_history": "Teruggeleverde energie, uit een geschiedenis zonder sensor",
           "battery_soc_entity": "Batterijlading (procent)",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
@@ -227,6 +229,8 @@
           "house_energy_entity": "Nodig voor de besparing. Een meter van alle energie die het huis verbruikte, van net, zon en batterij.",
           "battery_discharge_energy_entity": "Optioneel. Haalt batterijslijtage van de besparing af.",
           "battery_charge_energy_entity": "Optioneel. Verdeelt met de ontlaadmeter de besparing over zonne-energie en batterij.",
+          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
+          "export_history": "Alleen als je energiebedrijf wat je hebt verkocht in een eigen geschiedenis geeft.",
           "battery_soc_entity": "Optioneel. Waardeert samen met de batterijgrootte de energie die de batterij bevat.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
@@ -241,6 +245,7 @@
         "description": "Beide zijn optioneel en kunnen later in de opties worden gewijzigd. Een meter is een sensor die alleen oploopt, zoals het gastotaal van je slimme meter, in kWh of in m³. Een gasmeter uit je Energiedashboard wordt voorgesteld als hij in kWh of m³ telt. Zonder meter zie je alleen prijzen.",
         "data": {
           "import_energy_entity": "Verbruikt gas",
+          "import_history": "Verbruikt gas, uit een geschiedenis zonder sensor",
           "kwh_per_m3": "Energie in 1 m³ gas",
           "history_start": "Begin van de geschiedenis",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
@@ -253,6 +258,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh / m³ die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
           "kwh_per_m3": "Alleen voor een meter die volume telt (m³, ft³ of CCF). Gas wordt per kWh geprijsd, dus elke stand wordt hiermee vermenigvuldigd. Deel hiervoor de kWh op een rekening door de berekende m³. Vaak is het ongeveer 11. Gebruik 12,5 voor stadsgas in Japan, dat per m³ wordt verkocht.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
@@ -269,6 +275,7 @@
         "description": "Beide zijn optioneel en kunnen later in de opties worden gewijzigd. Een meter is een sensor in m³ of liters die alleen maar oploopt, zoals het totaal van je watermeter. Een watermeter uit je Energiedashboard wordt voorgesteld als hij in m³ of liters telt. Zonder meter zie je alleen prijzen.",
         "data": {
           "import_energy_entity": "Verbruikt water",
+          "import_history": "Verbruikt water, uit een geschiedenis zonder sensor",
           "history_start": "Begin van de geschiedenis",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
@@ -280,6 +287,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in m³ of liters die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
@@ -527,7 +535,9 @@
       "too_many": "Je hebt de limiet van 100 prijswijzigingen bereikt. Verwijder eerst oude.",
       "day_in_future": "Kies vandaag of een eerdere dag.",
       "gas_needs_factor": "Deze meter telt gas in volume. Vul de energie in 1 m³ gas in, van je rekening.",
-      "gas_needs_volume": "Je prijs is per m³, kies dus een meter die gas in volume telt."
+      "gas_needs_volume": "Je prijs is per m³, kies dus een meter die gas in volume telt.",
+      "meter_and_history": "Kies voor deze meter de sensor of de geschiedenis, niet allebei.",
+      "history_unreadable": "Deze geschiedenis kan niet als meter worden gelezen. Kies er een die in de tijd optelt, in een eenheid waarvoor de prijs geldt."
     }
   },
   "entity": {
@@ -1076,6 +1086,8 @@
           "import_energy_entity": "Van het net afgenomen energie",
           "export_energy_entity": "Aan het net teruggeleverde energie",
           "house_energy_entity": "Door het hele huis verbruikte energie",
+          "import_history": "Afgenomen energie, uit een geschiedenis zonder sensor",
+          "export_history": "Teruggeleverde energie, uit een geschiedenis zonder sensor",
           "history_start": "Begin van de geschiedenis",
           "max_meter_kw": "Grootste stijging die een meter kan tonen (kW)",
           "backfill_now": "Geschiedenis nu vullen"
@@ -1084,6 +1096,8 @@
           "import_energy_entity": "Nodig voor de rekening. Wordt elke minuut gelezen.",
           "export_energy_entity": "Optioneel. Schrijft bij wat je teruglevert.",
           "house_energy_entity": "Nodig voor de besparing. Een meter van alle energie die het huis verbruikte, van net, zon en batterij.",
+          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
+          "export_history": "Alleen als je energiebedrijf wat je hebt verkocht in een eigen geschiedenis geeft.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
           "max_meter_kw": "Optioneel. Het meeste vermogen dat je huis kan afnemen. Een meterstand die sneller stijgt, wordt buiten de rekening gelaten. Laat leeg voor 100 kW.",
           "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig."
@@ -1094,6 +1108,7 @@
         "description": "Een meter is een sensor die alleen oploopt, zoals het gastotaal van je slimme meter, in kWh of in m³. Laat hem leeg om alleen prijzen te tonen.",
         "data": {
           "import_energy_entity": "Verbruikt gas",
+          "import_history": "Verbruikt gas, uit een geschiedenis zonder sensor",
           "kwh_per_m3": "Energie in 1 m³ gas",
           "history_start": "Begin van de geschiedenis",
           "backfill_now": "Geschiedenis nu vullen",
@@ -1102,6 +1117,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh / m³ die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
           "kwh_per_m3": "Alleen voor een meter die volume telt (m³, ft³ of CCF). Gas wordt per kWh geprijsd, dus elke stand wordt hiermee vermenigvuldigd. Deel hiervoor de kWh op een rekening door de berekende m³. Vaak is het ongeveer 11. Gebruik 12,5 voor stadsgas in Japan, dat per m³ wordt verkocht.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
           "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig.",
@@ -1114,6 +1130,7 @@
         "description": "Een meter is een sensor in m³ of liters die alleen maar oploopt, zoals het totaal van je watermeter. Laat hem leeg om alleen prijzen te tonen.",
         "data": {
           "import_energy_entity": "Verbruikt water",
+          "import_history": "Verbruikt water, uit een geschiedenis zonder sensor",
           "history_start": "Begin van de geschiedenis",
           "backfill_now": "Geschiedenis nu vullen",
           "typical_amount": "Typical use",
@@ -1121,6 +1138,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in m³ of liters die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
           "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1406,6 +1424,8 @@
           "house_energy_entity": "Door het hele huis verbruikte energie",
           "battery_discharge_energy_entity": "Uit de batterij gehaalde energie",
           "battery_charge_energy_entity": "Energie in de batterij geladen",
+          "import_history": "Afgenomen energie, uit een geschiedenis zonder sensor",
+          "export_history": "Teruggeleverde energie, uit een geschiedenis zonder sensor",
           "battery_soc_entity": "Batterijlading (procent)",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
@@ -1420,6 +1440,8 @@
           "house_energy_entity": "Nodig voor de besparing. Een meter van alle energie die het huis verbruikte, van net, zon en batterij.",
           "battery_discharge_energy_entity": "Optioneel. Haalt batterijslijtage van de besparing af.",
           "battery_charge_energy_entity": "Optioneel. Verdeelt met de ontlaadmeter de besparing over zonne-energie en batterij.",
+          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
+          "export_history": "Alleen als je energiebedrijf wat je hebt verkocht in een eigen geschiedenis geeft.",
           "battery_soc_entity": "Optioneel. Waardeert samen met de batterijgrootte de energie die de batterij bevat.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
@@ -1434,6 +1456,7 @@
         "description": "Beide zijn optioneel en kunnen later worden gewijzigd. Een gasmeter uit je Energiedashboard wordt voorgesteld als hij in kWh of m³ telt.",
         "data": {
           "import_energy_entity": "Verbruikt gas",
+          "import_history": "Verbruikt gas, uit een geschiedenis zonder sensor",
           "kwh_per_m3": "Energie in 1 m³ gas",
           "history_start": "Begin van de geschiedenis",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
@@ -1446,6 +1469,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in kWh / m³ die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
           "kwh_per_m3": "Alleen voor een meter die volume telt (m³, ft³ of CCF). Gas wordt per kWh geprijsd, dus elke stand wordt hiermee vermenigvuldigd. Deel hiervoor de kWh op een rekening door de berekende m³. Vaak is het ongeveer 11. Gebruik 12,5 voor stadsgas in Japan, dat per m³ wordt verkocht.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
@@ -1462,6 +1486,7 @@
         "description": "Beide zijn optioneel en kunnen later worden gewijzigd. Een watermeter uit je Energiedashboard wordt voorgesteld als hij in m³ of liters telt.",
         "data": {
           "import_energy_entity": "Verbruikt water",
+          "import_history": "Verbruikt water, uit een geschiedenis zonder sensor",
           "history_start": "Begin van de geschiedenis",
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
@@ -1473,6 +1498,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in m³ of liters die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
@@ -1564,7 +1590,9 @@
       "cost_and_day": "Kosten hebben de installatiedag nodig, en de dag heeft kosten nodig. Vul beide in of laat beide leeg.",
       "day_in_future": "Kies vandaag of een eerdere dag.",
       "gas_needs_factor": "Deze meter telt gas in volume. Vul de energie in 1 m³ gas in, van je rekening.",
-      "gas_needs_volume": "Je prijs is per m³, kies dus een meter die gas in volume telt."
+      "gas_needs_volume": "Je prijs is per m³, kies dus een meter die gas in volume telt.",
+      "meter_and_history": "Kies voor deze meter de sensor of de geschiedenis, niet allebei.",
+      "history_unreadable": "Deze geschiedenis kan niet als meter worden gelezen. Kies er een die in de tijd optelt, in een eenheid waarvoor de prijs geldt."
     },
     "abort": {
       "cannot_connect": "Het tarievenarchief kon niet worden gelezen. Controleer de verbinding en probeer het opnieuw.",

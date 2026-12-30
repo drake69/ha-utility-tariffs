@@ -115,6 +115,7 @@
   "list_today": "Hver linje viser i dag, time for time.",
   "no_meter": "Ingen måler endnu",
   "reading": "Venter på, at måleren tæller",
+  "late_use": "Dit forsyningsselskab giver forbruget senere",
   "spent_sub": "Brugt i dag {amount}",
   "made_sub": "Tjent i dag {amount}",
   "loading": "Læser din tarif",

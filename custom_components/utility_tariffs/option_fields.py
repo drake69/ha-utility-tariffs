@@ -16,6 +16,7 @@ from homeassistant.helpers.selector import (
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
+    StatisticSelector,
 )
 from utility_tariffs_lib.tariffstore.schema import CONDITIONS
 
@@ -42,10 +43,12 @@ from .const import (
     CONF_TYPICAL_PER,
     DEFAULT_TYPICAL_PER,
     MAX_BILL_START_DAY,
+    ONE_METER_SERVICES,
     SERVICE_GAS,
     SERVICE_WATER,
     TYPICAL_PER,
 )
+from .history_meter import HISTORY_FIELDS, is_history, join_history
 from .units import GAS_VOLUME_UNITS, meter_factor
 
 if TYPE_CHECKING:
@@ -91,15 +94,32 @@ def _one_meter_fields(options: Any, service: str, priced: str = "kWh") -> dict[A
             )
         )
     return {
-        vol.Optional(
-            CONF_IMPORT_ENERGY, description={"suggested_value": options.get(CONF_IMPORT_ENERGY)}
-        ): meter,
+        vol.Optional(CONF_IMPORT_ENERGY, description=_sensor_set(options, CONF_IMPORT_ENERGY)): (
+            meter
+        ),
+        **_history_fields(options, CONF_IMPORT_ENERGY),
         **conversion,
         vol.Optional(
             CONF_HISTORY_START, description={"suggested_value": options.get(CONF_HISTORY_START)}
         ): DateSelector(),
         **typical_fields(options, unit),
     }
+
+
+def _sensor_set(options: Any, key: str) -> dict[str, Any]:
+    """The sensor a meter is set to. A meter that is only a statistic has a box of its own."""
+    meter = options.get(key)
+    return {"suggested_value": None if is_history(meter) else meter}
+
+
+def _history_fields(options: Any, *meters: str) -> dict[Any, Any]:
+    """A box for the statistic of each meter that may have no sensor."""
+    fields: dict[Any, Any] = {}
+    for meter in meters:
+        field, saved = HISTORY_FIELDS[meter], options.get(meter)
+        chosen = options.get(field) or (saved if is_history(saved) else None)
+        fields[vol.Optional(field, description={"suggested_value": chosen})] = StatisticSelector()
+    return fields
 
 
 def gas_meter_errors(
@@ -151,9 +171,9 @@ def _meter_fields(options: Any) -> dict[Any, Any]:
     meter = EntitySelector(EntitySelectorConfig(domain="sensor", device_class="energy"))
     charge = EntitySelector(EntitySelectorConfig(domain="sensor", device_class="battery"))
     fields: dict[Any, Any] = {
-        vol.Optional(key, description={"suggested_value": options.get(key)}): meter
-        for key in _METERS
+        vol.Optional(key, description=_sensor_set(options, key)): meter for key in _METERS
     }
+    fields.update(_history_fields(options, *HISTORY_FIELDS))
     fields[
         vol.Optional(
             CONF_HISTORY_START, description={"suggested_value": options.get(CONF_HISTORY_START)}
@@ -199,6 +219,23 @@ def _bill_fields(options: Any) -> dict[Any, Any]:
             )
         ),
     }
+
+
+def setup_fields(values: dict[str, Any], service: str, priced: str) -> dict[Any, Any]:
+    """The meters and the bill dates of a new tariff, on one page."""
+    one = service in ONE_METER_SERVICES
+    meters = _one_meter_fields(values, service, priced) if one else _meter_fields(values)
+    return {**meters, **_bill_fields(values)}
+
+
+async def setup_meters(
+    hass: HomeAssistant, typed: dict[str, Any], service: str, priced: str
+) -> tuple[dict[str, Any], dict[str, str]]:
+    """The answers of that page as they are saved, or as they were typed and what is wrong."""
+    joined, errors = await join_history(hass, typed, service, priced)
+    if service == SERVICE_GAS and not errors:
+        errors = gas_meter_errors(hass, joined, priced)
+    return joined, errors
 
 
 def _saved_setup(user_input: dict[str, Any]) -> dict[str, Any]:

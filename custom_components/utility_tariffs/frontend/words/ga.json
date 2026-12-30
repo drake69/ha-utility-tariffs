@@ -115,6 +115,7 @@
   "list_today": "Taispeánann gach líne an lá inniu, uair ar uair.",
   "no_meter": "Gan méadar fós",
   "reading": "Ag fanacht le léamh ón méadar",
+  "late_use": "Tugann do sholáthraí an fuinneamh níos déanaí",
   "spent_sub": "Caite inniu {amount}",
   "made_sub": "Tuillte inniu {amount}",
   "loading": "Do tharaif á léamh",
