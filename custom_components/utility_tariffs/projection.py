@@ -48,7 +48,8 @@ def projection(
     recorded on the plan followed now."""
     latest = bill.latest
     through = latest.through
-    if through >= latest.next_first_day - timedelta(days=1):
+    counted = _counted_to(history, bill)
+    if counted >= latest.next_first_day - timedelta(days=1):
         return Projection(Decimal(0), {}, {})
     plans = in_force(data, options, through, through)
     pace = _recent_days(history, data, bill)
@@ -57,9 +58,20 @@ def projection(
     ends, starts = [], []
     for plan in plans:
         definition, rules = plan.on(through)
-        ends.append(projected_period(history, definition, through, pace, rules))
+        ends.append(projected_period(history, definition, counted, pace, rules))
         starts.append(price_period(history, definition, through, rules))
     return _between(starts, ends)
+
+
+def _counted_to(history: SlotHistory, bill: RevisedBill) -> date:
+    """The last day of the bill with energy in it. The pace carries on from the day after.
+
+    That is today for a meter read live. A meter whose history comes late has days up to today
+    that hold nothing yet, and those are still to come.
+    """
+    latest = bill.latest
+    days = history.between(latest.priced_from or latest.first_day, latest.through)
+    return max((day.day for day in days if day.coverage > 0), default=latest.through)
 
 
 def _between(starts: Sequence[PeriodBill], ends: Sequence[PeriodBill]) -> Projection:

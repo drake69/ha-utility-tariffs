@@ -115,6 +115,7 @@
   "list_today": "Jede Linie zeigt den heutigen Tag, Stunde für Stunde.",
   "no_meter": "Noch kein Zähler",
   "reading": "Warten auf Daten vom Zähler",
+  "late_use": "Der Versorger liefert den Verbrauch später",
   "spent_sub": "Heute ausgegeben {amount}",
   "made_sub": "Heute eingenommen {amount}",
   "loading": "Tarif wird gelesen",

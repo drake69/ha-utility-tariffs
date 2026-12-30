@@ -80,7 +80,7 @@
         },
         "data_description": {
           "template": "Ní líontar ach ainmneacha agus uaireanta. Is féidir leat níos mó rátaí ama a chur leis ina dhiaidh.",
-          "price_unit": "An t-aonad lena mbaineann praghas do sholáthraí. Roghnaigh méadar ciúbach má ghearrann an bille in aghaidh an m³."
+          "price_unit": "Cad dó a bhfuil praghas do sholáthraí. Roghnaigh MJ nó méadair chiúbacha má ghearrann an bille de réir MJ nó m³."
         }
       },
       "manual": {
@@ -213,6 +213,8 @@
           "house_energy_entity": "Fuinneamh a d'úsáid an teach ar fad",
           "battery_discharge_energy_entity": "Fuinneamh a baineadh den bhaitéir",
           "battery_charge_energy_entity": "Fuinneamh a cuireadh sa cheallra",
+          "import_history": "Fuinneamh allmhairithe, ó stair gan bhraiteoir",
+          "export_history": "Fuinneamh easpórtáilte, ó stair gan bhraiteoir",
           "battery_soc_entity": "Muirear an bhaitéir (céatadán)",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
@@ -227,6 +229,8 @@
           "house_energy_entity": "Ag teastáil do na sábháilníochtaí. Méadar de gach fuinneamh a d'úsáid an teach, ón eangach, ón ngrian agus ón mbaitéir.",
           "battery_discharge_energy_entity": "Roghnach. Baineann sé caitheamh an bhaitéir de na sábháilníochtaí.",
           "battery_charge_energy_entity": "Roghnach. Leis an méadar díluchtaithe, roinneann sé an coigilteas idir an ghrian agus an ceallra.",
+          "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
+          "export_history": "Ach amháin má thugann do sholáthraí an méid a dhíol tú i stair dá chuid féin.",
           "battery_soc_entity": "Roghnach. Le méid an bhaitéir, luachálann sé an fuinneamh atá sa bhaitéir.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
@@ -241,7 +245,10 @@
         "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí sna roghanna. Is braiteoir é méadar nach dtéann ach in airde, amhail iomlán gáis do mhéadair chliste, i kWh nó i m³. Moltar méadar gáis ó do dheais Fuinnimh nuair a chomhaireamh sé i kWh nó i m³. Gan méadar, ní fheiceann tú ach praghsanna.",
         "data": {
           "import_energy_entity": "Gás a úsáideadh",
+          "import_history": "Gás a úsáideadh, ó stair gan bhraiteoir",
           "kwh_per_m3": "Fuinneamh in 1 m³ de ghás",
+          "heating_value": "Luach téimh",
+          "pressure_factor": "Fachtóir brú nó ceartúcháin",
           "history_start": "Tús na staire",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
@@ -253,7 +260,10 @@
         },
         "data_description": {
           "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh / m³ nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
           "kwh_per_m3": "Do mhéadar a chomhaireann toirt amháin (m³, ft³ nó CCF). Gearrtar gás in aghaidh an kWh, mar sin iolraítear gach léamh faoin bhfigiúr seo. Chun é a fháil, roinn an kWh ar bhille ar an m³ a gearradh ort. Is minic thart ar 11 é. I gcás gás cathrach sa tSeapáin, a dhíoltar in aghaidh an m³, úsáid 12.5.",
+          "heating_value": "Na MJ in 1 m³ de ghás, má thugann do bhille é sin in ionad an fhuinnimh thuas. Is minic é idir 38 agus 40. D'fhéadfadh an bille HV nó luach calrach a thabhairt air.",
+          "pressure_factor": "Le luach téimh amháin. D'fhéadfadh an bille PCF nó ceartú toirte a thabhairt air. Fág folamh é mura bhfuil ceann ar do bhille.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
@@ -269,6 +279,7 @@
         "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí sna roghanna. Is éard is méadar ann braiteoir i m³ nó i lítir nach dtéann ach i méid, mar shampla iomlán do mhéadair uisce. Moltar méadar uisce ó do dheais Fuinnimh nuair a chomhaireamh sé i m³ nó i lítir. Gan méadar, ní fheiceann tú ach praghsanna.",
         "data": {
           "import_energy_entity": "Uisce a úsáideadh",
+          "import_history": "Uisce a úsáideadh, ó stair gan bhraiteoir",
           "history_start": "Tús na staire",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
@@ -280,6 +291,7 @@
         },
         "data_description": {
           "import_energy_entity": "Riachtanach don bhille. Braiteoir i m³ nó i lítir nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
@@ -526,8 +538,12 @@
       "day_used": "Tosaíonn athrú praghais cheana féin ar an lá seo. Cuir an ceann sin in eagar, nó roghnaigh lá eile.",
       "too_many": "Tá teorainn 100 athrú praghais bainte amach agat. Bain cinn d'aois ar dtús.",
       "day_in_future": "Roghnaigh inniu nó lá níos luaithe.",
-      "gas_needs_factor": "Comhaireann an méadar seo gás de réir toirte. Líon isteach an fuinneamh in 1 m³ de ghás, ó do bhille.",
-      "gas_needs_volume": "Is in aghaidh an m³ é do phraghas, mar sin roghnaigh méadar a chomhaireann gás de réir toirte."
+      "gas_needs_factor": "Comhaireann an méadar seo gás de réir toirte. Líon isteach an fuinneamh in 1 m³ de ghás, nó an luach téimh, ó do bhille.",
+      "gas_needs_heating_value": "Tá luach téimh ag teastáil le fachtóir brú nó ceartúcháin.",
+      "gas_figure_not_started": "Is féidir leis an bhfuinneamh in 1 m³ de ghás tosú inniu nó níos luaithe, ní níos déanaí.",
+      "gas_needs_volume": "Is in aghaidh an m³ é do phraghas, mar sin roghnaigh méadar a chomhaireann gás de réir toirte.",
+      "meter_and_history": "Roghnaigh an braiteoir nó an stair don mhéadar seo, ní iad araon.",
+      "history_unreadable": "Ní féidir an stair seo a léamh mar mhéadar. Roghnaigh ceann a mhéadaíonn le himeacht ama, in aonad a mbaineann an praghas leis."
     }
   },
   "entity": {
@@ -1076,6 +1092,8 @@
           "import_energy_entity": "Fuinneamh allmhairithe ón eangach",
           "export_energy_entity": "Fuinneamh a easpórtáladh chuig an eangach",
           "house_energy_entity": "Fuinneamh a úsáid an teach ar fad",
+          "import_history": "Fuinneamh allmhairithe, ó stair gan bhraiteoir",
+          "export_history": "Fuinneamh easpórtáilte, ó stair gan bhraiteoir",
           "history_start": "Tús na staire",
           "max_meter_kw": "An t-ardú is mó a fhéadann méadar a thaispeáint (kW)",
           "backfill_now": "Líon an stair anois"
@@ -1084,6 +1102,8 @@
           "import_energy_entity": "Riachtanach don bhille. Léitear gach nóiméad é.",
           "export_energy_entity": "Roghnach. Creidiúnaíonn sé an méid a easpórtálann tú.",
           "house_energy_entity": "Riachtanach do na sábháilteachtaí. Méadar de gach fuinneamh a úsáid an teach, ón eangach, ón ngrian agus ón mbaitéar.",
+          "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
+          "export_history": "Ach amháin má thugann do sholáthraí an méid a dhíol tú i stair dá chuid féin.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "max_meter_kw": "Roghnach. An chumhacht is mó a d'fhéadfadh do theach a tharraingt. Fágtar léamh méadair a ardaíonn níos tapúla ná seo ar lár den bhille. Fág folamh le haghaidh 100 kW.",
           "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin."
@@ -1094,7 +1114,11 @@
         "description": "Is braiteoir é méadar nach dtéann ach in airde, amhail iomlán gáis do mhéadair chliste, i kWh nó i m³. Fág folamh é chun praghsanna amháin a thaispeáint.",
         "data": {
           "import_energy_entity": "Gás a úsáideadh",
+          "import_history": "Gás a úsáideadh, ó stair gan bhraiteoir",
           "kwh_per_m3": "Fuinneamh in 1 m³ de ghás",
+          "heating_value": "Luach téimh",
+          "pressure_factor": "Fachtóir brú nó ceartúcháin",
+          "gas_figure_from": "Tosaíonn an fuinneamh seo ar",
           "history_start": "Tús na staire",
           "backfill_now": "Líon an stair anois",
           "typical_amount": "Typical use",
@@ -1102,7 +1126,11 @@
         },
         "data_description": {
           "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh / m³ nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
           "kwh_per_m3": "Do mhéadar a chomhaireann toirt amháin (m³, ft³ nó CCF). Gearrtar gás in aghaidh an kWh, mar sin iolraítear gach léamh faoin bhfigiúr seo. Chun é a fháil, roinn an kWh ar bhille ar an m³ a gearradh ort. Is minic thart ar 11 é. I gcás gás cathrach sa tSeapáin, a dhíoltar in aghaidh an m³, úsáid 12.5.",
+          "heating_value": "Na MJ in 1 m³ de ghás, má thugann do bhille é sin in ionad an fhuinnimh thuas. Is minic é idir 38 agus 40. D'fhéadfadh an bille HV nó luach calrach a thabhairt air.",
+          "pressure_factor": "Le luach téimh amháin. D'fhéadfadh an bille PCF nó ceartú toirte a thabhairt air. Fág folamh é mura bhfuil ceann ar do bhille.",
+          "gas_figure_from": "An chéad lá den bhille a bhfuil na figiúirí seo air. Comhairtear an úsáid ón lá sin arís. Fág folamh é chun figiúr athraithe a thosú inniu.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin.",
           "typical_amount": "Roghnach. Úsáidtear é le haghaidh bille measta nuair nach bhfuil méadar ann. In kWh, mar atá ar do bhille.",
@@ -1114,6 +1142,7 @@
         "description": "Is éard is méadar ann braiteoir i m³ nó i lítir nach dtéann ach i méid, mar shampla iomlán do mhéadair uisce. Fág folamh é chun praghsanna amháin a thaispeáint.",
         "data": {
           "import_energy_entity": "Uisce a úsáideadh",
+          "import_history": "Uisce a úsáideadh, ó stair gan bhraiteoir",
           "history_start": "Tús na staire",
           "backfill_now": "Líon an stair anois",
           "typical_amount": "Typical use",
@@ -1121,6 +1150,7 @@
         },
         "data_description": {
           "import_energy_entity": "Riachtanach don bhille. Braiteoir i m³ nó i lítir nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1273,7 +1303,7 @@
         },
         "data_description": {
           "template": "Ní líontar ach ainmneacha agus uaireanta. Is féidir leat níos mó rátaí ama a chur leis ina dhiaidh.",
-          "price_unit": "An t-aonad lena mbaineann praghas do sholáthraí. Roghnaigh méadar ciúbach má ghearrann an bille in aghaidh an m³."
+          "price_unit": "Cad dó a bhfuil praghas do sholáthraí. Roghnaigh MJ nó méadair chiúbacha má ghearrann an bille de réir MJ nó m³."
         }
       },
       "manual": {
@@ -1406,6 +1436,8 @@
           "house_energy_entity": "Fuinneamh a úsáid an teach ar fad",
           "battery_discharge_energy_entity": "Fuinneamh a baineadh den bhaitéir",
           "battery_charge_energy_entity": "Fuinneamh a cuireadh sa cheallra",
+          "import_history": "Fuinneamh allmhairithe, ó stair gan bhraiteoir",
+          "export_history": "Fuinneamh easpórtáilte, ó stair gan bhraiteoir",
           "battery_soc_entity": "Muirear an bhaitéir (céatadán)",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
@@ -1420,6 +1452,8 @@
           "house_energy_entity": "Riachtanach do na sábháilteachtaí. Méadar de gach fuinneamh a úsáid an teach, ón eangach, ón ngrian agus ón mbaitéar.",
           "battery_discharge_energy_entity": "Roghnach. Baineann caitheamh an bhaitéir de na sábháilteachtaí.",
           "battery_charge_energy_entity": "Roghnach. Leis an méadar díluchtaithe, roinneann sé an coigilteas idir an ghrian agus an ceallra.",
+          "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
+          "export_history": "Ach amháin má thugann do sholáthraí an méid a dhíol tú i stair dá chuid féin.",
           "battery_soc_entity": "Roghnach. Le méid an bhaitéir, luacháiltear an fuinneamh atá sa bhaitéir.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
@@ -1434,7 +1468,10 @@
         "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí. Moltar méadar gáis ó do dheais Fuinnimh nuair a chomhaireamh sé i kWh nó i m³.",
         "data": {
           "import_energy_entity": "Gás a úsáideadh",
+          "import_history": "Gás a úsáideadh, ó stair gan bhraiteoir",
           "kwh_per_m3": "Fuinneamh in 1 m³ de ghás",
+          "heating_value": "Luach téimh",
+          "pressure_factor": "Fachtóir brú nó ceartúcháin",
           "history_start": "Tús na staire",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
@@ -1446,7 +1483,10 @@
         },
         "data_description": {
           "import_energy_entity": "Riachtanach don bhille. Braiteoir i kWh / m³ nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
           "kwh_per_m3": "Do mhéadar a chomhaireann toirt amháin (m³, ft³ nó CCF). Gearrtar gás in aghaidh an kWh, mar sin iolraítear gach léamh faoin bhfigiúr seo. Chun é a fháil, roinn an kWh ar bhille ar an m³ a gearradh ort. Is minic thart ar 11 é. I gcás gás cathrach sa tSeapáin, a dhíoltar in aghaidh an m³, úsáid 12.5.",
+          "heating_value": "Na MJ in 1 m³ de ghás, má thugann do bhille é sin in ionad an fhuinnimh thuas. Is minic é idir 38 agus 40. D'fhéadfadh an bille HV nó luach calrach a thabhairt air.",
+          "pressure_factor": "Le luach téimh amháin. D'fhéadfadh an bille PCF nó ceartú toirte a thabhairt air. Fág folamh é mura bhfuil ceann ar do bhille.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
@@ -1462,6 +1502,7 @@
         "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí. Moltar méadar uisce ó do dheais Fuinnimh nuair a chomhaireamh sé i m³ nó i lítir.",
         "data": {
           "import_energy_entity": "Uisce a úsáideadh",
+          "import_history": "Uisce a úsáideadh, ó stair gan bhraiteoir",
           "history_start": "Tús na staire",
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
@@ -1473,6 +1514,7 @@
         },
         "data_description": {
           "import_energy_entity": "Riachtanach don bhille. Braiteoir i m³ nó i lítir nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
@@ -1563,8 +1605,12 @@
       "meter_reused": "Roghnaíodh {entity} do níos mó ná méadar amháin. Tabhair braiteoir ar leith do gach méadar. Caithfidh méadar an tí iomláin an fhuinneamh go léir a d'úsáid an teach a chomhaireamh, solas na gréine agus ceallra san áireamh, ní hamháin an méid a tháinig ón ngreille.",
       "cost_and_day": "Teastaíonn an lá suiteála le costas, agus costas leis an lá. Líon an dá cheann, nó fág an dá cheann folamh.",
       "day_in_future": "Roghnaigh inniu nó lá níos luaithe.",
-      "gas_needs_factor": "Comhaireann an méadar seo gás de réir toirte. Líon isteach an fuinneamh in 1 m³ de ghás, ó do bhille.",
-      "gas_needs_volume": "Is in aghaidh an m³ é do phraghas, mar sin roghnaigh méadar a chomhaireann gás de réir toirte."
+      "gas_needs_factor": "Comhaireann an méadar seo gás de réir toirte. Líon isteach an fuinneamh in 1 m³ de ghás, nó an luach téimh, ó do bhille.",
+      "gas_needs_heating_value": "Tá luach téimh ag teastáil le fachtóir brú nó ceartúcháin.",
+      "gas_figure_not_started": "Is féidir leis an bhfuinneamh in 1 m³ de ghás tosú inniu nó níos luaithe, ní níos déanaí.",
+      "gas_needs_volume": "Is in aghaidh an m³ é do phraghas, mar sin roghnaigh méadar a chomhaireann gás de réir toirte.",
+      "meter_and_history": "Roghnaigh an braiteoir nó an stair don mhéadar seo, ní iad araon.",
+      "history_unreadable": "Ní féidir an stair seo a léamh mar mhéadar. Roghnaigh ceann a mhéadaíonn le himeacht ama, in aonad a mbaineann an praghas leis."
     },
     "abort": {
       "cannot_connect": "Níorbh fhéidir an stór taraifí a léamh. Seiceáil an nasc agus bain triail eile as.",
@@ -2043,6 +2089,7 @@
     "price_unit": {
       "options": {
         "kwh": "kWh amháin",
+        "mj": "MJ amháin",
         "m3": "Méadar ciúbach amháin (m³)"
       }
     }

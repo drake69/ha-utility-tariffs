@@ -124,16 +124,26 @@ MAX_PEAK_LIMIT = 100
 
 # What one price of own gas or water rates is for, "kWh" or "m3".
 CONF_QUANTITY_UNIT = "quantity_unit"
+CONF_TYPED_UNIT = "typed_unit"  # "MJ" when own gas rates are typed per MJ and saved per kWh
 CONF_PRICE_UNIT = "price_unit"  # the form field that asks for it
-PRICE_UNITS = {"kwh": "kWh", "m3": "m3"}  # its choices, by translation key
+PRICE_UNITS = {"kwh": "kWh", "mj": "MJ", "m3": "m3"}  # its choices, by translation key
 # The kWh in one cubic metre of gas, for a gas meter that counts volume.
 CONF_KWH_PER_M3 = "kwh_per_m3"
+# The same figure as a bill gives it: the MJ in a cubic metre, the factor for pressure, and the day
+# they start. `gas_figures` keeps every one with its day (`gas_energy.py`).
+CONF_HEATING_VALUE = "heating_value"
+CONF_PRESSURE_FACTOR = "pressure_factor"
+CONF_GAS_FROM = "gas_figure_from"
+CONF_GAS_FIGURES = "gas_figures"
 # How many whole bills the plans are compared over. "longest" is every bill held, up to a year.
 CONF_COMPARE_BILLS = "compare_bills"
 COMPARE_LONGEST = "longest"
 COMPARE_BILLS = (1, 3, 6, 12)
 
 CONF_IMPORT_ENERGY = "import_energy_entity"  # the user's meter: kWh imported, only ever rising
+# Boxes on the meter pages for a statistic with no sensor. What is chosen is saved as the meter.
+CONF_IMPORT_HISTORY = "import_history"
+CONF_EXPORT_HISTORY = "export_history"
 CONF_EXPORT_TARIFF = "export_tariff"  # "country/provider/tariff" picked to sell power
 CONF_EXPORT_SINCE = "export_started_on"  # the day the sell contract began
 CONF_EXPORT_ENERGY = "export_energy_entity"  # the user's meter: kWh exported, only ever rising

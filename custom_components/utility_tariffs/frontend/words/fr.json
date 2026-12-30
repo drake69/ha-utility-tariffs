@@ -115,6 +115,7 @@
   "list_today": "Chaque ligne montre la journée, heure par heure.",
   "no_meter": "Pas encore de compteur",
   "reading": "En attente du compteur",
+  "late_use": "Votre fournisseur donne la consommation plus tard",
   "spent_sub": "Dépensé aujourd’hui {amount}",
   "made_sub": "Gagné aujourd’hui {amount}",
   "loading": "Lecture de votre tarif",

@@ -115,6 +115,7 @@
   "list_today": "Elke regel toont vandaag, uur voor uur.",
   "no_meter": "Nog geen meter",
   "reading": "Wachten tot uw meter loopt",
+  "late_use": "Je energiebedrijf geeft het verbruik later",
   "spent_sub": "Vandaag uitgegeven {amount}",
   "made_sub": "Vandaag verdiend {amount}",
   "loading": "Uw tarief wordt gelezen",

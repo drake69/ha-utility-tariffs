@@ -80,7 +80,7 @@
         },
         "data_description": {
           "template": "Uzupełniane są tylko nazwy i godziny. Później możesz dodać kolejne stawki czasowe.",
-          "price_unit": "Jednostka, której dotyczy cena sprzedawcy. Wybierz metry sześcienne, jeśli rachunek jest liczony za m³."
+          "price_unit": "Czego dotyczy cena dostawcy. Wybierz MJ lub metry sześcienne, jeśli rachunek nalicza opłaty za MJ lub m³."
         }
       },
       "manual": {
@@ -213,6 +213,8 @@
           "house_energy_entity": "Energia zużyta przez cały dom",
           "battery_discharge_energy_entity": "Energia pobrana z akumulatora",
           "battery_charge_energy_entity": "Energia oddana do akumulatora",
+          "import_history": "Energia pobrana, z historii bez czujnika",
+          "export_history": "Energia oddana, z historii bez czujnika",
           "battery_soc_entity": "Poziom naładowania akumulatora (procent)",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
@@ -227,6 +229,8 @@
           "house_energy_entity": "Potrzebne do oszczędności. Licznik całej energii zużytej w domu, z sieci, słońca i akumulatora.",
           "battery_discharge_energy_entity": "Opcjonalnie. Odlicza zużycie akumulatora od oszczędności.",
           "battery_charge_energy_entity": "Opcjonalnie. Razem z licznikiem rozładowania dzieli oszczędność między słońce i akumulator.",
+          "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
+          "export_history": "Tylko jeśli dostawca podaje sprzedaną energię w osobnej historii.",
           "battery_soc_entity": "Opcjonalnie. Razem z pojemnością akumulatora wycenia energię w nim zgromadzoną.",
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
@@ -241,7 +245,10 @@
         "description": "Oba pola są opcjonalne i można je zmienić później w opcjach. Licznik to czujnik, którego wartość tylko rośnie, na przykład łączne zużycie gazu z inteligentnego licznika, w kWh lub m³. Licznik gazu z panelu Energia jest podpowiadany, gdy liczy w kWh lub m³. Bez licznika zobaczysz tylko ceny.",
         "data": {
           "import_energy_entity": "Zużyty gaz",
+          "import_history": "Zużyty gaz, z historii bez czujnika",
           "kwh_per_m3": "Energia w 1 m³ gazu",
+          "heating_value": "Ciepło spalania",
+          "pressure_factor": "Współczynnik ciśnienia lub korekcji",
           "history_start": "Początek historii",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
@@ -253,7 +260,10 @@
         },
         "data_description": {
           "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh / m³, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
           "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11. Dla gazu miejskiego w Japonii, sprzedawanego za m³, wpisz 12,5.",
+          "heating_value": "Liczba MJ w 1 m³ gazu, jeśli rachunek podaje ją zamiast energii powyżej. Często około 38 do 40. Rachunek może używać skrótu HV.",
+          "pressure_factor": "Tylko razem z ciepłem spalania. Rachunek może używać nazwy PCF lub korekta objętości. Zostaw puste, jeśli rachunek go nie podaje.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
@@ -269,6 +279,7 @@
         "description": "Oba pola są opcjonalne i można je zmienić później w opcjach. Licznik to czujnik w m³ lub litrach, którego wartość tylko rośnie, na przykład suma z wodomierza. Wodomierz z panelu Energia jest podpowiadany, gdy liczy w m³ lub litrach. Bez licznika zobaczysz tylko ceny.",
         "data": {
           "import_energy_entity": "Zużyta woda",
+          "import_history": "Zużyta woda, z historii bez czujnika",
           "history_start": "Początek historii",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
@@ -280,6 +291,7 @@
         },
         "data_description": {
           "import_energy_entity": "Potrzebne do rachunku. Czujnik w m³ lub litrach, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
@@ -526,8 +538,12 @@
       "day_used": "W tym dniu zaczyna się już zmiana ceny. Edytuj ją albo wybierz inny dzień.",
       "too_many": "Osiągnięto limit 100 zmian ceny. Najpierw usuń stare.",
       "day_in_future": "Wybierz dzisiaj lub wcześniejszy dzień.",
-      "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku.",
-      "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo."
+      "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu lub ciepło spalania, z rachunku.",
+      "gas_needs_heating_value": "Współczynnik ciśnienia lub korekcji wymaga też ciepła spalania.",
+      "gas_figure_not_started": "Energia w 1 m³ gazu może obowiązywać od dziś lub wcześniej, nie później.",
+      "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo.",
+      "meter_and_history": "Wybierz dla tego licznika czujnik albo historię, nie oba.",
+      "history_unreadable": "Tej historii nie można odczytać jako licznika. Wybierz taką, która sumuje się w czasie, w jednostce, której dotyczy cena."
     }
   },
   "entity": {
@@ -1076,6 +1092,8 @@
           "import_energy_entity": "Energia pobrana z sieci",
           "export_energy_entity": "Energia oddana do sieci",
           "house_energy_entity": "Energia zużyta przez cały dom",
+          "import_history": "Energia pobrana, z historii bez czujnika",
+          "export_history": "Energia oddana, z historii bez czujnika",
           "history_start": "Początek historii",
           "max_meter_kw": "Największy wzrost, jaki może pokazać licznik (kW)",
           "backfill_now": "Uzupełnij historię teraz"
@@ -1084,6 +1102,8 @@
           "import_energy_entity": "Potrzebne do rachunku. Odczyt co minutę.",
           "export_energy_entity": "Opcjonalnie. Zalicza to, co oddajesz do sieci.",
           "house_energy_entity": "Potrzebne do oszczędności. Licznik całej energii zużytej w domu, z sieci, słońca i akumulatora.",
+          "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
+          "export_history": "Tylko jeśli dostawca podaje sprzedaną energię w osobnej historii.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "max_meter_kw": "Opcjonalnie. Największa moc, jaką dom może pobierać. Odczyt licznika rosnący szybciej jest pomijany w rachunku. Zostaw puste, aby przyjąć 100 kW.",
           "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru."
@@ -1094,7 +1114,11 @@
         "description": "Licznik to czujnik, którego wartość tylko rośnie, na przykład łączne zużycie gazu z inteligentnego licznika, w kWh lub m³. Zostaw puste, aby zobaczyć tylko ceny.",
         "data": {
           "import_energy_entity": "Zużyty gaz",
+          "import_history": "Zużyty gaz, z historii bez czujnika",
           "kwh_per_m3": "Energia w 1 m³ gazu",
+          "heating_value": "Ciepło spalania",
+          "pressure_factor": "Współczynnik ciśnienia lub korekcji",
+          "gas_figure_from": "Ta energia obowiązuje od",
           "history_start": "Początek historii",
           "backfill_now": "Uzupełnij historię teraz",
           "typical_amount": "Typical use",
@@ -1102,7 +1126,11 @@
         },
         "data_description": {
           "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh / m³, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
           "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11. Dla gazu miejskiego w Japonii, sprzedawanego za m³, wpisz 12,5.",
+          "heating_value": "Liczba MJ w 1 m³ gazu, jeśli rachunek podaje ją zamiast energii powyżej. Często około 38 do 40. Rachunek może używać skrótu HV.",
+          "pressure_factor": "Tylko razem z ciepłem spalania. Rachunek może używać nazwy PCF lub korekta objętości. Zostaw puste, jeśli rachunek go nie podaje.",
+          "gas_figure_from": "Pierwszy dzień rachunku z tymi wartościami. Zużycie od tego dnia zostanie przeliczone. Zostaw puste, aby zmieniona wartość obowiązywała od dziś.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru.",
           "typical_amount": "Opcjonalnie. Służy do szacowanego rachunku, gdy nie ma licznika. W kWh, tak jak na rachunku.",
@@ -1114,6 +1142,7 @@
         "description": "Licznik to czujnik w m³ lub litrach, którego wartość tylko rośnie, na przykład suma z wodomierza. Zostaw puste, aby zobaczyć tylko ceny.",
         "data": {
           "import_energy_entity": "Zużyta woda",
+          "import_history": "Zużyta woda, z historii bez czujnika",
           "history_start": "Początek historii",
           "backfill_now": "Uzupełnij historię teraz",
           "typical_amount": "Typical use",
@@ -1121,6 +1150,7 @@
         },
         "data_description": {
           "import_energy_entity": "Potrzebne do rachunku. Czujnik w m³ lub litrach, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1273,7 +1303,7 @@
         },
         "data_description": {
           "template": "Uzupełniane są tylko nazwy i godziny. Później możesz dodać kolejne stawki czasowe.",
-          "price_unit": "Jednostka, której dotyczy cena sprzedawcy. Wybierz metry sześcienne, jeśli rachunek jest liczony za m³."
+          "price_unit": "Czego dotyczy cena dostawcy. Wybierz MJ lub metry sześcienne, jeśli rachunek nalicza opłaty za MJ lub m³."
         }
       },
       "manual": {
@@ -1406,6 +1436,8 @@
           "house_energy_entity": "Energia zużyta przez cały dom",
           "battery_discharge_energy_entity": "Energia pobrana z akumulatora",
           "battery_charge_energy_entity": "Energia oddana do akumulatora",
+          "import_history": "Energia pobrana, z historii bez czujnika",
+          "export_history": "Energia oddana, z historii bez czujnika",
           "battery_soc_entity": "Poziom naładowania akumulatora (procent)",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
@@ -1420,6 +1452,8 @@
           "house_energy_entity": "Potrzebne do oszczędności. Licznik całej energii zużytej w domu, z sieci, słońca i akumulatora.",
           "battery_discharge_energy_entity": "Opcjonalnie. Odlicza zużycie akumulatora od oszczędności.",
           "battery_charge_energy_entity": "Opcjonalnie. Razem z licznikiem rozładowania dzieli oszczędność między słońce i akumulator.",
+          "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
+          "export_history": "Tylko jeśli dostawca podaje sprzedaną energię w osobnej historii.",
           "battery_soc_entity": "Opcjonalnie. Razem z pojemnością akumulatora wycenia energię w nim zgromadzoną.",
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
@@ -1434,7 +1468,10 @@
         "description": "Oba pola są opcjonalne i można je zmienić później. Licznik gazu z panelu Energia jest podpowiadany, gdy liczy w kWh lub m³.",
         "data": {
           "import_energy_entity": "Zużyty gaz",
+          "import_history": "Zużyty gaz, z historii bez czujnika",
           "kwh_per_m3": "Energia w 1 m³ gazu",
+          "heating_value": "Ciepło spalania",
+          "pressure_factor": "Współczynnik ciśnienia lub korekcji",
           "history_start": "Początek historii",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
@@ -1446,7 +1483,10 @@
         },
         "data_description": {
           "import_energy_entity": "Potrzebne do rachunku. Czujnik w kWh / m³, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
           "kwh_per_m3": "Tylko dla licznika mierzącego objętość (m³, ft³ lub CCF). Gaz jest rozliczany za kWh, więc każdy odczyt jest mnożony przez tę wartość. Aby ją znaleźć, podziel kWh z rachunku przez rozliczone m³. Często wynosi około 11. Dla gazu miejskiego w Japonii, sprzedawanego za m³, wpisz 12,5.",
+          "heating_value": "Liczba MJ w 1 m³ gazu, jeśli rachunek podaje ją zamiast energii powyżej. Często około 38 do 40. Rachunek może używać skrótu HV.",
+          "pressure_factor": "Tylko razem z ciepłem spalania. Rachunek może używać nazwy PCF lub korekta objętości. Zostaw puste, jeśli rachunek go nie podaje.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
@@ -1462,6 +1502,7 @@
         "description": "Oba pola są opcjonalne i można je zmienić później. Wodomierz z panelu Energia jest podpowiadany, gdy liczy w m³ lub litrach.",
         "data": {
           "import_energy_entity": "Zużyta woda",
+          "import_history": "Zużyta woda, z historii bez czujnika",
           "history_start": "Początek historii",
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
@@ -1473,6 +1514,7 @@
         },
         "data_description": {
           "import_energy_entity": "Potrzebne do rachunku. Czujnik w m³ lub litrach, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
@@ -1563,8 +1605,12 @@
       "meter_reused": "{entity} wybrano dla więcej niż jednego licznika. Daj każdemu licznikowi własny czujnik. Licznik całego domu musi liczyć całą energię zużytą w domu, także ze słońca i baterii, nie tylko z sieci.",
       "cost_and_day": "Koszt wymaga dnia montażu, a dzień wymaga kosztu. Wypełnij oba pola albo zostaw oba puste.",
       "day_in_future": "Wybierz dzisiaj lub wcześniejszy dzień.",
-      "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu, z rachunku.",
-      "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo."
+      "gas_needs_factor": "Ten licznik mierzy gaz objętościowo. Podaj energię w 1 m³ gazu lub ciepło spalania, z rachunku.",
+      "gas_needs_heating_value": "Współczynnik ciśnienia lub korekcji wymaga też ciepła spalania.",
+      "gas_figure_not_started": "Energia w 1 m³ gazu może obowiązywać od dziś lub wcześniej, nie później.",
+      "gas_needs_volume": "Twoja cena jest za m³, więc wybierz licznik mierzący gaz objętościowo.",
+      "meter_and_history": "Wybierz dla tego licznika czujnik albo historię, nie oba.",
+      "history_unreadable": "Tej historii nie można odczytać jako licznika. Wybierz taką, która sumuje się w czasie, w jednostce, której dotyczy cena."
     },
     "abort": {
       "cannot_connect": "Nie udało się odczytać magazynu taryf. Sprawdź połączenie i spróbuj ponownie.",
@@ -2043,6 +2089,7 @@
     "price_unit": {
       "options": {
         "kwh": "Jednej kWh",
+        "mj": "Jednego MJ",
         "m3": "Jednego metra sześciennego (m³)"
       }
     }

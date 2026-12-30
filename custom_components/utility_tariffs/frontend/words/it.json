@@ -115,6 +115,7 @@
   "list_today": "Ogni riga mostra la giornata di oggi, ora per ora.",
   "no_meter": "Ancora nessun contatore",
   "reading": "In attesa che il contatore avanzi",
+  "late_use": "Il fornitore dà i consumi più tardi",
   "spent_sub": "Speso oggi {amount}",
   "made_sub": "Guadagnato oggi {amount}",
   "loading": "Lettura della tariffa",

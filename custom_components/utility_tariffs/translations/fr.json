@@ -80,7 +80,7 @@
         },
         "data_description": {
           "template": "Seuls les noms et les heures sont remplis. Vous pourrez ajouter d'autres tarifs horaires ensuite.",
-          "price_unit": "L'unité à laquelle se rapporte le prix de votre fournisseur. Choisissez le mètre cube si la facture compte au m³."
+          "price_unit": "L'unité à laquelle se rapporte le prix de votre fournisseur. Choisissez le MJ ou le mètre cube si la facture compte au MJ ou au m³."
         }
       },
       "manual": {
@@ -213,6 +213,8 @@
           "house_energy_entity": "Énergie consommée par toute la maison",
           "battery_discharge_energy_entity": "Énergie sortie de la batterie",
           "battery_charge_energy_entity": "Énergie injectée dans la batterie",
+          "import_history": "Énergie achetée, d'après un historique sans capteur",
+          "export_history": "Énergie revendue, d'après un historique sans capteur",
           "battery_soc_entity": "Charge de la batterie (pourcentage)",
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
@@ -227,6 +229,8 @@
           "house_energy_entity": "Nécessaire pour les économies. Un compteur de toute l'énergie consommée par la maison, du réseau, du solaire et de la batterie.",
           "battery_discharge_energy_entity": "Facultatif. Déduit l'usure de la batterie des économies.",
           "battery_charge_energy_entity": "Facultatif. Avec le compteur de décharge, répartit l'économie entre le solaire et la batterie.",
+          "import_history": "Pour un fournisseur dont l'intégration ne crée pas de capteur, comme Opower. Choisissez ceci ou le capteur, pas les deux. La facture a le même retard que les données du fournisseur.",
+          "export_history": "Seulement si votre fournisseur donne l'énergie vendue dans un historique à part.",
           "battery_soc_entity": "Facultatif. Avec la capacité de la batterie, valorise l'énergie qu'elle contient.",
           "bill_start_day": "De 1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
@@ -241,7 +245,10 @@
         "description": "Les deux sont facultatifs et peuvent être modifiés plus tard dans les options. Un compteur est un capteur qui ne fait qu'augmenter, comme le total de gaz de votre compteur communicant, en kWh ou en m³. Un compteur de gaz de votre tableau de bord Énergie est proposé lorsqu'il compte en kWh ou en m³. Sans compteur, vous ne voyez que les prix.",
         "data": {
           "import_energy_entity": "Gaz consommé",
+          "import_history": "Gaz consommé, d'après un historique sans capteur",
           "kwh_per_m3": "Énergie dans 1 m³ de gaz",
+          "heating_value": "Pouvoir calorifique",
+          "pressure_factor": "Facteur de pression ou de correction",
           "history_start": "Début de l'historique",
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
@@ -253,7 +260,10 @@
         },
         "data_description": {
           "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh / m³ qui ne fait qu'augmenter. Lu chaque minute.",
+          "import_history": "Pour un fournisseur dont l'intégration ne crée pas de capteur, comme Opower. Choisissez ceci ou le capteur, pas les deux. La facture a le même retard que les données du fournisseur.",
           "kwh_per_m3": "Uniquement pour un compteur qui mesure un volume (m³, ft³ ou CCF). Le gaz est facturé au kWh, chaque relevé est donc multiplié par cette valeur. Pour la trouver, divisez les kWh d'une facture par les m³ facturés. Elle est souvent proche de 11. Pour le gaz de ville au Japon, vendu au m³, mettez 12,5.",
+          "heating_value": "Les MJ dans 1 m³ de gaz, si votre facture les indique au lieu de l'énergie ci-dessus. Souvent entre 38 et 40 environ. La facture peut l'appeler PCS ou HV.",
+          "pressure_factor": "Seulement avec un pouvoir calorifique. La facture peut l'appeler PCF ou correction de volume. Laissez vide si votre facture n'en a pas.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques du compteur au démarrage de l'offre. Laissez vide pour la dernière année.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
@@ -269,6 +279,7 @@
         "description": "Les deux sont facultatifs et peuvent être modifiés plus tard dans les options. Un compteur est un capteur en m³ ou en litres qui ne fait qu'augmenter, par exemple le total de votre compteur d'eau. Un compteur d'eau de votre tableau de bord Énergie est proposé lorsqu'il compte en m³ ou en litres. Sans compteur, vous ne voyez que les prix.",
         "data": {
           "import_energy_entity": "Eau consommée",
+          "import_history": "Eau consommée, d'après un historique sans capteur",
           "history_start": "Début de l'historique",
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
@@ -280,6 +291,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nécessaire pour la facture. Un capteur en m³ ou en litres qui ne fait qu'augmenter. Lu chaque minute.",
+          "import_history": "Pour un fournisseur dont l'intégration ne crée pas de capteur, comme Opower. Choisissez ceci ou le capteur, pas les deux. La facture a le même retard que les données du fournisseur.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques du compteur au démarrage de l'offre. Laissez vide pour la dernière année.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
@@ -526,8 +538,12 @@
       "day_used": "Un changement de prix commence déjà ce jour-là. Modifiez celui-là ou choisissez un autre jour.",
       "too_many": "Vous avez atteint la limite de 100 changements de prix. Supprimez d'abord les anciens.",
       "day_in_future": "Choisissez aujourd'hui ou un jour antérieur.",
-      "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz, d'après votre facture.",
-      "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume."
+      "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz ou le pouvoir calorifique, d'après votre facture.",
+      "gas_needs_heating_value": "Un facteur de pression ou de correction demande aussi un pouvoir calorifique.",
+      "gas_figure_not_started": "L'énergie dans 1 m³ de gaz peut s'appliquer dès aujourd'hui ou avant, pas plus tard.",
+      "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume.",
+      "meter_and_history": "Choisissez le capteur ou l'historique pour ce compteur, pas les deux.",
+      "history_unreadable": "Cet historique ne peut pas être lu comme un compteur. Choisissez-en un qui s'additionne dans le temps, dans une unité à laquelle le prix s'applique."
     }
   },
   "entity": {
@@ -1076,6 +1092,8 @@
           "import_energy_entity": "Énergie achetée au réseau",
           "export_energy_entity": "Énergie revendue au réseau",
           "house_energy_entity": "Énergie consommée par tout le logement",
+          "import_history": "Énergie achetée, d'après un historique sans capteur",
+          "export_history": "Énergie revendue, d'après un historique sans capteur",
           "history_start": "Début de l'historique",
           "max_meter_kw": "Plus forte hausse qu'un compteur peut afficher (kW)",
           "backfill_now": "Remplir l'historique maintenant"
@@ -1084,6 +1102,8 @@
           "import_energy_entity": "Nécessaire pour la facture. Lu chaque minute.",
           "export_energy_entity": "Facultatif. Crédite ce que vous revendez.",
           "house_energy_entity": "Nécessaire pour les économies. Un compteur de toute l'énergie consommée par le logement, issue du réseau, du solaire et de la batterie.",
+          "import_history": "Pour un fournisseur dont l'intégration ne crée pas de capteur, comme Opower. Choisissez ceci ou le capteur, pas les deux. La facture a le même retard que les données du fournisseur.",
+          "export_history": "Seulement si votre fournisseur donne l'énergie vendue dans un historique à part.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques de vos compteurs au démarrage de l'offre. Laissez vide pour la dernière année.",
           "max_meter_kw": "Facultatif. La puissance maximale que votre logement pourrait appeler. Un relevé qui augmente plus vite que cela est écarté de la facture. Laissez vide pour 100 kW.",
           "backfill_now": "Lit les statistiques de vos compteurs et remplit les demi-heures pour lesquelles rien n'a été enregistré, depuis le début de l'historique ou sinon la dernière année. Cela se fait à l'enregistrement. Nécessite le compteur d'achat."
@@ -1094,7 +1114,11 @@
         "description": "Un compteur est un capteur qui ne fait qu'augmenter, comme le total de gaz de votre compteur communicant, en kWh ou en m³. Laissez-le vide pour n'afficher que les prix.",
         "data": {
           "import_energy_entity": "Gaz consommé",
+          "import_history": "Gaz consommé, d'après un historique sans capteur",
           "kwh_per_m3": "Énergie dans 1 m³ de gaz",
+          "heating_value": "Pouvoir calorifique",
+          "pressure_factor": "Facteur de pression ou de correction",
+          "gas_figure_from": "Cette énergie s'applique à partir du",
           "history_start": "Début de l'historique",
           "backfill_now": "Remplir l'historique maintenant",
           "typical_amount": "Typical use",
@@ -1102,7 +1126,11 @@
         },
         "data_description": {
           "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh / m³ qui ne fait qu'augmenter. Lu chaque minute.",
+          "import_history": "Pour un fournisseur dont l'intégration ne crée pas de capteur, comme Opower. Choisissez ceci ou le capteur, pas les deux. La facture a le même retard que les données du fournisseur.",
           "kwh_per_m3": "Uniquement pour un compteur qui mesure un volume (m³, ft³ ou CCF). Le gaz est facturé au kWh, chaque relevé est donc multiplié par cette valeur. Pour la trouver, divisez les kWh d'une facture par les m³ facturés. Elle est souvent proche de 11. Pour le gaz de ville au Japon, vendu au m³, mettez 12,5.",
+          "heating_value": "Les MJ dans 1 m³ de gaz, si votre facture les indique au lieu de l'énergie ci-dessus. Souvent entre 38 et 40 environ. La facture peut l'appeler PCS ou HV.",
+          "pressure_factor": "Seulement avec un pouvoir calorifique. La facture peut l'appeler PCF ou correction de volume. Laissez vide si votre facture n'en a pas.",
+          "gas_figure_from": "Le premier jour de la facture qui porte ces valeurs. La consommation depuis ce jour est recalculée. Laissez vide pour qu'une valeur modifiée s'applique dès aujourd'hui.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques de vos compteurs au démarrage de l'offre. Laissez vide pour la dernière année.",
           "backfill_now": "Lit les statistiques de vos compteurs et remplit les demi-heures pour lesquelles rien n'a été enregistré, depuis le début de l'historique ou sinon la dernière année. Cela se fait à l'enregistrement. Nécessite le compteur d'achat.",
           "typical_amount": "Facultatif. Sert à une facture estimée quand il n'y a pas de compteur. En kWh, comme sur votre facture.",
@@ -1114,6 +1142,7 @@
         "description": "Un compteur est un capteur en m³ ou en litres qui ne fait qu'augmenter, par exemple le total de votre compteur d'eau. Laissez-le vide pour n'afficher que les prix.",
         "data": {
           "import_energy_entity": "Eau consommée",
+          "import_history": "Eau consommée, d'après un historique sans capteur",
           "history_start": "Début de l'historique",
           "backfill_now": "Remplir l'historique maintenant",
           "typical_amount": "Typical use",
@@ -1121,6 +1150,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nécessaire pour la facture. Un capteur en m³ ou en litres qui ne fait qu'augmenter. Lu chaque minute.",
+          "import_history": "Pour un fournisseur dont l'intégration ne crée pas de capteur, comme Opower. Choisissez ceci ou le capteur, pas les deux. La facture a le même retard que les données du fournisseur.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques de vos compteurs au démarrage de l'offre. Laissez vide pour la dernière année.",
           "backfill_now": "Lit les statistiques de vos compteurs et remplit les demi-heures pour lesquelles rien n'a été enregistré, depuis le début de l'historique ou sinon la dernière année. Cela se fait à l'enregistrement. Nécessite le compteur d'achat.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1273,7 +1303,7 @@
         },
         "data_description": {
           "template": "Seuls les noms et les heures sont remplis. Vous pourrez ajouter d'autres tarifs horaires ensuite.",
-          "price_unit": "L'unité à laquelle se rapporte le prix de votre fournisseur. Choisissez le mètre cube si la facture compte au m³."
+          "price_unit": "L'unité à laquelle se rapporte le prix de votre fournisseur. Choisissez le MJ ou le mètre cube si la facture compte au MJ ou au m³."
         }
       },
       "manual": {
@@ -1406,6 +1436,8 @@
           "house_energy_entity": "Énergie consommée par tout le logement",
           "battery_discharge_energy_entity": "Énergie sortie de la batterie",
           "battery_charge_energy_entity": "Énergie injectée dans la batterie",
+          "import_history": "Énergie achetée, d'après un historique sans capteur",
+          "export_history": "Énergie revendue, d'après un historique sans capteur",
           "battery_soc_entity": "Charge de la batterie (pourcentage)",
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
@@ -1420,6 +1452,8 @@
           "house_energy_entity": "Nécessaire pour les économies. Un compteur de toute l'énergie consommée par le logement, issue du réseau, du solaire et de la batterie.",
           "battery_discharge_energy_entity": "Facultatif. Déduit l'usure de la batterie des économies.",
           "battery_charge_energy_entity": "Facultatif. Avec le compteur de décharge, répartit l'économie entre le solaire et la batterie.",
+          "import_history": "Pour un fournisseur dont l'intégration ne crée pas de capteur, comme Opower. Choisissez ceci ou le capteur, pas les deux. La facture a le même retard que les données du fournisseur.",
+          "export_history": "Seulement si votre fournisseur donne l'énergie vendue dans un historique à part.",
           "battery_soc_entity": "Facultatif. Avec la capacité de la batterie, valorise l'énergie qu'elle contient.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
@@ -1434,7 +1468,10 @@
         "description": "Les deux sont facultatifs et peuvent être modifiés plus tard. Un compteur de gaz de votre tableau de bord Énergie est proposé lorsqu'il compte en kWh ou en m³.",
         "data": {
           "import_energy_entity": "Gaz consommé",
+          "import_history": "Gaz consommé, d'après un historique sans capteur",
           "kwh_per_m3": "Énergie dans 1 m³ de gaz",
+          "heating_value": "Pouvoir calorifique",
+          "pressure_factor": "Facteur de pression ou de correction",
           "history_start": "Début de l'historique",
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
@@ -1446,7 +1483,10 @@
         },
         "data_description": {
           "import_energy_entity": "Nécessaire pour la facture. Un capteur en kWh / m³ qui ne fait qu'augmenter. Lu chaque minute.",
+          "import_history": "Pour un fournisseur dont l'intégration ne crée pas de capteur, comme Opower. Choisissez ceci ou le capteur, pas les deux. La facture a le même retard que les données du fournisseur.",
           "kwh_per_m3": "Uniquement pour un compteur qui mesure un volume (m³, ft³ ou CCF). Le gaz est facturé au kWh, chaque relevé est donc multiplié par cette valeur. Pour la trouver, divisez les kWh d'une facture par les m³ facturés. Elle est souvent proche de 11. Pour le gaz de ville au Japon, vendu au m³, mettez 12,5.",
+          "heating_value": "Les MJ dans 1 m³ de gaz, si votre facture les indique au lieu de l'énergie ci-dessus. Souvent entre 38 et 40 environ. La facture peut l'appeler PCS ou HV.",
+          "pressure_factor": "Seulement avec un pouvoir calorifique. La facture peut l'appeler PCF ou correction de volume. Laissez vide si votre facture n'en a pas.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques du compteur au démarrage de l'offre. Laissez vide pour la dernière année.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
@@ -1462,6 +1502,7 @@
         "description": "Les deux sont facultatifs et peuvent être modifiés plus tard. Un compteur d'eau de votre tableau de bord Énergie est proposé lorsqu'il compte en m³ ou en litres.",
         "data": {
           "import_energy_entity": "Eau consommée",
+          "import_history": "Eau consommée, d'après un historique sans capteur",
           "history_start": "Début de l'historique",
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
@@ -1473,6 +1514,7 @@
         },
         "data_description": {
           "import_energy_entity": "Nécessaire pour la facture. Un capteur en m³ ou en litres qui ne fait qu'augmenter. Lu chaque minute.",
+          "import_history": "Pour un fournisseur dont l'intégration ne crée pas de capteur, comme Opower. Choisissez ceci ou le capteur, pas les deux. La facture a le même retard que les données du fournisseur.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques du compteur au démarrage de l'offre. Laissez vide pour la dernière année.",
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
@@ -1563,8 +1605,12 @@
       "meter_reused": "{entity} est choisi pour plus d'un compteur. Donnez à chaque compteur son propre capteur. Le compteur de toute la maison doit compter toute l'énergie utilisée, solaire et batterie comprises, pas seulement celle venue du réseau.",
       "cost_and_day": "Un coût demande le jour d'installation, et le jour demande un coût. Remplissez les deux ou laissez les deux vides.",
       "day_in_future": "Choisissez aujourd'hui ou un jour antérieur.",
-      "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz, d'après votre facture.",
-      "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume."
+      "gas_needs_factor": "Ce compteur mesure le gaz en volume. Indiquez l'énergie contenue dans 1 m³ de gaz ou le pouvoir calorifique, d'après votre facture.",
+      "gas_needs_heating_value": "Un facteur de pression ou de correction demande aussi un pouvoir calorifique.",
+      "gas_figure_not_started": "L'énergie dans 1 m³ de gaz peut s'appliquer dès aujourd'hui ou avant, pas plus tard.",
+      "gas_needs_volume": "Votre prix est au m³, choisissez donc un compteur qui mesure le gaz en volume.",
+      "meter_and_history": "Choisissez le capteur ou l'historique pour ce compteur, pas les deux.",
+      "history_unreadable": "Cet historique ne peut pas être lu comme un compteur. Choisissez-en un qui s'additionne dans le temps, dans une unité à laquelle le prix s'applique."
     },
     "abort": {
       "cannot_connect": "La base de tarifs n'a pas pu être lue. Vérifiez la connexion et réessayez.",
@@ -2043,6 +2089,7 @@
     "price_unit": {
       "options": {
         "kwh": "kWh",
+        "mj": "Un MJ",
         "m3": "Mètre cube (m³)"
       }
     }

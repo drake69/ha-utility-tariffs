@@ -366,7 +366,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         if coordinator.service == SERVICE_ELECTRICITY:
             async_setup_device_sensors(coordinator, add)
         add([PlanRankSensor(coordinator), CheapestPlanSavingSensor(coordinator)])
-        add([CostRateSensor(coordinator)])
+        _add_cost_rate(coordinator, add)
         add(cost_window_sensors(coordinator))
         if coordinator.fuel.options.get(CONF_EXPORT_ENERGY):
             add([ExportCreditSensor(coordinator)])
@@ -378,6 +378,14 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         _remove_entities(
             coordinator, ("solar_savings_this_period", "battery_savings_this_period")
         )
+
+
+def _add_cost_rate(coordinator: TariffCoordinator, add: AddEntities) -> None:
+    """What the home costs right now. A meter read from its history shows no power."""
+    if coordinator.accountant is not None and coordinator.accountant.live:
+        add([CostRateSensor(coordinator)])
+    else:
+        _remove_entities(coordinator, ("cost_rate",))
 
 
 def _splits_savings(coordinator: TariffCoordinator) -> bool:

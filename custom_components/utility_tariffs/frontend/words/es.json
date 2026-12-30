@@ -115,6 +115,7 @@
   "list_today": "Cada línea muestra el día de hoy, hora a hora.",
   "no_meter": "Aún sin contador",
   "reading": "Esperando a que el contador avance",
+  "late_use": "Tu compañía da el consumo más tarde",
   "spent_sub": "Gastado hoy {amount}",
   "made_sub": "Ganado hoy {amount}",
   "loading": "Leyendo su tarifa",

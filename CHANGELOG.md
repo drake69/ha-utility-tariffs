@@ -18,11 +18,15 @@ This beta knows what each device is. It shows what matters for it, which car is 
 - **When to run a device.** A device that ran at a dearer time says when to start it and what that would have saved, from your own runs and the prices of those days. A new card on **Your home**, **What your devices could save**, lists them all. Washing machines, dryers and dishwashers are only suggested for hours you are likely up, which you can change. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#when-to-run-a-device).
 - **More to watch for.** A fridge that uses more than it did, a heat pump that starts too often, a hot water tank that cools quickly, a screen left on at night, and what ran together at the peak on a plan that charges for it.
 - **The temperature of the hot water through the day**, with the times it was heated.
+- **A bill without a meter sensor.** Opower and similar integrations write your use as a history and make no sensor, so there was nothing to choose as a meter. The **Energy meters** page now has a box for that history, for electricity, gas and water. The bill runs as late as your utility's figures, and each day is added when it comes. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#a-meter-with-no-sensor).
+- **Gas rates per MJ.** Your own gas rates can be typed per MJ, as Australian and New Zealand bills print them. The sensors show the price per kWh.
+- **The heating value of your gas.** A gas meter that counts volume can be set with the heating value and the pressure or correction factor of your bill, so you no longer work out the kWh in 1 m³ yourself. Give the first day of the bill as well, and the use since that day is counted again. See [the settings page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#a-gas-meter-that-counts-volume).
 
 **Changed**
 
 - In the list of devices, the energy is now under the cost, to make room for what the device is doing.
 - A device with no name of its own in the Energy dashboard shows its Home Assistant name instead of the sensor's.
+- The projected bill now counts days with nothing recorded yet, up to today, at the recent pace. It used to count them as days with no use.
 
 The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
 
