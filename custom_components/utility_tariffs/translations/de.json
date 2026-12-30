@@ -957,6 +957,18 @@
       },
       "water_import_price_percent_of_highest": {
         "name": "Wasserpreis als Anteil des heutigen Höchstpreises"
+      },
+      "device_cost_today": {
+        "name": "{device}: Kosten heute"
+      },
+      "device_cost_bill": {
+        "name": "{device}: Kosten auf dieser Rechnung"
+      },
+      "device_cost_last_run": {
+        "name": "{device}: Kosten des letzten Laufs"
+      },
+      "day_class_forecast": {
+        "name": "Tagestyp-Prognose"
       }
     },
     "binary_sensor": {

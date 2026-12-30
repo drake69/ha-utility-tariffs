@@ -348,6 +348,8 @@
   "dev_powered": "Hvor strømmen kom fra",
   "dev_ran": "Hvornår den kørte",
   "dev_ran_note": "En gennemsnitlig dag, time for time.",
+  "dev_runs": "Seneste gange, den kørte",
+  "dev_runs_note": "En kørsel slutter efter en halv times pause. Kørsler gemmes i cirka 10 dage.",
   "dev_free": "Gratis",
   "dev_more": "Vis {n} mere",
   "dev_fewer": "Vis færre",

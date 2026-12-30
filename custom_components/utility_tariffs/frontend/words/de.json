@@ -348,6 +348,8 @@
   "dev_powered": "Woher der Strom kam",
   "dev_ran": "Wann es lief",
   "dev_ran_note": "Ein durchschnittlicher Tag, Stunde für Stunde.",
+  "dev_runs": "Die letzten Läufe",
+  "dev_runs_note": "Ein Lauf endet nach einer halben Stunde Pause. Läufe bleiben etwa 10 Tage erhalten.",
   "dev_free": "Kostenlos",
   "dev_more": "{n} weitere zeigen",
   "dev_fewer": "Weniger zeigen",

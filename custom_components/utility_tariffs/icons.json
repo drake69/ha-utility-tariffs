@@ -78,6 +78,18 @@
       },
       "average_export_price_tomorrow": {
         "default": "mdi:approximately-equal"
+      },
+      "device_cost_today": {
+        "default": "mdi:cash-clock"
+      },
+      "device_cost_bill": {
+        "default": "mdi:invoice-text-outline"
+      },
+      "device_cost_last_run": {
+        "default": "mdi:washing-machine"
+      },
+      "day_class_forecast": {
+        "default": "mdi:calendar-question"
       }
     },
     "binary_sensor": {

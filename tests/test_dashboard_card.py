@@ -196,6 +196,8 @@ say("bill", costsOf("bill", { one_rate: true, bill: null }), "2026-10-31");
 say("today", costsOf("today", { slots: 24, days: 1, bars: hourBars }));
 say("year", costsOf("year", { slots: 2, bars: billBars }));
 say("week", costsOf("week", { house: false, rest: null, bill: null, cost: 10 }));
+const ranAt = (kwh, cost) => ({ start: "2026-11-11T19:05:00+00:00", end: "2026-11-11T20:15:00+00:00", kwh, cost });
+for (const id of ["sensor.oven", "sensor.car"]) devices.ran[`e ${id}`] = { asked: Date.now(), runs: id === "sensor.oven" ? [ranAt(1.2, 0.31)] : [] };
 const dev = (language, change, more = {}) => drawn(language, "home", { card: { dev: { ...freshDevices(), ...change } }, ...more });
 const row = (id, short, name, more = {}) => ({ id: `sensor.${id}`, short, name, listed: false, on: false, inside: null, ...more });
 const inCosts = { listed: true, on: true };
@@ -366,6 +368,8 @@ def test_devices_are_listed_by_cost_and_add_up_to_the_bill(card_run: dict[str, A
         "Grid, dearer rates 10 kWh €3.50"
     ) in body
     assert "A day 2.5 kWh, €0.50" in body
+    assert "Last times it ran Nov 11, 19:05 – 20:15 1.2 kWh €0.31 A run ends" in body
+    assert "Last times it ran" not in card_run["devices"]["en"]["today"]["body"]  # no run held
     assert "€15.00\nOven &lt;b&gt; €6.00" in raw  # the bar says what the open device cost
 
 

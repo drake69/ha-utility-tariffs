@@ -289,6 +289,12 @@ three that cost most today. It needs an import meter.
 Tap a device to see what powered it, when it ran, and what it would have cost without solar and the
 battery. **How this adds up** goes from the devices to the bill, line by line.
 
+An opened device also lists the last times it ran, with what each run cost: a wash, a charge, a
+dinner. A run starts when the device uses more than it does on standby, and ends after half an hour
+of rest. A device that never rests for half an hour has no runs. One that starts more than eight
+times a day, such as a fridge, is not listed either. Runs come from Home Assistant's 5-minute
+statistics, which it keeps for 10 days unless you changed that.
+
 ### Choose the devices
 
 Press **Choose devices** on the card. Only an administrator can do this. The page lists the devices
@@ -313,6 +319,18 @@ or taking a tick away, changes only this card. Remove a device in the Energy das
 The page also has **Use my plan's costs**, when the Energy dashboard's grid connection reads the same
 import meter. It picks the [cost statistics](#cost-and-compensation-statistics) there for you, and
 asks before it replaces a cost you chose.
+
+### Sensors for a device
+
+Each device in your costs has three sensors on the electricity tariff's device page. They are off
+until you turn them on:
+
+- **Cost, today** and **Cost, this bill** start again at midnight and with each bill.
+- **Cost, last run** is what the last finished run cost. Its attributes say when it started and
+  ended, the kWh, and the average cost of the runs in the last 10 days.
+
+The figures are the card's own, read again every ten minutes. A device you hide or leave out shows
+as unavailable, and one you remove from the Energy dashboard loses its sensors.
 
 ### How the cost is worked out
 

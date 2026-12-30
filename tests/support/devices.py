@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 from typing import Any
 
 from homeassistant.components.energy.data import async_get_manager
+from homeassistant.components.recorder.db_schema import StatisticsShortTerm
 from homeassistant.components.recorder.models import (
     StatisticData,
     StatisticMeanType,
@@ -13,6 +14,7 @@ from homeassistant.components.recorder.models import (
 )
 from homeassistant.components.recorder.statistics import async_import_statistics
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.recorder import get_instance
 from pytest_homeassistant_custom_component.components.recorder.common import (
     async_wait_recording_done,
 )
@@ -27,18 +29,36 @@ def show_sensor(hass: HomeAssistant, entity_id: str, name: str, **attributes: An
     })
 
 
+def _counted(first: datetime, step: timedelta, kwh: list[float]) -> list[StatisticData]:
+    rows, total = [StatisticData(start=first - step, state=0.0, sum=0.0)], 0.0
+    for index, used in enumerate(kwh):
+        total += used
+        rows.append(StatisticData(start=first + step * index, state=total, sum=total))
+    return rows
+
+
+def _about(entity_id: str) -> StatisticMetaData:
+    return StatisticMetaData(
+        mean_type=StatisticMeanType.NONE, has_sum=True, name=None, source="recorder",
+        statistic_id=entity_id, unit_class="energy", unit_of_measurement="kWh",
+    )
+
+
 async def record_hours(
     hass: HomeAssistant, entity_id: str, first: datetime, kwh: list[float]
 ) -> None:
     """Write what a sensor counted in each hour from *first*, as its long-term statistics."""
-    rows, total = [StatisticData(start=first - timedelta(hours=1), state=0.0, sum=0.0)], 0.0
-    for index, used in enumerate(kwh):
-        total += used
-        rows.append(StatisticData(start=first + timedelta(hours=index), state=total, sum=total))
-    async_import_statistics(hass, StatisticMetaData(
-        mean_type=StatisticMeanType.NONE, has_sum=True, name=None, source="recorder",
-        statistic_id=entity_id, unit_class="energy", unit_of_measurement="kWh",
-    ), rows)
+    async_import_statistics(hass, _about(entity_id), _counted(first, timedelta(hours=1), kwh))
+    await async_wait_recording_done(hass)
+
+
+async def record_minutes(
+    hass: HomeAssistant, entity_id: str, first: datetime, kwh: list[float]
+) -> None:
+    """Write what a sensor counted in each five minutes from *first*, as Home Assistant does."""
+    get_instance(hass).async_import_statistics(
+        _about(entity_id), _counted(first, timedelta(minutes=5), kwh), StatisticsShortTerm
+    )
     await async_wait_recording_done(hass)
 
 

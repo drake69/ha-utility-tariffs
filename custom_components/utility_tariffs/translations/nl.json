@@ -957,6 +957,18 @@
       },
       "water_import_price_percent_of_highest": {
         "name": "Waterprijs als aandeel van de hoogste van vandaag"
+      },
+      "device_cost_today": {
+        "name": "{device}: kosten vandaag"
+      },
+      "device_cost_bill": {
+        "name": "{device}: kosten op deze rekening"
+      },
+      "device_cost_last_run": {
+        "name": "{device}: kosten van de laatste keer"
+      },
+      "day_class_forecast": {
+        "name": "Dagtypeverwachting"
       }
     },
     "binary_sensor": {

@@ -3,6 +3,22 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b3
+
+This beta puts a cost on each run of a device, and gives each device sensors you can turn on. Tell us if a run starts or ends at the wrong time, or if a device you know ran is not listed.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Added**
+
+- **What each run cost.** Tap a device on **Your home** to see the last five times it ran, with the energy and the cost of each: a wash, a charge, a dinner. A run ends after half an hour of rest. A device that starts by itself all day, such as a fridge, is not listed.
+- **Sensors for each device.** Every device in your costs has a sensor for its cost today, on this bill and on its last run. They are off, so turn on the ones you want on the page of the electricity tariff. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#sensors-for-a-device).
+- **A forecast of the Tempo colours.** On EDF's Tempo plans, a **Day class forecast** sensor gives the likely colour of the days not announced yet, with the chance of each. It is off until you turn it on, and it is an estimate from Open DPE (CC BY 4.0). Prices and bills still use only the official colours.
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+
 ## 1.12.0b2
 
 This beta plays today back on the dashboard, with the power of your home and the battery's level, and makes choosing devices simpler. Tell us if a power looks wrong, or if a device was added with the wrong sensor.

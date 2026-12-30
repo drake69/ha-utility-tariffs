@@ -109,6 +109,11 @@ class Cell:
     prices: list[float] = field(default_factory=list)
 
     @property
+    def share(self) -> float:
+        """The part of the hour the cell covers."""
+        return self.slots * SLOT_SECONDS / 3600
+
+    @property
     def price(self) -> float:
         """The average price of the cell's half hours, for a home with no meter of its own."""
         return sum(self.prices) / len(self.prices) if self.prices else 0.0
@@ -288,7 +293,7 @@ def split(
         if not found.bars or found.bars[-1].at != at:
             found.bars.append(Bar(name, at))
         used = {
-            device: hours[cell.hour] * cell.slots * SLOT_SECONDS / 3600
+            device: hours[cell.hour] * cell.share
             for device, hours in devices.items() if hours.get(cell.hour)
         }
         if kit.house:
