@@ -383,5 +383,19 @@
   "dev_costs_ours": "Panel Energia używa kosztów Twojego planu.",
   "dev_costs_ask": "To zastąpi wybrany tam teraz koszt: {what}.",
   "dev_replace": "Zastąp",
-  "dev_not_saved": "Nie zapisano. Spróbuj ponownie."
+  "dev_not_saved": "Nie zapisano. Spróbuj ponownie.",
+  "pill_grid": "Sieć",
+  "pill_to_grid": "Do sieci",
+  "pill_solar": "Słońce",
+  "pill_home": "Dom",
+  "pill_battery": "Bateria",
+  "pill_charging": "Ładuje",
+  "at_costing": "{name}, {time}: koszt",
+  "at_earning": "{name}, {time}: zysk",
+  "run_grid_fills": "Sieć ładuje akumulator",
+  "run_solar_fills": "Słońce zasila dom i ładuje akumulator",
+  "run_solar": "Słońce zasila dom",
+  "run_battery": "Akumulator zasila dom",
+  "run_grid": "Sieć zasila dom",
+  "run_quiet": "W domu jest spokojnie"
 }

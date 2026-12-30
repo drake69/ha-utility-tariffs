@@ -20,6 +20,11 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
   (`CARD_PAGES` says which page), so a saved address still opens. A new path needs a row there.
 - It works nothing out about a tariff. A figure is an entity's, or part of the `utility_tariffs/tiles`,
   `board`, `board_days` or `devices` answer. Say so on the page when there is none.
+- The picture and the replay are in `frontend/utility-tariffs-power.js`. Power is the meters' 5-minute
+  statistics (`powerSteps` evens out a meter that counts in tenths or reports each half hour) and the
+  level is the sensor's history. A home without a meter leaves that part out, and with no 5-minute
+  record the replay is hourly. A step of the replay redraws the picture only (`move`): the pages follow
+  each hour. A page's icon means that page, and is not one of the GivEnergy integration's.
 - A bill on a price feed can wait for published prices (`half_hours_waiting`). Show the count beside
   its total, and never fill the gap with a guess.
 - Every mark in a chart carries its value in a `data-tip`, and `Readout` shows it on a point, a tap or
@@ -30,6 +35,7 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
   is for administrators, and the Energy dashboard's own settings change with it, so keep every field
   you do not set. News from Home Assistant must not redraw the card under someone typing (`redraw`).
 - Text from Home Assistant goes through `esc`. No wildlife in a picture.
+- To test the replay, give a throwaway Home Assistant a day of `StatisticsShortTerm` rows and level states.
 - Look at a change at 390 and 1280 wide, in both themes, and at German, Polish and Irish on a phone.
 
 ## The classic look

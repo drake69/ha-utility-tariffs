@@ -383,5 +383,19 @@
   "dev_costs_ours": "La plancia Energia usa i costi della tua offerta.",
   "dev_costs_ask": "Questo sostituisce il costo scelto lì ora: {what}.",
   "dev_replace": "Sostituisci",
-  "dev_not_saved": "Non è stato salvato. Riprova."
+  "dev_not_saved": "Non è stato salvato. Riprova.",
+  "pill_grid": "Rete",
+  "pill_to_grid": "Alla rete",
+  "pill_solar": "Solare",
+  "pill_home": "Casa",
+  "pill_battery": "Batteria",
+  "pill_charging": "Carica",
+  "at_costing": "{name} ti costava alle {time}",
+  "at_earning": "{name} ti rendeva alle {time}",
+  "run_grid_fills": "La rete sta caricando la batteria",
+  "run_solar_fills": "Il sole alimenta la casa e carica la batteria",
+  "run_solar": "Il sole alimenta la casa",
+  "run_battery": "La batteria alimenta la casa",
+  "run_grid": "La rete alimenta la casa",
+  "run_quiet": "La casa è a riposo"
 }

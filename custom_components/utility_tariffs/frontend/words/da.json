@@ -383,5 +383,19 @@
   "dev_costs_ours": "Energidashboardet bruger din aftales priser.",
   "dev_costs_ask": "Dette erstatter den pris, der er valgt der nu: {what}.",
   "dev_replace": "Erstat",
-  "dev_not_saved": "Det blev ikke gemt. Prøv igen."
+  "dev_not_saved": "Det blev ikke gemt. Prøv igen.",
+  "pill_grid": "Net",
+  "pill_to_grid": "Til nettet",
+  "pill_solar": "Sol",
+  "pill_home": "Hjem",
+  "pill_battery": "Batteri",
+  "pill_charging": "Lader",
+  "at_costing": "{name} kostede dig kl. {time}",
+  "at_earning": "{name} gav dig kl. {time}",
+  "run_grid_fills": "Nettet fylder dit batteri",
+  "run_solar_fills": "Solen driver dit hjem og fylder batteriet",
+  "run_solar": "Solen driver dit hjem",
+  "run_battery": "Batteriet driver dit hjem",
+  "run_grid": "Nettet driver dit hjem",
+  "run_quiet": "Dit hjem er stille"
 }

@@ -14,8 +14,9 @@ and it is kept as a Lovelace resource, which the page reads over the websocket o
 Where the resource list is written by hand (YAML mode) nothing is added to it.
 
 The same script loads the tariff tile card (`tile.py`, `frontend/utility-tariffs-tile.js`) and the
-card the dashboard is drawn with (`board.py`, `frontend/utility-tariffs-dashboard.js`), so a page
-that has the one has the others. Their words in each language are the files in `frontend/words/`.
+card the dashboard is drawn with (`board.py`, `frontend/utility-tariffs-dashboard.js`) with
+its picture (`frontend/utility-tariffs-power.js`), so a page that has the one has the
+others. Their words in each language are the files in `frontend/words/`.
 """
 
 from __future__ import annotations
@@ -45,6 +46,8 @@ SCRIPT_PATH = f"/{DOMAIN}/utility-tariffs-strategy.js"
 SCRIPT_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-strategy.js"
 TILE_PATH = f"/{DOMAIN}/utility-tariffs-tile.js"
 TILE_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-tile.js"
+POWER_PATH = f"/{DOMAIN}/utility-tariffs-power.js"
+POWER_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-power.js"
 BOARD_PATH = f"/{DOMAIN}/utility-tariffs-dashboard.js"
 BOARD_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-dashboard.js"
 WORDS_PATH = f"/{DOMAIN}/words"
@@ -92,6 +95,7 @@ def _served() -> list[tuple[str, Path, str]]:
     return [
         (SCRIPT_PATH, SCRIPT_FILE, "strategy_script"),
         (TILE_PATH, TILE_FILE, "tile_script"),
+        (POWER_PATH, POWER_FILE, "power_script"),
         (BOARD_PATH, BOARD_FILE, "dashboard_script"),
         *words,
     ]

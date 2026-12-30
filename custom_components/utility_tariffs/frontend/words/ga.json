@@ -383,5 +383,19 @@
   "dev_costs_ours": "Úsáideann an painéal Fuinnimh costais do phlean.",
   "dev_costs_ask": "Cuirtear é seo in ionad an chostais atá roghnaithe ansin anois: {what}.",
   "dev_replace": "Cuir ina ionad",
-  "dev_not_saved": "Níor sábháladh é sin. Bain triail eile as."
+  "dev_not_saved": "Níor sábháladh é sin. Bain triail eile as.",
+  "pill_grid": "Eangach",
+  "pill_to_grid": "Go heangach",
+  "pill_solar": "Grian",
+  "pill_home": "Teach",
+  "pill_battery": "Ceallra",
+  "pill_charging": "Luchtú",
+  "at_costing": "Costas ar {name} ag {time}",
+  "at_earning": "Tuilleamh ó {name} ag {time}",
+  "run_grid_fills": "Tá an t-eangach ag líonadh do cheallra",
+  "run_solar_fills": "Tá an ghrian ag rith do thí agus ag líonadh an cheallra",
+  "run_solar": "Tá an ghrian ag rith do thí",
+  "run_battery": "Tá an ceallra ag rith do thí",
+  "run_grid": "Tá an t-eangach ag rith do thí",
+  "run_quiet": "Tá do theach ciúin"
 }

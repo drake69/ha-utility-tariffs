@@ -8,8 +8,9 @@
 
 import {
   WORDS, ICONS, LEVELS, NAVY, HOUR, story, store, nextChange, esc, num, r1, go, scene, flowRow, pillOf,
-  statsOf, stopsOf, chart, scale, moneyScale, READ_CSS, Readout, priceChart, sourcesBar, bestTimes, todayTab, billBars, billNote, billTitle, savedNote, cheaperText, Voice,
+  statsOf, chart, scale, moneyScale, READ_CSS, Readout, priceChart, sourcesBar, bestTimes, todayTab, billBars, billNote, billTitle, savedNote, cheaperText, Voice,
 } from "./utility-tariffs-tile.js";
+import { SKIES, POWER_CSS, moment, momentsOf, pageIcon, powerPicture, record } from "./utility-tariffs-power.js";
 
 const CARD = "utility-tariffs-dashboard";
 const EDITOR = "utility-tariffs-dashboard-editor";
@@ -18,6 +19,7 @@ const REPAIRS = "/config/repairs";
 const ENERGY = "/config/energy"; // where Home Assistant keeps the list of devices
 const PAGES = ["overview", "prices", "home", "bills", "plan"];
 const RANGES = [1, 3, 6, 12]; // whole bills, as the "Compare plans over" setting offers
+const QUICK = 70, SLOW = 600; // ms a step of the replay takes: a day in five-minute steps, or in hours
 const BARS = 6; // earlier bills drawn beside this one
 const DAY = 24 * HOUR;
 const SOURCES = { solar: "#f2b233", battery: "#17a673", grid_cheap: "#5b9fd4", grid_dear: "var(--utt-cost)" };
@@ -258,16 +260,15 @@ function priceStats(view) {
 }
 
 function banner(view, page, width, replay) {
-  const { st } = view, phone = width < 700, h = phone ? 200 : 164;
-  const pic = scene(st, { w: width, h, s: phone ? 0.95 : 1.4, ...(phone ? { east: 0.86 } : {}) }); // beside the words, not under them
-  const b = bannerWords(view, page);
+  const { st } = view, phone = width < 700, b = bannerWords(view, page);
+  if (page === "overview" && st.runs) b.until = view.say(st.runs);
   if (phone && page === "plan") b.until = ""; // the line above it often takes two
   const stats = b.stats.map((x) => `<span class="stat"><span class="l">${esc(x.label)}</span><span class="v">${esc(x.value)}</span></span>`).join("");
-  const tags = `${pic.way !== "still" ? `<span class="tag" style="${pic.tagFlow}">${esc(st.voice.kw(pic.way === "in" ? st.buy : st.sell))}</span>` : ""}${st.battery && st.charge !== null ? `<span class="tag" style="${pic.tagBattery}">${Math.round(st.charge)}%</span>` : ""}`;
-  return {
-    top: `${pic.svg}<div class="words"><h1 class="lead">${esc(b.lead)}</h1><span class="big">${esc(b.big)}${b.unit ? `<span class="unit">${esc(b.unit)}</span>` : ""}</span>${b.flow}${b.until || b.pill ? `<span class="until">${b.pill}${esc(b.until)}</span>` : ""}</div>${tags}`,
-    stats, h, foot: Boolean(stats || replay),
-  };
+  const words = `<div class="words"><h1 class="lead">${esc(b.lead)}</h1><span class="big">${esc(b.big)}${b.unit ? `<span class="unit">${esc(b.unit)}</span>` : ""}</span>${b.flow}${b.until || b.pill ? `<span class="until">${b.pill}${esc(b.until)}</span>` : ""}</div>`;
+  const foot = Boolean(stats || replay);
+  if (st.electricity) return { top: `<div class="hero${st.old ? " old" : ""}" style="background:${SKIES[st.light]}">${words}${powerPicture(st, phone)}</div>`, stats, h: phone ? 332 : 262, foot };
+  const h = phone ? 200 : 164, pic = scene(st, { w: width, h, s: phone ? 0.95 : 1.4, ...(phone ? { east: 0.86 } : {}) }); // beside the words, not under them
+  return { top: `${pic.svg}${words}`, stats, h, foot };
 }
 
 /* ---- Overview and prices ---- */
@@ -766,6 +767,7 @@ const DRAW = {
 };
 
 const CSS = `
+:host{scroll-margin-top:var(--header-height,56px)}
 :host{display:block;color:var(--primary-text-color,#16202b);--utt-cost:#d9583a;--utt-earn:#12806b;--utt-bar:#2f78ad;--utt-pale:#bcd6e8;--utt-good:#0b7a55;--utt-soft:var(--secondary-text-color,#55616e);--utt-line:var(--divider-color,#dfe4e9);--utt-track:var(--secondary-background-color,#edf1f4);--utt-card:var(--ha-card-background,var(--card-background-color,#fff));--h1:#fbe3dc;--h2:#f3ac98;--h3:#d9583a;--h4:#8c2c15;--utt-inset:#f3f5f7}
 :host(.dark){--utt-cost:#ff8a6b;--utt-earn:#4fdcc0;--utt-bar:#5b9fd4;--utt-pale:#34506a;--utt-good:#4fdcc0;--h1:#3a2b2b;--h2:#7d4538;--h3:#d06a50;--h4:#ffb29c;--utt-inset:#262626}
 *{box-sizing:border-box}
@@ -782,7 +784,6 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 .flowrow{display:flex;align-items:center;gap:6px;font-size:17px;line-height:26px;font-weight:600}
 .until{font-size:16px;line-height:22px;color:#c9dbe6}
 .pill{display:inline-block;margin-right:8px;padding:0 8px;border-radius:10px;font-weight:700;color:${NAVY}}
-.tag{position:absolute;padding:0 8px;border-radius:10px;background:rgba(7,20,38,.78);font-size:14px;line-height:20px;font-weight:700;white-space:nowrap}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 48px;padding:6px 28px;min-height:56px;border-top:1px solid rgba(255,255,255,.14)}
 .stats{display:flex;gap:4px 48px}
 .stat .l{display:block;font-size:15px;line-height:18px;color:#b9cbd9}.stat .v{display:block;text-align:left;font-size:21px;line-height:26px;font-weight:700}
@@ -792,9 +793,9 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 .replay input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:10px;background:#fff;border:0}
 .replay input::-moz-range-thumb{width:20px;height:20px;border-radius:10px;background:#fff;border:0}
 nav{display:flex;gap:8px}
-nav button,.overs button{flex:1 1 auto;min-height:44px;padding:0 16px;border:1px solid var(--utt-line);border-radius:10px;background:var(--utt-card);font-weight:600;white-space:nowrap}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}nav button,.overs button{flex:1 1 auto;min-height:44px;padding:0 16px;border:1px solid var(--utt-line);border-radius:10px;background:var(--utt-card);font-weight:600;white-space:nowrap}
 nav button[aria-current=page],.overs button[aria-pressed=true]{border-color:transparent;background:var(--primary-text-color,#16202b);color:var(--utt-card);font-weight:700}
-.overs{display:flex;flex-wrap:wrap;gap:6px}.overs button{padding:0 6px;font-size:15px}.overs button:disabled{border-style:dashed;color:var(--utt-soft)}
+nav button{min-height:68px;border-radius:12px;font-size:15px}.overs{display:flex;flex-wrap:wrap;gap:6px}.overs button{padding:0 6px;font-size:15px}.overs button:disabled{border-style:dashed;color:var(--utt-soft)}
 .needs{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border:1px solid #e0a526;border-radius:12px;background:var(--utt-card);text-align:left}.needs svg{flex:none}.needs span{flex:1}
 .needs:hover,.more:hover,.step:hover:enabled,nav button:hover:not([aria-current]){background:rgba(127,140,155,.14)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px;align-items:stretch}.grid.loose{align-items:start}
@@ -875,7 +876,7 @@ class TariffDashboard extends HTMLElement {
     const before = this._hass, tile = this.tile();
     this._hass = hass;
     store.refresh(hass);
-    if (tile) boards.refresh(hass, tile.key);
+    if (tile) this.ask(tile);
     const ids = tile ? [...Object.values(tile.entities), tile.battery_soc, this.select()] : [];
     if (!before || before.themes?.darkMode !== hass.themes?.darkMode || ids.some((id) => id && before.states[id] !== hass.states[id])) this.redraw();
   }
@@ -891,7 +892,7 @@ class TariffDashboard extends HTMLElement {
       this.shadowRoot.addEventListener("toggle", (event) => this.folded(event), true);
       this.read = new Readout(this.shadowRoot);
     }
-    this.unwatch = store.watch(() => { const tile = this.tile(); if (tile && this._hass) boards.refresh(this._hass, tile.key); this.redraw(); });
+    this.unwatch = store.watch(() => { const tile = this.tile(); if (tile && this._hass) this.ask(tile); this.redraw(); });
     this.moved = () => { const page = this.pageAsked(); if (page !== this.page) { this.page = page; this.draw(); } };
     window.addEventListener("popstate", this.moved);
     window.addEventListener("hashchange", this.moved);
@@ -911,6 +912,11 @@ class TariffDashboard extends HTMLElement {
   tile() {
     const wanted = this.config?.tariff;
     return store.tiles?.find((tile) => tile.key === wanted) ?? store.tiles?.find((tile) => tile.service === wanted) ?? null;
+  }
+
+  ask(tile) {
+    boards.refresh(this._hass, tile.key);
+    record.refresh(this._hass, tile);
   }
 
   select() { return boards.held[this.tile()?.key]?.comparison?.select ?? null; }
@@ -946,8 +952,11 @@ class TariffDashboard extends HTMLElement {
     if (what.startsWith("dev")) this.devClicked(what, v);
   }
 
-  /* Draw for news from Home Assistant, but not under someone typing or with a choice open. */
+  /* Draw for news from Home Assistant, but not under someone typing, with a choice open or holding
+     the slider. A replay that is playing draws itself. */
   redraw() {
+    if (this.playing) return;
+    if (this.at !== null) { this.draw(true); return; }
     if (this.dev.choosing && this.dev.asking && this.page === "home") return;
     this.draw();
   }
@@ -1040,7 +1049,7 @@ class TariffDashboard extends HTMLElement {
     if (event.target.id === "dev-name") this.dev.typed = event.target.value;
     if (event.target.id === "dev-inside") this.dev.inside = event.target.value;
     if (event.target.dataset.do !== "slide") return;
-    const stops = stopsOf(this._hass), i = Number(event.target.value);
+    const stops = this.stops(), i = Number(event.target.value);
     this.stop();
     this.at = i >= stops.length ? null : stops[i];
     this.draw(true);
@@ -1051,17 +1060,25 @@ class TariffDashboard extends HTMLElement {
     if (key) this.folds[event.target.open ? "add" : "delete"](key);
   }
 
+  /* The moments of today the slider stops at. */
+  stops() {
+    const tile = this.tile();
+    return momentsOf(this._hass, tile && record.of(tile, new Voice(this._hass, tile)));
+  }
+
+  /* Play today from its start, or from where it was left. Each step draws the picture, and the pages
+     under it follow as each hour turns. */
   play() {
     if (this.playing) { this.stop(); return this.draw(); }
-    const stops = stopsOf(this._hass);
-    let i = 0;
-    this.at = stops[0] ?? null;
+    const from = this.at ?? 0, wait = this.stops().length > 24 ? QUICK : SLOW;
+    this.at = this.stops().find((stop) => stop >= from) ?? null;
+    if (this.at === null) return this.draw();
     this.playing = setInterval(() => {
-      i += 1;
-      this.at = i >= stops.length ? null : stops[i];
-      if (this.at === null) this.stop();
-      this.draw();
-    }, 600);
+      this.at = this.stops().find((stop) => stop > this.at) ?? null;
+      if (this.at !== null) return this.draw(true);
+      this.stop();
+      return this.draw();
+    }, wait);
     return this.draw();
   }
 
@@ -1071,6 +1088,21 @@ class TariffDashboard extends HTMLElement {
     if (view.st.old) return line(view.say("needs_old"), "repairs");
     if (!view.st.metered) return line(view.say("needs_meter"), "settings");
     return view.tile.cheaper ? line(cheaperText(view.st), "page", "plan") : "";
+  }
+
+  body(view, page) { return `${page === "overview" ? this.needs(view) : ""}${DRAW[view.st.electricity ? page : "one"](view)}`; }
+
+  unfold() { for (const key of this.folds) this.shadowRoot.querySelector(`details[data-key="${key}"]`)?.setAttribute("open", ""); }
+
+  /* Change the picture and its figures, and leave the slider in the hand that holds it. */
+  move(top, { index, max, clock, said }) {
+    const root = this.shadowRoot, slider = root.querySelector(".replay input");
+    root.querySelector(".view").innerHTML = top.top;
+    root.querySelector(".stats").innerHTML = top.stats;
+    root.querySelector(".clock").textContent = clock;
+    slider.max = max;
+    if (Number(slider.value) !== index) slider.value = index;
+    slider.setAttribute("aria-valuetext", said);
   }
 
   draw(keepSlider = false) {
@@ -1084,23 +1116,28 @@ class TariffDashboard extends HTMLElement {
       return;
     }
     const back = this.read.keep();
-    const st = story(tile, hass, this.at), view = new View(this, tile, st), phone = (this.width || 1200) < 700;
+    const day = record.of(tile, new Voice(hass, tile));
+    if (day && this.at !== null && this.at < day.first) { this.stop(); this.at = null; } // midnight passed
+    const st = moment(story(tile, hass, this.at), hass, day), view = new View(this, tile, st), phone = (this.width || 1200) < 700;
     const pages = !st.electricity ? [] : st.metered ? PAGES : ["overview", "prices"], page = pages.includes(this.page) ? this.page : "overview";
-    const stops = page === "overview" && st.known && st.electricity && st.hours.some((v) => v !== null) ? stopsOf(hass) : [], top = banner(view, page, phone ? this.width || 390 : Math.min((this.width || 1200) - 48, 1152), stops.length);
-    const needs = page === "overview" ? this.needs(view) : "", body = `${needs}${DRAW[st.electricity ? page : "one"](view)}`;
-    if (keepSlider && root.querySelector(".view")) {
-      root.querySelector(".view").innerHTML = top.top;
-      root.querySelector(".stats").innerHTML = top.stats;
-      root.querySelector(".pages").innerHTML = body;
+    const stops = page === "overview" && st.known && st.electricity && st.hours.some((v) => v !== null) ? momentsOf(hass, day) : [], top = banner(view, page, phone ? this.width || 390 : Math.min((this.width || 1200) - 48, 1152), stops.length);
+    const index = this.at === null ? stops.length : (stops.findIndex((stop) => stop >= this.at) + stops.length + 1) % (stops.length + 1), clock = this.at === null ? view.say("now") : st.voice.clock(this.at);
+    // The pages tell whole hours, so between them only the picture and its figures change.
+    const hour = this.at === null ? null : Math.round(this.at - (st.hod % 1) * HOUR), same = keepSlider && hour !== null && hour === this.hour;
+    this.hour = hour;
+    const body = same ? "" : this.body(hour === null || hour === this.at ? view : new View(this, tile, story(tile, hass, hour)), page);
+    if (keepSlider && root.querySelector(".replay") && stops.length) {
+      this.move(top, { index, max: stops.length, clock, said: `${st.voice.clock(st.shown)}, ${st.big} ${st.unit}` });
+      if (!same) root.querySelector(".pages").innerHTML = body;
+      if (!same) this.unfold();
       back();
       return;
     }
-    const index = this.at === null ? stops.length : stops.indexOf(this.at);
-    const replay = stops.length ? `<div class="replay"><button type="button" data-do="play" aria-label="${view.text(this.playing ? "pause" : "replay")}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="${this.playing ? "M6 4h4v14H6zM13 4h4v14h-4z" : "M6 3l12 8-12 8z"}"/></svg></button><span>${esc(st.voice.clock(stops[0] - HOUR))}</span><input type="range" data-do="slide" min="0" max="${stops.length}" step="1" value="${index}" aria-label="${view.text("replay")}" aria-valuetext="${esc(`${st.voice.clock(st.shown)}, ${st.big} ${st.unit}`)}"><span>${view.text("now")}</span></div>` : "";
-    const nav = pages.length > 1 ? `<nav aria-label="${view.text("pages")}">${pages.map((key) => `<button type="button" data-do="page" data-v="${key}" ${key === page ? 'aria-current="page"' : ""}>${view.text(phone && key === "home" ? "page_home_short" : `page_${key}`)}</button>`).join("")}</nav>` : "";
+    const replay = stops.length ? `<div class="replay"><button type="button" data-do="play" aria-label="${view.text(this.playing ? "pause" : "replay")}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="${this.playing ? "M6 4h4v14H6zM13 4h4v14h-4z" : "M6 3l12 8-12 8z"}"/></svg></button><span>${esc(st.voice.clock(day ? stops[0] : stops[0] - HOUR))}</span><input type="range" data-do="slide" min="0" max="${stops.length}" step="1" value="${index}" aria-label="${view.text("replay")}" aria-valuetext="${esc(`${st.voice.clock(st.shown)}, ${st.big} ${st.unit}`)}"><span class="clock">${esc(clock)}</span></div>` : "";
+    const nav = pages.length > 1 ? `<nav aria-label="${view.text("pages")}">${pages.map((key) => `<button type="button" data-do="page" data-v="${key}" ${key === page ? 'aria-current="page"' : ""}>${pageIcon(key)}<span>${view.text(phone && key === "home" ? "page_home_short" : `page_${key}`)}</span></button>`).join("")}</nav>` : "";
     const held = root.activeElement, mark = held?.id ? `#${held.id}` : held?.dataset.do ? `[data-do="${held.dataset.do}"]${held.dataset.v === undefined ? "" : `[data-v="${CSS_.escape(held.dataset.v)}"]`}` : held?.matches?.("summary") ? `[data-key="${held.parentElement.dataset.key}"] > summary` : null;
-    root.innerHTML = `<style>${CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="height:${top.h}px">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
-    for (const key of this.folds) root.querySelector(`details[data-key="${key}"]`)?.setAttribute("open", "");
+    root.innerHTML = `<style>${CSS}${POWER_CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="height:${top.h}px">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
+    this.unfold();
     if (mark) root.querySelector(mark)?.focus({ preventScroll: true });
     back();
   }

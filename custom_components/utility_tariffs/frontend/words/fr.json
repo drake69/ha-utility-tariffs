@@ -383,5 +383,19 @@
   "dev_costs_ours": "Le tableau de bord Énergie utilise les coûts de votre offre.",
   "dev_costs_ask": "Ceci remplace le coût qui y est choisi : {what}.",
   "dev_replace": "Remplacer",
-  "dev_not_saved": "Ce n’est pas enregistré. Réessayez."
+  "dev_not_saved": "Ce n’est pas enregistré. Réessayez.",
+  "pill_grid": "Réseau",
+  "pill_to_grid": "Vers réseau",
+  "pill_solar": "Solaire",
+  "pill_home": "Maison",
+  "pill_battery": "Batterie",
+  "pill_charging": "Charge",
+  "at_costing": "{name} vous coûtait à {time}",
+  "at_earning": "{name} vous rapportait à {time}",
+  "run_grid_fills": "Le réseau charge votre batterie",
+  "run_solar_fills": "Le solaire alimente la maison et charge la batterie",
+  "run_solar": "Le solaire alimente votre maison",
+  "run_battery": "La batterie alimente votre maison",
+  "run_grid": "Le réseau alimente votre maison",
+  "run_quiet": "Votre maison est au calme"
 }

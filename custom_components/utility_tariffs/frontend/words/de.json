@@ -383,5 +383,19 @@
   "dev_costs_ours": "Das Energie-Dashboard nutzt die Kosten Ihres Tarifs.",
   "dev_costs_ask": "Das ersetzt die dort jetzt gewählten Kosten: {what}.",
   "dev_replace": "Ersetzen",
-  "dev_not_saved": "Das wurde nicht gespeichert. Versuchen Sie es erneut."
+  "dev_not_saved": "Das wurde nicht gespeichert. Versuchen Sie es erneut.",
+  "pill_grid": "Netz",
+  "pill_to_grid": "Ins Netz",
+  "pill_solar": "Solar",
+  "pill_home": "Haus",
+  "pill_battery": "Batterie",
+  "pill_charging": "Lädt",
+  "at_costing": "{name} kostete Sie um {time}",
+  "at_earning": "{name} brachte Ihnen um {time}",
+  "run_grid_fills": "Das Netz lädt Ihre Batterie",
+  "run_solar_fills": "Solar versorgt Ihr Haus und lädt die Batterie",
+  "run_solar": "Solar versorgt Ihr Haus",
+  "run_battery": "Die Batterie versorgt Ihr Haus",
+  "run_grid": "Das Netz versorgt Ihr Haus",
+  "run_quiet": "In Ihrem Haus ist es ruhig"
 }
