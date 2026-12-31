@@ -109,6 +109,7 @@ class RateChangeSteps(RateTierSteps, FlowHandler[Any, Any, Any]):
         options = ["rate_add"]
         if changes_of(self._data_so_far()):
             options.append("rate_pick")
+        options.append("reconfigure")  # back to the utility's first page
         return self.async_show_menu(
             step_id="rate_changes", menu_options=options,
             description_placeholders={"summary": self._summary()},

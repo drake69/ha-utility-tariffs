@@ -409,7 +409,8 @@
         "description": "Ogni variazione di prezzo vale dal suo giorno fino alla successiva. Le bollette mantengono i prezzi in vigore ogni giorno.\n\n{summary}",
         "menu_options": {
           "rate_add": "Aggiungi una variazione di prezzo",
-          "rate_pick": "Modifica una variazione di prezzo"
+          "rate_pick": "Modifica una variazione di prezzo",
+          "reconfigure": "Indietro"
         }
       },
       "rate_add": {
@@ -1236,44 +1237,44 @@
         "title": "Configura",
         "description": "{saved}Scegli una pagina da modificare. Ogni modifica viene salvata quando torni a questa schermata. Scegli **Fatto** quando hai finito.",
         "menu_options": {
-          "tariff_electricity": "Tariffa elettrica",
-          "tariff_gas": "Tariffa del gas",
-          "tariff_water": "Tariffa dell'acqua",
-          "meters": "Contatori di energia",
-          "meters_gas": "Contatore del gas",
-          "meters_water": "Contatore dell'acqua",
-          "battery": "Batteria",
-          "payback": "Ammortamento",
-          "store": "Archivio delle tariffe",
-          "done": "Fatto",
-          "tariff_heating": "Tariffa del riscaldamento",
-          "meters_heating": "Contatore del calore"
+          "tariff_electricity": "Elettricità",
+          "tariff_gas": "Gas",
+          "tariff_water": "Acqua",
+          "tariff_heating": "Riscaldamento",
+          "add_electricity": "+ Aggiungi elettricità",
+          "add_gas": "+ Aggiungi gas",
+          "add_water": "+ Aggiungi acqua",
+          "add_heating": "+ Aggiungi riscaldamento",
+          "store": "Scarica i prezzi più recenti",
+          "done": "Fatto"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
-          "store": "{store_summary}",
-          "done": "Chiudi Configura. Tutto ciò che è mostrato qui è già salvato.",
           "tariff_heating": "{heating_summary}",
-          "meters_heating": "{meters_heating_summary}"
+          "store": "{store_summary}",
+          "done": "Chiudi Configura. Tutto ciò che è mostrato qui è già salvato."
         }
       },
       "tariff": {
         "title": "Tariffa",
-        "description": "Seguita ora: {tariff_summary}. Bollette: {bills_summary}. Finestre: {windows_summary}. Scegliendo un'altra offerta mantieni i tuoi sensori, i loro nomi e il loro storico.",
         "menu_options": {
-          "manual_edit": "Modifica le mie tariffe",
-          "country": "Scegli un'altra offerta",
+          "plan_menu": "Offerta",
           "bills": "Bollette",
-          "windows": "Finestre economiche e care",
-          "init": "Indietro",
-          "export": "Prezzo di vendita (tariffa di immissione)"
+          "meters_menu": "Contatori",
+          "meters_gas": "Contatore del gas",
+          "meters_water": "Contatore dell'acqua",
+          "meters_heating": "Contatore del calore",
+          "init": "Indietro"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}",
+          "meters_heating": "{meters_summary}"
         }
       },
       "meters": {
@@ -1300,7 +1301,8 @@
           "max_meter_kw": "Facoltativo. La massima potenza che la tua casa potrebbe assorbire. Una lettura del contatore che sale più in fretta di così viene esclusa dalla bolletta. Lascia vuoto per 100 kW.",
           "peak_meter_entity": "Facoltativo. Un sensore del tuo contatore intelligente con la potenza quartoraria più alta del mese finora, in kW o W. Il gestore di rete fattura quel valore, che può essere più alto delle mezz'ore registrate qui. Non scegliere un sensore della potenza attuale. Un sensore noto per fornirlo viene inserito per te.",
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "meters_gas": {
         "title": "Contatore del gas",
@@ -1328,7 +1330,8 @@
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
           "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore. In kWh, come sulla bolletta.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "meters_water": {
         "title": "Contatore dell'acqua",
@@ -1348,7 +1351,8 @@
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "battery": {
         "title": "Batteria",
@@ -1366,7 +1370,8 @@
           "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
           "battery_capacity_kwh": "Facoltativo. Capacità utilizzabile della batteria.",
           "battery_wear_per_kwh": "Facoltativo. Quanto costa in usura ogni kWh prelevato dalla batteria, nella valuta della tariffa."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "payback": {
         "title": "Quanto sono costati il solare e la batteria",
@@ -1382,7 +1387,8 @@
           "solar_installed_on": "Il giorno in cui il solare ha iniziato a funzionare.",
           "battery_cost": "Quanto hai pagato al netto di eventuali contributi, nella valuta della tariffa.",
           "battery_installed_on": "Il giorno in cui la batteria ha iniziato a funzionare."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "bills": {
         "title": "Bollette",
@@ -1410,7 +1416,8 @@
           "bill_days": "Solo se il tuo fornitore conta i giorni, per esempio una bolletta ogni 28 giorni. Sostituisce il giorno del mese e i mesi qui sopra. Lascia vuoto per bollette a mesi.",
           "bill_from": "Va bene una bolletta qualsiasi. Le altre si contano da quella, prima e dopo.",
           "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "windows": {
         "title": "Finestre economiche e care",
@@ -1419,7 +1426,8 @@
           "window_minutes": "Durata della finestra (minuti)",
           "cheap_rule": "Quali mezz'ore contano come economiche"
         },
-        "data_description": {}
+        "data_description": {},
+        "submit": "Salva e torna indietro"
       },
       "store": {
         "title": "Archivio delle tariffe",
@@ -1433,7 +1441,8 @@
           "refresh_now": "Rilegge l'indice dell'archivio e la tua offerta al salvataggio, invece di aspettare stanotte. Usalo dopo che l'archivio ha pubblicato una modifica.",
           "clear_cache": "Elimina le copie salvate della tariffa e dei suoi prezzi, poi le rilegge dall'archivio. Usalo se i prezzi sembrano sbagliati. L'archivio deve essere raggiungibile.",
           "corrections": "Una correzione sostituisce una revisione che l'archivio ha pubblicato per errore. «Automatico» scrive i prezzi che i tuoi sensori di prezzo avrebbero dovuto avere da allora sul loro storico salvato, così i grafici e la dashboard Energia si aggiornano. «Chiedi» crea una riparazione e attende che tu esegua Ricalcola prezzi. «Mai» lascia lo storico salvato com'è."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "country": {
         "title": "Scegli un paese",
@@ -1775,7 +1784,8 @@
         },
         "data_description": {
           "export_started_on": "Serve solo se il prezzo cambia con l'età del contratto. Senza data si usa il primo prezzo."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "manual_pick": {
         "title": "Modifica una tariffa oraria",
@@ -1815,6 +1825,35 @@
           "correction": "Attiva per usare le nuove tariffe per tutti i giorni, anche precedenti. La data viene ignorata."
         }
       },
+      "plan_menu": {
+        "title": "Offerta",
+        "description": "Scegliendo un'altra offerta mantieni i tuoi sensori, i loro nomi e il loro storico.",
+        "menu_options": {
+          "manual_edit": "Modifica le mie tariffe",
+          "country": "Scegli un'altra offerta",
+          "export": "Prezzo di vendita (tariffa di immissione)",
+          "windows": "Finestre economiche e care",
+          "tariff": "Indietro"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Contatori",
+        "menu_options": {
+          "meters": "Contatori di energia",
+          "battery": "Batteria",
+          "payback": "Ammortamento",
+          "tariff": "Indietro"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
+        }
+      },
       "meters_heating": {
         "title": "Contatore del calore",
         "description": "Un contatore è un sensore di energia, per esempio in kWh, MWh o GJ, che può solo aumentare, come il totale del tuo contatore del calore. Lascialo vuoto per mostrare solo i prezzi.",
@@ -1833,7 +1872,8 @@
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "new_options_heating": {
         "title": "Contatore del calore e bolletta per la nuova tariffa",
@@ -2765,7 +2805,8 @@
           "description": "Ogni variazione di prezzo vale dal suo giorno fino alla successiva. Le bollette mantengono i prezzi in vigore ogni giorno.\n\n{summary}",
           "menu_options": {
             "rate_add": "Aggiungi una variazione di prezzo",
-            "rate_pick": "Modifica una variazione di prezzo"
+            "rate_pick": "Modifica una variazione di prezzo",
+            "reconfigure": "Indietro"
           }
         },
         "rate_add": {

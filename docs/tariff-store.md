@@ -25,6 +25,9 @@ earlier bills can be priced. They are kept in memory, so a day is read once. Ene
 Tariffs come from the maintained service, with the store behind it. Requests include an anonymous
 install ID, used for download limits and install counts.
 
+Half-hourly prices come from the store, with a copy on the maintained service behind it. The copy is asked
+only for a file the store cannot give, and that request carries no install ID.
+
 The nightly read is spread over the first hour after midnight. After it, files nobody has needed for a
 month are deleted once the saved folder is over 100 MB.
 
@@ -36,7 +39,7 @@ revision is kept for the record, and nothing is priced against it again.
 
 Your **Import price** and **Export price** sensors keep long-term statistics, and the Energy
 dashboard reads them. After a correction, the hours saved from the first corrected day came from the
-wrong file. What the integration does is your choice, under **Tariff store** in the options:
+wrong file. What the integration does is your choice, under **Get the latest prices** in Configure:
 
 | Choice | What happens |
 | --- | --- |

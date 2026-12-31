@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant
 
 from custom_components.utility_tariffs.const import DOMAIN
 from custom_components.utility_tariffs.dashboard import build_dashboard
-from tests.options_support import open_menu
+from tests.options_support import back_to_menu, fill_page, open_menu
 from tests.support.fuel import HEATING, NOON, options_of, setup_fuel, subentry_of
 from tests.support.meters import pass_minute, set_meter
 
@@ -51,9 +51,9 @@ async def test_heating_is_added_in_configure(
     entry = await setup_fuel(hass, {**HEATING, "service": "gas", "entity_key": "gas/IE/p/flat/all"})
 
     menu = await open_menu(hass, entry.entry_id)
-    assert "tariff_heating" in menu["menu_options"]
+    assert "add_heating" in menu["menu_options"]
     configure = hass.config_entries.options.async_configure
-    page = await configure(menu["flow_id"], {"next_step_id": "tariff_heating"})
+    page = await configure(menu["flow_id"], {"next_step_id": "add_heating"})
     page = await configure(page["flow_id"], {"country": "IE"})
     page = await configure(page["flow_id"], {"tariff": "P Energy – Flat"})
     assert page["step_id"] == "new_options_heating"
@@ -67,6 +67,28 @@ async def test_heating_is_added_in_configure(
     assert options_of(entry, "heating")["bill_months"] == 2
     assert subentry_of(entry, "heating").title == "Heating tariff"
     assert hass.states.get("sensor.heating_tariff_heat_price") is not None
+
+
+async def test_a_heating_tariff_opens_like_the_others_in_configure(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, stores: list[str]
+) -> None:
+    freezer.move_to(NOON)
+    entry = await setup_fuel(hass, HEATING)
+    configure = hass.config_entries.options.async_configure
+
+    menu = await open_menu(hass, entry.entry_id)
+    assert "tariff_heating" in menu["menu_options"]
+    assert "add_heating" not in menu["menu_options"]
+    tariff = await configure(menu["flow_id"], {"next_step_id": "tariff_heating"})
+    assert tariff["menu_options"] == ["plan_menu", "bills", "meters_heating", "init"]
+    await back_to_menu(hass, tariff)
+    menu = await fill_page(
+        hass, menu["flow_id"], "meters_heating", {"import_energy_entity": "sensor.heat_total"}
+    )
+    await configure(menu["flow_id"], {"next_step_id": "done"})
+    await hass.async_block_till_done()
+
+    assert options_of(entry, "heating")["import_energy_entity"] == "sensor.heat_total"
 
 
 async def test_the_dashboard_has_a_heating_tab(

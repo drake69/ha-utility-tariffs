@@ -86,6 +86,12 @@ had spent by then. Press again to stop at a moment. The charts below follow as e
 or a year. It starts on the longest range held, and **Needs you** and the repair about a cheaper plan
 use the same range. It is also the entity **Compare plans over**.
 
+### Who can change a setting
+
+Everyone sees the same figures. Only an administrator sees the controls that change a setting: the
+budget, the bill dates, the monthly payment, the devices, the boiler, the meters still to choose and
+how many bills the plans are compared over. Home Assistant refuses these changes from anyone else.
+
 ## Themes, phones and languages
 
 The dashboard follows a light or a dark theme and fits a phone.

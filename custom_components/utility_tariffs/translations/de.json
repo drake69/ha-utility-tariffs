@@ -409,7 +409,8 @@
         "description": "Jede Preisänderung gilt ab ihrem Tag bis zur nächsten. Rechnungen behalten die Preise, die an jedem Tag galten.\n\n{summary}",
         "menu_options": {
           "rate_add": "Preisänderung hinzufügen",
-          "rate_pick": "Preisänderung bearbeiten"
+          "rate_pick": "Preisänderung bearbeiten",
+          "reconfigure": "Zurück"
         }
       },
       "rate_add": {
@@ -1236,44 +1237,44 @@
         "title": "Konfigurieren",
         "description": "{saved}Wähle eine Seite zum Ändern. Jede Änderung wird gespeichert, wenn du zu diesem Bildschirm zurückkehrst. Wähle **Fertig**, wenn du fertig bist.",
         "menu_options": {
-          "tariff_electricity": "Stromtarif",
-          "tariff_gas": "Gastarif",
-          "tariff_water": "Wassertarif",
-          "meters": "Energiezähler",
-          "meters_gas": "Gaszähler",
-          "meters_water": "Wasserzähler",
-          "battery": "Batterie",
-          "payback": "Amortisation",
-          "store": "Tarifspeicher",
-          "done": "Fertig",
-          "tariff_heating": "Wärmetarif",
-          "meters_heating": "Wärmezähler"
+          "tariff_electricity": "Strom",
+          "tariff_gas": "Gas",
+          "tariff_water": "Wasser",
+          "tariff_heating": "Wärme",
+          "add_electricity": "+ Strom hinzufügen",
+          "add_gas": "+ Gas hinzufügen",
+          "add_water": "+ Wasser hinzufügen",
+          "add_heating": "+ Wärme hinzufügen",
+          "store": "Neueste Preise abrufen",
+          "done": "Fertig"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
-          "store": "{store_summary}",
-          "done": "Konfigurieren schließen. Alles, was hier angezeigt wird, ist bereits gespeichert.",
           "tariff_heating": "{heating_summary}",
-          "meters_heating": "{meters_heating_summary}"
+          "store": "{store_summary}",
+          "done": "Konfigurieren schließen. Alles, was hier angezeigt wird, ist bereits gespeichert."
         }
       },
       "tariff": {
         "title": "Tarif",
-        "description": "Aktuell verfolgt: {tariff_summary}. Abrechnungen: {bills_summary}. Zeitfenster: {windows_summary}. Wenn du einen anderen Tarif wählst, bleiben deine Sensoren samt Namen und Verlauf erhalten.",
         "menu_options": {
-          "manual_edit": "Meine Preise bearbeiten",
-          "country": "Anderen Tarif wählen",
+          "plan_menu": "Tarif",
           "bills": "Abrechnungen",
-          "windows": "Günstige und teure Zeitfenster",
-          "init": "Zurück",
-          "export": "Verkaufspreis (Einspeisetarif)"
+          "meters_menu": "Zähler",
+          "meters_gas": "Gaszähler",
+          "meters_water": "Wasserzähler",
+          "meters_heating": "Wärmezähler",
+          "init": "Zurück"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}",
+          "meters_heating": "{meters_summary}"
         }
       },
       "meters": {
@@ -1300,7 +1301,8 @@
           "max_meter_kw": "Optional. Die höchste Leistung, die dein Haushalt beziehen könnte. Ein Zählerstand, der schneller steigt, wird nicht in die Rechnung aufgenommen. Leer lassen für 100 kW.",
           "peak_meter_entity": "Optional. Ein Sensor deines Smart Meters mit der höchsten Viertelstundenleistung des laufenden Monats, in kW oder W. Dein Netzbetreiber rechnet nach diesem Wert ab, und er kann höher sein als die hier erfassten halben Stunden. Wähle keinen Sensor für die aktuelle Leistung. Ein Sensor, der diesen Wert bekanntermaßen liefert, wird für dich eingetragen.",
           "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler."
-        }
+        },
+        "submit": "Speichern und zurück"
       },
       "meters_gas": {
         "title": "Gaszähler",
@@ -1328,7 +1330,8 @@
           "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler.",
           "typical_amount": "Optional. Wird für eine geschätzte Rechnung verwendet, wenn es keinen Zähler gibt. In kWh, wie auf deiner Rechnung.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Speichern und zurück"
       },
       "meters_water": {
         "title": "Wasserzähler",
@@ -1348,7 +1351,8 @@
           "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Speichern und zurück"
       },
       "battery": {
         "title": "Batterie",
@@ -1366,7 +1370,8 @@
           "battery_soc_entity": "Optional. Bewertet zusammen mit der Batteriegröße die in der Batterie gespeicherte Energie.",
           "battery_capacity_kwh": "Optional. Nutzbare Größe der Batterie.",
           "battery_wear_per_kwh": "Optional. Was jede der Batterie entnommene kWh an Verschleiß kostet, in der Währung des Tarifs."
-        }
+        },
+        "submit": "Speichern und zurück"
       },
       "payback": {
         "title": "Was Solaranlage und Batterie gekostet haben",
@@ -1382,7 +1387,8 @@
           "solar_installed_on": "Der Tag, an dem die Solaranlage in Betrieb ging.",
           "battery_cost": "Was du nach Abzug einer Förderung bezahlt hast, in der Währung des Tarifs.",
           "battery_installed_on": "Der Tag, an dem die Batterie in Betrieb ging."
-        }
+        },
+        "submit": "Speichern und zurück"
       },
       "bills": {
         "title": "Abrechnungen",
@@ -1410,7 +1416,8 @@
           "bill_days": "Nur wenn dein Versorger nach Tagen abrechnet, zum Beispiel alle 28 Tage. Ersetzt den Tag des Monats und die Monate oben. Leer lassen bei Abrechnung nach Monaten.",
           "bill_from": "Irgendeine Abrechnung genügt. Die anderen werden davor und danach von ihr aus gezählt.",
           "connected_load_kw": "Nur für einen Tarif, der pro kW Anschlusswert (genehmigter Last) berechnet. Du findest ihn auf deiner Rechnung oder im Liefervertrag. Ohne ihn zeigt dieser Tarif keine Rechnung an."
-        }
+        },
+        "submit": "Speichern und zurück"
       },
       "windows": {
         "title": "Günstige und teure Zeitfenster",
@@ -1419,7 +1426,8 @@
           "window_minutes": "Länge des Zeitfensters (Minuten)",
           "cheap_rule": "Welche halben Stunden als günstig gelten"
         },
-        "data_description": {}
+        "data_description": {},
+        "submit": "Speichern und zurück"
       },
       "store": {
         "title": "Tarifspeicher",
@@ -1433,7 +1441,8 @@
           "refresh_now": "Liest beim Speichern das Verzeichnis des Tarifspeichers und deinen Tarif erneut, statt bis heute Nacht zu warten. Nutze dies, nachdem der Tarifspeicher eine Änderung veröffentlicht hat.",
           "clear_cache": "Löscht die gespeicherten Kopien des Tarifs und seiner Preise und liest sie dann erneut aus dem Tarifspeicher. Nutze dies, wenn Preise falsch aussehen. Der Tarifspeicher muss erreichbar sein.",
           "corrections": "Eine Korrektur ersetzt eine Fassung, die der Tarifspeicher fehlerhaft veröffentlicht hat. „Automatisch“ schreibt die Preise, die deine Preissensoren seither hätten haben müssen, über ihren gespeicherten Verlauf, sodass Diagramme und das Energie-Dashboard folgen. „Nachfragen“ erzeugt eine Reparaturmeldung und wartet, bis du „Preise neu berechnen“ ausführst. „Nie“ lässt den gespeicherten Verlauf unverändert."
-        }
+        },
+        "submit": "Speichern und zurück"
       },
       "country": {
         "title": "Land wählen",
@@ -1775,7 +1784,8 @@
         },
         "data_description": {
           "export_started_on": "Nur nötig, wenn sich der Preis mit dem Alter des Vertrags ändert. Ohne Datum gilt der erste Preis."
-        }
+        },
+        "submit": "Speichern und zurück"
       },
       "manual_pick": {
         "title": "Zeittarif ändern",
@@ -1815,6 +1825,35 @@
           "correction": "Einschalten, um die neuen Preise für alle Tage zu verwenden, auch frühere. Das Datum wird dann ignoriert."
         }
       },
+      "plan_menu": {
+        "title": "Tarif",
+        "description": "Wenn du einen anderen Tarif wählst, bleiben deine Sensoren samt Namen und Verlauf erhalten.",
+        "menu_options": {
+          "manual_edit": "Meine Preise bearbeiten",
+          "country": "Anderen Tarif wählen",
+          "export": "Verkaufspreis (Einspeisetarif)",
+          "windows": "Günstige und teure Zeitfenster",
+          "tariff": "Zurück"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Zähler",
+        "menu_options": {
+          "meters": "Energiezähler",
+          "battery": "Batterie",
+          "payback": "Amortisation",
+          "tariff": "Zurück"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
+        }
+      },
       "meters_heating": {
         "title": "Wärmezähler",
         "description": "Ein Zähler ist ein Energiesensor, etwa in kWh, MWh oder GJ, der nur steigt, etwa der Gesamtstand deines Wärmezählers. Lass ihn leer, um nur Preise anzuzeigen.",
@@ -1833,7 +1872,8 @@
           "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Speichern und zurück"
       },
       "new_options_heating": {
         "title": "Wärmezähler und Rechnung für den neuen Tarif",
@@ -2765,7 +2805,8 @@
           "description": "Jede Preisänderung gilt ab ihrem Tag bis zur nächsten. Rechnungen behalten die Preise, die an jedem Tag galten.\n\n{summary}",
           "menu_options": {
             "rate_add": "Preisänderung hinzufügen",
-            "rate_pick": "Preisänderung bearbeiten"
+            "rate_pick": "Preisänderung bearbeiten",
+            "reconfigure": "Zurück"
           }
         },
         "rate_add": {

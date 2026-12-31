@@ -70,6 +70,8 @@ SERVICE_URL = "https://ha.powercompare.org"
 SERVICE_FILES_URL = "https://ha-files.powercompare.org"
 # The half-hourly prices of a dynamic tariff, from the store's `prices` branch.
 PRICE_STORE_URL = "https://raw.githubusercontent.com/macuistin/utility-tariff-data/prices"
+# Where the files host keeps a copy of them, read when the store cannot be.
+PRICE_COPY_FOLDER = "v1/prices"
 PRICE_CACHE_FOLDER = f"{DOMAIN}_prices"
 
 CONF_COUNTRY = "country"

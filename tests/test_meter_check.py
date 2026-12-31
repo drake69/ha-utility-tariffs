@@ -18,7 +18,7 @@ from custom_components.utility_tariffs.const import (
     CONF_IMPORT_ENERGY,
 )
 from custom_components.utility_tariffs.meter_check import reused_meter
-from tests.options_support import open_menu
+from tests.options_support import open_menu, open_page
 from tests.support.fuel import NOON, options_of, setup_fuel, subentry_id
 from tests.support.meters import book_energy, house_meter_setup, pass_minute
 
@@ -59,7 +59,7 @@ async def test_configure_refuses_the_import_sensor_as_the_whole_home(
     entry = await setup_fuel(hass)
     flow = hass.config_entries.options
     menu = await open_menu(hass, entry.entry_id)
-    await flow.async_configure(menu["flow_id"], {"next_step_id": "meters"})
+    await open_page(hass, menu["flow_id"], "meters")
 
     page = await flow.async_configure(
         menu["flow_id"], {CONF_IMPORT_ENERGY: IMPORT, CONF_HOUSE_ENERGY: IMPORT}
@@ -74,7 +74,7 @@ async def test_configure_refuses_the_import_sensor_as_the_whole_home(
     page = await flow.async_configure(
         menu["flow_id"], {CONF_IMPORT_ENERGY: IMPORT, CONF_HOUSE_ENERGY: HOUSE}
     )
-    assert page["step_id"] == "init"
+    assert page["step_id"] == "meters_menu"  # back where the meters were opened from
     flow.async_abort(menu["flow_id"])
     # Saving the meter reloads the entry and starts the accountant's timer. Stop it here,
     # or it can outlive the test.
@@ -90,7 +90,7 @@ async def test_configure_refuses_a_battery_sensor_that_is_the_import_meter(
     entry = await setup_fuel(hass, options={CONF_IMPORT_ENERGY: IMPORT})
     flow = hass.config_entries.options
     menu = await open_menu(hass, entry.entry_id)
-    await flow.async_configure(menu["flow_id"], {"next_step_id": "battery"})
+    await open_page(hass, menu["flow_id"], "battery")
 
     page = await flow.async_configure(menu["flow_id"], {CONF_BATTERY_CHARGE_ENERGY: IMPORT})
 

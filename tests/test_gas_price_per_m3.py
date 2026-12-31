@@ -13,7 +13,7 @@ from custom_components.utility_tariffs.const import (
     CONF_IMPORT_ENERGY,
     CONF_KWH_PER_M3,
 )
-from tests.options_support import open_menu
+from tests.options_support import open_menu, open_page
 from tests.support.fuel import DATA, GAS, NOON, setup_fuel
 from tests.support.meters import METER, set_meter
 
@@ -65,9 +65,7 @@ async def test_the_sensor_comes_and_goes_with_the_figure(
 
     async def save(**typed: float) -> None:
         menu = await open_menu(hass, entry.entry_id)
-        page = await hass.config_entries.options.async_configure(
-            menu["flow_id"], {"next_step_id": "meters_gas"}
-        )
+        page = await open_page(hass, menu["flow_id"], "meters_gas")
         await hass.config_entries.options.async_configure(
             page["flow_id"], {CONF_IMPORT_ENERGY: METER, **typed}
         )

@@ -60,8 +60,17 @@ async def test_the_menu_says_what_is_in_force_and_offers_only_add_until_there_is
     _flows, result = await _open(hass)
 
     assert result["step_id"] == "rate_changes"
-    assert result["menu_options"] == ["rate_add"]
+    assert result["menu_options"] == ["rate_add", "reconfigure"]
     assert "In force now: 1 EUR/L" in result["description_placeholders"]["summary"]
+
+
+async def test_back_returns_to_the_first_page_of_the_utility(hass: HomeAssistant) -> None:
+    flows, result = await _open(hass)
+
+    result = await flows.async_configure(result["flow_id"], {"next_step_id": "reconfigure"})
+
+    assert result["step_id"] == "reconfigure"
+    assert result["menu_options"] == ["utility", "rate_changes"]
 
 
 async def test_a_change_in_the_future_is_checked_then_saved_without_a_rebuild(
@@ -75,7 +84,7 @@ async def test_a_change_in_the_future_is_checked_then_saved_without_a_rebuild(
     result = await flows.async_configure(result["flow_id"], {})
 
     assert result["step_id"] == "rate_changes"
-    assert result["menu_options"] == ["rate_add", "rate_pick"]
+    assert result["menu_options"] == ["rate_add", "rate_pick", "reconfigure"]
     assert "Next: 1.1 EUR/L on 2026-12-20" in result["description_placeholders"]["summary"]
     assert [row["from"] for row in _saved(hass)] == ["2026-12-20"]
 

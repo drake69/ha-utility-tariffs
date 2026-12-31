@@ -31,7 +31,7 @@ from custom_components.utility_tariffs.const import (
 from custom_components.utility_tariffs.energy_suggest import one_meter_dashboard_meter
 from custom_components.utility_tariffs.history_meter import is_history, spans_of
 from custom_components.utility_tariffs.tile import tile_of
-from tests.options_support import configure, open_menu
+from tests.options_support import back_to_menu, configure, open_menu, open_page
 from tests.support.fuel import DATA, GAS, NOON, coordinator_of, options_of, setup_fuel
 from tests.support.meters import HOUSE, set_meter
 
@@ -255,6 +255,7 @@ async def test_a_gas_history_by_volume_asks_what_a_cubic_metre_holds(
     page = await hass.config_entries.options.async_configure(
         page["flow_id"], {"import_history": OPOWER_GAS, "kwh_per_m3": 11.0}
     )
+    page = await back_to_menu(hass, page)
     await hass.config_entries.options.async_configure(page["flow_id"], {"next_step_id": "done"})
     await hass.async_block_till_done(wait_background_tasks=True)
 
@@ -274,6 +275,7 @@ async def test_a_gas_history_by_volume_takes_the_heating_value_of_the_bill(
         page["flow_id"], {"import_history": OPOWER_GAS, "heating_value": 36.0}
     )
     assert not page.get("errors")
+    page = await back_to_menu(hass, page)
     await hass.config_entries.options.async_configure(page["flow_id"], {"next_step_id": "done"})
     await hass.async_block_till_done(wait_background_tasks=True)
 
@@ -302,9 +304,7 @@ async def test_the_gas_history_of_the_energy_dashboard_is_suggested(
 
 async def _open(hass: HomeAssistant, entry_id: str, page: str) -> dict[str, Any]:
     menu = await open_menu(hass, entry_id)
-    return await hass.config_entries.options.async_configure(
-        menu["flow_id"], {"next_step_id": page}
-    )
+    return await open_page(hass, menu["flow_id"], page)
 
 
 def _suggested(page: dict[str, Any]) -> dict[str, Any]:

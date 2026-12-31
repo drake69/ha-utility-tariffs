@@ -52,9 +52,9 @@ async def test_water_is_added_in_configure_with_two_month_bill_dates(
     entry = await setup_fuel(hass, {**WATER, "service": "gas", "entity_key": "gas/IE/p/flat/all"})
 
     menu = await open_menu(hass, entry.entry_id)
-    assert "tariff_water" in menu["menu_options"]
+    assert "add_water" in menu["menu_options"]
     configure = hass.config_entries.options.async_configure
-    page = await configure(menu["flow_id"], {"next_step_id": "tariff_water"})
+    page = await configure(menu["flow_id"], {"next_step_id": "add_water"})
     page = await configure(page["flow_id"], {"country": "IE"})
     page = await configure(page["flow_id"], {"tariff": "P Energy – Flat"})
     assert page["step_id"] == "new_options_water"
