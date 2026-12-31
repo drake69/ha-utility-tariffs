@@ -182,7 +182,8 @@ class EnergyAccountant:
         per_m3 = self._gas.latest if self._gas else None
         for key, tracker in self._trackers.items():
             state = self._hass.states.get(self._meters[key])
-            rise = tracker.update(quantity_of(state, self._unit, per_m3), now)
+            changed = state.last_changed if state is not None else None
+            rise = tracker.update(quantity_of(state, self._unit, per_m3), now, changed)
             if rise is not None:
                 group, name = METER_TARGETS[key]
                 energy = SlotEnergy(**{group: {name: rise.kwh}})

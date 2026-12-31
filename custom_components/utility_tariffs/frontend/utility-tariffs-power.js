@@ -212,8 +212,10 @@ function carsAt(hass, day, at, { look }, on) {
 function drawnAt(hass, day, at, drawn) {
   const parts = {};
   for (const one of drawn) {
-    const kw = drawnPower(hass, day, at, one), part = parts[one.part] ??= { kw: null, cars: [] };
+    const kw = drawnPower(hass, day, at, one), part = parts[one.part] ??= { kw: null, own: 0, cars: [] };
     if (kw !== null) part.kw = (part.kw ?? 0) + kw;
+    // Counted against the meters: only a power of the same moment, and not one inside another.
+    if (!one.within && (at !== null || wattsOf(hass, one.look.shows.power) !== null)) part.own += kw ?? 0;
     if (one.part === "charger") part.cars.push(...carsAt(hass, day, at, one, (kw ?? 0) >= WORKS));
   }
   return parts;
@@ -248,18 +250,50 @@ function runs({ grid, battery, home, solar }) {
    in the past tells its own power, cost and level. Without one it stays the story of its hour. */
 function moment(st, hass, day, drawn = []) {
   if (!st.electricity) return st;
-  return { ...powered(st, hass, day), parts: drawnAt(hass, st.at === null || day ? day : null, st.at, st.at !== null && !day ? [] : drawn) };
+  const parts = drawnAt(hass, day, st.at, st.at !== null && !day ? [] : drawn);
+  return { ...powered(st, hass, day, parts), parts };
 }
 
-function powered(st, hass, day) {
+/* The home uses at least what its devices draw. A device tells its power at once and a meter over
+   some minutes, so for a while after a car starts the meters fall short. What is missing came from
+   the grid, as nothing else follows the use. */
+function atLeast(power, devices) {
+  const { grid, battery, home, solar } = power;
+  if (home === null || grid === null || !(devices > 0)) return power;
+  const comesIn = grid - (battery ?? 0) + (solar ?? 0), short = devices - comesIn;
+  return { ...power, home: Math.max(home, devices), grid: short > LEAST ? grid + short : grid };
+}
+
+/* What the devices with a power of their own draw together, in kW. */
+const drawnTogether = (parts) => Object.values(parts).reduce((all, part) => all + part.own, 0);
+
+/* The newest five minutes recorded, for a part of the home whose meter shows no power yet: after a
+   restart it takes some minutes. */
+const lately = (tile, day) => (day && Date.now() - day.stops.at(-1) < 3 * STEP ? Object.fromEntries(Object.entries(flowsAt(day, day.stops.at(-1))).filter(([flow]) => tile.meters[flow])) : {});
+
+/* The live story once the devices show more than the meters do, so that its words match the picture. */
+function caughtUp(st, net) {
+  const { voice } = st, buy = settled(net), sell = settled(-net), say = (key, values) => voice.say(key, values);
+  if (!buy || st.price === null) return { ...st, buy, sell };
+  const rate = buy * st.price;
+  return { ...st, buy, sell, rate, lead: say(rate < -0.005 ? "earning" : "costing", { name: st.name }), big: voice.money(Math.abs(rate)), unit: say("an_hour"),
+    flow: { ...st.flow, long: say("buying", { kw: voice.kw(buy), price: voice.price(st.price) }), short: say("buying_short", { kw: voice.kw(buy) }), d: "M8 3v10M3.5 8.5 8 13l4.5-4.5", colour: rate < 0 ? COLOURS.battery : COLOURS.cost } };
+}
+
+function live(st, day, up, parts) {
+  const flows = { ...lately(st.tile, day), ...st.tile.powers }, net = st.waiting ? (flows.import ?? 0) - (flows.export ?? 0) : st.buy - st.sell;
+  const metered = { ...balance(flows, up), grid: flows.import === undefined && !net ? null : net }, power = atLeast(metered, drawnTogether(parts));
+  if (Object.values(power).every((kw) => kw === null)) return { ...st, power: null };
+  const told = power.grid === metered.grid || st.waiting ? st : caughtUp(st, power.grid), house = power.home === null ? {} : { house: power.home };
+  return { ...told, tile: { ...st.tile, powers: { ...flows, ...house } }, power, runs: st.waiting ? undefined : runs(power) };
+}
+
+function powered(st, hass, day, parts) {
   const { voice } = st, sun = sunHours(hass, voice, st.now), light = lightAt(sun, st.hod), up = !sun.known || isUp(sun, st.hod);
-  if (!st.known || st.waiting) return { ...st, light, power: null };
-  if (st.at === null) {
-    const net = st.buy - st.sell, power = { ...balance(st.tile.powers, up), grid: st.tile.powers.import === undefined && !net ? null : net };
-    return { ...st, light, power, runs: runs(power) };
-  }
+  if (!st.known) return { ...st, light, power: null };
+  if (st.at === null) return { ...live(st, day, up, parts), light };
   if (!day) return { ...st, light, power: null, charge: null };
-  const power = balance(flowsAt(day, st.at), up), net = power.grid, buy = settled(net), sell = settled(-net), sold = st.slot?.x ?? 0;
+  const power = atLeast(balance(flowsAt(day, st.at), up), drawnTogether(parts)), net = power.grid, buy = settled(net), sell = settled(-net), sold = st.slot?.x ?? 0;
   const told = { ...st, light, power, runs: runs(power), buy, sell, sold, charge: levelAt(day, st.at), spent: spentBy(st, day, st.at) };
   const say = (key, values) => voice.say(key, values);
   if (st.price === null) return { ...told, until: "", flow: { long: "", d: "", colour: "" }, lead: say(buy ? "buying_grid" : sell ? "selling_grid" : "idle"), big: voice.kw(buy || sell), unit: "" }; // its price is not published yet
@@ -343,7 +377,7 @@ function partPills({ charger, water, heating }, say, phone) {
 
 /* The home at the moment of the story. A part the home has no meter for is left out. */
 function powerPicture(st, phone) {
-  const { voice, power, charge, parts = {} } = st, say = (key) => voice.say(key), day = st.light === "day", k = phone ? 1.25 : 1, low = phone ? 243 : 248;
+  const { voice, power, charge, parts = {} } = st, say = (key) => voice.say(key), day = st.light === "day", k = phone ? 1.25 : 1, low = phone ? 254 : 248;
   const { grid = null, solar = null, battery = null, home = null } = power ?? {}, fills = battery !== null && battery >= LEAST;
   const land = day ? ["#4f8a6b", "#3c7256"] : ["#12243f", "#0d1a30"];
   const sky = phone && running(parts.water) && running(parts.heating) ? 24 : 42; // clear of their two labels
@@ -355,7 +389,7 @@ function powerPicture(st, phone) {
     st.battery && battery !== null && [phone ? 446 : 420, low, cell, battery, COLOURS.battery],
   ].filter(Boolean).concat(partPills(parts, say, phone));
   const said = pills.map(([, , label, kw]) => `${label} ${watts(voice, kw)}`).join(", ");
-  return `<svg class="home${st.old ? " old" : ""}" viewBox="0 0 510 270" preserveAspectRatio="xMaxYMax meet" ${said ? `role="img" aria-label="${esc(said)}"` : 'aria-hidden="true"'}>${st.light === "night" ? STARS + moonDrawn(sky) : day ? `<circle cx="440" cy="${sky}" r="22" fill="#ffe28a"/>` : ""}
+  return `<svg class="home${st.old ? " old" : ""}" viewBox="0 0 510 ${phone ? 280 : 270}" preserveAspectRatio="xMaxYMax meet" ${said ? `role="img" aria-label="${esc(said)}"` : 'aria-hidden="true"'}>${st.light === "night" ? STARS + moonDrawn(sky) : day ? `<circle cx="440" cy="${sky}" r="22" fill="#ffe28a"/>` : ""}
 <path d="M-900 205H0Q150 170 300 198T600 190H1500V300H-900Z" fill="${land[0]}"/><path d="M-900 232H0Q180 210 360 228T600 224H1500V300H-900Z" fill="${land[1]}"/>
 <path stroke="${day ? "#eef3f8" : "#8fa0bd"}" stroke-width="3" fill="none" d="M40 228L62 92L84 228M48 180H76M53 148H71M36 112H88M42 92H82M48 180L71 148M76 180L53 148"/>${homeDrawn(day, st.solar)}${st.battery ? batteryDrawn(charge) : ""}${partsDrawn(parts, k)}
 <g fill="none" stroke-width="4" stroke-linecap="round">${wire("M84 214C140 248 190 248 250 228", COLOURS.line, grid, grid < 0)}${st.solar ? wire("M305 108V180", COLOURS.solar, solar) : ""}${st.battery ? wire("M340 228C360 240 385 236 398 214", COLOURS.battery, battery, !fills) : ""}${partWires(parts)}</g>${pills.map(([x, y, label, kw, colour, size = k, w]) => powerPill(x, y, label, watts(voice, kw), colour, size, w)).join("")}</svg>`;
@@ -389,7 +423,7 @@ const POWER_CSS = `
 .hero .big{font-size:58px;line-height:1.12}.hero .until{color:#fff}
 .pageicon{display:block;width:30px;height:30px}
 .clock{min-width:44px;text-align:right}
-.phone .hero{display:block}.phone .hero .words{left:0;top:0;padding:14px 18px 0}.phone .home{position:absolute;left:0;bottom:0;width:100%}
+.phone .hero{position:relative;inset:auto;min-height:344px;flex-direction:column;align-items:stretch}.phone .hero .words{left:0;top:0;padding:14px 18px 0}.phone .home{width:100%;margin-top:auto}
 .phone .hero .big{font-size:44px;line-height:1.08}.phone .hero .flowrow{font-size:15px;line-height:21px;max-width:none}.phone .hero .until{font-size:14.5px;line-height:19px}
 @media (prefers-reduced-motion:reduce){.wire{animation:none}}`;
 

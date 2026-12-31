@@ -25,6 +25,9 @@ This beta gives homes in Flanders a whole bill, with the capacity charge worked 
 
 - **The price on a plan that follows a price feed was too low** when the plan also charges its own rate, energy tax or network charge for each kWh, as Irish and Dutch dynamic plans do. The price sensor, the forecast, the tile and the costs of your devices now hold the whole price. Your bill already did.
 - The capacity charge in Flanders was worked out on the peak of the month alone. It is now the average of the last 12 months, each at least 2.5 kW, as the network bills it. The peak demand warning's `extra_cost` counts what a peak adds to later bills too, and `extra_cost_this_bill` is this bill's part.
+- **The home no longer uses less than its car.** A meter that counts in steps of 0.1 kWh read as exactly 6.0 kW when it stepped once in a minute, whatever the real power. The power now comes from the moment of each step. The picture also counts what your devices draw right away, while the meters catch up. **Cost rate** is more accurate for the same reason.
+- The labels of the grid, solar, the home and the battery stay in the picture after a restart. They went until each meter had moved.
+- On a phone, the solar label no longer touches the text above it, and the battery is not covered by its label.
 - **The comparison of plans no longer disappears after a restart.** It was worked out again each time, which can take minutes, and until then the Plan page said a whole bill had to be recorded first. The last comparison is now kept and shown until the new one is ready. When there is none yet, the page says it is being worked out and shows it as soon as it is done.
 - When the plans cannot be read, they are tried again after 15 minutes, not the next night.
 

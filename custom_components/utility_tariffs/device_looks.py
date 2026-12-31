@@ -171,7 +171,10 @@ async def pictured(hass: HomeAssistant) -> list[dict[str, Any]]:
     shown = {device.id: looks.of(device.id, device.name) for device in listed}
     parts = {name: PICTURED[look.kind] for name, look in shown.items() if look.kind in PICTURED}
     return [
-        {"id": device.id, "part": parts[device.id], "look": shown[device.id].as_dict()}
+        {
+            "id": device.id, "part": parts[device.id], "look": shown[device.id].as_dict(),
+            "within": device.inside in parts,  # its power is part of another one's
+        }
         for device in listed
         if device.id in parts and parts.get(device.inside or "") != parts[device.id]
     ]
