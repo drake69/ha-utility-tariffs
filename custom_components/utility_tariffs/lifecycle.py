@@ -168,12 +168,12 @@ async def _async_start_accounting(
     entry.async_on_unload(store.save_on_stop())
     entry.async_on_unload(accountant.clear_issue)
     coordinator.accountant = accountant
-    if fuel.service == SERVICE_ELECTRICITY:
-        entry.async_on_unload(solar_of(coordinator).async_start())
     _async_keep_slot_length(entry, coordinator, store)
     if peak_entity := fuel.options.get(CONF_PEAK_METER):
         coordinator.peak_meter = PeakMeter(coordinator, store, peak_entity, max_rise)
         entry.async_on_unload(coordinator.peak_meter.async_start())
+    if fuel.service == SERVICE_ELECTRICITY:
+        entry.async_on_unload(solar_of(coordinator).async_start())
     if fuel.service != SERVICE_CUSTOM:  # no store plans, and no Energy dashboard costs
         _async_keep_comparisons(hass, entry, coordinator)
     entry.async_create_background_task(

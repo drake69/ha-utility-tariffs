@@ -140,10 +140,10 @@ class TariffData:
     whole_bill: bool | None = None
     # The published prices of each series the plans of the recorded days read, to price the bills
     series: Mapping[str, Sequence[PriceSeries]] = field(default_factory=dict)
-    network_slots: tuple[PriceSlot, ...] = ()  # of a pair, the network plan's own prices
-    part: str = ""  # which plan of a pair this is, once a pair is priced plan by plan
     # The peak of each month by its first day, in kW, where the meter's own is followed
     month_peaks: Mapping[date, Decimal] = field(default_factory=dict)
+    network_slots: tuple[PriceSlot, ...] = ()  # of a pair, the network plan's own prices
+    part: str = ""  # which plan of a pair this is, once a pair is priced plan by plan
 
     @property
     def paired(self) -> bool:
@@ -501,8 +501,8 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             min(filter(None, (priced_on, pair.priced_on if pair else None)), default=None),
             whole_bill=country.whole_bill,
             series=runs,
-            network_slots=network if pair else (),
             month_peaks=self._month_peaks,
+            network_slots=network if pair else (),
         )
 
     async def _priced(

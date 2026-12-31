@@ -428,18 +428,18 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         )
 
 
-def _add_pair_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
-    """The band and the price of each plan of a home on two, and none left from a former pair."""
-    add(pair_sensors(coordinator))
-    if not coordinator.data.paired:
-        _remove_entities(coordinator, PAIR_KEYS)
-
-
 def _add_gas_volume_price(coordinator: TariffCoordinator, add: AddEntities) -> None:
     sensors = gas_price_sensors(coordinator)
     add(sensors)
     if not sensors:
         _remove_entities(coordinator, (GAS_VOLUME_PRICE,))
+
+
+def _add_pair_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
+    """The band and the price of each plan of a home on two, and none left from a former pair."""
+    add(pair_sensors(coordinator))
+    if not coordinator.data.paired:
+        _remove_entities(coordinator, PAIR_KEYS)
 
 
 def _add_cost_rate(coordinator: TariffCoordinator, add: AddEntities) -> None:
