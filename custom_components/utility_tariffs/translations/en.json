@@ -1081,6 +1081,9 @@
       },
       "suggested_payment": {
         "name": "Suggested monthly payment"
+      },
+      "budget_left": {
+        "name": "Budget left this bill"
       }
     },
     "binary_sensor": {

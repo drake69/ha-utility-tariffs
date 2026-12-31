@@ -162,6 +162,9 @@
       },
       "contract_end": {
         "default": "mdi:file-sign"
+      },
+      "budget_left": {
+        "default": "mdi:piggy-bank-outline"
       }
     },
     "binary_sensor": {

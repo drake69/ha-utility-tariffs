@@ -1081,6 +1081,9 @@
       },
       "suggested_payment": {
         "name": "Sugerowana miesięczna wpłata"
+      },
+      "budget_left": {
+        "name": "Pozostały budżet na ten rachunek"
       }
     },
     "binary_sensor": {
