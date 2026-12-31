@@ -21,6 +21,7 @@ This beta gives homes in Flanders a whole bill, with the capacity charge worked 
 - **Bills by the quarter hour.** On a plan whose price changes every quarter hour, as day-ahead prices in most of Europe do, your use is now kept and billed by the quarter hour. Until now each half hour took the average of its two prices. It starts by itself, and the use recorded before it stays as it was.
 - **Free hours and other offers.** When your supplier announces hours that are free, cheaper or dearer, state them with the action `set_price_window`, by hand or from an automation. The price, the cheapest hours, the costs and the bill follow, and the bill shows what the offer was worth. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#free-hours-and-other-offers).
 - **Prices for HAEO.** The Import price and Export price sensors now have a `currency` attribute, so the HAEO battery optimiser reads their lists of prices with nothing else to set up.
+- **A reminder before your contract ends.** Type in the day under **Contract ends on**, on the page with the bill dates. A sensor shows it, a repair reminds you 30 days before or as many as you choose, and another says so once it has passed. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#when-your-contract-ends).
 
 **Fixes**
 

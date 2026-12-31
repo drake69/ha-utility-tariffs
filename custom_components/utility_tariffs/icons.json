@@ -150,6 +150,9 @@
       },
       "solar_surplus_advice": {
         "default": "mdi:lightbulb-on-outline"
+      },
+      "contract_end": {
+        "default": "mdi:file-sign"
       }
     },
     "binary_sensor": {

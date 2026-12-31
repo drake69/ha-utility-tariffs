@@ -219,6 +219,8 @@
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
           "conditions": "What you have or do",
+          "contract_ends_on": "Contract ends on",
+          "contract_reminder_days": "Remind me this many days before",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
           "history_start": "Start of history"
@@ -235,6 +237,8 @@
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
           "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
+          "contract_ends_on": "The last day of your contract with this supplier, if it has one. A sensor shows it and a repair reminds you before it.",
+          "contract_reminder_days": "1 to 180. Allow for the notice your supplier asks for. 30 when left empty.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year."
@@ -253,6 +257,8 @@
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
           "conditions": "What you have or do",
+          "contract_ends_on": "Contract ends on",
+          "contract_reminder_days": "Remind me this many days before",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
           "typical_amount": "Typical use",
@@ -268,6 +274,8 @@
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
           "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
+          "contract_ends_on": "The last day of your contract with this supplier, if it has one. A sensor shows it and a repair reminds you before it.",
+          "contract_reminder_days": "1 to 180. Allow for the notice your supplier asks for. 30 when left empty.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter. In kWh, as your bill shows it.",
@@ -284,6 +292,8 @@
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
           "conditions": "What you have or do",
+          "contract_ends_on": "Contract ends on",
+          "contract_reminder_days": "Remind me this many days before",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
           "typical_amount": "Typical use",
@@ -296,6 +306,8 @@
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
           "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
+          "contract_ends_on": "The last day of your contract with this supplier, if it has one. A sensor shows it and a repair reminds you before it.",
+          "contract_reminder_days": "1 to 180. Allow for the notice your supplier asks for. 30 when left empty.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -562,6 +574,9 @@
       },
       "valid_to": {
         "name": "Prices valid to"
+      },
+      "contract_end": {
+        "name": "Contract end"
       },
       "last_priced_day": {
         "name": "Last priced day"
@@ -1274,6 +1289,8 @@
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
           "conditions": "What you have or do",
+          "contract_ends_on": "Contract ends on",
+          "contract_reminder_days": "Remind me this many days before",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
           "bill_days": "Days in one bill",
@@ -1284,6 +1301,8 @@
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
           "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
+          "contract_ends_on": "The last day of your contract with this supplier, if it has one. A sensor shows it and a repair reminds you before it.",
+          "contract_reminder_days": "1 to 180. Allow for the notice your supplier asks for. 30 when left empty.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "bill_days": "Only when your supplier counts days, such as a bill every 28 days. It replaces the day of the month and the months above. Leave empty for bills by the month.",
@@ -1522,6 +1541,8 @@
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
           "conditions": "What you have or do",
+          "contract_ends_on": "Contract ends on",
+          "contract_reminder_days": "Remind me this many days before",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
           "history_start": "Start of history"
@@ -1538,6 +1559,8 @@
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
           "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
+          "contract_ends_on": "The last day of your contract with this supplier, if it has one. A sensor shows it and a repair reminds you before it.",
+          "contract_reminder_days": "1 to 180. Allow for the notice your supplier asks for. 30 when left empty.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year."
@@ -1556,6 +1579,8 @@
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
           "conditions": "What you have or do",
+          "contract_ends_on": "Contract ends on",
+          "contract_reminder_days": "Remind me this many days before",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
           "typical_amount": "Typical use",
@@ -1571,6 +1596,8 @@
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
           "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
+          "contract_ends_on": "The last day of your contract with this supplier, if it has one. A sensor shows it and a repair reminds you before it.",
+          "contract_reminder_days": "1 to 180. Allow for the notice your supplier asks for. 30 when left empty.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter. In kWh, as your bill shows it.",
@@ -1587,6 +1614,8 @@
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
           "conditions": "What you have or do",
+          "contract_ends_on": "Contract ends on",
+          "contract_reminder_days": "Remind me this many days before",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
           "typical_amount": "Typical use",
@@ -1599,6 +1628,8 @@
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
           "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
+          "contract_ends_on": "The last day of your contract with this supplier, if it has one. A sensor shows it and a repair reminds you before it.",
+          "contract_reminder_days": "1 to 180. Allow for the notice your supplier asks for. 30 when left empty.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1612,6 +1643,8 @@
           "bill_start_day": "Day of the month a bill starts",
           "signed_up_on": "Signed up on",
           "conditions": "What you have or do",
+          "contract_ends_on": "Contract ends on",
+          "contract_reminder_days": "Remind me this many days before",
           "bill_months": "Months in one bill",
           "bill_start_month": "A month a bill starts in",
           "bill_days": "Days in one bill",
@@ -1622,6 +1655,8 @@
           "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
           "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
           "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
+          "contract_ends_on": "The last day of your contract with this supplier, if it has one. A sensor shows it and a repair reminds you before it.",
+          "contract_reminder_days": "1 to 180. Allow for the notice your supplier asks for. 30 when left empty.",
           "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
           "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
           "bill_days": "Only when your supplier counts days, such as a bill every 28 days. It replaces the day of the month and the months above. Leave empty for bills by the month.",
@@ -2434,6 +2469,14 @@
     "discount_ending": {
       "title": "A discount is about to end",
       "description": "The discount on {tariff} ends on {date}. The price then is {price}. Check whether another plan would cost less."
+    },
+    "contract_ending": {
+      "title": "Your contract is about to end",
+      "description": "Your contract for {tariff} ends on {date}. Check what your supplier will charge after it, how much notice it needs, and whether another plan would cost less. Once you have renewed or switched, change the date under Configure."
+    },
+    "contract_ended": {
+      "title": "Your contract has ended",
+      "description": "Your contract for {tariff} ended on {date}, so your prices may have changed. If you have renewed or switched, choose the plan you are on now and change or clear the date under Configure."
     },
     "meter_reused": {
       "title": "Two energy meters use the same sensor",

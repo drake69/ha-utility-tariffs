@@ -16,6 +16,7 @@ from homeassistant.const import EntityCategory
 from homeassistant.util import dt as dt_util
 
 from .const import CONF_MANUAL
+from .contract import contract_end
 from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .forecast import price_by_band
@@ -55,6 +56,31 @@ class ValidToSensor(_Diagnostic, SensorEntity):
     @property
     def native_value(self) -> date | None:
         return self.coordinator.data.definition.effective_to
+
+
+class ContractEndSensor(TariffEntity, SensorEntity):
+    """The last day of the household's own contract, as it was typed in."""
+
+    _attr_translation_key = "contract_end"
+    _attr_device_class = SensorDeviceClass.DATE
+
+    def __init__(self, coordinator: TariffCoordinator) -> None:
+        super().__init__(coordinator, "contract_end")
+
+    @property
+    def native_value(self) -> date | None:
+        end = contract_end(self.coordinator.fuel.options)
+        return None if end is None else end.day
+
+    @property
+    def extra_state_attributes(self) -> Mapping[str, Any] | None:
+        end = contract_end(self.coordinator.fuel.options)
+        if end is None:
+            return None
+        return {
+            "days_left": end.days_left(dt_util.now().date()),
+            "remind_on": end.remind_on.isoformat(),
+        }
 
 
 class TariffStatusSensor(_Diagnostic, SensorEntity):
@@ -173,6 +199,8 @@ def info_sensors(coordinator: TariffCoordinator) -> list[SensorEntity]:
     entities: list[SensorEntity] = [
         PricesLastReadSensor(coordinator), TariffSummarySensor(coordinator)
     ]
+    if contract_end(coordinator.fuel.options) is not None:
+        entities.append(ContractEndSensor(coordinator))
     if CONF_MANUAL not in coordinator.fuel.data:
         entities += [
             ValidFromSensor(coordinator),
