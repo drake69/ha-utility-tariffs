@@ -2237,6 +2237,10 @@
       "title": "Due contatori di energia usano lo stesso sensore",
       "description": "{entity} è scelto per più di un contatore di energia su {tariff}, quindi la bolletta e i risparmi risultano sbagliati. Apri Configura, poi Contatori di energia (e Batteria), e dai a ogni contatore il suo sensore. Il contatore di tutta la casa deve contare tutta l'energia usata dalla casa, compresi solare e batteria, non solo quella arrivata dalla rete."
     },
+    "standing_charge_twice": {
+      "title": "La dashboard Energia potrebbe contare due volte la quota fissa",
+      "description": "La dashboard Energia usa il costo di importazione di {tariff}, che comprende già la quota fissa della tua offerta. Ha anche un costo fisso proprio: {costs}. Se è la quota fissa, rimuovilo in Impostazioni, Dashboard, Energia, altrimenti viene contata due volte. Se è un costo che la tua offerta non comprende, ignora questo avviso."
+    },
     "home_meter_lags": {
       "title": "Il contatore di tutta la casa conta meno di quello di prelievo",
       "description": "Negli ultimi giorni {entity}, scelto come contatore di tutta la casa, ha contato chiaramente meno energia del contatore di prelievo. Una casa usa almeno ciò che preleva, quindi probabilmente non è il sensore di tutta la casa. Apri Configura, poi Contatori di energia, e scegli un sensore che conti tutta l'energia usata, compresi solare e batteria. Fino ad allora i risparmi risultano sbagliati."

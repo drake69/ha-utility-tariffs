@@ -14,7 +14,7 @@ from utility_tariffs_lib.tariffstore import folder_reader
 
 from custom_components.utility_tariffs.bill import network_view, supply_view
 from custom_components.utility_tariffs.const import CONF_HOUSE_ENERGY, CONF_IMPORT_ENERGY
-from custom_components.utility_tariffs.cost_statistics import _standing
+from custom_components.utility_tariffs.cost_statistics import standing_charge
 from custom_components.utility_tariffs.savings import saving_so_far
 from tests.support.building import build_store
 from tests.support.fixtures import tariff, write_store
@@ -75,6 +75,6 @@ async def test_the_fixed_charge_of_the_cost_statistics_is_both_plans(
     entry = await _pair(hass, freezer, use_store, tmp_path)
     data = coordinator_of(entry).data
 
-    own = _standing(network_view(data))
+    own = standing_charge(network_view(data))
 
-    assert _standing(data) == own + Decimal("0.2")
+    assert standing_charge(data) == own + Decimal("0.2")

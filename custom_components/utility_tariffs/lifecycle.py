@@ -37,6 +37,7 @@ from .coordinator import Coordinators, TariffConfigEntry, TariffCoordinator
 from .cost_statistics import CostStatistics
 from .device_prefs import DeviceList
 from .energy_store import EnergyStore
+from .fixed_cost_check import async_check_fixed_costs, async_watch_fixed_costs
 from .fuel import Fuel
 from .gas_energy import gas_energy
 from .helper.service_access import async_prepare
@@ -63,6 +64,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_services(hass)
     await async_merge_entries(hass)
     await async_register_strategy(hass)
+    await async_watch_fixed_costs(hass)
     return True
 
 
@@ -88,6 +90,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: TariffConfigEntry) -> bo
         coordinators[subentry_id] = coordinator
         await _async_start_accounting(hass, entry, coordinator)
     entry.runtime_data = coordinators
+    await async_check_fixed_costs(hass, list(coordinators.values()))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_fuels_changed))
     return True

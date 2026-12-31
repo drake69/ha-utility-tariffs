@@ -73,7 +73,7 @@ FLOWS: tuple[Literal["import", "export"], ...] = ("import", "export")
 _NAMES = {"import": "import cost", "export": "export compensation"}
 
 
-def _standing(data: TariffData) -> Decimal:
+def standing_charge(data: TariffData) -> Decimal:
     """The fixed charge for a day: both plans' of a network plan and a supply plan."""
     charge = standing_charge_per_day(data.definition)
     return charge if data.pair is None else charge + standing_charge_per_day(data.pair.definition)
@@ -143,7 +143,7 @@ class CostStatistics:
         prices, missing, plans = found
         basis = CostBasis(
             prices,
-            _standing(data),
+            standing_charge(data),
             dt_util.utcnow().replace(minute=0, second=0, microsecond=0),
             self._tiers(plans, days[0].day),
         )
@@ -352,4 +352,4 @@ def _total_before(rows: list[tuple[HourCost, float]], moment: datetime, base: fl
     return before
 
 
-__all__ = ["CostStatistics", "Written", "statistic_id"]
+__all__ = ["CostStatistics", "Written", "standing_charge", "statistic_id"]

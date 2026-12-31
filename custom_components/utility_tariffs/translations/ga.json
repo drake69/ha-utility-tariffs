@@ -2237,6 +2237,10 @@
       "title": "Úsáideann dhá mhéadar fuinnimh an braiteoir céanna",
       "description": "Roghnaíodh {entity} do níos mó ná méadar fuinnimh amháin ar {tariff}, mar sin tá an bille agus an coigilteas mícheart. Oscail Cumraigh, ansin Méadair fuinnimh (agus Ceallra), agus tabhair a braiteoir féin do gach méadar. Caithfidh méadar an tí iomláin an fuinneamh ar fad a d'úsáid an teach a chomhaireamh, solas na gréine agus an ceallra san áireamh, ní hamháin an méid a tháinig ón eangach."
     },
+    "standing_charge_twice": {
+      "title": "B'fhéidir go gcomhaireann an deais Fuinnimh do bhuanmhuirear faoi dhó",
+      "description": "Úsáideann an deais Fuinnimh costas iompórtála {tariff}, a bhfuil buanmhuirear do phlean ann cheana. Tá costas seasta dá cuid féin aici freisin: {costs}. Más é sin an buanmhuirear, bain é faoi Socruithe, Deaseanna, Fuinneamh, nó comhairfear faoi dhó é. Más muirear é nach bhfuil i do phlean, déan neamhaird den fhógra seo."
+    },
     "home_meter_lags": {
       "title": "Comhaireamhann méadar an tí iomláin níos lú ná an méadar allmhairithe",
       "description": "Le blianta anuas, chomhairigh {entity}, a roghnaíodh mar mhéadar an tí iomláin, i bhfad níos lú fuinnimh ná an méadar allmhairithe. Úsáideann teach an méid a allmhairíonn sé ar a laghad, mar sin is dócha nach é braiteoir an tí iomláin é. Oscail Cumraigh, ansin Méadair fuinnimh, agus roghnaigh braiteoir a chomhaireamhann an fuinneamh ar fad a d'úsáid an teach, solas na gréine agus an ceallra san áireamh. Tá an coigilteas mícheart go dtí sin."

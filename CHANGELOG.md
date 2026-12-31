@@ -20,10 +20,13 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 - **Ways to use less heat.** A boiler that sends its water out hotter than it needs to, a home that takes more than the weather explains, and whether the boiler or an electric heater is cheaper for a hot water tank. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#what-used-your-water-gas-or-oil).
 
 - **Your charger, cars, hot water and heating in the picture** at the top of the electricity dashboard, live and as you play back the day. The charger shows which car is charging and how full each one is. An immersion or other electric water heater, and heat pumps and electric heaters, light up while they run and say what they draw. They come from the devices you chose. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#devices-in-the-picture).
+- **A notice when a standing charge is counted twice.** Home Assistant 2027.1 has fixed costs in the energy settings. Our import cost already has your standing charge in it, so a repair asks you to check a fixed cost for the same energy.
 - **Two new kinds of device**: ventilation that is always on, and an internet box, network or server. Neither is told to switch off at the plug.
 
 **Fixes**
 
+- **Ready for Home Assistant 2027.1.** It keeps the settings of the Energy dashboard in a new form. Without this update, on 2027.1 your meters are no longer suggested, your devices and water devices disappear from the costs, and a device you add or **Use my plan's costs** is not saved. Your Energy dashboard itself is not affected.
+- A battery that counts its energy for each direction, such as from solar and to the home, is no longer offered as a device.
 - A device whose plug or switch said off while it drew power showed "Off · 327 W". The power now decides whether it is on. A washing machine that waits with its plug on says "Standby".
 - An amount under **What your devices could save** no longer breaks over two lines on a phone.
 

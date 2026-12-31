@@ -2237,6 +2237,10 @@
       "title": "Dwa liczniki energii używają tego samego czujnika",
       "description": "{entity} jest wybrany dla więcej niż jednego licznika energii w {tariff}, więc rachunek i oszczędności są błędne. Otwórz Konfiguruj, potem Liczniki energii (i Bateria) i daj każdemu licznikowi własny czujnik. Licznik całego domu musi liczyć całą energię zużytą przez dom, także z fotowoltaiki i baterii, a nie tylko pobór z sieci."
     },
+    "standing_charge_twice": {
+      "title": "Panel Energia może liczyć opłatę stałą dwa razy",
+      "description": "Panel Energia używa kosztu importu taryfy {tariff}, który już zawiera opłatę stałą Twojego planu. Ma też własny koszt stały: {costs}. Jeśli to opłata stała, usuń go w Ustawienia, Dashboardy, Energia, inaczej zostanie policzona dwa razy. Jeśli to opłata, której Twój plan nie zawiera, zignoruj to powiadomienie."
+    },
     "home_meter_lags": {
       "title": "Licznik całego domu liczy mniej niż licznik poboru",
       "description": "W ostatnich dniach {entity}, wybrany jako licznik całego domu, naliczył wyraźnie mniej energii niż licznik poboru. Dom zużywa co najmniej tyle, ile pobiera, więc to prawdopodobnie nie jest czujnik całego domu. Otwórz Konfiguruj, potem Liczniki energii i wybierz czujnik, który liczy całą zużytą energię, także z fotowoltaiki i baterii. Do tego czasu oszczędności są błędne."
