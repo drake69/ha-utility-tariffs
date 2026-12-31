@@ -3,6 +3,19 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b7
+
+This beta gives price planners a week of prices and adds ready-made automation triggers. Tell us if something does not look right.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Added**
+
+- **A week of prices.** The `forecast` list of the price sensors runs 7 days ahead on a plan with fixed prices, not 48 hours, so a planner or a chart can look further.
+- **Prices for HAEO.** The **Import price** and **Export price** sensors have a `currency` attribute, so HAEO should read their price lists directly. Tell us if it does not.
+
 ## 1.12.0b6
 
 This beta gives homes in Flanders a whole bill, with the capacity charge worked out as the network does. Tell us if your peaks or your bill differ from what your network or your meter says.
