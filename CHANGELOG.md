@@ -15,6 +15,7 @@ This beta gives price planners a week of prices and adds ready-made automation t
 
 - **A week of prices.** The `forecast` list of the price sensors runs 7 days ahead on a plan with fixed prices, not 48 hours, so a planner or a chart can look further.
 - **Prices for HAEO.** The **Import price** and **Export price** sensors have a `currency` attribute, so HAEO should read their price lists directly. Tell us if it does not.
+- **Automation triggers for the cheapest and dearest time of the day.** Choose **Utility Tariffs** in the automation editor and set how long the stretch is. There is nothing else to set up.
 
 **Fixes**
 
@@ -36,7 +37,6 @@ This beta gives homes in Flanders a whole bill, with the capacity charge worked 
 - **Peak demand today** and **Peak demand this month**, on a plan that charges for your highest power. Each says how much energy the peak took and when it was.
 - **Your meter's own monthly peak.** On a plan that averages the peaks of several months, choose the sensor of your smart meter that gives it, on the Energy meters page. The bill then uses the quarter hours your network bills. The sensor of DSMR Smart Meter and of HomeWizard is filled in for you.
 - **Gas price per m³**, on a gas plan priced per kWh, once the energy in 1 m³ of gas is filled in on the Gas meter page.
-- **Automation triggers for the cheapest and dearest time of the day.** Choose **Utility Tariffs** in the automation editor and set how long the stretch is. There is nothing else to set up.
 - **Bills by the quarter hour.** On a plan whose price changes every quarter hour, as day-ahead prices in most of Europe do, your use is now kept and billed by the quarter hour. Until now each half hour took the average of its two prices. It starts by itself, and the use recorded before it stays as it was.
 - **Free hours and other offers.** When your supplier announces hours that are free, cheaper or dearer, state them with the action `set_price_window`, by hand or from an automation. The price, the cheapest hours, the costs and the bill follow, and the bill shows what the offer was worth. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#free-hours-and-other-offers).
 
