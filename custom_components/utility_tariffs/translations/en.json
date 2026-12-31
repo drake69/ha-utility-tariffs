@@ -1146,42 +1146,41 @@
     "step": {
       "init": {
         "title": "Configure",
-        "description": "{saved}Pick a page to change. Each change is saved when you come back to this screen. Choose **Done** when you have finished.",
+        "description": "{saved}Pick a tariff to change it, or add one. Each change is saved as you go back. Choose **Done** when you have finished.",
         "menu_options": {
-          "tariff_electricity": "Electricity tariff",
-          "tariff_gas": "Gas tariff",
-          "tariff_water": "Water tariff",
-          "meters": "Energy meters",
-          "meters_gas": "Gas meter",
-          "meters_water": "Water meter",
-          "battery": "Battery",
-          "payback": "Payback",
-          "store": "Tariff store",
+          "tariff_electricity": "Electricity",
+          "tariff_gas": "Gas",
+          "tariff_water": "Water",
+          "add_electricity": "+ Add electricity",
+          "add_gas": "+ Add gas",
+          "add_water": "+ Add water",
+          "store": "Get the latest prices",
           "done": "Done"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Close Configure. Everything shown here is already saved."
         }
       },
       "tariff": {
         "title": "Tariff",
-        "description": "Followed now: {tariff_summary}. Bills: {bills_summary}. Windows: {windows_summary}. Choosing a different plan keeps your sensors, their names and their history.",
         "menu_options": {
-          "manual_edit": "Edit my rates",
-          "country": "Choose a different plan",
+          "plan_menu": "Plan",
           "bills": "Bills",
-          "windows": "Cheap and dear windows",
-          "init": "Back",
-          "export": "Selling price (export tariff)"
+          "meters_menu": "Meters",
+          "meters_gas": "Gas meter",
+          "meters_water": "Water meter",
+          "init": "Back"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}"
         }
       },
       "meters": {
@@ -1730,6 +1729,35 @@
         "data_description": {
           "switch_day": "Today or earlier.",
           "correction": "Turn on to use the new rates for every day, earlier ones too. The date is then ignored."
+        }
+      },
+      "plan_menu": {
+        "title": "Plan",
+        "description": "Choosing a different plan keeps your sensors, their names and their history.",
+        "menu_options": {
+          "manual_edit": "Edit my rates",
+          "country": "Choose a different plan",
+          "export": "Selling price (export tariff)",
+          "windows": "Cheap and dear windows",
+          "tariff": "Back"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Meters",
+        "menu_options": {
+          "meters": "Energy meters",
+          "battery": "Battery",
+          "payback": "Payback",
+          "tariff": "Back"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
         }
       }
     },

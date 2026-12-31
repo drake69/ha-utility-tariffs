@@ -1148,40 +1148,39 @@
         "title": "Configurer",
         "description": "{saved}Choisissez une page à modifier. Chaque modification est enregistrée quand vous revenez à cet écran. Choisissez **Terminé** quand vous avez fini.",
         "menu_options": {
-          "tariff_electricity": "Tarif d'électricité",
-          "tariff_gas": "Tarif du gaz",
-          "tariff_water": "Tarif de l'eau",
-          "meters": "Compteurs d'énergie",
-          "meters_gas": "Compteur de gaz",
-          "meters_water": "Compteur d'eau",
-          "battery": "Batterie",
-          "payback": "Amortissement",
-          "store": "Base de tarifs",
+          "tariff_electricity": "Électricité",
+          "tariff_gas": "Gaz",
+          "tariff_water": "Eau",
+          "add_electricity": "+ Ajouter l'électricité",
+          "add_gas": "+ Ajouter le gaz",
+          "add_water": "+ Ajouter l'eau",
+          "store": "Obtenir les derniers prix",
           "done": "Terminé"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Fermer Configurer. Tout ce qui est affiché ici est déjà enregistré."
         }
       },
       "tariff": {
         "title": "Tarif",
-        "description": "Suivi actuellement : {tariff_summary}. Factures : {bills_summary}. Périodes : {windows_summary}. Choisir une autre offre conserve vos capteurs, leurs noms et leur historique.",
         "menu_options": {
-          "manual_edit": "Modifier mes tarifs",
-          "country": "Choisir une autre offre",
+          "plan_menu": "Offre",
           "bills": "Factures",
-          "windows": "Périodes bon marché et chères",
-          "init": "Retour",
-          "export": "Prix de vente (tarif d'injection)"
+          "meters_menu": "Compteurs",
+          "meters_gas": "Compteur de gaz",
+          "meters_water": "Compteur d'eau",
+          "init": "Retour"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}"
         }
       },
       "meters": {
@@ -1730,6 +1729,35 @@
         "data_description": {
           "switch_day": "Aujourd'hui ou avant.",
           "correction": "Activez pour appliquer les nouveaux tarifs à tous les jours, y compris les précédents. La date est alors ignorée."
+        }
+      },
+      "plan_menu": {
+        "title": "Offre",
+        "description": "Choisir une autre offre conserve vos capteurs, leurs noms et leur historique.",
+        "menu_options": {
+          "manual_edit": "Modifier mes tarifs",
+          "country": "Choisir une autre offre",
+          "export": "Prix de vente (tarif d'injection)",
+          "windows": "Périodes bon marché et chères",
+          "tariff": "Retour"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Compteurs",
+        "menu_options": {
+          "meters": "Compteurs d'énergie",
+          "battery": "Batterie",
+          "payback": "Amortissement",
+          "tariff": "Retour"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
         }
       }
     },

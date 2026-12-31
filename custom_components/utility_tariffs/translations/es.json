@@ -1148,40 +1148,39 @@
         "title": "Configurar",
         "description": "{saved}Elige una página que cambiar. Cada cambio se guarda cuando vuelves a esta pantalla. Elige **Hecho** cuando hayas terminado.",
         "menu_options": {
-          "tariff_electricity": "Tarifa de electricidad",
-          "tariff_gas": "Tarifa de gas",
-          "tariff_water": "Tarifa de agua",
-          "meters": "Contadores de energía",
-          "meters_gas": "Contador de gas",
-          "meters_water": "Contador de agua",
-          "battery": "Batería",
-          "payback": "Amortización",
-          "store": "Repositorio de tarifas",
+          "tariff_electricity": "Electricidad",
+          "tariff_gas": "Gas",
+          "tariff_water": "Agua",
+          "add_electricity": "+ Añadir electricidad",
+          "add_gas": "+ Añadir gas",
+          "add_water": "+ Añadir agua",
+          "store": "Obtener los precios más recientes",
           "done": "Hecho"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Cierra Configurar. Todo lo que se muestra aquí ya está guardado."
         }
       },
       "tariff": {
         "title": "Tarifa",
-        "description": "Se sigue ahora: {tariff_summary}. Facturas: {bills_summary}. Franjas: {windows_summary}. Si eliges otro plan, se conservan tus sensores, sus nombres y su historial.",
         "menu_options": {
-          "manual_edit": "Editar mis precios",
-          "country": "Elegir otro plan",
+          "plan_menu": "Tarifa",
           "bills": "Facturas",
-          "windows": "Franjas baratas y caras",
-          "init": "Atrás",
-          "export": "Precio de venta (tarifa de exportación)"
+          "meters_menu": "Contadores",
+          "meters_gas": "Contador de gas",
+          "meters_water": "Contador de agua",
+          "init": "Atrás"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}"
         }
       },
       "meters": {
@@ -1730,6 +1729,35 @@
         "data_description": {
           "switch_day": "Hoy o antes.",
           "correction": "Actívelo para usar los nuevos precios todos los días, también los anteriores. La fecha se ignora."
+        }
+      },
+      "plan_menu": {
+        "title": "Tarifa",
+        "description": "Si eliges otro plan, se conservan tus sensores, sus nombres y su historial.",
+        "menu_options": {
+          "manual_edit": "Editar mis precios",
+          "country": "Elegir otro plan",
+          "export": "Precio de venta (tarifa de exportación)",
+          "windows": "Franjas baratas y caras",
+          "tariff": "Atrás"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Contadores",
+        "menu_options": {
+          "meters": "Contadores de energía",
+          "battery": "Batería",
+          "payback": "Amortización",
+          "tariff": "Atrás"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
         }
       }
     },

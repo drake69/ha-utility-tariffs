@@ -1148,40 +1148,39 @@
         "title": "Konfigurieren",
         "description": "{saved}Wähle eine Seite zum Ändern. Jede Änderung wird gespeichert, wenn du zu diesem Bildschirm zurückkehrst. Wähle **Fertig**, wenn du fertig bist.",
         "menu_options": {
-          "tariff_electricity": "Stromtarif",
-          "tariff_gas": "Gastarif",
-          "tariff_water": "Wassertarif",
-          "meters": "Energiezähler",
-          "meters_gas": "Gaszähler",
-          "meters_water": "Wasserzähler",
-          "battery": "Batterie",
-          "payback": "Amortisation",
-          "store": "Tarifspeicher",
+          "tariff_electricity": "Strom",
+          "tariff_gas": "Gas",
+          "tariff_water": "Wasser",
+          "add_electricity": "+ Strom hinzufügen",
+          "add_gas": "+ Gas hinzufügen",
+          "add_water": "+ Wasser hinzufügen",
+          "store": "Neueste Preise abrufen",
           "done": "Fertig"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Konfigurieren schließen. Alles, was hier angezeigt wird, ist bereits gespeichert."
         }
       },
       "tariff": {
         "title": "Tarif",
-        "description": "Aktuell verfolgt: {tariff_summary}. Abrechnungen: {bills_summary}. Zeitfenster: {windows_summary}. Wenn du einen anderen Tarif wählst, bleiben deine Sensoren samt Namen und Verlauf erhalten.",
         "menu_options": {
-          "manual_edit": "Meine Preise bearbeiten",
-          "country": "Anderen Tarif wählen",
+          "plan_menu": "Tarif",
           "bills": "Abrechnungen",
-          "windows": "Günstige und teure Zeitfenster",
-          "init": "Zurück",
-          "export": "Verkaufspreis (Einspeisetarif)"
+          "meters_menu": "Zähler",
+          "meters_gas": "Gaszähler",
+          "meters_water": "Wasserzähler",
+          "init": "Zurück"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}"
         }
       },
       "meters": {
@@ -1730,6 +1729,35 @@
         "data_description": {
           "switch_day": "Heute oder früher.",
           "correction": "Einschalten, um die neuen Preise für alle Tage zu verwenden, auch frühere. Das Datum wird dann ignoriert."
+        }
+      },
+      "plan_menu": {
+        "title": "Tarif",
+        "description": "Wenn du einen anderen Tarif wählst, bleiben deine Sensoren samt Namen und Verlauf erhalten.",
+        "menu_options": {
+          "manual_edit": "Meine Preise bearbeiten",
+          "country": "Anderen Tarif wählen",
+          "export": "Verkaufspreis (Einspeisetarif)",
+          "windows": "Günstige und teure Zeitfenster",
+          "tariff": "Zurück"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Zähler",
+        "menu_options": {
+          "meters": "Energiezähler",
+          "battery": "Batterie",
+          "payback": "Amortisation",
+          "tariff": "Zurück"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
         }
       }
     },

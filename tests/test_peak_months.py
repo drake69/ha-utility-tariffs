@@ -19,7 +19,7 @@ from utility_tariffs_lib.tariffstore import folder_reader
 from custom_components.utility_tariffs.const import CONF_IMPORT_ENERGY, CONF_PEAK_METER
 from custom_components.utility_tariffs.device_peak import together_at_peak
 from custom_components.utility_tariffs.peak_meter import month_of
-from tests.options_support import configure, open_menu
+from tests.options_support import configure, open_menu, open_page
 from tests.support.fuel import DATA, NOON, coordinator_of, options_of, setup_fuel
 from tests.support.meters import METER, book_import, pass_minute, set_meter
 from tests.support.peaks import average_peak_store
@@ -213,9 +213,7 @@ async def test_the_peaks_outlast_a_restart_and_not_another_sensor(
 async def _meter_fields(hass: HomeAssistant, entry: MockConfigEntry) -> dict[str, Any]:
     """Each field of the meters page with what it suggests."""
     flow = await open_menu(hass, entry.entry_id)
-    page = await hass.config_entries.options.async_configure(
-        flow["flow_id"], {"next_step_id": "meters"}
-    )
+    page = await open_page(hass, flow["flow_id"], "meters")
     return {
         str(key): (key.description or {}).get("suggested_value")
         for key in page["data_schema"].schema

@@ -13,7 +13,8 @@ This beta gives you a way back in settings and on the dashboard. Tell us if some
 
 **Changed**
 
-- **Back where you came from.** In Configure, a page's button now reads **Save and go back**. Bills, cheap and dear windows and selling price return to the tariff page they were opened from, not the first page. The price changes menu of your own utility has a **Back** row.
+- **Simpler settings.** Configure now opens on a row for each tariff you follow, with a row to add each of the others. Every tariff opens the same three choices: **Plan**, **Bills** and **Meters**. Battery and payback are under the electricity meters, and the selling price and the cheap and dear windows are under the plan. Nothing was removed and no setting changes.
+- **Back where you came from.** In Configure, a page's button now reads **Save and go back**. Each page returns to the menu it was opened from, not the first page, and every menu has a **Back** row. The price changes menu of your own utility has a **Back** row.
 - **A Back button on the dashboard.** It shows once you have moved to another page, and returns to the one before.
 
 ## 1.12.0b7

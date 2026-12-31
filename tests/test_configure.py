@@ -16,7 +16,13 @@ from homeassistant.helpers import entity_registry as er
 
 from custom_components.utility_tariffs.const import DOMAIN
 from tests.helpers import PKG, without_bands
-from tests.options_support import configure, fill_windows, open_menu
+from tests.options_support import (
+    back_to_menu,
+    configure,
+    fill_windows,
+    open_menu,
+    open_page,
+)
 from tests.support.fuel import DATA, NOON, options_of, setup_fuel, subentry_of
 
 FLAT = "P Energy – Flat"
@@ -27,8 +33,7 @@ async def _choose_plan(
     hass: HomeAssistant, flow_id: str, plan: str = FLAT, service: str = "electricity"
 ) -> dict:
     flow = hass.config_entries.options
-    await flow.async_configure(flow_id, {"next_step_id": f"tariff_{service}"})
-    result = await flow.async_configure(flow_id, {"next_step_id": "country"})
+    result = await open_page(hass, flow_id, "country", service)
     assert result["step_id"] == "country"
     result = await flow.async_configure(flow_id, {"country": "IE"})
     return await flow.async_configure(flow_id, {"tariff": plan})
@@ -43,16 +48,19 @@ async def test_the_menu_says_what_each_page_holds_now(
     menu = await open_menu(hass, entry.entry_id)
 
     assert menu["menu_options"] == [
-        "tariff_electricity", "tariff_gas", "tariff_water", "meters", "battery", "payback",
-        "store", "done",
-    ]
+        "tariff_electricity", "add_gas", "add_water", "store", "done",
+    ]  # a row for the tariff followed, and one to add each of the others
     lines = menu["description_placeholders"]
     assert lines["electricity_summary"] == "P Energy Plan (Urban) (IE)"
     assert lines["gas_summary"] == "not followed yet, choose a gas plan"
-    assert lines["meters_summary"] == "import sensor.grid_in"
-    assert lines["battery_summary"] == "no battery set"
-    assert lines["payback_summary"] == "no cost set"
     assert lines["saved"] == ""
+    tariff = await open_page(hass, menu["flow_id"], "tariff_electricity")
+    assert tariff["menu_options"] == ["plan_menu", "bills", "meters_menu", "init"]
+    assert tariff["description_placeholders"]["meters_summary"] == "import sensor.grid_in"
+    meters = await open_page(hass, menu["flow_id"], "meters_menu")
+    assert meters["menu_options"] == ["meters", "battery", "payback", "tariff"]
+    assert meters["description_placeholders"]["battery_summary"] == "no battery set"
+    assert meters["description_placeholders"]["payback_summary"] == "no cost set"
     hass.config_entries.options.async_abort(menu["flow_id"])
     await hass.config_entries.async_unload(entry.entry_id)
 
@@ -196,7 +204,7 @@ async def test_gas_is_added_from_configure_and_made_when_saved(
     menu = await open_menu(hass, entry.entry_id)
     flow, flow_id = hass.config_entries.options, menu["flow_id"]
 
-    result = await flow.async_configure(flow_id, {"next_step_id": "tariff_gas"})
+    result = await flow.async_configure(flow_id, {"next_step_id": "add_gas"})
     assert result["step_id"] == "country"
     result = await flow.async_configure(flow_id, {"country": "IE"})
     result = await flow.async_configure(flow_id, {"tariff": FLAT})
@@ -259,10 +267,11 @@ async def test_the_window_settings_are_on_the_tariff_page_of_each_fuel(
     await setup_fuel(hass, GAS)
     menu = await open_menu(hass, power.entry_id)
     flow = hass.config_entries.options
-    page = await flow.async_configure(menu["flow_id"], {"next_step_id": "tariff_gas"})
+    await flow.async_configure(menu["flow_id"], {"next_step_id": "tariff_gas"})
+    page = await flow.async_configure(menu["flow_id"], {"next_step_id": "plan_menu"})
     assert "windows" in page["menu_options"]
     assert page["description_placeholders"]["windows_summary"].startswith("120 minute")
-    await flow.async_configure(menu["flow_id"], {"next_step_id": "init"})
+    await back_to_menu(hass, page)
 
     await fill_windows(hass, menu["flow_id"], "gas", {"window_minutes": 60})
     await flow.async_configure(menu["flow_id"], {"next_step_id": "done"})
@@ -291,7 +300,12 @@ async def test_every_menu_supplies_every_placeholder_its_text_uses(
 
     tariff = await flow.async_configure(menu["flow_id"], {"next_step_id": "tariff_electricity"})
 
-    for step, result in (("init", menu), ("tariff", tariff)):
+    plan = await flow.async_configure(menu["flow_id"], {"next_step_id": "plan_menu"})
+    await flow.async_configure(menu["flow_id"], {"next_step_id": "tariff"})
+    meters = await flow.async_configure(menu["flow_id"], {"next_step_id": "meters_menu"})
+
+    pages = (("init", menu), ("tariff", tariff), ("plan_menu", plan), ("meters_menu", meters))
+    for step, result in pages:
         assert result["step_id"] == step
         assert _placeholders(step) <= set(result["description_placeholders"]), step
         labels = json.loads((PKG / "strings.json").read_text(encoding="utf-8"))
