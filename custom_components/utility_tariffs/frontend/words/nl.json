@@ -583,5 +583,17 @@
   "pill_water": "Warm water",
   "pill_heating": "Verwarming",
   "kind_vent": "Ventilatie die altijd aan staat",
-  "kind_net": "Router, netwerk of server"
+  "kind_net": "Router, netwerk of server",
+  "solar_title": "Zon over",
+  "solar_left": "Vandaag nog",
+  "solar_tomorrow": "Morgen",
+  "solar_use_now": "U hebt nu zonnestroom over. Elke kWh die u gebruikt, bespaart {gain} ten opzichte van het goedkoopste uur om te kopen.",
+  "solar_use_later": "Het meeste over van {start} tot {end}. Elke kWh die u dan gebruikt, bespaart {gain} ten opzichte van het goedkoopste uur om te kopen.",
+  "solar_sell": "Verkopen levert minstens op wat het goedkoopste uur kost. Verkoop wat over is en laat apparaten in het goedkoopste uur draaien.",
+  "solar_none": "Vandaag en morgen wordt geen zonnestroom over verwacht.",
+  "solar_waiting": "De zonneverwachting is gevonden. Wat over is, staat hier zodra drie hele dagen van uw verbruik zijn vastgelegd.",
+  "solar_bar": "{from} tot {to}: {kwh} over",
+  "solar_note": "Bleke staven zijn wat de panelen naar verwachting maken, felle staven wat over is. Een schatting, uit de verwachting op uw Energie-dashboard en uw gewone verbruik. Een batterij wordt eerst gevuld.",
+  "job_solar": ", {kwh} van de zon",
+  "best_note_solar": "Besparing ten opzichte van nu starten. Zon telt mee voor wat verkopen zou opleveren."
 }

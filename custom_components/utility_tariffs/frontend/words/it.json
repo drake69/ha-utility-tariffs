@@ -583,5 +583,17 @@
   "pill_water": "Acqua calda",
   "pill_heating": "Riscaldamento",
   "kind_vent": "Ventilazione sempre accesa",
-  "kind_net": "Router, rete o server"
+  "kind_net": "Router, rete o server",
+  "solar_title": "Sole in più",
+  "solar_left": "Resta oggi",
+  "solar_tomorrow": "Domani",
+  "solar_use_now": "Ora hai energia solare in più. Ogni kWh che usi fa risparmiare {gain} rispetto all’ora più economica per comprare.",
+  "solar_use_later": "Il massimo avanza dalle {start} alle {end}. Ogni kWh usato allora fa risparmiare {gain} rispetto all’ora più economica per comprare.",
+  "solar_sell": "Vendere rende almeno quanto costa l’ora più economica. Vendi ciò che avanza e fai funzionare le cose nell’ora più economica.",
+  "solar_none": "Non è prevista energia solare in più né oggi né domani.",
+  "solar_waiting": "La previsione solare è stata trovata. Ciò che avanza appare qui dopo tre giorni interi di consumi registrati.",
+  "solar_bar": "{from} - {to}: avanzano {kwh}",
+  "solar_note": "Le barre chiare sono la produzione attesa dei pannelli, quelle vive ciò che avanza. Una stima, dalla previsione della tua plancia Energia e dai tuoi consumi abituali. La batteria si carica per prima.",
+  "job_solar": ", {kwh} dal sole",
+  "best_note_solar": "Risparmio rispetto a partire ora. Il sole conta per quanto renderebbe venderlo."
 }

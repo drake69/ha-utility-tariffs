@@ -9,6 +9,8 @@ from __future__ import annotations
 import math
 from dataclasses import replace
 from datetime import datetime, timedelta
+from decimal import Decimal
+from typing import Literal
 
 from utility_tariffs_lib.tariff import PriceSlot, Window, WindowSearch, find_window
 from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
@@ -37,20 +39,39 @@ def current_window(
     earliest start is rounded up to the engine's half-hour grid, so a window never begins at an
     odd minute that only comes from the time of the search.
     """
-    duration = timedelta(minutes=minutes)
-    search = WindowSearch(
-        duration=duration,
-        highest=highest,
-        earliest_start=_on_grid(now - duration + MIN_REMAINING),
+    return _best(data, now, WindowSearch(timedelta(minutes=minutes), highest=highest))
+
+
+def best_export_window(data: TariffData, now: datetime, minutes: int) -> Window | None:
+    """The window that pays most for what is sold, under way or still to come.
+
+    None when every price in the search is the same, because then no time is better than another."""
+    end = end_of_tomorrow(data, now)
+    prices = {slot.export_price for slot in data.slots if slot.end > now and slot.start < end}
+    if len(prices) < 2:  # noqa: PLR2004
+        return None
+    return _best(data, now, WindowSearch(timedelta(minutes=minutes), "export", highest=True))
+
+
+def _best(data: TariffData, now: datetime, search: WindowSearch) -> Window | None:
+    """What *search* finds from the windows that are not over to the end of tomorrow."""
+    window = find_window(data.slots, replace(
+        search,
+        earliest_start=_on_grid(now - search.duration + MIN_REMAINING),
         latest_end=end_of_tomorrow(data, now),
-    )
-    window = find_window(data.slots, search)
+    ))
     if window is None:
         return None
-    return replace(window, end=_run_end(data.slots, window))
+    return replace(window, end=_run_end(data.slots, window, search.flow))
 
 
-def _run_end(slots: tuple[PriceSlot, ...], window: Window) -> datetime:
+def price_of(slot: PriceSlot, flow: Literal["import", "export"]) -> Decimal:
+    return slot.export_price if flow == "export" else slot.import_price
+
+
+def _run_end(
+    slots: tuple[PriceSlot, ...], window: Window, flow: Literal["import", "export"]
+) -> datetime:
     """The end of the unbroken run of the window's price that the window sits in.
 
     The search finds a fixed length, so a window inside a longer band would end part way through
@@ -61,9 +82,9 @@ def _run_end(slots: tuple[PriceSlot, ...], window: Window) -> datetime:
     for slot in slots:
         if price is None:
             if slot.start <= window.start < slot.end:
-                price = slot.import_price
+                price = price_of(slot, flow)
                 end = max(end, slot.end)
-        elif slot.start <= end and slot.import_price == price:
+        elif slot.start <= end and price_of(slot, flow) == price:
             end = max(end, slot.end)
         elif slot.start > end:
             break

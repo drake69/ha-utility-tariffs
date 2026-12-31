@@ -22,6 +22,8 @@ Each followed tariff is one device. Prices are in the tariff's currency per kWh.
 | Cheaper periods today | How many half hours of today cost less than now, off until you enable it. Unknown until the day is priced in full |
 | Lowest, highest and average import and export price tomorrow | The same figures for tomorrow, all off until you enable them. They are unknown until tomorrow's prices are all held, so a price-feed tariff shows nothing until the feed publishes the whole day, and never a guess |
 | Cheapest window start and end, Dearest window start, Cheapest window active | The best stretch of the length set in the options, from now to the end of tomorrow. The window starts at its earliest best time and ends where that price stops changing, so a window inside a long band ends with the band |
+| Export rate band, Next export price, Best export start and end, Best export time active | Electricity only. The name of the export band in force, the next different export price (attribute `starts` says when), and the time from now to the end of tomorrow that pays most for the length set in the options. It ends where that price changes. Off until you enable them on a plan that pays one export price all day, where the best time stays unknown |
+| Network rate band, Supplier rate band, Network import price, Supplier import price | Only for a network plan and a supply plan together. Each plan's own band and price, which the other price sensors add. Attributes: `cheapest` (whether this is that plan's lowest price of today and tomorrow), `next_start`, `next_band` and `next_price` |
 | Off-peak | On while the tariff's lowest import price is in force. Off-peak means that lowest price only, not every band below the day's average, so a three-band tariff is off-peak in its cheapest band alone. Its attributes `current_start`, `current_end`, `next_start` and `next_end` hold the times. Unavailable, not off, for a tariff with one price all day and for one that follows a price feed |
 | Negative price | Only for a tariff on a price feed. On while the import price in force is below zero, so a load can run and be paid for it. Unavailable when no price is held for now |
 | Price spike | Only for a tariff on a price feed. On while the price is high and at least twice the middle price for this time of day over the past days (the prices known ahead until a week of history is held), so a load can be stopped when the price runs away from its usual level. A regular daily peak is not a spike. Unavailable when no price is held for now or too little is known to rate it |
@@ -60,6 +62,24 @@ The `set_bill_end` action saves the last day of a bill that came (`last_day`), w
 give one (`amount`). `replaces` is the last day shown before, when you move a bill you already
 corrected. `remove_bill_end` goes back to the estimate. See
 [bills that end early or late](configuration.md#bills-that-end-early-or-late).
+
+The `get_solar_surplus` action returns the solar energy expected to be to spare, by half hour, with
+the advice below. Give `energy` (kWh) and `duration` to get the best time to run something
+(`best_time`), with the sun counted at what selling it would pay.
+
+### Solar to spare
+
+Made when the Energy dashboard has a [solar forecast](features.md#solar-to-spare) and the tariff has
+an import meter. Unknown until three whole days of use are recorded.
+
+| Entity | Meaning |
+| --- | --- |
+| Solar surplus left today, Solar surplus tomorrow | The kWh expected beyond what the home uses and the battery takes. Attribute `forecast` on the first lists each half hour from now to the end of tomorrow: `start`, `solar_kwh`, `used_kwh` and `spare_kwh`. It is not kept in the history |
+| Solar surplus expected now | The average power to spare in this half hour, in kW |
+| Solar surplus start, Solar surplus end | The stretch with the most to spare, today if any is left, else tomorrow |
+| Solar surplus level | `none`, `low` or `high` for this half hour. High is 1 kW or more |
+| Solar surplus advice | `use_now`, `use_later`, `sell` or `none`. Attributes: `sold_for` (what a kWh to spare earns), `cheapest_to_buy` (the lowest import price in the same days) and `gain_per_kwh_used` (the difference) |
+| Solar surplus expected | On in a half hour with 0.1 kWh or more to spare |
 
 ### Charting the prices
 

@@ -583,5 +583,17 @@
   "pill_water": "Água quente",
   "pill_heating": "Aquecimento",
   "kind_vent": "Ventilação sempre ligada",
-  "kind_net": "Router, rede ou servidor"
+  "kind_net": "Router, rede ou servidor",
+  "solar_title": "Sol a mais",
+  "solar_left": "Resta hoje",
+  "solar_tomorrow": "Amanhã",
+  "solar_use_now": "Tem excedente solar agora. Cada kWh que usar poupa {gain} face à hora mais barata para comprar.",
+  "solar_use_later": "O maior excedente é das {start} às {end}. Cada kWh usado nessa altura poupa {gain} face à hora mais barata para comprar.",
+  "solar_sell": "Vender rende pelo menos o que custa a hora mais barata. Venda o excedente e ligue os aparelhos na hora mais barata.",
+  "solar_none": "Não se prevê excedente solar hoje nem amanhã.",
+  "solar_waiting": "A previsão solar foi encontrada. O excedente aparece aqui depois de três dias completos do seu consumo registados.",
+  "solar_bar": "{from} às {to}: {kwh} a mais",
+  "solar_note": "As barras claras são o que os painéis devem produzir, as vivas o que sobra. Uma estimativa, a partir da previsão do seu painel Energia e do seu consumo habitual. A bateria enche primeiro.",
+  "job_solar": ", {kwh} do sol",
+  "best_note_solar": "Poupança face a começar agora. O solar conta pelo que renderia vendê-lo."
 }

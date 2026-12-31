@@ -28,6 +28,7 @@ from .const import (
     FUEL_TITLES,
     METER_TARGETS,
     SERVICE_CUSTOM,
+    SERVICE_ELECTRICITY,
     SERVICE_FILES_URL,
     SERVICE_GAS,
     SERVICE_URL,
@@ -48,6 +49,7 @@ from .plan_memory import counted_since
 from .plan_ranker import PlanRanker
 from .services import async_register_services
 from .slot_length import use_slot_seconds
+from .solar_forecast import solar_of
 from .strategy import async_register_strategy, async_remove_resource
 from .units import MAX_RISE_PER_HOUR
 from .use_setup import SetupStore
@@ -170,6 +172,8 @@ async def _async_start_accounting(
     if peak_entity := fuel.options.get(CONF_PEAK_METER):
         coordinator.peak_meter = PeakMeter(coordinator, store, peak_entity, max_rise)
         entry.async_on_unload(coordinator.peak_meter.async_start())
+    if fuel.service == SERVICE_ELECTRICITY:
+        entry.async_on_unload(solar_of(coordinator).async_start())
     if fuel.service != SERVICE_CUSTOM:  # no store plans, and no Energy dashboard costs
         _async_keep_comparisons(hass, entry, coordinator)
     entry.async_create_background_task(

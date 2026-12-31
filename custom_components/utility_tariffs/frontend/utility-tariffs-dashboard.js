@@ -13,6 +13,7 @@ import {
 } from "./utility-tariffs-tile.js";
 import { SKIES, POWER_CSS, moment, momentsOf, pageIcon, powerPicture, record } from "./utility-tariffs-power.js";
 import { DEVICES_CSS, face, front, followed, relive, carsPart, warmPart, runsPart, tipsPart, saveCard, lookChoice, lookChange } from "./utility-tariffs-devices.js";
+import { SOLAR_CSS, solarBody } from "./utility-tariffs-solar.js";
 import { USES_CSS, usesColumn, useChange } from "./utility-tariffs-uses.js";
 
 const CARD = "utility-tariffs-dashboard";
@@ -356,6 +357,12 @@ function bestCard(view, count, more) {
   const { st } = view;
   if (!view.tile.best_times?.length || st.old) return "";
   return card(view.say("best"), bestTimes(st, count, true), more ? { more: view.say("see_more"), page: "prices" } : {});
+}
+
+/* What the panels will have to spare, for a home whose Energy dashboard has a solar forecast. */
+function solarCard(view, more) {
+  const body = view.st.old ? "" : solarBody(view);
+  return body && card(view.say("solar_title"), body, more ? { more: view.say("see_more"), page: "prices" } : {});
 }
 
 function billSoFarCard(view) {
@@ -898,8 +905,8 @@ function usesCards(view) {
 }
 
 const DRAW = {
-  overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), bestCard(view, 3, true), topDevicesCard(view)) + unsetCard(view),
-  prices: (view) => grid(priceCard(view, true), bestCard(view, 5, false), ratesCard(view), changesCard(view)),
+  overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), solarCard(view, true), bestCard(view, 3, true), topDevicesCard(view)) + unsetCard(view),
+  prices: (view) => grid(priceCard(view, true), solarCard(view, false), bestCard(view, 5, false), ratesCard(view), changesCard(view)),
   home: (view) => grid(devicesCard(view), deviceWaysCard(view), savedCard(view), sourcesCard(view), savedDaysCard(view), useCard(view), todayCard(view, false), heatCard(view)) + unsetCard(view),
   bills: (view) => dateAsk(view) + loose(stackOf(linesCard(view), datesCard(view)), stackOf(daysCard(view), stackCard(view))),
   plan: (view) => loose(stackOf(ranksCard(view), waysCard(view)), switchCard(view)),
@@ -1409,7 +1416,7 @@ class TariffDashboard extends HTMLElement {
     const replay = stops.length ? `<div class="replay"><button type="button" data-do="play" aria-label="${view.text(this.playing ? "pause" : "replay")}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="${this.playing ? "M6 4h4v14H6zM13 4h4v14h-4z" : "M6 3l12 8-12 8z"}"/></svg></button><span>${esc(st.voice.clock(day ? stops[0] : stops[0] - HOUR))}</span><input type="range" data-do="slide" min="0" max="${stops.length}" step="1" value="${index}" aria-label="${view.text("replay")}" aria-valuetext="${esc(`${st.voice.clock(st.shown)}, ${st.big} ${st.unit}`)}"><span class="clock">${esc(clock)}</span></div>` : "";
     const nav = pages.length > 1 ? `<nav aria-label="${view.text("pages")}">${pages.map((key) => `<button type="button" data-do="page" data-v="${key}" ${key === page ? 'aria-current="page"' : ""}>${pageIcon(key)}<span>${view.text(phone && key === "home" ? "page_home_short" : `page_${key}`)}</span></button>`).join("")}</nav>` : "";
     const held = root.activeElement, mark = held?.id ? `#${CSS_.escape(held.id)}` : held?.dataset.do ? `[data-do="${held.dataset.do}"]${held.dataset.v === undefined ? "" : `[data-v="${CSS_.escape(held.dataset.v)}"]`}` : held?.matches?.("summary") ? `[data-key="${held.parentElement.dataset.key}"] > summary` : null;
-    root.innerHTML = `<style>${CSS}${POWER_CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="height:${top.h}px">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
+    root.innerHTML = `<style>${CSS}${POWER_CSS}${SOLAR_CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="height:${top.h}px">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
     this.unfold();
     if (mark) root.querySelector(mark)?.focus({ preventScroll: true });
     back();

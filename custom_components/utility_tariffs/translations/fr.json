@@ -1000,6 +1000,62 @@
       },
       "day_class_forecast": {
         "name": "Prévision du type de jour"
+      },
+      "export_band": {
+        "name": "Tranche tarifaire de rachat"
+      },
+      "next_export_price": {
+        "name": "Prochain prix de rachat"
+      },
+      "best_export_start": {
+        "name": "Début du meilleur moment pour vendre"
+      },
+      "best_export_end": {
+        "name": "Fin du meilleur moment pour vendre"
+      },
+      "network_band": {
+        "name": "Tranche tarifaire du réseau"
+      },
+      "supply_band": {
+        "name": "Tranche tarifaire du fournisseur"
+      },
+      "network_import_price": {
+        "name": "Prix d'achat du réseau"
+      },
+      "supply_import_price": {
+        "name": "Prix d'achat du fournisseur"
+      },
+      "solar_surplus_left_today": {
+        "name": "Surplus solaire restant aujourd'hui"
+      },
+      "solar_surplus_tomorrow": {
+        "name": "Surplus solaire demain"
+      },
+      "solar_surplus_now": {
+        "name": "Surplus solaire attendu maintenant"
+      },
+      "solar_surplus_start": {
+        "name": "Début du surplus solaire"
+      },
+      "solar_surplus_end": {
+        "name": "Fin du surplus solaire"
+      },
+      "solar_surplus_level": {
+        "name": "Niveau du surplus solaire",
+        "state": {
+          "none": "Aucun",
+          "low": "Faible",
+          "high": "Élevé"
+        }
+      },
+      "solar_surplus_advice": {
+        "name": "Conseil pour le surplus solaire",
+        "state": {
+          "use_now": "À utiliser maintenant",
+          "use_later": "À utiliser plus tard",
+          "sell": "À vendre",
+          "none": "Aucun surplus"
+        }
       }
     },
     "binary_sensor": {
@@ -1026,6 +1082,12 @@
       },
       "price_spike": {
         "name": "Pic de prix"
+      },
+      "best_export_active": {
+        "name": "Meilleur moment pour vendre en cours"
+      },
+      "solar_surplus_active": {
+        "name": "Surplus solaire attendu"
       }
     },
     "number": {
@@ -2036,6 +2098,24 @@
           "description": "Lequel de vos propres services, par son nom."
         }
       }
+    },
+    "get_solar_surplus": {
+      "name": "Obtenir le surplus solaire",
+      "description": "Renvoie l'énergie solaire en surplus attendue pour le reste de la journée et demain, par demi-heure, et s'il vaut mieux l'utiliser ou la vendre. Indiquez une énergie et une durée pour obtenir le meilleur moment pour faire fonctionner un appareil.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "L'entrée du tarif à lire."
+        },
+        "energy": {
+          "name": "Énergie",
+          "description": "L'énergie consommée, en kWh."
+        },
+        "duration": {
+          "name": "Durée",
+          "description": "La durée de fonctionnement."
+        }
+      }
     }
   },
   "selector": {
@@ -2229,6 +2309,9 @@
     },
     "bill_end_not_saved": {
       "message": "Aucune facture n'est enregistrée avec ce dernier jour."
+    },
+    "no_solar_forecast": {
+      "message": "Aucune prévision solaire trouvée. Choisissez-en une pour vos panneaux dans les réglages du tableau de bord Énergie, et indiquez un compteur d'achat dans les options."
     }
   },
   "issues": {

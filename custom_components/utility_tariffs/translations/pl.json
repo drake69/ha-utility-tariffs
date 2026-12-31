@@ -1000,6 +1000,62 @@
       },
       "day_class_forecast": {
         "name": "Prognoza typu dnia"
+      },
+      "export_band": {
+        "name": "Przedział stawki eksportu"
+      },
+      "next_export_price": {
+        "name": "Następna cena eksportu"
+      },
+      "best_export_start": {
+        "name": "Początek najlepszej pory na eksport"
+      },
+      "best_export_end": {
+        "name": "Koniec najlepszej pory na eksport"
+      },
+      "network_band": {
+        "name": "Przedział stawki sieci"
+      },
+      "supply_band": {
+        "name": "Przedział stawki sprzedawcy"
+      },
+      "network_import_price": {
+        "name": "Cena importu od operatora sieci"
+      },
+      "supply_import_price": {
+        "name": "Cena importu od sprzedawcy"
+      },
+      "solar_surplus_left_today": {
+        "name": "Nadwyżka ze słońca do końca dnia"
+      },
+      "solar_surplus_tomorrow": {
+        "name": "Nadwyżka ze słońca jutro"
+      },
+      "solar_surplus_now": {
+        "name": "Spodziewana nadwyżka ze słońca teraz"
+      },
+      "solar_surplus_start": {
+        "name": "Początek nadwyżki ze słońca"
+      },
+      "solar_surplus_end": {
+        "name": "Koniec nadwyżki ze słońca"
+      },
+      "solar_surplus_level": {
+        "name": "Poziom nadwyżki ze słońca",
+        "state": {
+          "none": "Brak",
+          "low": "Niski",
+          "high": "Wysoki"
+        }
+      },
+      "solar_surplus_advice": {
+        "name": "Porada o nadwyżce ze słońca",
+        "state": {
+          "use_now": "Zużyj teraz",
+          "use_later": "Zużyj później",
+          "sell": "Sprzedaj",
+          "none": "Brak nadwyżki"
+        }
       }
     },
     "binary_sensor": {
@@ -1026,6 +1082,12 @@
       },
       "price_spike": {
         "name": "Skok ceny"
+      },
+      "best_export_active": {
+        "name": "Trwa najlepsza pora na eksport"
+      },
+      "solar_surplus_active": {
+        "name": "Spodziewana nadwyżka ze słońca"
       }
     },
     "number": {
@@ -2036,6 +2098,24 @@
           "description": "Które z twoich własnych mediów, według nazwy."
         }
       }
+    },
+    "get_solar_surplus": {
+      "name": "Pobierz nadwyżkę ze słońca",
+      "description": "Zwraca energię słoneczną, której nadwyżka jest spodziewana do końca dnia i jutro, co pół godziny, oraz czy lepiej ją zużyć, czy sprzedać. Podaj energię i czas trwania, aby poznać najlepszą porę na uruchomienie czegoś.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do odczytu."
+        },
+        "energy": {
+          "name": "Energia",
+          "description": "Ile energii zużywa, w kWh."
+        },
+        "duration": {
+          "name": "Czas trwania",
+          "description": "Jak długo pracuje."
+        }
+      }
     }
   },
   "selector": {
@@ -2229,6 +2309,9 @@
     },
     "bill_end_not_saved": {
       "message": "Nie ma zapisanego rachunku z takim ostatnim dniem."
+    },
+    "no_solar_forecast": {
+      "message": "Nie znaleziono prognozy słonecznej. Wybierz ją dla swoich paneli w ustawieniach panelu Energia i ustaw licznik importu w opcjach."
     }
   },
   "issues": {
