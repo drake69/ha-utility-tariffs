@@ -49,7 +49,6 @@ def price_attributes(data: TariffData, now: datetime, flow: Flow) -> dict[str, A
     `raw_today` and `raw_tomorrow` follow the shape the Nordpool integration publishes, so a
     cheapest-hours blueprint or chart written for it reads this sensor too. `forecast` is the
     list evcc takes from a custom tariff. Tomorrow's list is empty until its whole day is priced.
-    `currency` completes the Nordpool shape: HAEO only takes the lists as prices when it is there.
     """
     midnight = _local_midnight(data, now)
     tomorrow = midnight + timedelta(days=1)
@@ -57,7 +56,6 @@ def price_attributes(data: TariffData, now: datetime, flow: Flow) -> dict[str, A
     valid = stats is not None and stats.complete
     return {
         "unit": price_unit(data.definition),
-        "currency": data.definition.currency,
         "raw_today": _rows(data, (midnight, tomorrow), flow, iso=False),
         "raw_tomorrow": _rows(data, (tomorrow, tomorrow + timedelta(days=1)), flow, iso=False)
         if valid
