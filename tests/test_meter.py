@@ -195,6 +195,42 @@ def test_power_forgets_readings_older_than_the_window() -> None:
     assert tracker.power_kw() == 0.0
 
 
+def _in_tenths(tracker: RiseTracker, kw: float, seconds: tuple[int, int]) -> None:
+    """Read each minute a meter that counts in tenths of a kWh, under a steady load."""
+    first, last = seconds
+    each = 360 / kw  # seconds between two steps
+    for read in range(first, last + 1, 60):
+        steps = int(read / each)
+        changed = T0 + timedelta(seconds=steps * each)
+        tracker.update(100 + steps / 10, T0 + timedelta(seconds=read), changed)
+
+
+@pytest.mark.parametrize("kw", [0.7, 2.3, 6.7, 7.1])
+def test_a_meter_that_counts_in_tenths_tells_its_real_power(kw: float) -> None:
+    tracker = RiseTracker()
+    _in_tenths(tracker, kw, (0, 1500))
+
+    assert tracker.power_kw() == pytest.approx(kw, rel=0.01)
+
+
+def test_one_step_of_a_coarse_meter_is_not_a_power_yet() -> None:
+    tracker = RiseTracker()
+    _in_tenths(tracker, 6.7, (0, 60))
+    assert tracker.power_kw() is None  # it would have read as exactly 6 kW
+
+    _in_tenths(tracker, 6.7, (120, 120))
+    assert tracker.power_kw() == pytest.approx(6.7, rel=0.01)
+
+
+def test_the_power_falls_when_the_next_step_is_overdue() -> None:
+    tracker = RiseTracker()
+    _in_tenths(tracker, 6, (0, 600))
+    for minute in range(11, 31):
+        tracker.update(101.0, T0 + timedelta(minutes=minute), T0 + timedelta(minutes=10))
+
+    assert tracker.power_kw() == pytest.approx(0.3)  # under a tenth in twenty minutes
+
+
 def test_a_meter_reset_restarts_the_power() -> None:
     tracker = RiseTracker()
     tracker.update(100.0, T0)

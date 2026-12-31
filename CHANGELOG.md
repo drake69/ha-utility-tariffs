@@ -3,6 +3,14 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b6
+
+**Fixes**
+
+- **The home no longer uses less than its car.** A meter that counts in steps of 0.1 kWh read as exactly 6.0 kW when it stepped once in a minute, whatever the real power. The power now comes from the moment of each step. The picture also counts what your devices draw right away, while the meters catch up. **Cost rate** is more accurate for the same reason.
+- The labels of the grid, solar, the home and the battery stay in the picture after a restart. They went until each meter had moved.
+- On a phone, the solar label no longer touches the text above it, and the battery is not covered by its label.
+
 ## 1.12.0b5
 
 This beta says what your water, gas and heating oil went on, how long the oil tank lasts, and how to use less. Tell us if heating and hot water are split wrong, if your boiler was not found, or if advice makes no sense for your home.

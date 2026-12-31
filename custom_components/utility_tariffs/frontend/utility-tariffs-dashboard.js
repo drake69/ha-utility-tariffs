@@ -321,7 +321,7 @@ function banner(view, page, width, replay) {
   const stats = b.stats.map((x) => `<span class="stat"><span class="l">${esc(x.label)}</span><span class="v">${esc(x.value)}</span></span>`).join("");
   const words = `<div class="words"><h1 class="lead">${esc(b.lead)}</h1><span class="big">${esc(b.big)}${b.unit ? `<span class="unit">${esc(b.unit)}</span>` : ""}</span>${b.flow}${b.until || b.pill ? `<span class="until">${b.pill}${esc(b.until)}</span>` : ""}</div>`;
   const foot = Boolean(stats || replay);
-  if (st.electricity) return { top: `<div class="hero${st.old ? " old" : ""}" style="background:${SKIES[st.light]}">${words}${powerPicture(st, phone)}</div>`, stats, h: phone ? 332 : 262, foot };
+  if (st.electricity) return { top: `<div class="hero${st.old ? " old" : ""}" style="background:${SKIES[st.light]}">${words}${powerPicture(st, phone)}</div>`, stats, h: phone ? null : 262, foot };
   const h = phone ? 200 : 164, pic = scene(st, { w: width, h, s: phone ? 0.95 : 1.4, ...(phone ? { east: 0.86 } : {}) }); // beside the words, not under them
   return { top: `${pic.svg}${words}`, stats, h, foot };
 }
@@ -1416,7 +1416,7 @@ class TariffDashboard extends HTMLElement {
     const replay = stops.length ? `<div class="replay"><button type="button" data-do="play" aria-label="${view.text(this.playing ? "pause" : "replay")}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="${this.playing ? "M6 4h4v14H6zM13 4h4v14h-4z" : "M6 3l12 8-12 8z"}"/></svg></button><span>${esc(st.voice.clock(day ? stops[0] : stops[0] - HOUR))}</span><input type="range" data-do="slide" min="0" max="${stops.length}" step="1" value="${index}" aria-label="${view.text("replay")}" aria-valuetext="${esc(`${st.voice.clock(st.shown)}, ${st.big} ${st.unit}`)}"><span class="clock">${esc(clock)}</span></div>` : "";
     const nav = pages.length > 1 ? `<nav aria-label="${view.text("pages")}">${pages.map((key) => `<button type="button" data-do="page" data-v="${key}" ${key === page ? 'aria-current="page"' : ""}>${pageIcon(key)}<span>${view.text(phone && key === "home" ? "page_home_short" : `page_${key}`)}</span></button>`).join("")}</nav>` : "";
     const held = root.activeElement, mark = held?.id ? `#${CSS_.escape(held.id)}` : held?.dataset.do ? `[data-do="${held.dataset.do}"]${held.dataset.v === undefined ? "" : `[data-v="${CSS_.escape(held.dataset.v)}"]`}` : held?.matches?.("summary") ? `[data-key="${held.parentElement.dataset.key}"] > summary` : null;
-    root.innerHTML = `<style>${CSS}${POWER_CSS}${SOLAR_CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="height:${top.h}px">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
+    root.innerHTML = `<style>${CSS}${POWER_CSS}${SOLAR_CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="${top.h === null ? "" : `height:${top.h}px`}">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
     this.unfold();
     if (mark) root.querySelector(mark)?.focus({ preventScroll: true });
     back();
