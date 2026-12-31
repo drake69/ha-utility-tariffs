@@ -1088,6 +1088,9 @@
       },
       "solar_surplus_active": {
         "name": "Excedente solar previsto"
+      },
+      "price_window_active": {
+        "name": "Horas a preço especial"
       }
     },
     "number": {
@@ -1895,6 +1898,88 @@
         }
       }
     },
+    "set_price_window": {
+      "name": "Indicar horas a outro preço",
+      "description": "Indica horas em que o seu comercializador cobra um preço diferente do tarifário: grátis, mais barato ou mais caro. Os preços, as horas mais baratas, os custos e a fatura seguem-no. Um período com o mesmo início é substituído.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarifário",
+          "description": "O tarifário a pesquisar."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifário usar: eletricidade, gás ou água. Eletricidade se for omitido."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Início",
+          "description": "Quando começa, à hora certa ou à meia hora."
+        },
+        "end": {
+          "name": "Fim",
+          "description": "Quando termina, à hora certa ou à meia hora."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "O nome na fatura e como período. Opcional."
+        },
+        "percent_off": {
+          "name": "Percentagem de desconto",
+          "description": "Quanto se tira ao preço de um kWh. 100, ou nada preenchido, é grátis."
+        },
+        "price": {
+          "name": "Preço",
+          "description": "Quanto custa um kWh nestas horas, tudo incluído, em vez de uma percentagem."
+        },
+        "covers": {
+          "name": "O que cobre",
+          "description": "O preço inteiro de um kWh, ou só a energia do seu comercializador, quando continua a pagar as redes e os impostos."
+        }
+      }
+    },
+    "remove_price_window": {
+      "name": "Remover horas a outro preço",
+      "description": "Esquece horas que indicou, e voltam a custar o que diz o tarifário.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarifário",
+          "description": "O tarifário a pesquisar."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifário usar: eletricidade, gás ou água. Eletricidade se for omitido."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Início",
+          "description": "O início das horas a esquecer."
+        }
+      }
+    },
+    "get_price_windows": {
+      "name": "Obter horas a outro preço",
+      "description": "Lista as horas que indicou, passadas e futuras.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarifário",
+          "description": "O tarifário a pesquisar."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifário usar: eletricidade, gás ou água. Eletricidade se for omitido."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
     "get_prices": {
       "name": "Obter preços",
       "description": "Devolve o preço de importação e exportação de cada período num intervalo, em todas as revisões que o repositório contém. Para um tarifário num feed de preços, para onde os preços estão publicados e indica-o.",
@@ -2154,6 +2239,12 @@
         "custom": "Your own utility"
       }
     },
+    "price_window_covers": {
+      "options": {
+        "all": "O preço inteiro",
+        "energy": "Só a energia"
+      }
+    },
     "weekday": {
       "options": {
         "mon": "Segunda-feira",
@@ -2212,6 +2303,8 @@
         "summary_last_bill": "A última fatura teria sido mais barata com {plan}, {saving} a menos.",
         "year_yours": "Nos próximos doze meses, com descontos incluídos, o seu tarifário é o mais barato.",
         "year_other": "Nos próximos doze meses, com descontos incluídos, uma fatura típica seria mais barata com {plan}, {saving} a menos.",
+        "free_hours": "Horas grátis",
+        "special_hours": "Preço especial",
         "after_yours": "Quando os descontos terminarem, o seu tarifário é o mais barato.",
         "after_other": "Quando os descontos terminarem, {plan} é o mais barato."
       }
@@ -2309,6 +2402,21 @@
     },
     "bill_end_not_saved": {
       "message": "Não há nenhuma fatura guardada com esse último dia."
+    },
+    "price_window_overlap": {
+      "message": "Estas horas sobrepõem-se a outras que indicou. Remova essas primeiro."
+    },
+    "price_window_half_hours": {
+      "message": "Use um início e um fim à hora certa ou à meia hora."
+    },
+    "price_window_name": {
+      "message": "O seu tarifário tem um período com esse nome. Escolha outro nome."
+    },
+    "price_window_not_saved": {
+      "message": "Não há horas guardadas com esse início."
+    },
+    "price_window_energy_price": {
+      "message": "Um preço fixo é para o kWh inteiro. Retire o preço, ou deixe-o cobrir tudo."
     },
     "no_solar_forecast": {
       "message": "Não foi encontrada nenhuma previsão solar. Escolha uma para os seus painéis nas definições do painel Energia e defina um contador de importação nas opções."

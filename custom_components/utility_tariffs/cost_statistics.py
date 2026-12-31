@@ -12,7 +12,8 @@ checkpoint. A rebuild redoes every day the history holds, which is what a histor
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from collections.abc import Sequence
+from dataclasses import dataclass, replace
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any, Literal
@@ -27,14 +28,15 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 from homeassistant.util import slugify
 from utility_tariffs_lib.tariff import (
+    OneOffPrice,
     PeriodRules,
     PriceSlot,
     PriceStep,
     Revision,
     band_at,
     feed_of,
-    price_steps,
-    price_timeline,
+    one_off_at,
+    paid_steps,
     priced_by_usage,
     series_runs,
     standing_charge_per_day,
@@ -56,6 +58,7 @@ from .cost_hours import (
 from .pair import merge_slots
 from .plan_reader import feed_names
 from .price_rebuild import first_priced_day, plans_followed, revisions_since
+from .price_windows import Timeline, timeline_over, windowed, windows_by_plan
 from .tier import add_steps
 
 if TYPE_CHECKING:
@@ -199,7 +202,7 @@ class CostStatistics:
         def period_first(day: date) -> date:
             return bill_bounds(data.definition, rules, day)[0]
 
-        tables = _Tables(plans, rules)
+        tables = _Tables(plans, rules, windows_by_plan(coordinator))
         history = accountant.store.history
         begin = period_first(first)
         before = history.between(begin, first - timedelta(days=1)) if begin < first else []
@@ -265,13 +268,18 @@ class CostStatistics:
         missing: set[date] = set()
         plans, slots = [], []
         try:
-            for plan in plans_followed(coordinator):
+            for plan, windows in zip(
+                plans_followed(coordinator), windows_by_plan(coordinator), strict=True
+            ):
                 revisions = await revisions_since(coordinator, first, today, plan)
                 area = plan[3] if plan else coordinator.fuel.data[CONF_AREA]
                 runs, gaps = await self._published(revisions, area, (first, today))
                 missing |= gaps
                 plans.append(revisions)
-                slots.append(await self._timeline(revisions, runs, (first, today)))
+                timeline = self._timeline(runs, (first, today))
+                slots.append(await self._hass.async_add_executor_job(
+                    windowed, timeline, revisions, windows
+                ))
         except (StoreError, OSError, ValueError, KeyError, TypeError) as err:
             _LOGGER.warning("Cost statistics skipped, the prices could not be read: %s", err)
             return None
@@ -293,39 +301,44 @@ class CostStatistics:
             runs[name] = series_runs(docs)
         return runs, missing
 
-    async def _timeline(
-        self, revisions: list[Revision], runs: dict[str, Any], days: tuple[date, date]
-    ) -> tuple[PriceSlot, ...]:
+    def _timeline(self, runs: dict[str, Any], days: tuple[date, date]) -> Timeline:
         data = self._coordinator.data
         zone = data.definition.timezone
         start = datetime.combine(days[0], time.min, zone)
         end = datetime.combine(days[1] + timedelta(days=1), time.min, zone)
-        return await self._hass.async_add_executor_job(
-            price_timeline, revisions, start, end, runs, data.is_holiday
-        )
+        return timeline_over((start, end), runs, data.is_holiday)
 
 
 class _Tables:
     """The price steps in force at a moment, each table worked out once. A pair's are added."""
 
-    def __init__(self, plans: list[list[Revision]], rules: PeriodRules) -> None:
-        self._plans = plans
-        self._rules = rules
-        self._held: dict[tuple[int, str], tuple[PriceStep, ...] | None] = {}
+    def __init__(
+        self, plans: list[list[Revision]], rules: PeriodRules,
+        windows: Sequence[Sequence[OneOffPrice]],
+    ) -> None:
+        self._plans = [
+            (revisions, replace(rules, one_offs=offers))
+            for revisions, offers in zip(plans, windows, strict=True)
+        ]
+        self._held: dict[tuple[int, str, datetime | None], tuple[PriceStep, ...] | None] = {}
 
     def at(self, moment: datetime) -> tuple[PriceStep, ...] | None:
         """None where a plan's price is not a step table, so the price of the band is used."""
-        tables = [self._table(revisions, moment) for revisions in self._plans]
+        tables = [self._table(revisions, rules, moment) for revisions, rules in self._plans]
         held = [table for table in tables if table is not None]
         return add_steps(held) if len(held) == len(tables) else None
 
-    def _table(self, revisions: list[Revision], moment: datetime) -> tuple[PriceStep, ...] | None:
+    def _table(
+        self, revisions: list[Revision], rules: PeriodRules, moment: datetime
+    ) -> tuple[PriceStep, ...] | None:
         day = moment.astimezone(revisions[0].definition.timezone).date()
         revision = next((r for r in reversed(revisions) if r.first_day <= day), revisions[0])
         definition = revision.definition
-        key = (id(definition), band_at(definition, moment, self._rules.is_holiday))
+        window = one_off_at(rules.one_offs, moment)
+        band = band_at(definition, moment, rules.is_holiday)
+        key = (id(definition), band, None if window is None else window.start)
         if key not in self._held:
-            self._held[key] = price_steps(definition, moment, self._rules)
+            self._held[key] = paid_steps(definition, moment, rules)
         return self._held[key]
 
 

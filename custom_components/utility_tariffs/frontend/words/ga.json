@@ -283,6 +283,7 @@
   "range_needs": "Úsáideann “Le déanamh” an tréimhse a roghnaíonn tú anseo, agus tosaíonn sé leis an gceann is faide ar taifead.",
   "ranks_note": "Úsáid roimhe seo ar phraghsanna an lae inniu, ní réamhaisnéis. Seiceáil téarmaí plean sula n-athraíonn tú.",
   "no_ranks": "Cuirtear pleananna i gcomparáid nuair a bheidh bille iomlán fuinnimh taifeadta.",
+  "ranks_soon": "Tá costas do bhillí ar gach plean á ríomh. D’fhéadfadh sé cúpla nóiméad a thógáil, agus taispeánfar anseo é leis féin.",
   "switch_title": "Dá n-athrófá",
   "switch_note": "{span} ar {plan}, líne ar líne.",
   "yours_head": "Do cheannsa",
@@ -595,5 +596,12 @@
   "solar_bar": "{from} go {to}: {kwh} le spáráil",
   "solar_note": "Is iad na barraí éadroma a bhfuil súil go ndéanfaidh na painéil, agus na barraí geala a bhfuil le spáráil. Meastachán, ón réamhaisnéis ar do dheais Fuinnimh agus ón méid a úsáideann tú de ghnáth. Líontar ceallra ar dtús.",
   "job_solar": ", {kwh} ón ngrian",
-  "best_note_solar": "Coigilteas i gcomparáid le tosú anois. Áirítear an ghrian ag an méid a d’íocfaí as í a dhíol."
+  "best_note_solar": "Coigilteas i gcomparáid le tosú anois. Áirítear an ghrian ag an méid a d’íocfaí as í a dhíol.",
+  "offers_title": "Uaireanta ar phraghas eile",
+  "offers_now": "Anois, go dtí {end}",
+  "offers_span": "{start} go {end}",
+  "offers_free": "Saor in aisce",
+  "offers_off": "{percent} de lascaine",
+  "offers_energy": "{terms}, ar an bhfuinneamh amháin",
+  "offers_note": "Socraithe leis an ngníomh Socraigh uaireanta ar phraghas eile. Cuirtear san áireamh iad sna praghsanna, sna costais agus sa bhille."
 }

@@ -1088,6 +1088,9 @@
       },
       "solar_surplus_active": {
         "name": "Zonneoverschot verwacht"
+      },
+      "price_window_active": {
+        "name": "Uren met speciale prijs"
       }
     },
     "number": {
@@ -1895,6 +1898,88 @@
         }
       }
     },
+    "set_price_window": {
+      "name": "Uren met een andere prijs instellen",
+      "description": "Geeft uren op waarin je leverancier een andere prijs rekent dan je contract: gratis, goedkoper of duurder. De prijzen, de goedkoopste uren, de kosten en de rekening volgen dit. Een periode met hetzelfde begin wordt vervangen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief om in te zoeken."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Begin",
+          "description": "Wanneer het begint, op het hele of halve uur."
+        },
+        "end": {
+          "name": "Einde",
+          "description": "Wanneer het eindigt, op het hele of halve uur."
+        },
+        "name": {
+          "name": "Naam",
+          "description": "Hoe het heet op de rekening en als tariefperiode. Optioneel."
+        },
+        "percent_off": {
+          "name": "Korting in procenten",
+          "description": "Hoeveel er van de prijs van een kWh af gaat. 100, of niets ingevuld, is gratis."
+        },
+        "price": {
+          "name": "Prijs",
+          "description": "Wat een kWh in deze uren kost, alles inbegrepen, in plaats van een percentage."
+        },
+        "covers": {
+          "name": "Wat het dekt",
+          "description": "De hele prijs van een kWh, of alleen de energieprijs van je leverancier, als je nettarieven en belastingen blijft betalen."
+        }
+      }
+    },
+    "remove_price_window": {
+      "name": "Uren met een andere prijs verwijderen",
+      "description": "Vergeet uren die je hebt opgegeven, zodat ze weer kosten wat je contract zegt.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief om in te zoeken."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Begin",
+          "description": "Het begin van de uren die vergeten moeten worden."
+        }
+      }
+    },
+    "get_price_windows": {
+      "name": "Uren met een andere prijs opvragen",
+      "description": "Toont de uren die je hebt opgegeven, voorbij en komend.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief om in te zoeken."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief je gebruikt: stroom, gas of water. Stroom als je niets opgeeft."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
     "get_prices": {
       "name": "Prijzen ophalen",
       "description": "Geeft de afname- en terugleverprijs van elk tijdvak in een bereik, over alle versies die het archief bevat. Bij een tarief op een prijsfeed stopt het waar de prijzen worden gepubliceerd, en dat wordt vermeld.",
@@ -2154,6 +2239,12 @@
         "custom": "Your own utility"
       }
     },
+    "price_window_covers": {
+      "options": {
+        "all": "De hele prijs",
+        "energy": "Alleen de energieprijs"
+      }
+    },
     "weekday": {
       "options": {
         "mon": "Maandag",
@@ -2212,6 +2303,8 @@
         "summary_last_bill": "De vorige rekening zou het goedkoopst zijn geweest op {plan}, {saving} minder.",
         "year_yours": "Over de komende twaalf maanden, kortingen inbegrepen, is uw contract het goedkoopste.",
         "year_other": "Over de komende twaalf maanden, kortingen inbegrepen, zou een gemiddelde rekening het goedkoopst zijn op {plan}, {saving} minder.",
+        "free_hours": "Gratis uren",
+        "special_hours": "Speciale prijs",
         "after_yours": "Zodra de kortingen aflopen, is uw contract het goedkoopste.",
         "after_other": "Zodra de kortingen aflopen, is {plan} het goedkoopste."
       }
@@ -2309,6 +2402,21 @@
     },
     "bill_end_not_saved": {
       "message": "Er is geen rekening opgeslagen met die laatste dag."
+    },
+    "price_window_overlap": {
+      "message": "Deze uren overlappen andere die je hebt opgegeven. Verwijder die eerst."
+    },
+    "price_window_half_hours": {
+      "message": "Gebruik een begin en een einde op het hele of halve uur."
+    },
+    "price_window_name": {
+      "message": "Je contract heeft een tariefperiode met die naam. Kies een andere naam."
+    },
+    "price_window_not_saved": {
+      "message": "Er zijn geen uren opgeslagen met dat begin."
+    },
+    "price_window_energy_price": {
+      "message": "Een vaste prijs geldt voor de hele kWh. Laat de prijs weg, of laat hem alles dekken."
     },
     "no_solar_forecast": {
       "message": "Geen zonneverwachting gevonden. Kies er een voor je panelen in de instellingen van het Energie-dashboard en stel in de opties een afnamemeter in."

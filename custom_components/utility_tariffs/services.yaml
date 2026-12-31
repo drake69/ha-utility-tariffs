@@ -245,6 +245,111 @@ remove_bill_end:
       selector:
         date:
 
+set_price_window:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    service:
+      default: electricity
+      selector:
+        select:
+          options:
+            - electricity
+            - gas
+            - water
+            - custom
+          translation_key: service
+    utility:
+      example: LPG tank
+      selector:
+        text:
+    start:
+      required: true
+      selector:
+        datetime:
+    end:
+      required: true
+      selector:
+        datetime:
+    name:
+      example: Happy hours
+      selector:
+        text:
+    percent_off:
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+          mode: box
+    price:
+      selector:
+        number:
+          min: 0
+          max: 1000
+          step: any
+          mode: box
+    covers:
+      default: all
+      selector:
+        select:
+          options:
+            - all
+            - energy
+          translation_key: price_window_covers
+
+remove_price_window:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    service:
+      default: electricity
+      selector:
+        select:
+          options:
+            - electricity
+            - gas
+            - water
+            - custom
+          translation_key: service
+    utility:
+      example: LPG tank
+      selector:
+        text:
+    start:
+      required: true
+      selector:
+        datetime:
+
+get_price_windows:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: utility_tariffs
+    service:
+      default: electricity
+      selector:
+        select:
+          options:
+            - electricity
+            - gas
+            - water
+            - custom
+          translation_key: service
+    utility:
+      example: LPG tank
+      selector:
+        text:
+
 get_prices:
   fields:
     config_entry_id:
