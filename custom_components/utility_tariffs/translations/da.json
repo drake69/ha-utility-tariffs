@@ -767,6 +767,9 @@
       "gas_import_price": {
         "name": "Gaspris"
       },
+      "gas_price_per_m3": {
+        "name": "Gaspris pr. m³"
+      },
       "gas_import_band": {
         "name": "Gas-takstniveau"
       },

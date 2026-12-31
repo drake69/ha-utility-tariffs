@@ -767,6 +767,9 @@
       "gas_import_price": {
         "name": "Praghas gáis"
       },
+      "gas_price_per_m3": {
+        "name": "Praghas gáis in aghaidh an m³"
+      },
       "gas_import_band": {
         "name": "Banda ráta gháis"
       },

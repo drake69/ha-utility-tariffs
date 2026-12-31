@@ -22,6 +22,9 @@
       "next_import_price": {
         "default": "mdi:arrow-right-bold-circle-outline"
       },
+      "gas_price_per_m3": {
+        "default": "mdi:meter-gas"
+      },
       "previous_import_price": {
         "default": "mdi:arrow-left-bold-circle-outline"
       },

@@ -16,6 +16,7 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 - **Whole bills in Flanders.** Choose your region, your Fluvius area and your supplier's plan. The price and the bill are the two together.
 - **Peak demand today** and **Peak demand this month**, on a plan that charges for your highest power. Each says how much energy the peak took and when it was.
 - **Your meter's own monthly peak.** On a plan that averages the peaks of several months, choose the sensor of your smart meter that gives it, on the Energy meters page. The bill then uses the quarter hours your network bills. The sensor of DSMR Smart Meter and of HomeWizard is filled in for you.
+- **Gas price per m³**, on a gas plan priced per kWh, once the energy in 1 m³ of gas is filled in on the Gas meter page.
 - **What used your water.** Water devices of the Energy dashboard, such as a shower or a garden tap with its own meter, show what they took and cost over the last 10 days, and how much each time. The rest of the home has its own line.
 - **Water that never stops at night.** When water runs in every hour of three nights in a row, the page says how much, and what it costs a month.
 - **Heating and hot water apart**, for gas, heating oil, LPG and heat counted in kWh. One meter counts them all, so its use is split by when your boiler was doing each. The boiler is found by itself when its entities say what they are, and an administrator can choose them under **Set up your boiler**.

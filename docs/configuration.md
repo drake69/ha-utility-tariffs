@@ -226,7 +226,7 @@ A home cannot choose its water supplier, so water has no plan ranking or saving 
 
 ## A gas meter that counts volume
 
-Gas prices are shown per kWh, also where your supplier charges by volume or per MJ. If your gas meter counts m³, ft³ or CCF, choose it on the Gas
+Gas prices are shown per kWh, also where your supplier charges by volume or per MJ. With the energy in 1 m³ filled in, the **Gas price per m³** sensor gives the price of a cubic metre too. If your gas meter counts m³, ft³ or CCF, choose it on the Gas
 meter page and say how much energy is in 1 m³ of gas. There are two ways, so use the one your bill gives:
 
 - **Energy in 1 m³ of gas**, in kWh. Divide the kWh on a bill by the m³ it charged for, for example 1100 kWh for 100 m³ is 11.

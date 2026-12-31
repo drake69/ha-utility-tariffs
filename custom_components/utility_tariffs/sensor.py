@@ -49,6 +49,8 @@ from .forecast_sensor import (
     PriceForecastSensor,
     PriceLevelSensor,
 )
+from .gas_price_sensor import KEY as GAS_VOLUME_PRICE
+from .gas_price_sensor import gas_price_sensors
 from .info_sensor import info_sensors
 from .insight_sensor import PossibleSavingSensor, TariffHistorySensor, UnitCostSensor
 from .last_bill_sensor import LastBillSensor
@@ -344,6 +346,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         if coordinator.service == SERVICE_ELECTRICITY or not _is_export(description.key)
     )
     add_peak_entities(coordinator, add, "sensor")
+    _add_gas_volume_price(coordinator, add)
     add(info_sensors(coordinator))
     add(day_class_sensors(coordinator))
     add(day_class_forecast_sensors(coordinator))
@@ -378,6 +381,13 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         _remove_entities(
             coordinator, ("solar_savings_this_period", "battery_savings_this_period")
         )
+
+
+def _add_gas_volume_price(coordinator: TariffCoordinator, add: AddEntities) -> None:
+    sensors = gas_price_sensors(coordinator)
+    add(sensors)
+    if not sensors:
+        _remove_entities(coordinator, (GAS_VOLUME_PRICE,))
 
 
 def _add_cost_rate(coordinator: TariffCoordinator, add: AddEntities) -> None:
