@@ -283,6 +283,7 @@
   "range_needs": "”At gøre” bruger den periode, du vælger her, og starter med den længste gemte.",
   "ranks_note": "Tidligere forbrug til dagens priser, ikke en prognose. Tjek vilkårene for en aftale, før du skifter.",
   "no_ranks": "Aftaler sammenlignes, når en hel regning er registreret.",
+  "ranks_soon": "Vi beregner, hvad dine regninger ville koste med hver aftale. Det kan tage et par minutter og vises her af sig selv.",
   "switch_title": "Hvis du skiftede",
   "switch_note": "{span} på {plan}, linje for linje.",
   "yours_head": "Din",

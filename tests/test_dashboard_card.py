@@ -302,6 +302,22 @@ const datesShown = Object.fromEntries(Object.keys(WORDS).map((language) => [lang
   refused: dated(language, { ...october, failed: "bill_end_outside" }), saved: dated(language, october, { billed: { confirmed: true, billed: 90, difference: -4, difference_percent: -4.3 } }),
   visitor: dated(language, {}, { ask: "2026-10-31", user: { user: { is_admin: false } } }),
 }]));
+const unranked = (comparing) => {
+  const board = boards.held.e;
+  boards.held.e = { ...board, comparison: null, comparing };
+  const page = drawn("en", "plan").body;
+  boards.held.e = board;
+  return page;
+};
+const waits = { none: unranked(false), soon: unranked(true) };
+const clock = Date.now, asks = [];
+for (const [key, board] of [["soon", { comparison: null, comparing: true }], ["held", { comparison: {}, comparing: true }]]) {
+  Object.assign(boards, { held: { ...boards.held, [key]: board }, asked: { ...boards.asked, [key]: clock() } });
+  Date.now = () => clock() + 25000;
+  await boards.refresh({ callWS: async () => { asks.push(key); return board; } }, key);
+  Date.now = clock;
+}
+waits.asks = asks;
 const wrote = [], dating = new TariffDashboard();
 Object.assign(dating, { config: { tariff: "e", page: "bills" }, page: "bills", bill: "2026-10-31", draw() {}, shadowRoot: { querySelector: () => null } });
 dating._hass = { locale: { language: "en" }, config: { time_zone: "UTC" }, states, callWS: async (message) => { wrote.push(message); if (message.last_day === "2026-12-24") throw Object.assign(new Error("no"), { code: "bill_end_future" }); return message.type.endsWith("board") ? boards.held.e : seen; } };
@@ -313,7 +329,7 @@ await dating.changed({ target: { dataset: { bill: "amount" }, value: "105" } });
 dating.dateClicked("datesave", "");
 await settle(); await settle();
 const datesRun = { shown: datesShown, wrote: wrote.filter((one) => one.type.includes("bill_end")), refusedAs, bill: dating.bill, open: dating.dates.end };
-console.log(JSON.stringify({ dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
+console.log(JSON.stringify({ waits, dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
 """
 
 
@@ -612,6 +628,15 @@ def test_the_plan_page_compares_over_the_range_chosen(card_run: dict[str, Any]) 
     assert "Winter plan on your last bill, Summer plan over 3 bills" in page["body"]
     assert "Keep the battery for the dear hours" in page["body"]
     assert "about 4.1 kWh short" in page["body"]
+
+
+def test_the_plan_page_says_when_plans_are_still_being_compared(card_run: dict[str, Any]) -> None:
+    waits = card_run["waits"]
+
+    assert "once a whole bill of energy is recorded" in waits["none"]
+    assert "Working out what your bills would cost" in waits["soon"]
+    assert "once a whole bill" not in waits["soon"]
+    assert waits["asks"] == ["soon"]  # asked again soon only while there is nothing to show
 
 
 def test_the_home_page_leads_with_what_was_saved(card_run: dict[str, Any]) -> None:
