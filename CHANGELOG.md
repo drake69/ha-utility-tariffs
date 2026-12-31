@@ -10,12 +10,14 @@ This beta gives price planners a week of prices and adds ready-made automation t
 **Upgrading**
 
 - Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+- This version needs tariff library 0.26.0. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more.
 
 **Added**
 
 - **A week of prices.** The `forecast` list of the price sensors runs 7 days ahead on a plan with fixed prices, not 48 hours, so a planner or a chart can look further.
 - **Prices for HAEO.** The **Import price** and **Export price** sensors have a `currency` attribute, so HAEO should read their price lists directly. Tell us if it does not.
 - **Automation triggers for the cheapest and dearest time of the day.** Choose **Utility Tariffs** in the automation editor and set how long the stretch is. There is nothing else to set up.
+- **Why a bill changed.** An earlier bill on the Bills page now says what moved it from the one before: a longer or shorter bill, more or less use a day, the price of each kWh, standing charges, your highest power and what selling paid. The amounts add up to the difference. There is nothing to set up.
 - **A reminder before your contract ends.** Type in the day under **Contract ends on**, on the page with the bill dates. A sensor shows it, a repair reminds you 30 days before or as many as you choose, and another says so once it has passed. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#when-your-contract-ends).
 
 The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
@@ -35,7 +37,6 @@ This beta gives homes in Flanders a whole bill, with the capacity charge worked 
 - **Peak demand today** and **Peak demand this month**, on a plan that charges for your highest power. Each says how much energy the peak took and when it was.
 - **Your meter's own monthly peak.** On a plan that averages the peaks of several months, choose the sensor of your smart meter that gives it, on the Energy meters page. The bill then uses the quarter hours your network bills. The sensor of DSMR Smart Meter and of HomeWizard is filled in for you.
 - **Gas price per m³**, on a gas plan priced per kWh, once the energy in 1 m³ of gas is filled in on the Gas meter page.
-- **Why a bill changed.** An earlier bill on the Bills page now says what moved it from the one before: a longer or shorter bill, more or less use a day, the price of each kWh, standing charges, your highest power and what selling paid. The amounts add up to the difference. There is nothing to set up.
 - **Bills by the quarter hour.** On a plan whose price changes every quarter hour, as day-ahead prices in most of Europe do, your use is now kept and billed by the quarter hour. Until now each half hour took the average of its two prices. It starts by itself, and the use recorded before it stays as it was.
 - **Free hours and other offers.** When your supplier announces hours that are free, cheaper or dearer, state them with the action `set_price_window`, by hand or from an automation. The price, the cheapest hours, the costs and the bill follow, and the bill shows what the offer was worth. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#free-hours-and-other-offers).
 
