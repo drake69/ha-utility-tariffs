@@ -474,6 +474,33 @@ A hot water tank has to stay hot enough to keep bacteria from growing, so no flo
 65 °C is suggested where a boiler may fill one. The flow temperature advice gives no saving, because
 the home's own readings cannot show one.
 
+## Solar to spare
+
+A home with solar panels sees what they will have to spare today and tomorrow, and what to do with it:
+use it now, use it later, or sell it. It is a card on **Overview** and **Prices**, a set of
+[sensors](entities.md#solar-to-spare), and the action `get_solar_surplus`.
+
+Set it up on the Energy dashboard: open your solar panels there and choose a forecast. Any
+integration that offers one there works, such as Forecast.Solar. The tariff needs an import meter.
+
+- **What the home uses** is the average of the last 28 days for each half hour, weekends apart from
+  weekdays, from your home meter. With no home meter it is what you bought and what the panels made,
+  less what you sold and what went into the battery. It needs three whole days first.
+- **A battery** is filled before anything counts as to spare, from the charge it has now. Set its
+  size and its charge sensor in the options. A battery you charge at night starts the next day with
+  what it usually holds then.
+- **Use it or sell it** compares what selling a kWh pays with the cheapest hour to buy one. When
+  selling pays more, run things at the cheapest hour instead.
+- **Best time to run something** counts the sun too: energy to spare costs what you would have been
+  paid for it.
+
+It is an estimate, as good as the forecast. No bill, price or plan comparison reads it.
+
+## When to sell
+
+On a plan that pays more for what you send to the grid at some hours, **Best export start** and
+**Best export end** say when, and **Best export time active** turns on for an automation.
+
 ## Energy dashboard
 
 The import price and export price sensors can be used as the "entity with the current price" for

@@ -53,12 +53,19 @@ from .info_sensor import info_sensors
 from .insight_sensor import PossibleSavingSensor, TariffHistorySensor, UnitCostSensor
 from .last_bill_sensor import LastBillSensor
 from .manual import changes_of
+from .pair_sensor import PAIR_KEYS, pair_sensors
 from .payback_sensor import KEYS as PAYBACK_KEYS
 from .payback_sensor import payback_sensors
 from .peak_sensor import add_peak_entity
 from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
 from .price_attributes import band_price_parts, price_attributes
-from .price_figures import cheaper_periods, extreme_time, percent_of_highest
+from .price_figures import (
+    cheaper_periods,
+    export_moves,
+    extreme_time,
+    next_export_change,
+    percent_of_highest,
+)
 from .priced import import_price_now, tier_now
 from .rolling_sensor import cost_window_sensors, saving_window_sensors
 from .savings_sensor import (
@@ -67,10 +74,11 @@ from .savings_sensor import (
     SavingsShareSensor,
     SolarSavingsSensor,
 )
+from .solar_sensor import async_setup_solar_sensors
 from .standing import standing_attributes
 from .tier import tier_attributes
 from .units import daily_unit, price_unit
-from .windows import current_window
+from .windows import best_export_window, current_window
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -178,6 +186,19 @@ def _window(
 ) -> Callable[[TariffData, datetime, int], datetime | None]:
     def read(data: TariffData, now: datetime, minutes: int) -> datetime | None:
         window = current_window(data, now, minutes, highest=highest)
+        return None if window is None else getattr(window, edge)
+
+    return read
+
+
+def _next_export(data: TariffData, now: datetime, _minutes: int) -> float | None:
+    slot = next_export_change(data, now)
+    return None if slot is None else _price(slot.export_price)
+
+
+def _export_window(edge: str) -> Callable[[TariffData, datetime, int], datetime | None]:
+    def read(data: TariffData, now: datetime, minutes: int) -> datetime | None:
+        window = best_export_window(data, now, minutes)
         return None if window is None else getattr(window, edge)
 
     return read
@@ -320,6 +341,28 @@ SENSORS = (
         device_class=SensorDeviceClass.TIMESTAMP,
         value=_window("end", highest=True),
     ),
+    TariffSensorDescription(
+        key="export_band", translation_key="export_band", value=_current("export_band")
+    ),
+    TariffSensorDescription(
+        key="next_export_price",
+        translation_key="next_export_price",
+        suggested_display_precision=4,
+        per_kwh=True,
+        value=_next_export,
+    ),
+    TariffSensorDescription(
+        key="best_export_start",
+        translation_key="best_export_start",
+        device_class=SensorDeviceClass.TIMESTAMP,
+        value=_export_window("start"),
+    ),
+    TariffSensorDescription(
+        key="best_export_end",
+        translation_key="best_export_end",
+        device_class=SensorDeviceClass.TIMESTAMP,
+        value=_export_window("end"),
+    ),
 )
 
 
@@ -348,6 +391,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
     add(day_class_sensors(coordinator))
     add(day_class_forecast_sensors(coordinator))
     async_setup_band_sensors(coordinator, add)
+    _add_pair_sensors(coordinator, add)
     add(estimate_sensors(coordinator))
     add([
         PriceForecastSensor(coordinator),
@@ -365,6 +409,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
             return  # the rest compares store plans, or reads the meter as power
         if coordinator.service == SERVICE_ELECTRICITY:
             async_setup_device_sensors(coordinator, add)
+            async_setup_solar_sensors(coordinator, add)
         add([PlanRankSensor(coordinator), CheapestPlanSavingSensor(coordinator)])
         _add_cost_rate(coordinator, add)
         add(cost_window_sensors(coordinator))
@@ -378,6 +423,13 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         _remove_entities(
             coordinator, ("solar_savings_this_period", "battery_savings_this_period")
         )
+
+
+def _add_pair_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
+    """The band and the price of each plan of a home on two, and none left from a former pair."""
+    add(pair_sensors(coordinator))
+    if not coordinator.data.paired:
+        _remove_entities(coordinator, PAIR_KEYS)
 
 
 def _add_cost_rate(coordinator: TariffCoordinator, add: AddEntities) -> None:
@@ -419,6 +471,21 @@ def _remove_entities(coordinator: TariffCoordinator, keys: tuple[str, ...]) -> N
             registry.async_remove(entity_id)
 
 
+def _next_export_start(data: TariffData) -> dict[str, Any] | None:
+    slot = next_export_change(data, dt_util.now())
+    return None if slot is None else {"starts": slot.start.isoformat()}
+
+
+_ATTRIBUTES: dict[str, Callable[[TariffData], dict[str, Any] | None]] = {
+    "standing_charge": lambda data: standing_attributes(data.definition),
+    "next_export_price": _next_export_start,
+}
+# Of use only where the export price moves, so off at first where it does not.
+_TIMED_EXPORT = frozenset(
+    {"export_band", "next_export_price", "best_export_start", "best_export_end"}
+)
+
+
 class TariffSensor(TariffEntity, SensorEntity):
     """One value of the tariff in force now."""
 
@@ -431,6 +498,8 @@ class TariffSensor(TariffEntity, SensorEntity):
     ) -> None:
         super().__init__(coordinator, description.key)
         self.entity_description = description
+        if description.key in _TIMED_EXPORT:
+            self._attr_entity_registry_enabled_default = export_moves(coordinator.data)
         if description.per_kwh:
             self._attr_native_unit_of_measurement = price_unit(coordinator.data.definition)
         if description.per_day:
@@ -451,8 +520,8 @@ class TariffSensor(TariffEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any] | None:
         """The day lists for other tools, on the two sensors that hold the price now."""
         key = self.entity_description.key
-        if key == "standing_charge":
-            return standing_attributes(self.coordinator.data.definition)
+        if key in _ATTRIBUTES:
+            return _ATTRIBUTES[key](self.coordinator.data)
         if key not in ("import_price", "export_price"):
             return None
         flow: Literal["import", "export"] = "import" if key == "import_price" else "export"

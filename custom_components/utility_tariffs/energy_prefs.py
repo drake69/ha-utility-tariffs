@@ -16,11 +16,12 @@ if TYPE_CHECKING:
     from homeassistant.components.energy.data import EnergyManager
     from homeassistant.core import HomeAssistant
 
-GRID, BATTERY, GAS, WATER = "grid", "battery", "gas", "water"
+GRID, SOLAR, BATTERY, GAS, WATER = "grid", "solar", "battery", "gas", "water"
 ELECTRICITY = "electricity"
 # What 2027.1 calls each kind of source: the resource, and the part it plays.
 _ROLES = {
     GRID: (ELECTRICITY, "meter"),
+    SOLAR: (ELECTRICITY, "production"),
     BATTERY: (ELECTRICITY, "storage"),
     GAS: (GAS, "meter"),
     WATER: (WATER, "meter"),
@@ -29,7 +30,7 @@ _OLD_DEVICES = {ELECTRICITY: "device_consumption", WATER: "device_consumption_wa
 
 
 def is_kind(source: Mapping[str, Any], kind: str) -> bool:
-    """Whether a source is the grid, a battery, gas or water, in either form."""
+    """Whether a source is the grid, solar panels, a battery, gas or water, in either form."""
     if "resource" in source:
         return (source["resource"], source["type"]) == _ROLES[kind]
     return source.get("type") == kind

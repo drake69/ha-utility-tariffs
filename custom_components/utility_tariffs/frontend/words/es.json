@@ -583,5 +583,17 @@
   "pill_water": "Agua caliente",
   "pill_heating": "Calefacción",
   "kind_vent": "Ventilación siempre encendida",
-  "kind_net": "Router, red o servidor"
+  "kind_net": "Router, red o servidor",
+  "solar_title": "Sol de sobra",
+  "solar_left": "Queda hoy",
+  "solar_tomorrow": "Mañana",
+  "solar_use_now": "Ahora le sobra energía solar. Cada kWh que use ahorra {gain} frente a la hora más barata para comprar.",
+  "solar_use_later": "Lo que más sobra es de {start} a {end}. Cada kWh que use entonces ahorra {gain} frente a la hora más barata para comprar.",
+  "solar_sell": "Vender paga al menos lo que cuesta la hora más barata. Venda lo que sobra y ponga los aparatos en la hora más barata.",
+  "solar_none": "No se espera que sobre energía solar hoy ni mañana.",
+  "solar_waiting": "Se ha encontrado la previsión solar. Lo que sobra aparecerá aquí cuando haya tres días completos de su consumo registrados.",
+  "solar_bar": "{from} a {to}: sobran {kwh}",
+  "solar_note": "Las barras pálidas son lo que se espera que produzcan los paneles, las vivas lo que sobra. Una estimación, según la previsión de su panel Energía y su consumo habitual. La batería se llena primero.",
+  "job_solar": ", {kwh} del sol",
+  "best_note_solar": "Ahorro frente a empezar ahora. El sol cuenta por lo que pagaría venderlo."
 }

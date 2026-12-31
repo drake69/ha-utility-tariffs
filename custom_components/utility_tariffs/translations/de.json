@@ -991,6 +991,62 @@
       },
       "day_class_forecast": {
         "name": "Tagestyp-Prognose"
+      },
+      "export_band": {
+        "name": "Einspeisetarifstufe"
+      },
+      "next_export_price": {
+        "name": "Nächster Einspeisepreis"
+      },
+      "best_export_start": {
+        "name": "Beginn der besten Einspeisezeit"
+      },
+      "best_export_end": {
+        "name": "Ende der besten Einspeisezeit"
+      },
+      "network_band": {
+        "name": "Tarifstufe des Netzbetreibers"
+      },
+      "supply_band": {
+        "name": "Tarifstufe des Lieferanten"
+      },
+      "network_import_price": {
+        "name": "Bezugspreis des Netzbetreibers"
+      },
+      "supply_import_price": {
+        "name": "Bezugspreis des Lieferanten"
+      },
+      "solar_surplus_left_today": {
+        "name": "Solarüberschuss heute noch"
+      },
+      "solar_surplus_tomorrow": {
+        "name": "Solarüberschuss morgen"
+      },
+      "solar_surplus_now": {
+        "name": "Erwarteter Solarüberschuss jetzt"
+      },
+      "solar_surplus_start": {
+        "name": "Beginn des Solarüberschusses"
+      },
+      "solar_surplus_end": {
+        "name": "Ende des Solarüberschusses"
+      },
+      "solar_surplus_level": {
+        "name": "Höhe des Solarüberschusses",
+        "state": {
+          "none": "Keiner",
+          "low": "Niedrig",
+          "high": "Hoch"
+        }
+      },
+      "solar_surplus_advice": {
+        "name": "Empfehlung zum Solarüberschuss",
+        "state": {
+          "use_now": "Jetzt nutzen",
+          "use_later": "Später nutzen",
+          "sell": "Verkaufen",
+          "none": "Kein Überschuss"
+        }
       }
     },
     "binary_sensor": {
@@ -1017,6 +1073,12 @@
       },
       "price_spike": {
         "name": "Preisspitze"
+      },
+      "best_export_active": {
+        "name": "Beste Einspeisezeit aktiv"
+      },
+      "solar_surplus_active": {
+        "name": "Solarüberschuss erwartet"
       }
     },
     "number": {
@@ -2025,6 +2087,24 @@
           "description": "Welcher deiner eigenen Versorger, mit seinem Namen."
         }
       }
+    },
+    "get_solar_surplus": {
+      "name": "Solarüberschuss abrufen",
+      "description": "Gibt die Solarenergie zurück, die heute noch und morgen voraussichtlich übrig ist, je halbe Stunde, und ob man sie besser nutzt oder verkauft. Mit Energie und Dauer kommt auch die beste Zeit, um etwas laufen zu lassen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, der gelesen wird."
+        },
+        "energy": {
+          "name": "Energie",
+          "description": "Wie viel Energie es verbraucht, in kWh."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange es läuft."
+        }
+      }
     }
   },
   "selector": {
@@ -2218,6 +2298,9 @@
     },
     "bill_end_not_saved": {
       "message": "Es ist keine Rechnung mit diesem letzten Tag gespeichert."
+    },
+    "no_solar_forecast": {
+      "message": "Keine Solarprognose gefunden. Wähle eine für deine Module in den Einstellungen des Energie-Dashboards und gib in den Optionen einen Bezugszähler an."
     }
   },
   "issues": {

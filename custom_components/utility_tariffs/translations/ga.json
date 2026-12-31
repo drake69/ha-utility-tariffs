@@ -991,6 +991,62 @@
       },
       "day_class_forecast": {
         "name": "Réamhaisnéis ar chineál an lae"
+      },
+      "export_band": {
+        "name": "Banda ráta easpórtála"
+      },
+      "next_export_price": {
+        "name": "An chéad phraghas easpórtála eile"
+      },
+      "best_export_start": {
+        "name": "Tús an ama is fearr le heaspórtáil"
+      },
+      "best_export_end": {
+        "name": "Deireadh an ama is fearr le heaspórtáil"
+      },
+      "network_band": {
+        "name": "Banda ráta an líonra"
+      },
+      "supply_band": {
+        "name": "Banda ráta an tsoláthraí"
+      },
+      "network_import_price": {
+        "name": "Praghas allmhairithe an líonra"
+      },
+      "supply_import_price": {
+        "name": "Praghas allmhairithe an tsoláthraí"
+      },
+      "solar_surplus_left_today": {
+        "name": "Barrachas gréine fágtha inniu"
+      },
+      "solar_surplus_tomorrow": {
+        "name": "Barrachas gréine amárach"
+      },
+      "solar_surplus_now": {
+        "name": "Barrachas gréine a bhfuiltear ag súil leis anois"
+      },
+      "solar_surplus_start": {
+        "name": "Tús an bharrachais gréine"
+      },
+      "solar_surplus_end": {
+        "name": "Deireadh an bharrachais gréine"
+      },
+      "solar_surplus_level": {
+        "name": "Leibhéal an bharrachais gréine",
+        "state": {
+          "none": "Gan aon bharrachas",
+          "low": "Íseal",
+          "high": "Ard"
+        }
+      },
+      "solar_surplus_advice": {
+        "name": "Comhairle faoin mbarrachas gréine",
+        "state": {
+          "use_now": "Úsáid anois é",
+          "use_later": "Úsáid níos déanaí é",
+          "sell": "Díol é",
+          "none": "Gan aon bharrachas"
+        }
       }
     },
     "binary_sensor": {
@@ -1017,6 +1073,12 @@
       },
       "price_spike": {
         "name": "Preab praghais"
+      },
+      "best_export_active": {
+        "name": "An t-am is fearr le heaspórtáil gníomhach"
+      },
+      "solar_surplus_active": {
+        "name": "Barrachas gréine á thuar"
       }
     },
     "number": {
@@ -2025,6 +2087,24 @@
           "description": "Cé acu de do chuid fóntas féin, de réir a ainm."
         }
       }
+    },
+    "get_solar_surplus": {
+      "name": "Faigh barrachas gréine",
+      "description": "Tugann sé an fuinneamh gréine a mheastar a bheidh le spáráil an chuid eile den lá inniu agus amárach, de réir leathuaire, agus cé acu is fearr é a úsáid nó a dhíol. Tabhair fuinneamh agus fad chun an t-am is fearr le rud a rith a fháil.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taraif",
+          "description": "An taraif le léamh."
+        },
+        "energy": {
+          "name": "Fuinneamh",
+          "description": "Cé mhéad fuinnimh a úsáideann sé, in kWh."
+        },
+        "duration": {
+          "name": "Fad",
+          "description": "Cá fhad a ritheann sé."
+        }
+      }
     }
   },
   "selector": {
@@ -2218,6 +2298,9 @@
     },
     "bill_end_not_saved": {
       "message": "Níl aon bhille sábháilte leis an lá deireanach sin."
+    },
+    "no_solar_forecast": {
+      "message": "Níor aimsíodh aon réamhaisnéis ghréine. Roghnaigh ceann do do phainéil i socruithe na deaise Fuinnimh, agus socraigh méadar allmhairithe sna roghanna."
     }
   },
   "issues": {

@@ -8,18 +8,22 @@ from typing import TYPE_CHECKING, Any
 from homeassistant.components.binary_sensor import BinarySensorEntity
 from homeassistant.util import dt as dt_util
 
-from .const import CONF_WINDOW_MINUTES, DEFAULT_WINDOW_MINUTES
-from .coordinator import TariffConfigEntry
-from .entity import TariffEntity, per_fuel
+from .const import CONF_WINDOW_MINUTES, DEFAULT_WINDOW_MINUTES, SERVICE_ELECTRICITY
+from .coordinator import TariffConfigEntry, TariffCoordinator
+from .entity import AddEntities, TariffEntity, per_fuel
 from .forecast import is_spike, percents_of
 from .info_sensor import info_binary_sensors
 from .off_peak import around, off_peak_stretches
 from .peak_sensor import add_peak_entity
-from .windows import current_window
+from .price_figures import export_moves
+from .solar_forecast import solar_of
+from .solar_sensor import NONE, level_of, outlook_of
+from .windows import best_export_window, current_window
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+    from utility_tariffs_lib.tariff import Window
 
 PARALLEL_UPDATES = 0
 
@@ -37,6 +41,10 @@ async def async_setup_entry(
                 OffPeak(data, "off_peak"),
             ]
         )
+        if data.service == SERVICE_ELECTRICITY:  # nothing else is sold
+            add([BestExportActive(data)])
+            if data.accountant is not None:
+                async_setup_solar_active(data, add)
         add(info_binary_sensors(data))
         add_peak_entity(data, add, "binary_sensor")
         if data.data.on_a_feed:  # only a published price can fall below zero
@@ -69,6 +77,49 @@ class DearestWindowActive(_WindowActive):
 
     _attr_translation_key = "dearest_window_active"
     _highest = True
+
+
+class BestExportActive(TariffEntity, BinarySensorEntity):
+    """On while the time that pays most for what is sold is under way.
+
+    Unavailable while every price ahead is the same, because then no time is better."""
+
+    _attr_translation_key = "best_export_active"
+
+    def __init__(self, coordinator: TariffCoordinator) -> None:
+        super().__init__(coordinator, "best_export_active")
+        self._attr_entity_registry_enabled_default = export_moves(coordinator.data)
+
+    def _window(self) -> Window | None:
+        minutes = self.coordinator.fuel.options.get(CONF_WINDOW_MINUTES, DEFAULT_WINDOW_MINUTES)
+        return best_export_window(self.coordinator.data, dt_util.now(), minutes)
+
+    @property
+    def available(self) -> bool:
+        return super().available and self._window() is not None
+
+    @property
+    def is_on(self) -> bool | None:
+        window = self._window()
+        return None if window is None else window.start <= dt_util.now() < window.end
+
+
+class SolarSurplusActive(TariffEntity, BinarySensorEntity):
+    """On in a half hour that is expected to have solar energy to spare."""
+
+    _attr_translation_key = "solar_surplus_active"
+
+    def __init__(self, coordinator: TariffCoordinator) -> None:
+        super().__init__(coordinator, "solar_surplus_active")
+
+    @property
+    def is_on(self) -> bool | None:
+        outlook = outlook_of(self.coordinator)
+        return None if outlook is None else level_of(outlook) != NONE
+
+
+def async_setup_solar_active(coordinator: TariffCoordinator, add: AddEntities) -> None:
+    solar_of(coordinator).async_when_found(lambda: add([SolarSurplusActive(coordinator)]))
 
 
 class OffPeak(TariffEntity, BinarySensorEntity):

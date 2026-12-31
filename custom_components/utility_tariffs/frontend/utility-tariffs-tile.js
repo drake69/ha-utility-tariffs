@@ -55,7 +55,8 @@ const WORDS = {
     dishwasher: "Dishwasher", car: "Car", washing_machine: "Washing machine",
     dryer: "Tumble dryer", hot_water: "Hot water",
     when_now: "now", when_today: "today {time}", when_tonight: "tonight {time}", when_tomorrow: "tomorrow {time}",
-    job_costs: "costs {amount}", job_earns: "earns {amount}", job_saves: ", saves {amount}",
+    job_costs: "costs {amount}", job_earns: "earns {amount}", job_saves: ", saves {amount}", job_solar: ", {kwh} from solar",
+    best_note_solar: "Saving compared with starting now. Solar counts at what selling it would pay.",
     hours_so_far: "Today so far, hour by hour", hours_to: "Today up to {time}, hour by hour",
     hour_cost: "{from} to {to}: cost {amount}", hour_earned: "{from} to {to}: earned {amount}",
     no_hours: "The hours of today appear here once the first one is priced.",
@@ -661,9 +662,10 @@ function bestTimes(st, count = 3, bare = false) {
   };
   const rows = tile.best_times.slice(0, count).map((job) => {
     const saves = job.saving !== null && job.saving > 0.005 ? say("job_saves", { amount: voice.money(job.saving) }) : "";
-    return `<div class="row job"><span><b>${esc(say(job.job))}</b><span class="soft"> ${esc(voice.amount(job.kwh, "kWh"))}</span></span><span class="v"><b class="good">${esc(when(Date.parse(job.start)))}</b> ${esc(say(job.cost < 0 ? "job_earns" : "job_costs", { amount: voice.money(Math.abs(job.cost)) }) + saves)}</span></div>`;
+    const sun = job.from_solar_kwh > 0.05 ? say("job_solar", { kwh: voice.amount(job.from_solar_kwh, "kWh") }) : "";
+    return `<div class="row job"><span><b>${esc(say(job.job))}</b><span class="soft"> ${esc(voice.amount(job.kwh, "kWh"))}</span></span><span class="v"><b class="good">${esc(when(Date.parse(job.start)))}</b> ${esc(say(job.cost < 0 ? "job_earns" : "job_costs", { amount: voice.money(Math.abs(job.cost)) }) + saves + sun)}</span></div>`;
   }).join("");
-  return `${bare ? "" : `<h3>${esc(say("best"))}</h3>`}${rows}<p class="note">${esc(say("best_note"))}</p>`;
+  return `${bare ? "" : `<h3>${esc(say("best"))}</h3>`}${rows}<p class="note">${esc(say(tile.best_times.some((job) => job.from_solar_kwh > 0.05) ? "best_note_solar" : "best_note"))}</p>`;
 }
 
 function dayChart(st, bare = false) {

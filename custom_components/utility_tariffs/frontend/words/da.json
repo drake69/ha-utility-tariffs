@@ -583,5 +583,17 @@
   "pill_water": "Varmt vand",
   "pill_heating": "Varme",
   "kind_vent": "Ventilation, der altid kører",
-  "kind_net": "Router, netværk eller server"
+  "kind_net": "Router, netværk eller server",
+  "solar_title": "Sol til overs",
+  "solar_left": "Tilbage i dag",
+  "solar_tomorrow": "I morgen",
+  "solar_use_now": "Du har sol til overs nu. Hver kWh, du bruger, sparer {gain} i forhold til den billigste time at købe i.",
+  "solar_use_later": "Mest til overs fra {start} til {end}. Hver kWh, du bruger da, sparer {gain} i forhold til den billigste time at købe i.",
+  "solar_sell": "Salg giver mindst lige så meget, som den billigste time koster. Sælg overskuddet, og kør ting i den billigste time.",
+  "solar_none": "Der ventes ingen sol til overs i dag eller i morgen.",
+  "solar_waiting": "Solprognosen er fundet. Overskuddet vises her, når tre hele dage af dit forbrug er registreret.",
+  "solar_bar": "{from} til {to}: {kwh} til overs",
+  "solar_note": "Lyse søjler er alt, panelerne ventes at lave, klare søjler er det, der er til overs. Et skøn ud fra prognosen på dit energidashboard og dit sædvanlige forbrug. Et batteri fyldes først.",
+  "job_solar": ", {kwh} fra solen",
+  "best_note_solar": "Besparelse i forhold til at starte nu. Sol tæller med det, salg ville give."
 }

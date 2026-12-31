@@ -96,6 +96,51 @@
       },
       "battery_payback": {
         "default": "mdi:home-battery-outline"
+      },
+      "export_band": {
+        "default": "mdi:clock-time-four-outline"
+      },
+      "next_export_price": {
+        "default": "mdi:arrow-right-bold-circle-outline"
+      },
+      "best_export_start": {
+        "default": "mdi:cash-clock"
+      },
+      "best_export_end": {
+        "default": "mdi:cash-clock"
+      },
+      "network_band": {
+        "default": "mdi:transmission-tower"
+      },
+      "supply_band": {
+        "default": "mdi:store-clock"
+      },
+      "network_import_price": {
+        "default": "mdi:transmission-tower"
+      },
+      "supply_import_price": {
+        "default": "mdi:store"
+      },
+      "solar_surplus_left_today": {
+        "default": "mdi:solar-power-variant"
+      },
+      "solar_surplus_tomorrow": {
+        "default": "mdi:solar-power-variant-outline"
+      },
+      "solar_surplus_now": {
+        "default": "mdi:white-balance-sunny"
+      },
+      "solar_surplus_start": {
+        "default": "mdi:weather-sunset-up"
+      },
+      "solar_surplus_end": {
+        "default": "mdi:weather-sunset-down"
+      },
+      "solar_surplus_level": {
+        "default": "mdi:solar-power"
+      },
+      "solar_surplus_advice": {
+        "default": "mdi:lightbulb-on-outline"
       }
     },
     "binary_sensor": {
@@ -133,6 +178,18 @@
         "default": "mdi:chart-line-variant",
         "state": {
           "on": "mdi:alert-decagram"
+        }
+      },
+      "best_export_active": {
+        "default": "mdi:clock-outline",
+        "state": {
+          "on": "mdi:cash-check"
+        }
+      },
+      "solar_surplus_active": {
+        "default": "mdi:weather-night",
+        "state": {
+          "on": "mdi:white-balance-sunny"
         }
       }
     },
