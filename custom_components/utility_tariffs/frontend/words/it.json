@@ -283,6 +283,7 @@
   "range_needs": "«Da fare» usa il periodo che scegli qui e parte dal più lungo salvato.",
   "ranks_note": "Consumo passato ai prezzi di oggi, non una previsione. Controlla le condizioni di un’offerta prima di cambiare.",
   "no_ranks": "Le offerte si confrontano quando è registrata una bolletta intera.",
+  "ranks_soon": "Stiamo calcolando quanto costerebbero le tue bollette con ogni offerta. Può richiedere qualche minuto e apparirà qui da solo.",
   "switch_title": "E se cambiassi",
   "switch_note": "{span} con {plan}, riga per riga.",
   "yours_head": "La tua",

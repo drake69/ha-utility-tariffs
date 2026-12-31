@@ -283,6 +283,7 @@
   "range_needs": "« À faire » utilise la durée choisie ici et commence par la plus longue conservée.",
   "ranks_note": "Consommation passée aux prix d’aujourd’hui, pas une prévision. Vérifiez les conditions d’une offre avant de changer.",
   "no_ranks": "Les offres sont comparées dès qu’une facture complète est enregistrée.",
+  "ranks_soon": "Calcul du coût de vos factures avec chaque offre. Cela peut prendre quelques minutes et s’affichera ici tout seul.",
   "switch_title": "Et si vous changiez",
   "switch_note": "{span} avec {plan}, ligne par ligne.",
   "yours_head": "La vôtre",
