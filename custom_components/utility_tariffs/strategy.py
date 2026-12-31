@@ -16,8 +16,9 @@ Where the resource list is written by hand (YAML mode) nothing is added to it.
 The same script loads the tariff tile card (`tile.py`, `frontend/utility-tariffs-tile.js`) and the
 card the dashboard is drawn with (`board.py`, `frontend/utility-tariffs-dashboard.js`) with
 its picture (`frontend/utility-tariffs-power.js`) and what it says of each kind of device
-(`frontend/utility-tariffs-devices.js`), so a page that has the one has the others. Their words in
-each language are the files in `frontend/words/`.
+(`frontend/utility-tariffs-devices.js`) and of the year ahead (`frontend/utility-tariffs-year.js`),
+so a page that has the one has the others. Their words in each language are the files in
+`frontend/words/`.
 """
 
 from __future__ import annotations
@@ -36,6 +37,7 @@ from .dashboard import build_dashboard
 from .device_commands import register_commands as register_device_commands
 from .tile import register_command as register_tile_command
 from .use_commands import register_commands as register_use_commands
+from .year_commands import register_commands as register_year_commands
 
 if TYPE_CHECKING:
     from homeassistant.components.websocket_api.connection import ActiveConnection
@@ -57,6 +59,8 @@ USES_PATH = f"/{DOMAIN}/utility-tariffs-uses.js"
 USES_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-uses.js"
 SOLAR_PATH = f"/{DOMAIN}/utility-tariffs-solar.js"
 SOLAR_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-solar.js"
+YEAR_PATH = f"/{DOMAIN}/utility-tariffs-year.js"
+YEAR_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-year.js"
 BOARD_PATH = f"/{DOMAIN}/utility-tariffs-dashboard.js"
 BOARD_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-dashboard.js"
 WORDS_PATH = f"/{DOMAIN}/words"
@@ -82,6 +86,7 @@ async def async_register_strategy(hass: HomeAssistant) -> None:
     register_bill_date_commands(hass)
     register_device_commands(hass)
     register_use_commands(hass)
+    register_year_commands(hass)
     if getattr(hass, "http", None) is None:
         return
     try:
@@ -110,6 +115,7 @@ def _served() -> list[tuple[str, Path, str]]:
         (DEVICES_PATH, DEVICES_FILE, "devices_script"),
         (USES_PATH, USES_FILE, "uses_script"),
         (SOLAR_PATH, SOLAR_FILE, "solar_script"),
+        (YEAR_PATH, YEAR_FILE, "year_script"),
         (BOARD_PATH, BOARD_FILE, "dashboard_script"),
         *words,
     ]

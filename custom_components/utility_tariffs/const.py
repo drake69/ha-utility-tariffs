@@ -94,6 +94,7 @@ MIN_BILL_DAYS = 20
 MAX_BILL_DAYS = 366
 CONF_BILL_FROM = "bill_from"  # the first day of any one of those bills, to count from
 CONF_BILL_ENDS = "bill_ends"  # the last days read from real bills, each with its total if given
+CONF_PAYMENT = "payment"  # the fixed amount paid each month and when it is settled (`payment.py`)
 CONF_BILL_START_MONTH = "bill_start_month"  # a month a bill starts in, so two-month bills line up
 BILL_MONTHS = (1, 2, 3, 4, 6, 12)  # the lengths that divide a year
 MAX_BILL_START_DAY = 28

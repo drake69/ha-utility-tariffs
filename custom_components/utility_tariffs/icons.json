@@ -150,6 +150,15 @@
       },
       "solar_surplus_advice": {
         "default": "mdi:lightbulb-on-outline"
+      },
+      "year_forecast": {
+        "default": "mdi:calendar-range"
+      },
+      "payment_balance": {
+        "default": "mdi:scale-balance"
+      },
+      "suggested_payment": {
+        "default": "mdi:calendar-check"
       }
     },
     "binary_sensor": {

@@ -31,16 +31,18 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
   line, the cars, the advice and the choices. A live line carries `data-live` and is written again in
   place (`relive`), so a power that moves each second never redraws the page.
 - What water, gas and oil went on is in `frontend/utility-tariffs-uses.js`, on the one page of those
-  tariffs. A new script goes in the list in `utility-tariffs-strategy.js` and in the page tests' copies.
+  tariffs. The year ahead and the monthly payment are in `frontend/utility-tariffs-year.js`, on the
+  Bills page and that one page. A new script goes in the list in `utility-tariffs-strategy.js` and in the page tests' copies.
 - A bill on a price feed can wait for published prices (`half_hours_waiting`). Show the count beside
   its total, and never fill the gap with a guess.
 - Every mark in a chart carries its value in a `data-tip`, and `Readout` shows it on a point, a tap or
   an arrow key. Never a `<title>`: a phone cannot show one.
 - A word goes in `WORDS.en` in the script and in every `frontend/words/<language>.json`, with the
   same `{values}`. `tests/test_dashboard_card.py` checks that and draws every page in every language.
-- The card writes three things: the list of devices, through `utility_tariffs/devices_change`, the
+- The card writes four things: the list of devices, through `utility_tariffs/devices_change`, the
   last days of bills, through `utility_tariffs/bill_end_save` and `bill_end_remove`, and what a boiler
-  or a tank is read from, through `utility_tariffs/uses_change`. All are for administrators. The Energy dashboard's own settings change with the list of devices, so keep every
+  or a tank is read from, through `utility_tariffs/uses_change`, and a fixed monthly payment, through
+  `utility_tariffs/payment_save` and `payment_remove`. All are for administrators. The Energy dashboard's own settings change with the list of devices, so keep every
   field you do not set. News from Home Assistant must not redraw the card under someone typing (`redraw`).
 - Text from Home Assistant goes through `esc`. No wildlife in a picture.
 - To test the replay, give a throwaway Home Assistant a day of `StatisticsShortTerm` rows and level states.

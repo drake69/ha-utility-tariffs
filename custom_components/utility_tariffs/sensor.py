@@ -81,6 +81,7 @@ from .standing import standing_attributes
 from .tier import tier_attributes
 from .units import daily_unit, price_unit
 from .windows import best_export_window, current_window
+from .year_sensor import async_setup_year_sensors
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -406,8 +407,11 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
     if coordinator.data.on_a_feed:  # a fixed tariff has no price that is low or high by chance
         add([PriceLevelSensor(coordinator)])
     if coordinator.accountant is not None:
-        add(BillSensor(coordinator, description) for description in BILL_SENSORS)
-        add([LastBillSensor(coordinator)])
+        add([
+            *(BillSensor(coordinator, description) for description in BILL_SENSORS),
+            LastBillSensor(coordinator),
+        ])
+        async_setup_year_sensors(coordinator, add)
         if coordinator.service in (SERVICE_CUSTOM, SERVICE_WATER):
             return  # the rest compares store plans, or reads the meter as power
         if coordinator.service == SERVICE_ELECTRICITY:

@@ -15,6 +15,7 @@ import { SKIES, POWER_CSS, moment, momentsOf, pageIcon, powerPicture, record } f
 import { DEVICES_CSS, face, front, followed, relive, carsPart, warmPart, runsPart, tipsPart, saveCard, lookChoice, lookChange } from "./utility-tariffs-devices.js";
 import { SOLAR_CSS, solarBody } from "./utility-tariffs-solar.js";
 import { USES_CSS, usesColumn, useChange } from "./utility-tariffs-uses.js";
+import { freshPay, payAsked, yearCard } from "./utility-tariffs-year.js";
 
 const CARD = "utility-tariffs-dashboard";
 const EDITOR = "utility-tariffs-dashboard-editor";
@@ -176,6 +177,12 @@ const devices = {
   useChoices(hass, key) { return this.kept(hass, "uses_choices", key); },
   async changeUse(hass, key, change) {
     this.told[`${key} uses`] = { asked: Date.now(), found: await hass.callWS({ type: "utility_tariffs/uses_change", key, ...change }) };
+  },
+
+  /* What the next twelve months are likely to cost, and whether the monthly payment covers it. */
+  year(hass, key) { return this.kept(hass, "year", key); },
+  async changePayment(hass, key, what, asked = {}) {
+    this.told[`${key} year`] = { asked: Date.now(), found: await hass.callWS({ type: `utility_tariffs/payment_${what}`, key, ...asked }) };
   },
 
   /* The costs over a range: undefined while they are read, null when that failed. */
@@ -904,15 +911,18 @@ function usesCards(view) {
   return found ? usesColumn(view, found, { admin: isAdmin(view), choices: opened ? devices.useChoices(view.hass, view.tile.key) : null, failed: view.card.useFailed }) : ["", "", "", ""];
 }
 
+/* Read only when the page that shows it is opened, as it prices years of use. */
+const yearOf = (view) => (view.board?.dates ? yearCard(view, devices.year(view.hass, view.tile.key), { admin: isAdmin(view), pay: (view.card.pay ??= freshPay()) }) : "");
+
 const DRAW = {
   overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), solarCard(view, true), bestCard(view, 3, true), topDevicesCard(view)) + unsetCard(view),
   prices: (view) => grid(priceCard(view, true), solarCard(view, false), bestCard(view, 5, false), ratesCard(view), changesCard(view)),
   home: (view) => grid(devicesCard(view), deviceWaysCard(view), savedCard(view), sourcesCard(view), savedDaysCard(view), useCard(view), todayCard(view, false), heatCard(view)) + unsetCard(view),
-  bills: (view) => dateAsk(view) + loose(stackOf(linesCard(view), datesCard(view)), stackOf(daysCard(view), stackCard(view))),
+  bills: (view) => dateAsk(view) + loose(stackOf(linesCard(view), datesCard(view)), stackOf(daysCard(view), stackCard(view), yearOf(view))),
   plan: (view) => loose(stackOf(ranksCard(view), waysCard(view)), switchCard(view)),
   // Gas, water and a utility of your own have one meter, so everything fits one page.
   one: (view) => { const [tank, uses, less, setup] = usesCards(view), side = tank || uses || less; return dateAsk(view) + loose(...(view.st.known
-    ? [stackOf(linesCard(view), datesCard(view)), stackOf(view.st.hours.some((v) => v !== null) ? todayCard(view, false) : "", daysCard(view), stackCard(view)), stackOf(ranksCard(view), waysCard(view)), switchCard(view)]
+    ? [stackOf(linesCard(view), datesCard(view)), stackOf(view.st.hours.some((v) => v !== null) ? todayCard(view, false) : "", daysCard(view), stackCard(view), yearOf(view)), stackOf(ranksCard(view), waysCard(view)), switchCard(view)]
     : [estimateCard(view)]), ...(side ? [stackOf(tank, uses), stackOf(less, ratesCard(view), changesCard(view), setup)] : [ratesCard(view), changesCard(view), setup])); },
 };
 
@@ -981,7 +991,7 @@ tfoot th:first-child,tfoot td{font-weight:700;border-top:2px solid var(--utt-sof
 .way{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--utt-line)}.way .soft{display:block;font-weight:500}.way .v{text-align:right;white-space:nowrap}
 details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}details summary::before{content:"▸";color:var(--utt-soft)}details[open] summary::before{content:"▾"}.fold ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.fold{gap:0}.fold[open]{gap:12px}.fold{padding:8px 20px}
 .devs{grid-column:1/-1;scroll-margin-top:72px}.devgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;align-items:start}.phone .devgrid{grid-template-columns:minmax(0,1fr)}
-.devside{display:flex;flex-direction:column;gap:14px;min-width:0}.devbig{font-size:34px;line-height:40px;font-weight:700;margin-right:12px}
+.devside{display:flex;flex-direction:column;gap:14px;min-width:0}.verdict{margin:0;font-size:18px;line-height:25px}.devbig{font-size:34px;line-height:40px;font-weight:700;margin-right:12px}
 .devlist{display:flex;flex-direction:column;min-width:0}.devlist .more{margin:12px 0}.devlist .more:last-child{margin-bottom:0}.devtop{display:flex;flex-direction:column;gap:12px}
 .dev{border-top:1px solid var(--utt-line)}.dev:first-child{border-top:0}.dev>button{display:grid;grid-template-columns:44px minmax(0,1fr) auto 20px;gap:4px 12px;align-items:center;width:100%;min-height:72px;padding:11px 0;border:0;background:transparent;text-align:left}
 .dname{overflow-wrap:anywhere}.dname b{font-weight:600}.dev .track{grid-column:2/4;grid-row:2}.chev{grid-column:4;grid-row:1/3;display:grid;place-items:center;color:var(--utt-soft)}.dev.on .chev svg{transform:rotate(90deg)}.dev>button:hover .dname b{text-decoration:underline;text-underline-offset:3px}
@@ -1008,7 +1018,7 @@ details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-wei
 class TariffDashboard extends HTMLElement {
   constructor() {
     super();
-    Object.assign(this, { bill: null, at: null, playing: null, page: null, folds: new Set(), dev: freshDevices(), dates: freshDates() });
+    Object.assign(this, { bill: null, at: null, playing: null, page: null, folds: new Set(), dev: freshDevices(), dates: freshDates(), pay: freshPay() });
   }
 
   static getStubConfig() { return { tariff: "electricity" }; }
@@ -1108,6 +1118,7 @@ class TariffDashboard extends HTMLElement {
     if (what === "energy") go(ENERGY);
     if (what.startsWith("dev")) this.devClicked(what, v);
     if (what.startsWith("date")) this.dateClicked(what, v);
+    if (what.startsWith("pay")) this.payClicked(what);
   }
 
   /* Draw for news from Home Assistant, but not under someone typing, with a choice open or holding
@@ -1116,7 +1127,7 @@ class TariffDashboard extends HTMLElement {
     if (this.playing) return;
     if (this.at !== null) { this.draw(true); return; }
     const typing = this.shadowRoot?.activeElement?.matches?.("input[type=text], input[type=number], select");
-    if (this.dates.end && (this.page === "bills" || this.tile()?.service !== "electricity")) return;
+    if ((this.dates.end || this.pay.open) && (this.page === "bills" || this.tile()?.service !== "electricity")) return;
     if (typing && this.tile()?.service !== "electricity") return;
     if (this.dev.choosing && (this.dev.asking || typing) && this.page === "home") return;
     this.draw();
@@ -1150,6 +1161,31 @@ class TariffDashboard extends HTMLElement {
     else if (what === "dateopen" || what === "dateask") return this.openDate(v);
     this.draw();
     return undefined;
+  }
+
+  /* Open the form of the monthly payment with what is saved, close it, save it or stop checking. */
+  payClicked(what) {
+    const { pay } = this, set = devices.year(this._hass, this.tile().key)?.payment;
+    if (what === "paysave" || what === "paystop") return this.changePayment(what === "paysave" ? "save" : "remove");
+    this.pay = pay.open ? freshPay() : { ...freshPay(), open: true, amount: set?.amount ?? "", day: set?.pay_day ?? "", settles: set?.settles ?? "" };
+    this.draw();
+    this.shadowRoot.querySelector("#pay-amount")?.focus({ preventScroll: true });
+    return undefined;
+  }
+
+  async changePayment(what) {
+    const { pay } = this, asked = what === "save" ? payAsked(pay) : {};
+    Object.assign(pay, { busy: !!asked, failed: asked ? null : "missing" });
+    this.draw();
+    if (!asked) return;
+    try {
+      await devices.changePayment(this._hass, this.tile().key, what, asked);
+      this.pay = freshPay();
+    } catch (err) {
+      console.error("Utility Tariffs: could not save the monthly payment", err);
+      Object.assign(pay, { busy: false, failed: err?.code ?? "failed" });
+    }
+    this.draw();
   }
 
   /* Open a bill with the last day and the total it has now. */
@@ -1255,6 +1291,7 @@ class TariffDashboard extends HTMLElement {
   async changed(event) {
     const { name, group, bill } = event.target.dataset, value = event.target.value.trim(), look = lookChange(event.target.dataset, value, (id) => this.sensor(id));
     if (event.target.dataset.use) { await this.changeUse(event.target.dataset.use, value); return; }
+    if (event.target.dataset.pay) { this.pay[event.target.dataset.pay] = value; return; }
     if (bill) { this.dates[bill] = value; await this.previewDate(); return; }
     if (look) await this.changeDevice(look);
     if (name) {

@@ -1056,6 +1056,15 @@
           "sell": "Sælg det",
           "none": "Intet overskud"
         }
+      },
+      "year_forecast": {
+        "name": "Prognose for året"
+      },
+      "payment_balance": {
+        "name": "Saldo for månedlig betaling"
+      },
+      "suggested_payment": {
+        "name": "Foreslået månedlig betaling"
       }
     },
     "binary_sensor": {

@@ -18,6 +18,8 @@ This beta gives homes in Flanders a whole bill, with the capacity charge worked 
 - **Your meter's own monthly peak.** On a plan that averages the peaks of several months, choose the sensor of your smart meter that gives it, on the Energy meters page. The bill then uses the quarter hours your network bills. The sensor of DSMR Smart Meter and of HomeWizard is filled in for you.
 - **Gas price per m³**, on a gas plan priced per kWh, once the energy in 1 m³ of gas is filled in on the Gas meter page.
 - **Bills by the quarter hour.** On a plan whose price changes every quarter hour, as day-ahead prices in most of Europe do, your use is now kept and billed by the quarter hour. Until now each half hour took the average of its two prices. It starts by itself, and the use recorded before it stays as it was.
+- **Your year ahead.** The Bills page says what the next 12 months are likely to cost, from what you used on the same days last year, with a low and a high. With no year of history it uses your last four weeks and says so.
+- **Does your fixed monthly payment cover it?** Give the amount, the day it is taken and the day your supplier settles. The dashboard says whether it is about right, what would cover it, and what you will owe or be owed on that day. Nothing changes until you set one. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#the-year-ahead).
 
 **Fixes**
 
