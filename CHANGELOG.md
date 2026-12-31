@@ -16,6 +16,10 @@ This beta gives you a way back in settings and keeps the dashboard's settings fo
 - **Settings on the dashboard are for administrators.** Someone who is not an administrator sees every figure, but no longer the choice of how many bills the plans are compared over, the list of meters still to choose, or the note that asks for a meter. The other settings were hidden already.
 - **Back where you came from.** In Configure, a page's button now reads **Save and go back**. Bills, cheap and dear windows and selling price return to the tariff page they were opened from, not the first page. The price changes menu of your own utility has a **Back** row.
 
+**Fixes**
+
+- **Charts fit a tablet.** On a tablet, one chart could fill the screen. Two cards now sit side by side, as on a computer, and a chart no longer grows past a readable size. Phones and computers look the same as before.
+
 ## 1.12.0b8
 
 **Upgrading**
