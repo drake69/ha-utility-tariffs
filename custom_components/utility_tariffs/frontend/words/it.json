@@ -407,8 +407,10 @@
   "pill_to_grid": "Alla rete",
   "pill_solar": "Solare",
   "pill_home": "Casa",
+  "pill_rest": "Resto casa",
   "pill_battery": "Batteria",
   "pill_charging": "Carica",
+  "pill_giving": "Scarica",
   "at_costing": "{name} ti costava alle {time}",
   "at_earning": "{name} ti rendeva alle {time}",
   "run_grid_fills": "La rete sta caricando la batteria",
@@ -645,5 +647,14 @@
   "offers_free": "Gratis",
   "offers_off": "{percent} di sconto",
   "offers_energy": "{terms}, solo sull’energia",
-  "offers_note": "Indicate con l’azione Indica ore a un altro prezzo. I prezzi, i costi e la bolletta ne tengono conto."
+  "offers_note": "Indicate con l’azione Indica ore a un altro prezzo. I prezzi, i costi e la bolletta ne tengono conto.",
+  "budget_title": "Budget per bolletta",
+  "budget_set": "Imposta un budget per bolletta",
+  "budget_change": "Cambia il budget",
+  "budget_amount": "Importo",
+  "budget_stop": "Non usare più un budget",
+  "budget_over": "Già oltre di {amount}.",
+  "budget_heading_over": "Stai andando oltre di {amount} il tuo budget di {budget}.",
+  "budget_within": "Stai andando sotto di {amount} il tuo budget di {budget}.",
+  "budget_left": "Per ora restano {amount} del tuo budget di {budget}."
 }

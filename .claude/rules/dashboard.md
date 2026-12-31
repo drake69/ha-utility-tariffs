@@ -28,7 +28,8 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
   (`pictured` in `device_looks.py`, the part of each kind in `PICTURED`). A part is always drawn and has
   a label only while it runs, and `repaint` draws the picture alone when a power moves.
   The home never shows less than its devices draw (`atLeast`), and a part whose meter has no power yet
-  shows the newest five minutes recorded (`lately`). A page's icon means that page, and is not one of the GivEnergy integration's.
+  shows the newest five minutes recorded (`lately`). The four powers must always add up (`addUp`). They
+  come from the power sensors of the Energy dashboard when every source has one (`live_power.py`, `sensed`). A page's icon means that page, and is not one of the GivEnergy integration's.
 - What is said of a device by its kind is in `frontend/utility-tariffs-devices.js`: the icon, the live
   line, the cars, the advice and the choices. A live line carries `data-live` and is written again in
   place (`relive`), so a power that moves each second never redraws the page.

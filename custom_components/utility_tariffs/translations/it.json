@@ -314,38 +314,6 @@
           "typical_per": "The span the typical use is for."
         }
       },
-      "options_heating": {
-        "title": "Il tuo contatore del calore e la bolletta",
-        "description": "Entrambi sono facoltativi e si possono modificare in seguito nelle opzioni. Un contatore è un sensore di energia, per esempio in kWh, MWh o GJ, che può solo aumentare, come il totale del tuo contatore del calore. Senza contatore vedi solo i prezzi.",
-        "data": {
-          "import_energy_entity": "Calore consumato",
-          "import_history": "Calore consumato, da uno storico senza sensore",
-          "history_start": "Inizio dello storico",
-          "bill_start_day": "Giorno del mese in cui inizia una bolletta",
-          "signed_up_on": "Attivato il",
-          "conditions": "Cosa ha o fa",
-          "contract_ends_on": "Il contratto termina il",
-          "contract_reminder_days": "Ricordamelo questi giorni prima",
-          "bill_months": "Mesi in una bolletta",
-          "bill_start_month": "Un mese in cui inizia una bolletta",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Necessario per la bolletta. Un sensore di energia che può solo aumentare. Letto ogni minuto.",
-          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
-          "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche del contatore quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
-          "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
-          "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
-          "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
-          "contract_ends_on": "L'ultimo giorno del suo contratto con questo fornitore, se ne ha uno. Un sensore lo mostra e una riparazione glielo ricorda prima.",
-          "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
-          "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
-          "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
       "reconfigure": {
         "title": "Scegli una tariffa",
         "description": "Quale tariffa deve seguire un'altra offerta?",
@@ -558,6 +526,38 @@
         "data": {
           "after": "Inizia dopo questo consumo in bolletta",
           "rate": "Prezzo per unità"
+        }
+      },
+      "options_heating": {
+        "title": "Il tuo contatore del calore e la bolletta",
+        "description": "Entrambi sono facoltativi e si possono modificare in seguito nelle opzioni. Un contatore è un sensore di energia, per esempio in kWh, MWh o GJ, che può solo aumentare, come il totale del tuo contatore del calore. Senza contatore vedi solo i prezzi.",
+        "data": {
+          "import_energy_entity": "Calore consumato",
+          "import_history": "Calore consumato, da uno storico senza sensore",
+          "history_start": "Inizio dello storico",
+          "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "signed_up_on": "Attivato il",
+          "conditions": "Cosa ha o fa",
+          "contract_ends_on": "Il contratto termina il",
+          "contract_reminder_days": "Ricordamelo questi giorni prima",
+          "bill_months": "Mesi in una bolletta",
+          "bill_start_month": "Un mese in cui inizia una bolletta",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Necessario per la bolletta. Un sensore di energia che può solo aumentare. Letto ogni minuto.",
+          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
+          "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche del contatore quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
+          "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
+          "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
+          "contract_ends_on": "L'ultimo giorno del suo contratto con questo fornitore, se ne ha uno. Un sensore lo mostra e una riparazione glielo ricorda prima.",
+          "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
+          "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
+          "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       }
     },
@@ -1113,6 +1113,9 @@
       "suggested_payment": {
         "name": "Rata mensile consigliata"
       },
+      "budget_left": {
+        "name": "Budget rimasto per questa bolletta"
+      },
       "heating_import_price": {
         "name": "Prezzo del calore"
       },
@@ -1236,29 +1239,29 @@
           "tariff_electricity": "Tariffa elettrica",
           "tariff_gas": "Tariffa del gas",
           "tariff_water": "Tariffa dell'acqua",
-          "tariff_heating": "Tariffa del riscaldamento",
           "meters": "Contatori di energia",
           "meters_gas": "Contatore del gas",
           "meters_water": "Contatore dell'acqua",
-          "meters_heating": "Contatore del calore",
           "battery": "Batteria",
           "payback": "Ammortamento",
           "store": "Archivio delle tariffe",
-          "done": "Fatto"
+          "done": "Fatto",
+          "tariff_heating": "Tariffa del riscaldamento",
+          "meters_heating": "Contatore del calore"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "tariff_heating": "{heating_summary}",
           "meters": "{meters_summary}",
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
-          "meters_heating": "{meters_heating_summary}",
           "battery": "{battery_summary}",
           "payback": "{payback_summary}",
           "store": "{store_summary}",
-          "done": "Chiudi Configura. Tutto ciò che è mostrato qui è già salvato."
+          "done": "Chiudi Configura. Tutto ciò che è mostrato qui è già salvato.",
+          "tariff_heating": "{heating_summary}",
+          "meters_heating": "{meters_heating_summary}"
         }
       },
       "tariff": {
@@ -1340,26 +1343,6 @@
         },
         "data_description": {
           "import_energy_entity": "Necessario per la bolletta. Un sensore in m³ o litri che può solo aumentare. Letto ogni minuto.",
-          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
-          "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
-          "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
-      "meters_heating": {
-        "title": "Contatore del calore",
-        "description": "Un contatore è un sensore di energia, per esempio in kWh, MWh o GJ, che può solo aumentare, come il totale del tuo contatore del calore. Lascialo vuoto per mostrare solo i prezzi.",
-        "data": {
-          "import_energy_entity": "Calore consumato",
-          "import_history": "Calore consumato, da uno storico senza sensore",
-          "history_start": "Inizio dello storico",
-          "backfill_now": "Riempi lo storico ora",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Necessario per la bolletta. Un sensore di energia che può solo aumentare. Letto ogni minuto.",
           "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
@@ -1755,38 +1738,6 @@
           "typical_per": "The span the typical use is for."
         }
       },
-      "new_options_heating": {
-        "title": "Contatore del calore e bolletta per la nuova tariffa",
-        "description": "Entrambi sono facoltativi e si possono modificare in seguito.",
-        "data": {
-          "import_energy_entity": "Calore consumato",
-          "import_history": "Calore consumato, da uno storico senza sensore",
-          "history_start": "Inizio dello storico",
-          "bill_start_day": "Giorno del mese in cui inizia una bolletta",
-          "signed_up_on": "Attivato il",
-          "conditions": "Cosa ha o fa",
-          "contract_ends_on": "Il contratto termina il",
-          "contract_reminder_days": "Ricordamelo questi giorni prima",
-          "bill_months": "Mesi in una bolletta",
-          "bill_start_month": "Un mese in cui inizia una bolletta",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Necessario per la bolletta. Un sensore di energia che può solo aumentare. Letto ogni minuto.",
-          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
-          "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche del contatore quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
-          "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
-          "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
-          "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
-          "contract_ends_on": "L'ultimo giorno del suo contratto con questo fornitore, se ne ha uno. Un sensore lo mostra e una riparazione glielo ricorda prima.",
-          "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
-          "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
-          "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
       "plan_bills": {
         "title": "Bollette per questa tariffa",
         "description": "Quando inizia una bolletta e quanto dura, per l'offerta che hai appena scelto. Sono indicati sulla bolletta del tuo fornitore. Se vuoti, valgono le date della tariffa stessa.",
@@ -1862,6 +1813,58 @@
         "data_description": {
           "switch_day": "Oggi o prima.",
           "correction": "Attiva per usare le nuove tariffe per tutti i giorni, anche precedenti. La data viene ignorata."
+        }
+      },
+      "meters_heating": {
+        "title": "Contatore del calore",
+        "description": "Un contatore è un sensore di energia, per esempio in kWh, MWh o GJ, che può solo aumentare, come il totale del tuo contatore del calore. Lascialo vuoto per mostrare solo i prezzi.",
+        "data": {
+          "import_energy_entity": "Calore consumato",
+          "import_history": "Calore consumato, da uno storico senza sensore",
+          "history_start": "Inizio dello storico",
+          "backfill_now": "Riempi lo storico ora",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Necessario per la bolletta. Un sensore di energia che può solo aumentare. Letto ogni minuto.",
+          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
+          "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
+          "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "new_options_heating": {
+        "title": "Contatore del calore e bolletta per la nuova tariffa",
+        "description": "Entrambi sono facoltativi e si possono modificare in seguito.",
+        "data": {
+          "import_energy_entity": "Calore consumato",
+          "import_history": "Calore consumato, da uno storico senza sensore",
+          "history_start": "Inizio dello storico",
+          "bill_start_day": "Giorno del mese in cui inizia una bolletta",
+          "signed_up_on": "Attivato il",
+          "conditions": "Cosa ha o fa",
+          "contract_ends_on": "Il contratto termina il",
+          "contract_reminder_days": "Ricordamelo questi giorni prima",
+          "bill_months": "Mesi in una bolletta",
+          "bill_start_month": "Un mese in cui inizia una bolletta",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Necessario per la bolletta. Un sensore di energia che può solo aumentare. Letto ogni minuto.",
+          "import_history": "Per un fornitore la cui integrazione non crea un sensore, come Opower. Scegli questo o il sensore, non entrambi. La bolletta ha lo stesso ritardo dei dati del fornitore.",
+          "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche del contatore quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
+          "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
+          "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
+          "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
+          "contract_ends_on": "L'ultimo giorno del suo contratto con questo fornitore, se ne ha uno. Un sensore lo mostra e una riparazione glielo ricorda prima.",
+          "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
+          "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
+          "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       }
     },
@@ -2422,8 +2425,8 @@
         "electricity": "Elettricità",
         "gas": "Gas",
         "water": "Acqua",
-        "heating": "Riscaldamento",
-        "custom": "Your own utility"
+        "custom": "Your own utility",
+        "heating": "Riscaldamento"
       }
     },
     "price_window_covers": {

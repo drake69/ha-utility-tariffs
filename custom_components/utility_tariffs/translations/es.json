@@ -314,38 +314,6 @@
           "typical_per": "The span the typical use is for."
         }
       },
-      "options_heating": {
-        "title": "Tu contador de calor y tu factura",
-        "description": "Ambos son opcionales y se pueden cambiar más tarde en las opciones. Un contador es un sensor de energía, por ejemplo en kWh, MWh o GJ, que solo sube, como el total de tu contador de calor. Sin contador solo ves los precios.",
-        "data": {
-          "import_energy_entity": "Calor consumido",
-          "import_history": "Calor consumido, de un historial sin sensor",
-          "history_start": "Inicio del historial",
-          "bill_start_day": "Día del mes en que empieza una factura",
-          "signed_up_on": "Contratado el",
-          "conditions": "Lo que tiene o hace",
-          "contract_ends_on": "El contrato termina el",
-          "contract_reminder_days": "Recordármelo estos días antes",
-          "bill_months": "Meses de una factura",
-          "bill_start_month": "Un mes en que empieza una factura",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Necesario para la factura. Un sensor de energía que solo sube. Se lee cada minuto.",
-          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
-          "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
-          "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
-          "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
-          "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
-          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
-          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
-          "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
-          "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
       "reconfigure": {
         "title": "Elige una tarifa",
         "description": "¿Qué tarifa debe seguir otro plan?",
@@ -558,6 +526,38 @@
         "data": {
           "after": "Empieza después de este consumo en la factura",
           "rate": "Precio por unidad"
+        }
+      },
+      "options_heating": {
+        "title": "Tu contador de calor y tu factura",
+        "description": "Ambos son opcionales y se pueden cambiar más tarde en las opciones. Un contador es un sensor de energía, por ejemplo en kWh, MWh o GJ, que solo sube, como el total de tu contador de calor. Sin contador solo ves los precios.",
+        "data": {
+          "import_energy_entity": "Calor consumido",
+          "import_history": "Calor consumido, de un historial sin sensor",
+          "history_start": "Inicio del historial",
+          "bill_start_day": "Día del mes en que empieza una factura",
+          "signed_up_on": "Contratado el",
+          "conditions": "Lo que tiene o hace",
+          "contract_ends_on": "El contrato termina el",
+          "contract_reminder_days": "Recordármelo estos días antes",
+          "bill_months": "Meses de una factura",
+          "bill_start_month": "Un mes en que empieza una factura",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Necesario para la factura. Un sensor de energía que solo sube. Se lee cada minuto.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
+          "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
+          "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
+          "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
+          "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
+          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
+          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
+          "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
+          "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       }
     },
@@ -1113,6 +1113,9 @@
       "suggested_payment": {
         "name": "Cuota mensual recomendada"
       },
+      "budget_left": {
+        "name": "Presupuesto restante de esta factura"
+      },
       "heating_import_price": {
         "name": "Precio del calor"
       },
@@ -1236,29 +1239,29 @@
           "tariff_electricity": "Tarifa de electricidad",
           "tariff_gas": "Tarifa de gas",
           "tariff_water": "Tarifa de agua",
-          "tariff_heating": "Tarifa de calefacción",
           "meters": "Contadores de energía",
           "meters_gas": "Contador de gas",
           "meters_water": "Contador de agua",
-          "meters_heating": "Contador de calor",
           "battery": "Batería",
           "payback": "Amortización",
           "store": "Repositorio de tarifas",
-          "done": "Hecho"
+          "done": "Hecho",
+          "tariff_heating": "Tarifa de calefacción",
+          "meters_heating": "Contador de calor"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "tariff_heating": "{heating_summary}",
           "meters": "{meters_summary}",
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
-          "meters_heating": "{meters_heating_summary}",
           "battery": "{battery_summary}",
           "payback": "{payback_summary}",
           "store": "{store_summary}",
-          "done": "Cierra Configurar. Todo lo que se muestra aquí ya está guardado."
+          "done": "Cierra Configurar. Todo lo que se muestra aquí ya está guardado.",
+          "tariff_heating": "{heating_summary}",
+          "meters_heating": "{meters_heating_summary}"
         }
       },
       "tariff": {
@@ -1340,26 +1343,6 @@
         },
         "data_description": {
           "import_energy_entity": "Necesario para la factura. Un sensor en m³ o litros que solo sube. Se lee cada minuto.",
-          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
-          "history_start": "Opcional. El primer día que se rellena con las estadísticas de tus contadores cuando empieza el plan. Déjalo vacío para el último año.",
-          "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
-      "meters_heating": {
-        "title": "Contador de calor",
-        "description": "Un contador es un sensor de energía, por ejemplo en kWh, MWh o GJ, que solo sube, como el total de tu contador de calor. Déjalo vacío para mostrar solo los precios.",
-        "data": {
-          "import_energy_entity": "Calor consumido",
-          "import_history": "Calor consumido, de un historial sin sensor",
-          "history_start": "Inicio del historial",
-          "backfill_now": "Rellenar el historial ahora",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Necesario para la factura. Un sensor de energía que solo sube. Se lee cada minuto.",
           "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas de tus contadores cuando empieza el plan. Déjalo vacío para el último año.",
           "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación.",
@@ -1755,38 +1738,6 @@
           "typical_per": "The span the typical use is for."
         }
       },
-      "new_options_heating": {
-        "title": "Contador de calor y factura de la nueva tarifa",
-        "description": "Ambos son opcionales y se pueden cambiar más tarde.",
-        "data": {
-          "import_energy_entity": "Calor consumido",
-          "import_history": "Calor consumido, de un historial sin sensor",
-          "history_start": "Inicio del historial",
-          "bill_start_day": "Día del mes en que empieza una factura",
-          "signed_up_on": "Contratado el",
-          "conditions": "Lo que tiene o hace",
-          "contract_ends_on": "El contrato termina el",
-          "contract_reminder_days": "Recordármelo estos días antes",
-          "bill_months": "Meses de una factura",
-          "bill_start_month": "Un mes en que empieza una factura",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Necesario para la factura. Un sensor de energía que solo sube. Se lee cada minuto.",
-          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
-          "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
-          "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
-          "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
-          "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
-          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
-          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
-          "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
-          "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
       "plan_bills": {
         "title": "Facturas de esta tarifa",
         "description": "Cuándo empieza una factura y cuánto dura, para el plan que acabas de elegir. Figuran en la factura de tu proveedor. Si se dejan vacíos, se aplican las fechas de la propia tarifa.",
@@ -1862,6 +1813,58 @@
         "data_description": {
           "switch_day": "Hoy o antes.",
           "correction": "Actívelo para usar los nuevos precios todos los días, también los anteriores. La fecha se ignora."
+        }
+      },
+      "meters_heating": {
+        "title": "Contador de calor",
+        "description": "Un contador es un sensor de energía, por ejemplo en kWh, MWh o GJ, que solo sube, como el total de tu contador de calor. Déjalo vacío para mostrar solo los precios.",
+        "data": {
+          "import_energy_entity": "Calor consumido",
+          "import_history": "Calor consumido, de un historial sin sensor",
+          "history_start": "Inicio del historial",
+          "backfill_now": "Rellenar el historial ahora",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Necesario para la factura. Un sensor de energía que solo sube. Se lee cada minuto.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
+          "history_start": "Opcional. El primer día que se rellena con las estadísticas de tus contadores cuando empieza el plan. Déjalo vacío para el último año.",
+          "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "new_options_heating": {
+        "title": "Contador de calor y factura de la nueva tarifa",
+        "description": "Ambos son opcionales y se pueden cambiar más tarde.",
+        "data": {
+          "import_energy_entity": "Calor consumido",
+          "import_history": "Calor consumido, de un historial sin sensor",
+          "history_start": "Inicio del historial",
+          "bill_start_day": "Día del mes en que empieza una factura",
+          "signed_up_on": "Contratado el",
+          "conditions": "Lo que tiene o hace",
+          "contract_ends_on": "El contrato termina el",
+          "contract_reminder_days": "Recordármelo estos días antes",
+          "bill_months": "Meses de una factura",
+          "bill_start_month": "Un mes en que empieza una factura",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Necesario para la factura. Un sensor de energía que solo sube. Se lee cada minuto.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
+          "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
+          "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
+          "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
+          "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
+          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
+          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
+          "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
+          "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       }
     },
@@ -2422,8 +2425,8 @@
         "electricity": "Electricidad",
         "gas": "Gas",
         "water": "Agua",
-        "heating": "Calefacción",
-        "custom": "Your own utility"
+        "custom": "Your own utility",
+        "heating": "Calefacción"
       }
     },
     "price_window_covers": {

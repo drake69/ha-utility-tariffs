@@ -407,8 +407,10 @@
   "pill_to_grid": "Go heangach",
   "pill_solar": "Grian",
   "pill_home": "Teach",
+  "pill_rest": "An chuid eile",
   "pill_battery": "Ceallra",
   "pill_charging": "Luchtú",
+  "pill_giving": "Díluchtú",
   "at_costing": "Costas ar {name} ag {time}",
   "at_earning": "Tuilleamh ó {name} ag {time}",
   "run_grid_fills": "Tá an t-eangach ag líonadh do cheallra",
@@ -645,5 +647,14 @@
   "offers_free": "Saor in aisce",
   "offers_off": "{percent} de lascaine",
   "offers_energy": "{terms}, ar an bhfuinneamh amháin",
-  "offers_note": "Socraithe leis an ngníomh Socraigh uaireanta ar phraghas eile. Cuirtear san áireamh iad sna praghsanna, sna costais agus sa bhille."
+  "offers_note": "Socraithe leis an ngníomh Socraigh uaireanta ar phraghas eile. Cuirtear san áireamh iad sna praghsanna, sna costais agus sa bhille.",
+  "budget_title": "Buiséad do gach bille",
+  "budget_set": "Socraigh buiséad do gach bille",
+  "budget_change": "Athraigh do bhuiséad",
+  "budget_amount": "Méid",
+  "budget_stop": "Stop den bhuiséad",
+  "budget_over": "{amount} thar an mbuiséad cheana.",
+  "budget_heading_over": "Ar an mbealach go {amount} thar do bhuiséad {budget}.",
+  "budget_within": "Ar an mbealach go {amount} faoi do bhuiséad {budget}.",
+  "budget_left": "Tá {amount} de do bhuiséad {budget} fágtha go fóill."
 }

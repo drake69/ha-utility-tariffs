@@ -314,38 +314,6 @@
           "typical_per": "The span the typical use is for."
         }
       },
-      "options_heating": {
-        "title": "Je warmtemeter en rekening",
-        "description": "Beide zijn optioneel en kunnen later in de opties worden gewijzigd. Een meter is een energiesensor, bijvoorbeeld in kWh, MWh of GJ, die alleen maar oploopt, zoals het totaal van je warmtemeter. Zonder meter zie je alleen prijzen.",
-        "data": {
-          "import_energy_entity": "Verbruikte warmte",
-          "import_history": "Verbruikte warmte, uit een geschiedenis zonder sensor",
-          "history_start": "Begin van de geschiedenis",
-          "bill_start_day": "Dag van de maand waarop een rekening begint",
-          "signed_up_on": "Aangemeld op",
-          "conditions": "Wat u hebt of doet",
-          "contract_ends_on": "Contract eindigt op",
-          "contract_reminder_days": "Herinner mij zoveel dagen ervoor",
-          "bill_months": "Maanden per rekening",
-          "bill_start_month": "Een maand waarin een rekening begint",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Nodig voor de rekening. Een energiesensor die alleen maar oploopt. Wordt elke minuut gelezen.",
-          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
-          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
-          "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
-          "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
-          "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
-          "contract_ends_on": "De laatste dag van uw contract bij deze leverancier, als het er een heeft. Een sensor toont die dag en een reparatie herinnert u er vooraf aan.",
-          "contract_reminder_days": "1 tot 180. Houd rekening met de opzegtermijn van uw leverancier. 30 als het leeg is.",
-          "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
-          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
       "reconfigure": {
         "title": "Kies een tarief",
         "description": "Welk tarief moet een ander contract volgen?",
@@ -558,6 +526,38 @@
         "data": {
           "after": "Begint na dit verbruik op de rekening",
           "rate": "Prijs per eenheid"
+        }
+      },
+      "options_heating": {
+        "title": "Je warmtemeter en rekening",
+        "description": "Beide zijn optioneel en kunnen later in de opties worden gewijzigd. Een meter is een energiesensor, bijvoorbeeld in kWh, MWh of GJ, die alleen maar oploopt, zoals het totaal van je warmtemeter. Zonder meter zie je alleen prijzen.",
+        "data": {
+          "import_energy_entity": "Verbruikte warmte",
+          "import_history": "Verbruikte warmte, uit een geschiedenis zonder sensor",
+          "history_start": "Begin van de geschiedenis",
+          "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "signed_up_on": "Aangemeld op",
+          "conditions": "Wat u hebt of doet",
+          "contract_ends_on": "Contract eindigt op",
+          "contract_reminder_days": "Herinner mij zoveel dagen ervoor",
+          "bill_months": "Maanden per rekening",
+          "bill_start_month": "Een maand waarin een rekening begint",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Nodig voor de rekening. Een energiesensor die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
+          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
+          "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
+          "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
+          "contract_ends_on": "De laatste dag van uw contract bij deze leverancier, als het er een heeft. Een sensor toont die dag en een reparatie herinnert u er vooraf aan.",
+          "contract_reminder_days": "1 tot 180. Houd rekening met de opzegtermijn van uw leverancier. 30 als het leeg is.",
+          "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
+          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       }
     },
@@ -1113,6 +1113,9 @@
       "suggested_payment": {
         "name": "Aanbevolen maandbedrag"
       },
+      "budget_left": {
+        "name": "Budget over op deze rekening"
+      },
       "heating_import_price": {
         "name": "Warmteprijs"
       },
@@ -1236,29 +1239,29 @@
           "tariff_electricity": "Stroomtarief",
           "tariff_gas": "Gastarief",
           "tariff_water": "Watertarief",
-          "tariff_heating": "Warmtetarief",
           "meters": "Energiemeters",
           "meters_gas": "Gasmeter",
           "meters_water": "Watermeter",
-          "meters_heating": "Warmtemeter",
           "battery": "Batterij",
           "payback": "Terugverdientijd",
           "store": "Tarievenarchief",
-          "done": "Klaar"
+          "done": "Klaar",
+          "tariff_heating": "Warmtetarief",
+          "meters_heating": "Warmtemeter"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "tariff_heating": "{heating_summary}",
           "meters": "{meters_summary}",
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
-          "meters_heating": "{meters_heating_summary}",
           "battery": "{battery_summary}",
           "payback": "{payback_summary}",
           "store": "{store_summary}",
-          "done": "Sluit Configureren. Alles wat hier staat, is al opgeslagen."
+          "done": "Sluit Configureren. Alles wat hier staat, is al opgeslagen.",
+          "tariff_heating": "{heating_summary}",
+          "meters_heating": "{meters_heating_summary}"
         }
       },
       "tariff": {
@@ -1340,26 +1343,6 @@
         },
         "data_description": {
           "import_energy_entity": "Nodig voor de rekening. Een sensor in m³ of liters die alleen maar oploopt. Wordt elke minuut gelezen.",
-          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
-          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
-          "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
-      "meters_heating": {
-        "title": "Warmtemeter",
-        "description": "Een meter is een energiesensor, bijvoorbeeld in kWh, MWh of GJ, die alleen maar oploopt, zoals het totaal van je warmtemeter. Laat hem leeg om alleen prijzen te tonen.",
-        "data": {
-          "import_energy_entity": "Verbruikte warmte",
-          "import_history": "Verbruikte warmte, uit een geschiedenis zonder sensor",
-          "history_start": "Begin van de geschiedenis",
-          "backfill_now": "Geschiedenis nu vullen",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Nodig voor de rekening. Een energiesensor die alleen maar oploopt. Wordt elke minuut gelezen.",
           "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
           "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig.",
@@ -1755,38 +1738,6 @@
           "typical_per": "The span the typical use is for."
         }
       },
-      "new_options_heating": {
-        "title": "Warmtemeter en rekening voor het nieuwe tarief",
-        "description": "Beide zijn optioneel en kunnen later worden gewijzigd.",
-        "data": {
-          "import_energy_entity": "Verbruikte warmte",
-          "import_history": "Verbruikte warmte, uit een geschiedenis zonder sensor",
-          "history_start": "Begin van de geschiedenis",
-          "bill_start_day": "Dag van de maand waarop een rekening begint",
-          "signed_up_on": "Aangemeld op",
-          "conditions": "Wat u hebt of doet",
-          "contract_ends_on": "Contract eindigt op",
-          "contract_reminder_days": "Herinner mij zoveel dagen ervoor",
-          "bill_months": "Maanden per rekening",
-          "bill_start_month": "Een maand waarin een rekening begint",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Nodig voor de rekening. Een energiesensor die alleen maar oploopt. Wordt elke minuut gelezen.",
-          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
-          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
-          "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
-          "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
-          "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
-          "contract_ends_on": "De laatste dag van uw contract bij deze leverancier, als het er een heeft. Een sensor toont die dag en een reparatie herinnert u er vooraf aan.",
-          "contract_reminder_days": "1 tot 180. Houd rekening met de opzegtermijn van uw leverancier. 30 als het leeg is.",
-          "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
-          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
       "plan_bills": {
         "title": "Rekeningen voor dit tarief",
         "description": "Wanneer een rekening begint en hoe lang hij loopt, voor het contract dat je net hebt gekozen. Ze staan op de rekening van je leverancier. Als je dit leeg laat, gelden de eigen data van het tarief.",
@@ -1862,6 +1813,58 @@
         "data_description": {
           "switch_day": "Vandaag of eerder.",
           "correction": "Zet aan om de nieuwe tarieven voor alle dagen te gebruiken, ook eerdere. De datum wordt dan genegeerd."
+        }
+      },
+      "meters_heating": {
+        "title": "Warmtemeter",
+        "description": "Een meter is een energiesensor, bijvoorbeeld in kWh, MWh of GJ, die alleen maar oploopt, zoals het totaal van je warmtemeter. Laat hem leeg om alleen prijzen te tonen.",
+        "data": {
+          "import_energy_entity": "Verbruikte warmte",
+          "import_history": "Verbruikte warmte, uit een geschiedenis zonder sensor",
+          "history_start": "Begin van de geschiedenis",
+          "backfill_now": "Geschiedenis nu vullen",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Nodig voor de rekening. Een energiesensor die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
+          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
+          "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "new_options_heating": {
+        "title": "Warmtemeter en rekening voor het nieuwe tarief",
+        "description": "Beide zijn optioneel en kunnen later worden gewijzigd.",
+        "data": {
+          "import_energy_entity": "Verbruikte warmte",
+          "import_history": "Verbruikte warmte, uit een geschiedenis zonder sensor",
+          "history_start": "Begin van de geschiedenis",
+          "bill_start_day": "Dag van de maand waarop een rekening begint",
+          "signed_up_on": "Aangemeld op",
+          "conditions": "Wat u hebt of doet",
+          "contract_ends_on": "Contract eindigt op",
+          "contract_reminder_days": "Herinner mij zoveel dagen ervoor",
+          "bill_months": "Maanden per rekening",
+          "bill_start_month": "Een maand waarin een rekening begint",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Nodig voor de rekening. Een energiesensor die alleen maar oploopt. Wordt elke minuut gelezen.",
+          "import_history": "Voor een energiebedrijf waarvan de integratie geen sensor maakt, zoals Opower. Kies dit of de sensor, niet allebei. De rekening loopt net zo ver achter als de cijfers van het bedrijf.",
+          "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van de meter als het contract begint. Laat leeg voor het afgelopen jaar.",
+          "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
+          "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
+          "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
+          "contract_ends_on": "De laatste dag van uw contract bij deze leverancier, als het er een heeft. Een sensor toont die dag en een reparatie herinnert u er vooraf aan.",
+          "contract_reminder_days": "1 tot 180. Houd rekening met de opzegtermijn van uw leverancier. 30 als het leeg is.",
+          "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
+          "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       }
     },
@@ -2422,8 +2425,8 @@
         "electricity": "Stroom",
         "gas": "Gas",
         "water": "Water",
-        "heating": "Warmte",
-        "custom": "Your own utility"
+        "custom": "Your own utility",
+        "heating": "Warmte"
       }
     },
     "price_window_covers": {

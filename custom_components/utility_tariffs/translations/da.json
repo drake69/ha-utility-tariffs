@@ -314,38 +314,6 @@
           "typical_per": "The span the typical use is for."
         }
       },
-      "options_heating": {
-        "title": "Din varmemåler og din regning",
-        "description": "Begge dele er valgfrie og kan ændres senere i indstillingerne. En måler er en energisensor, for eksempel i kWh, MWh eller GJ, der kun stiger, for eksempel din varmemålers total. Uden måler ser du kun priser.",
-        "data": {
-          "import_energy_entity": "Brugt varme",
-          "import_history": "Brugt varme, fra en historik uden sensor",
-          "history_start": "Start på historikken",
-          "bill_start_day": "Dag i måneden, hvor en regning starter",
-          "signed_up_on": "Tilmeldt den",
-          "conditions": "Hvad du har eller gør",
-          "contract_ends_on": "Kontrakten slutter den",
-          "contract_reminder_days": "Mind mig om det så mange dage før",
-          "bill_months": "Måneder pr. regning",
-          "bill_start_month": "En måned, hvor en regning starter",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Nødvendig for regningen. En energisensor, der kun stiger. Aflæses hvert minut.",
-          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
-          "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
-          "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
-          "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
-          "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
-          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
-          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
-          "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
-          "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
       "reconfigure": {
         "title": "Vælg en tarif",
         "description": "Hvilken tarif skal følge en anden plan?",
@@ -558,6 +526,38 @@
         "data": {
           "after": "Starter efter så stort et forbrug på regningen",
           "rate": "Pris pr. enhed"
+        }
+      },
+      "options_heating": {
+        "title": "Din varmemåler og din regning",
+        "description": "Begge dele er valgfrie og kan ændres senere i indstillingerne. En måler er en energisensor, for eksempel i kWh, MWh eller GJ, der kun stiger, for eksempel din varmemålers total. Uden måler ser du kun priser.",
+        "data": {
+          "import_energy_entity": "Brugt varme",
+          "import_history": "Brugt varme, fra en historik uden sensor",
+          "history_start": "Start på historikken",
+          "bill_start_day": "Dag i måneden, hvor en regning starter",
+          "signed_up_on": "Tilmeldt den",
+          "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
+          "bill_months": "Måneder pr. regning",
+          "bill_start_month": "En måned, hvor en regning starter",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Nødvendig for regningen. En energisensor, der kun stiger. Aflæses hvert minut.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
+          "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
+          "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
+          "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
+          "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
+          "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
+          "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       }
     },
@@ -1113,6 +1113,9 @@
       "suggested_payment": {
         "name": "Foreslået månedlig betaling"
       },
+      "budget_left": {
+        "name": "Budget tilbage på denne regning"
+      },
       "heating_import_price": {
         "name": "Varmepris"
       },
@@ -1236,29 +1239,29 @@
           "tariff_electricity": "Eltarif",
           "tariff_gas": "Gastarif",
           "tariff_water": "Vandtarif",
-          "tariff_heating": "Varmetarif",
           "meters": "Energimålere",
           "meters_gas": "Gasmåler",
           "meters_water": "Vandmåler",
-          "meters_heating": "Varmemåler",
           "battery": "Batteri",
           "payback": "Tilbagebetaling",
           "store": "Tarifdatabase",
-          "done": "Færdig"
+          "done": "Færdig",
+          "tariff_heating": "Varmetarif",
+          "meters_heating": "Varmemåler"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "tariff_heating": "{heating_summary}",
           "meters": "{meters_summary}",
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
-          "meters_heating": "{meters_heating_summary}",
           "battery": "{battery_summary}",
           "payback": "{payback_summary}",
           "store": "{store_summary}",
-          "done": "Luk Konfigurer. Alt, hvad der vises her, er allerede gemt."
+          "done": "Luk Konfigurer. Alt, hvad der vises her, er allerede gemt.",
+          "tariff_heating": "{heating_summary}",
+          "meters_heating": "{meters_heating_summary}"
         }
       },
       "tariff": {
@@ -1340,26 +1343,6 @@
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i m³ eller liter, der kun stiger. Aflæses hvert minut.",
-          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
-          "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
-          "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
-      "meters_heating": {
-        "title": "Varmemåler",
-        "description": "En måler er en energisensor, for eksempel i kWh, MWh eller GJ, der kun stiger, for eksempel din varmemålers total. Lad den stå tom for kun at vise priser.",
-        "data": {
-          "import_energy_entity": "Brugt varme",
-          "import_history": "Brugt varme, fra en historik uden sensor",
-          "history_start": "Start på historikken",
-          "backfill_now": "Udfyld historik nu",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Nødvendig for regningen. En energisensor, der kun stiger. Aflæses hvert minut.",
           "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
@@ -1755,38 +1738,6 @@
           "typical_per": "The span the typical use is for."
         }
       },
-      "new_options_heating": {
-        "title": "Varmemåler og regning for den nye tarif",
-        "description": "Begge dele er valgfrie og kan ændres senere.",
-        "data": {
-          "import_energy_entity": "Brugt varme",
-          "import_history": "Brugt varme, fra en historik uden sensor",
-          "history_start": "Start på historikken",
-          "bill_start_day": "Dag i måneden, hvor en regning starter",
-          "signed_up_on": "Tilmeldt den",
-          "conditions": "Hvad du har eller gør",
-          "contract_ends_on": "Kontrakten slutter den",
-          "contract_reminder_days": "Mind mig om det så mange dage før",
-          "bill_months": "Måneder pr. regning",
-          "bill_start_month": "En måned, hvor en regning starter",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Nødvendig for regningen. En energisensor, der kun stiger. Aflæses hvert minut.",
-          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
-          "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
-          "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
-          "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
-          "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
-          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
-          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
-          "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
-          "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
       "plan_bills": {
         "title": "Regninger for denne tarif",
         "description": "Hvornår en regning starter, og hvor længe den løber, for den plan, du lige har valgt. Det står på din leverandørs regning. Er feltet tomt, gælder tarifens egne datoer.",
@@ -1862,6 +1813,58 @@
         "data_description": {
           "switch_day": "I dag eller tidligere.",
           "correction": "Slå til for at bruge de nye priser for alle dage, også tidligere. Datoen ignoreres så."
+        }
+      },
+      "meters_heating": {
+        "title": "Varmemåler",
+        "description": "En måler er en energisensor, for eksempel i kWh, MWh eller GJ, der kun stiger, for eksempel din varmemålers total. Lad den stå tom for kun at vise priser.",
+        "data": {
+          "import_energy_entity": "Brugt varme",
+          "import_history": "Brugt varme, fra en historik uden sensor",
+          "history_start": "Start på historikken",
+          "backfill_now": "Udfyld historik nu",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Nødvendig for regningen. En energisensor, der kun stiger. Aflæses hvert minut.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
+          "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
+          "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "new_options_heating": {
+        "title": "Varmemåler og regning for den nye tarif",
+        "description": "Begge dele er valgfrie og kan ændres senere.",
+        "data": {
+          "import_energy_entity": "Brugt varme",
+          "import_history": "Brugt varme, fra en historik uden sensor",
+          "history_start": "Start på historikken",
+          "bill_start_day": "Dag i måneden, hvor en regning starter",
+          "signed_up_on": "Tilmeldt den",
+          "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
+          "bill_months": "Måneder pr. regning",
+          "bill_start_month": "En måned, hvor en regning starter",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Nødvendig for regningen. En energisensor, der kun stiger. Aflæses hvert minut.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
+          "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
+          "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
+          "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
+          "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
+          "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
+          "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       }
     },
@@ -2422,8 +2425,8 @@
         "electricity": "Strøm",
         "gas": "Gas",
         "water": "Vand",
-        "heating": "Varme",
-        "custom": "Your own utility"
+        "custom": "Your own utility",
+        "heating": "Varme"
       }
     },
     "price_window_covers": {

@@ -407,8 +407,10 @@
   "pill_to_grid": "Do sieci",
   "pill_solar": "Słońce",
   "pill_home": "Dom",
+  "pill_rest": "Reszta domu",
   "pill_battery": "Bateria",
   "pill_charging": "Ładuje",
+  "pill_giving": "Rozładowuje",
   "at_costing": "{name}, {time}: koszt",
   "at_earning": "{name}, {time}: zysk",
   "run_grid_fills": "Sieć ładuje akumulator",
@@ -645,5 +647,14 @@
   "offers_free": "Za darmo",
   "offers_off": "{percent} zniżki",
   "offers_energy": "{terms}, tylko na energię",
-  "offers_note": "Podane akcją Ustaw godziny z inną ceną. Ceny, koszty i rachunek je uwzględniają."
+  "offers_note": "Podane akcją Ustaw godziny z inną ceną. Ceny, koszty i rachunek je uwzględniają.",
+  "budget_title": "Budżet na każdy rachunek",
+  "budget_set": "Ustaw budżet na każdy rachunek",
+  "budget_change": "Zmień budżet",
+  "budget_amount": "Kwota",
+  "budget_stop": "Nie używaj budżetu",
+  "budget_over": "Już przekroczony o {amount}.",
+  "budget_heading_over": "Zmierza do przekroczenia budżetu {budget} o {amount}.",
+  "budget_within": "Zmierza do {amount} poniżej budżetu {budget}.",
+  "budget_left": "Na razie zostało {amount} z budżetu {budget}."
 }

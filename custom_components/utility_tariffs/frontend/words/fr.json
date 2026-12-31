@@ -407,8 +407,10 @@
   "pill_to_grid": "Vers réseau",
   "pill_solar": "Solaire",
   "pill_home": "Maison",
+  "pill_rest": "Reste maison",
   "pill_battery": "Batterie",
   "pill_charging": "Charge",
+  "pill_giving": "Décharge",
   "at_costing": "{name} vous coûtait à {time}",
   "at_earning": "{name} vous rapportait à {time}",
   "run_grid_fills": "Le réseau charge votre batterie",
@@ -645,5 +647,14 @@
   "offers_free": "Gratuit",
   "offers_off": "{percent} de réduction",
   "offers_energy": "{terms}, sur l’énergie seulement",
-  "offers_note": "Indiquées avec l’action Indiquer des heures à un autre prix. Les prix, les coûts et la facture en tiennent compte."
+  "offers_note": "Indiquées avec l’action Indiquer des heures à un autre prix. Les prix, les coûts et la facture en tiennent compte.",
+  "budget_title": "Budget par facture",
+  "budget_set": "Fixer un budget par facture",
+  "budget_change": "Modifier votre budget",
+  "budget_amount": "Montant",
+  "budget_stop": "Ne plus utiliser de budget",
+  "budget_over": "Déjà dépassé de {amount}.",
+  "budget_heading_over": "En route pour dépasser de {amount} votre budget de {budget}.",
+  "budget_within": "En route pour rester {amount} sous votre budget de {budget}.",
+  "budget_left": "Il reste pour l’instant {amount} de votre budget de {budget}."
 }

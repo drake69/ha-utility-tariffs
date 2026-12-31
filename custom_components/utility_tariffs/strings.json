@@ -314,38 +314,6 @@
           "typical_per": "The span the typical use is for."
         }
       },
-      "options_heating": {
-        "title": "Your heat meter and bill",
-        "description": "Both are optional and can be changed later in the options. A meter is an energy sensor, such as in kWh, MWh or GJ, that only ever rises, such as your heat meter's total. Without a meter you see prices only.",
-        "data": {
-          "import_energy_entity": "Heat used",
-          "import_history": "Heat used, from a history with no sensor",
-          "history_start": "Start of history",
-          "bill_start_day": "Day of the month a bill starts",
-          "signed_up_on": "Signed up on",
-          "conditions": "What you have or do",
-          "contract_ends_on": "Contract ends on",
-          "contract_reminder_days": "Remind me this many days before",
-          "bill_months": "Months in one bill",
-          "bill_start_month": "A month a bill starts in",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Needed for the bill. An energy sensor that only rises. Read every minute.",
-          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
-          "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
-          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
-          "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
-          "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
-          "contract_ends_on": "The last day of your contract with this supplier, if it has one. A sensor shows it and a repair reminds you before it.",
-          "contract_reminder_days": "1 to 180. Allow for the notice your supplier asks for. 30 when left empty.",
-          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
-          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
       "reconfigure": {
         "title": "Choose a tariff",
         "description": "Which tariff should follow a different plan?",
@@ -558,6 +526,38 @@
         "data": {
           "after": "Starts after this much is used in the bill",
           "rate": "Price for one unit"
+        }
+      },
+      "options_heating": {
+        "title": "Your heat meter and bill",
+        "description": "Both are optional and can be changed later in the options. A meter is an energy sensor, such as in kWh, MWh or GJ, that only ever rises, such as your heat meter's total. Without a meter you see prices only.",
+        "data": {
+          "import_energy_entity": "Heat used",
+          "import_history": "Heat used, from a history with no sensor",
+          "history_start": "Start of history",
+          "bill_start_day": "Day of the month a bill starts",
+          "signed_up_on": "Signed up on",
+          "conditions": "What you have or do",
+          "contract_ends_on": "Contract ends on",
+          "contract_reminder_days": "Remind me this many days before",
+          "bill_months": "Months in one bill",
+          "bill_start_month": "A month a bill starts in",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Needed for the bill. An energy sensor that only rises. Read every minute.",
+          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
+          "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
+          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
+          "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
+          "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
+          "contract_ends_on": "The last day of your contract with this supplier, if it has one. A sensor shows it and a repair reminds you before it.",
+          "contract_reminder_days": "1 to 180. Allow for the notice your supplier asks for. 30 when left empty.",
+          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
+          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       }
     },
@@ -1113,6 +1113,9 @@
       "suggested_payment": {
         "name": "Suggested monthly payment"
       },
+      "budget_left": {
+        "name": "Budget left this bill"
+      },
       "heating_import_price": {
         "name": "Heat price"
       },
@@ -1236,29 +1239,29 @@
           "tariff_electricity": "Electricity tariff",
           "tariff_gas": "Gas tariff",
           "tariff_water": "Water tariff",
-          "tariff_heating": "Heating tariff",
           "meters": "Energy meters",
           "meters_gas": "Gas meter",
           "meters_water": "Water meter",
-          "meters_heating": "Heat meter",
           "battery": "Battery",
           "payback": "Payback",
           "store": "Tariff store",
-          "done": "Done"
+          "done": "Done",
+          "tariff_heating": "Heating tariff",
+          "meters_heating": "Heat meter"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "tariff_heating": "{heating_summary}",
           "meters": "{meters_summary}",
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
-          "meters_heating": "{meters_heating_summary}",
           "battery": "{battery_summary}",
           "payback": "{payback_summary}",
           "store": "{store_summary}",
-          "done": "Close Configure. Everything shown here is already saved."
+          "done": "Close Configure. Everything shown here is already saved.",
+          "tariff_heating": "{heating_summary}",
+          "meters_heating": "{meters_heating_summary}"
         }
       },
       "tariff": {
@@ -1340,26 +1343,6 @@
         },
         "data_description": {
           "import_energy_entity": "Needed for the bill. A sensor in m³ or litres that only rises. Read every minute.",
-          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
-          "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
-          "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
-      "meters_heating": {
-        "title": "Heat meter",
-        "description": "A meter is an energy sensor, such as in kWh, MWh or GJ, that only ever rises, such as your heat meter's total. Leave it empty to show prices only.",
-        "data": {
-          "import_energy_entity": "Heat used",
-          "import_history": "Heat used, from a history with no sensor",
-          "history_start": "Start of history",
-          "backfill_now": "Fill history now",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Needed for the bill. An energy sensor that only rises. Read every minute.",
           "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
           "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
           "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter.",
@@ -1755,38 +1738,6 @@
           "typical_per": "The span the typical use is for."
         }
       },
-      "new_options_heating": {
-        "title": "Heat meter and bill for the new tariff",
-        "description": "Both are optional and can be changed later.",
-        "data": {
-          "import_energy_entity": "Heat used",
-          "import_history": "Heat used, from a history with no sensor",
-          "history_start": "Start of history",
-          "bill_start_day": "Day of the month a bill starts",
-          "signed_up_on": "Signed up on",
-          "conditions": "What you have or do",
-          "contract_ends_on": "Contract ends on",
-          "contract_reminder_days": "Remind me this many days before",
-          "bill_months": "Months in one bill",
-          "bill_start_month": "A month a bill starts in",
-          "typical_amount": "Typical use",
-          "typical_per": "Typical use is for each"
-        },
-        "data_description": {
-          "import_energy_entity": "Needed for the bill. An energy sensor that only rises. Read every minute.",
-          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
-          "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
-          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
-          "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
-          "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
-          "contract_ends_on": "The last day of your contract with this supplier, if it has one. A sensor shows it and a repair reminds you before it.",
-          "contract_reminder_days": "1 to 180. Allow for the notice your supplier asks for. 30 when left empty.",
-          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
-          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
-          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
-          "typical_per": "The span the typical use is for."
-        }
-      },
       "plan_bills": {
         "title": "Bills for this tariff",
         "description": "Where a bill starts and how long it runs, for the plan you just chose. They are on your supplier's bill. Left empty, the tariff's own dates apply.",
@@ -1862,6 +1813,58 @@
         "data_description": {
           "switch_day": "Today or earlier.",
           "correction": "Turn on to use the new rates for every day, earlier ones too. The date is then ignored."
+        }
+      },
+      "meters_heating": {
+        "title": "Heat meter",
+        "description": "A meter is an energy sensor, such as in kWh, MWh or GJ, that only ever rises, such as your heat meter's total. Leave it empty to show prices only.",
+        "data": {
+          "import_energy_entity": "Heat used",
+          "import_history": "Heat used, from a history with no sensor",
+          "history_start": "Start of history",
+          "backfill_now": "Fill history now",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Needed for the bill. An energy sensor that only rises. Read every minute.",
+          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
+          "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
+          "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "new_options_heating": {
+        "title": "Heat meter and bill for the new tariff",
+        "description": "Both are optional and can be changed later.",
+        "data": {
+          "import_energy_entity": "Heat used",
+          "import_history": "Heat used, from a history with no sensor",
+          "history_start": "Start of history",
+          "bill_start_day": "Day of the month a bill starts",
+          "signed_up_on": "Signed up on",
+          "conditions": "What you have or do",
+          "contract_ends_on": "Contract ends on",
+          "contract_reminder_days": "Remind me this many days before",
+          "bill_months": "Months in one bill",
+          "bill_start_month": "A month a bill starts in",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Needed for the bill. An energy sensor that only rises. Read every minute.",
+          "import_history": "For a utility whose integration makes no sensor, such as Opower. Choose this or the sensor, not both. The bill runs as late as the utility's figures.",
+          "history_start": "Optional. The first day to fill from the meter's statistics when the plan starts. Leave empty for the last year.",
+          "bill_start_day": "1 to 28. Leave empty to follow the tariff.",
+          "signed_up_on": "The day you signed up to this tariff. A discount that lasts a set time ends that long after it. Leave empty if you have no such discount.",
+          "conditions": "Pick any that are true for you. A discount that needs one, such as paying by direct debit, counts only when you pick it.",
+          "contract_ends_on": "The last day of your contract with this supplier, if it has one. A sensor shows it and a repair reminds you before it.",
+          "contract_reminder_days": "1 to 180. Allow for the notice your supplier asks for. 30 when left empty.",
+          "bill_months": "1, 2, 3, 4, 6 or 12. Leave empty to follow the tariff.",
+          "bill_start_month": "Only for bills longer than a month, so they line up with your supplier's. For example 2 with a two-month bill starting in February.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
         }
       }
     },
@@ -2422,8 +2425,8 @@
         "electricity": "Electricity",
         "gas": "Gas",
         "water": "Water",
-        "heating": "Heating",
-        "custom": "Your own utility"
+        "custom": "Your own utility",
+        "heating": "Heating"
       }
     },
     "price_window_covers": {
