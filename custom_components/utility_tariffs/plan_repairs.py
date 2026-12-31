@@ -38,6 +38,7 @@ ISSUE_PLAN_ENDED = "plan_ended"
 ISSUE_PLAN_WITHDRAWN = "plan_withdrawn"
 ISSUE_PLAN_REPLACED = "plan_replaced"
 ISSUE_METER_REUSED = "meter_reused"
+ISSUE_COUNTED_TWICE = "standing_charge_twice"
 
 
 class PlanRepairs:
@@ -66,6 +67,13 @@ class PlanRepairs:
         self._set(
             ISSUE_METER_REUSED,
             None if clash is None else {"tariff": self._fuel.title, "entity": clash},
+        )
+
+    def set_counted_twice(self, fixed_costs: Sequence[str]) -> None:
+        """Name the fixed costs of the Energy dashboard that may be the standing charge again."""
+        self._set(
+            ISSUE_COUNTED_TWICE,
+            {"tariff": self._fuel.title, "costs": ", ".join(fixed_costs)} if fixed_costs else None,
         )
 
     def check_freshness(self, data: TariffData) -> None:

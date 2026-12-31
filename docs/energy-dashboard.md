@@ -50,7 +50,9 @@ is needed for the standing charge. It is already in the import cost.
 - **Adding the standing charge as a fixed cost as well.** From 2027.1, Home Assistant has **Fixed
   costs** in the energy settings. The `import cost` statistic already has your plan's standing charge
   in it, so adding it there counts it twice. Add one only for a charge your plan does not hold, or when
-  you use the **Import price** sensor as the current price instead of the statistic.
+  you use the **Import price** sensor as the current price instead of the statistic. A repair notice
+  tells you when both are set, and goes once you remove one. Ignore it for a charge your plan does
+  not hold.
 - **Expecting demand charges.** These are not a price per kWh, so they are not in the hourly
   figure of the cost statistics. **Bill so far** includes them. A tier table is in them: on a
   plan whose price steps with the kWh used in a bill, each kWh of the import cost is priced at

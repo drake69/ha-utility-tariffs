@@ -9,7 +9,7 @@ them.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, cast
 
 if TYPE_CHECKING:
@@ -71,6 +71,14 @@ class EnergyPrefs:
             return
         others = [row for row in self._saved.get("devices", []) if row["resource"] != ELECTRICITY]
         await self._save("devices", [*({**row, "resource": ELECTRICITY} for row in rows), *others])
+
+    def fixed_costs(self) -> list[dict[str, Any]]:
+        """The costs charged once a day, month or year. None before 2027.1."""
+        return [dict(cost) for cost in self._saved.get("fixed_costs", [])]
+
+    def listen(self, listener: Callable[[], Awaitable[None]]) -> None:
+        """Call *listener* each time the settings are saved, until Home Assistant stops."""
+        self._manager.async_listen_updates(listener)
 
     async def _save(self, key: str, rows: Sequence[dict[str, Any]]) -> None:
         await self._manager.async_update(cast(Any, {key: list(rows)}))

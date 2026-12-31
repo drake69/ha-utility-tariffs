@@ -2237,6 +2237,10 @@
       "title": "To energimålere bruger den samme sensor",
       "description": "{entity} er valgt til mere end én energimåler på {tariff}, så regningen og besparelserne bliver forkerte. Åbn Konfigurer, derefter Energimålere (og Batteri), og giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet har brugt, også fra solceller og batteri, ikke kun det, der kom fra nettet."
     },
+    "standing_charge_twice": {
+      "title": "Energidashboardet tæller måske dit abonnement to gange",
+      "description": "Energidashboardet bruger importomkostningen for {tariff}, som allerede indeholder din plans abonnement. Det har også sin egen faste omkostning: {costs}. Hvis det er abonnementet, så fjern den under Indstillinger, Dashboards, Energi, ellers tælles det to gange. Hvis det er et gebyr, din plan ikke indeholder, kan du ignorere denne besked."
+    },
     "home_meter_lags": {
       "title": "Måleren for hele hjemmet tæller mindre end importmåleren",
       "description": "I de seneste dage har {entity}, valgt som måler for hele hjemmet, talt tydeligt mindre energi end importmåleren. Et hjem bruger mindst det, det importerer, så det er sandsynligvis ikke sensoren for hele hjemmet. Åbn Konfigurer, derefter Energimålere, og vælg en sensor, der tæller al den energi, hjemmet har brugt, også fra solceller og batteri. Besparelserne er forkerte, indtil du gør det."
