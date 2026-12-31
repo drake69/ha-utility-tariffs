@@ -551,6 +551,12 @@
       "peak_demand": {
         "name": "Picco di potenza in questo periodo di fatturazione"
       },
+      "peak_demand_today": {
+        "name": "Picco di potenza oggi"
+      },
+      "peak_demand_month": {
+        "name": "Picco di potenza in questo mese"
+      },
       "valid_from": {
         "name": "Prezzi validi dal"
       },
@@ -760,6 +766,9 @@
       },
       "gas_import_price": {
         "name": "Prezzo del gas"
+      },
+      "gas_price_per_m3": {
+        "name": "Prezzo del gas al m³"
       },
       "gas_import_band": {
         "name": "Fascia del gas"
@@ -1158,6 +1167,7 @@
           "export_history": "Energia immessa, da uno storico senza sensore",
           "history_start": "Inizio dello storico",
           "max_meter_kw": "Massimo aumento che un contatore può mostrare (kW)",
+          "peak_meter_entity": "Picco mensile misurato dal contatore",
           "backfill_now": "Riempi lo storico ora"
         },
         "data_description": {
@@ -1168,6 +1178,7 @@
           "export_history": "Solo se il fornitore dà l'energia venduta in uno storico a parte.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno.",
           "max_meter_kw": "Facoltativo. La massima potenza che la tua casa potrebbe assorbire. Una lettura del contatore che sale più in fretta di così viene esclusa dalla bolletta. Lascia vuoto per 100 kW.",
+          "peak_meter_entity": "Facoltativo. Un sensore del tuo contatore intelligente con la potenza quartoraria più alta del mese finora, in kW o W. Il gestore di rete fattura quel valore, che può essere più alto delle mezz'ore registrate qui. Non scegliere un sensore della potenza attuale. Un sensore noto per fornirlo viene inserito per te.",
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo."
         }
       },

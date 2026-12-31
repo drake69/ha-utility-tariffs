@@ -3,6 +3,27 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b6
+
+This beta gives homes in Flanders a whole bill, with the capacity charge worked out as the network does. Tell us if your peaks or your bill differ from what your network or your meter says.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Added**
+
+- **Whole bills in Flanders.** Choose your region, your Fluvius area and your supplier's plan. The price and the bill are the two together. A supplier's plan gets its green-power contribution and excise duty when the store next reads its price card, and is a little low until then.
+- **Peak demand today** and **Peak demand this month**, on a plan that charges for your highest power. Each says how much energy the peak took and when it was.
+- **Your meter's own monthly peak.** On a plan that averages the peaks of several months, choose the sensor of your smart meter that gives it, on the Energy meters page. The bill then uses the quarter hours your network bills. The sensor of DSMR Smart Meter and of HomeWizard is filled in for you.
+- **Gas price per m³**, on a gas plan priced per kWh, once the energy in 1 m³ of gas is filled in on the Gas meter page.
+
+**Fixes**
+
+- The capacity charge in Flanders was worked out on the peak of the month alone. It is now the average of the last 12 months, each at least 2.5 kW, as the network bills it. The peak demand warning's `extra_cost` counts what a peak adds to later bills too, and `extra_cost_this_bill` is this bill's part.
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+
 ## 1.12.0b5
 
 This beta says what your water, gas and heating oil went on, how long the oil tank lasts, and how to use less. Tell us if heating and hot water are split wrong, if your boiler was not found, or if advice makes no sense for your home.

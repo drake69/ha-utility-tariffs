@@ -551,6 +551,12 @@
       "peak_demand": {
         "name": "Buaic-éileamh sa tréimhse bhille seo"
       },
+      "peak_demand_today": {
+        "name": "Buaic-éileamh inniu"
+      },
+      "peak_demand_month": {
+        "name": "Buaic-éileamh an mhí seo"
+      },
       "valid_from": {
         "name": "Praghsanna bailí ó"
       },
@@ -760,6 +766,9 @@
       },
       "gas_import_price": {
         "name": "Praghas gáis"
+      },
+      "gas_price_per_m3": {
+        "name": "Praghas gáis in aghaidh an m³"
       },
       "gas_import_band": {
         "name": "Banda ráta gháis"
@@ -1158,6 +1167,7 @@
           "export_history": "Fuinneamh easpórtáilte, ó stair gan bhraiteoir",
           "history_start": "Tús na staire",
           "max_meter_kw": "An t-ardú is mó a fhéadann méadar a thaispeáint (kW)",
+          "peak_meter_entity": "Buaic na míosa de réir an mhéadair",
           "backfill_now": "Líon an stair anois"
         },
         "data_description": {
@@ -1168,6 +1178,7 @@
           "export_history": "Ach amháin má thugann do sholáthraí an méid a dhíol tú i stair dá chuid féin.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "max_meter_kw": "Roghnach. An chumhacht is mó a d'fhéadfadh do theach a tharraingt. Fágtar léamh méadair a ardaíonn níos tapúla ná seo ar lár den bhille. Fág folamh le haghaidh 100 kW.",
+          "peak_meter_entity": "Roghnach. Braiteoir de do mhéadar cliste a thugann an chumhacht cheathrú uaire is airde den mhí go dtí seo, in kW nó W. Gearrann an líonra ort de réir an fhigiúir sin, agus féadann sé a bheith níos airde ná na leathuaireanta a thaifeadtar anseo. Ná roghnaigh braiteoir na cumhachta atá á tarraingt anois. Líontar isteach duit braiteoir atá ar eolas a thugann é.",
           "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin."
         }
       },

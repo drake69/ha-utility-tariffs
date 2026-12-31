@@ -551,6 +551,12 @@
       "peak_demand": {
         "name": "Pointe de puissance de cette période de facturation"
       },
+      "peak_demand_today": {
+        "name": "Pointe de puissance aujourd'hui"
+      },
+      "peak_demand_month": {
+        "name": "Pointe de puissance ce mois-ci"
+      },
       "valid_from": {
         "name": "Prix valables à partir du"
       },
@@ -760,6 +766,9 @@
       },
       "gas_import_price": {
         "name": "Prix du gaz"
+      },
+      "gas_price_per_m3": {
+        "name": "Prix du gaz par m³"
       },
       "gas_import_band": {
         "name": "Tranche tarifaire du gaz"
@@ -1158,6 +1167,7 @@
           "export_history": "Énergie revendue, d'après un historique sans capteur",
           "history_start": "Début de l'historique",
           "max_meter_kw": "Plus forte hausse qu'un compteur peut afficher (kW)",
+          "peak_meter_entity": "Pointe mensuelle mesurée par le compteur",
           "backfill_now": "Remplir l'historique maintenant"
         },
         "data_description": {
@@ -1168,6 +1178,7 @@
           "export_history": "Seulement si votre fournisseur donne l'énergie vendue dans un historique à part.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques de vos compteurs au démarrage de l'offre. Laissez vide pour la dernière année.",
           "max_meter_kw": "Facultatif. La puissance maximale que votre logement pourrait appeler. Un relevé qui augmente plus vite que cela est écarté de la facture. Laissez vide pour 100 kW.",
+          "peak_meter_entity": "Facultatif. Un capteur de votre compteur intelligent donnant la plus forte puissance quart-horaire du mois en cours, en kW ou en W. Votre gestionnaire de réseau facture ce chiffre, qui peut dépasser les demi-heures enregistrées ici. Ne choisissez pas un capteur de la puissance instantanée. Un capteur connu pour donner ce chiffre est rempli pour vous.",
           "backfill_now": "Lit les statistiques de vos compteurs et remplit les demi-heures pour lesquelles rien n'a été enregistré, depuis le début de l'historique ou sinon la dernière année. Cela se fait à l'enregistrement. Nécessite le compteur d'achat."
         }
       },

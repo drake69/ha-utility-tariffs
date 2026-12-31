@@ -551,6 +551,12 @@
       "peak_demand": {
         "name": "Peak demand this bill period"
       },
+      "peak_demand_today": {
+        "name": "Peak demand today"
+      },
+      "peak_demand_month": {
+        "name": "Peak demand this month"
+      },
       "valid_from": {
         "name": "Prices valid from"
       },
@@ -760,6 +766,9 @@
       },
       "gas_import_price": {
         "name": "Gas price"
+      },
+      "gas_price_per_m3": {
+        "name": "Gas price per m³"
       },
       "gas_import_band": {
         "name": "Gas rate band"
@@ -1158,6 +1167,7 @@
           "export_history": "Exported energy, from a history with no sensor",
           "history_start": "Start of history",
           "max_meter_kw": "Largest rise a meter can show (kW)",
+          "peak_meter_entity": "Monthly peak measured by the meter",
           "backfill_now": "Fill history now"
         },
         "data_description": {
@@ -1168,6 +1178,7 @@
           "export_history": "Only if your utility gives what you sold in a history of its own.",
           "history_start": "Optional. The first day to fill from your meters' statistics when the plan starts. Leave empty for the last year.",
           "max_meter_kw": "Optional. The most power your home could draw. A meter reading that rises faster than this is left out of the bill. Leave empty for 100 kW.",
+          "peak_meter_entity": "Optional. A sensor of your smart meter with the highest quarter-hour power of the month so far, in kW or W. Your network bills that figure, and it can be higher than the half hours recorded here. Do not choose a sensor of the power now. A sensor that is known to give it is filled in for you.",
           "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter."
         }
       },

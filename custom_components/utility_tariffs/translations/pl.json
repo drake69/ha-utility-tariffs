@@ -551,6 +551,12 @@
       "peak_demand": {
         "name": "Szczytowy pobór mocy w tym okresie rozliczeniowym"
       },
+      "peak_demand_today": {
+        "name": "Szczytowy pobór mocy dzisiaj"
+      },
+      "peak_demand_month": {
+        "name": "Szczytowy pobór mocy w tym miesiącu"
+      },
       "valid_from": {
         "name": "Ceny obowiązują od"
       },
@@ -760,6 +766,9 @@
       },
       "gas_import_price": {
         "name": "Cena gazu"
+      },
+      "gas_price_per_m3": {
+        "name": "Cena gazu za m³"
       },
       "gas_import_band": {
         "name": "Przedział stawki gazu"
@@ -1158,6 +1167,7 @@
           "export_history": "Energia oddana, z historii bez czujnika",
           "history_start": "Początek historii",
           "max_meter_kw": "Największy wzrost, jaki może pokazać licznik (kW)",
+          "peak_meter_entity": "Miesięczny szczyt zmierzony przez licznik",
           "backfill_now": "Uzupełnij historię teraz"
         },
         "data_description": {
@@ -1168,6 +1178,7 @@
           "export_history": "Tylko jeśli dostawca podaje sprzedaną energię w osobnej historii.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "max_meter_kw": "Opcjonalnie. Największa moc, jaką dom może pobierać. Odczyt licznika rosnący szybciej jest pomijany w rachunku. Zostaw puste, aby przyjąć 100 kW.",
+          "peak_meter_entity": "Opcjonalnie. Czujnik inteligentnego licznika z najwyższą mocą piętnastominutową w tym miesiącu, w kW lub W. Operator sieci rozlicza tę wartość i może być ona wyższa niż zapisane tutaj półgodziny. Nie wybieraj czujnika bieżącej mocy. Czujnik, o którym wiadomo, że ją podaje, jest wpisywany za Ciebie.",
           "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru."
         }
       },

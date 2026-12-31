@@ -551,6 +551,12 @@
       "peak_demand": {
         "name": "Piekvermogen deze factuurperiode"
       },
+      "peak_demand_today": {
+        "name": "Piekvermogen vandaag"
+      },
+      "peak_demand_month": {
+        "name": "Piekvermogen deze maand"
+      },
       "valid_from": {
         "name": "Prijzen geldig vanaf"
       },
@@ -760,6 +766,9 @@
       },
       "gas_import_price": {
         "name": "Gasprijs"
+      },
+      "gas_price_per_m3": {
+        "name": "Gasprijs per m³"
       },
       "gas_import_band": {
         "name": "Gastariefband"
@@ -1158,6 +1167,7 @@
           "export_history": "Teruggeleverde energie, uit een geschiedenis zonder sensor",
           "history_start": "Begin van de geschiedenis",
           "max_meter_kw": "Grootste stijging die een meter kan tonen (kW)",
+          "peak_meter_entity": "Maandpiek gemeten door de meter",
           "backfill_now": "Geschiedenis nu vullen"
         },
         "data_description": {
@@ -1168,6 +1178,7 @@
           "export_history": "Alleen als je energiebedrijf wat je hebt verkocht in een eigen geschiedenis geeft.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar.",
           "max_meter_kw": "Optioneel. Het meeste vermogen dat je huis kan afnemen. Een meterstand die sneller stijgt, wordt buiten de rekening gelaten. Laat leeg voor 100 kW.",
+          "peak_meter_entity": "Optioneel. Een sensor van je slimme meter met het hoogste kwartiervermogen van de maand tot nu toe, in kW of W. Je netbeheerder rekent met dat cijfer, en het kan hoger zijn dan de halve uren die hier worden bijgehouden. Kies geen sensor van het huidige vermogen. Een sensor waarvan bekend is dat hij dit geeft, wordt voor je ingevuld.",
           "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig."
         }
       },

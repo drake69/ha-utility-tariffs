@@ -6,7 +6,14 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.diagnostics import async_redact_data
 
-from .const import CONF_AREA, CONF_BATTERY_SOC, CONF_MANUAL, METER_TARGETS, SERVICE_CUSTOM
+from .const import (
+    CONF_AREA,
+    CONF_BATTERY_SOC,
+    CONF_MANUAL,
+    CONF_PEAK_METER,
+    METER_TARGETS,
+    SERVICE_CUSTOM,
+)
 from .priced import bill_now, import_price_now
 
 if TYPE_CHECKING:
@@ -18,7 +25,7 @@ if TYPE_CHECKING:
 DAYS_OF_ENERGY = 62
 
 # The area is a coarse place, and the energy sensors are named by the household.
-TO_REDACT = {CONF_AREA, CONF_BATTERY_SOC, *METER_TARGETS}
+TO_REDACT = {CONF_AREA, CONF_BATTERY_SOC, CONF_PEAK_METER, *METER_TARGETS}
 
 
 async def async_get_config_entry_diagnostics(
@@ -57,6 +64,7 @@ def _held(coordinator: TariffCoordinator) -> dict[str, Any]:
         "timezone": definition.timezone_name,
         "own_rates": CONF_MANUAL in coordinator.fuel.data,
         "slots": len(data.slots),
+        "months_with_a_measured_peak": len(data.month_peaks),
         "first_slot": data.slots[0].start.isoformat() if data.slots else None,
         "last_slot": data.slots[-1].end.isoformat() if data.slots else None,
         "horizon_end": data.horizon_end.isoformat() if data.horizon_end else None,

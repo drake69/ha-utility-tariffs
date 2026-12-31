@@ -551,6 +551,12 @@
       "peak_demand": {
         "name": "Lastspitze in diesem Abrechnungszeitraum"
       },
+      "peak_demand_today": {
+        "name": "Lastspitze heute"
+      },
+      "peak_demand_month": {
+        "name": "Lastspitze in diesem Monat"
+      },
       "valid_from": {
         "name": "Preise gültig ab"
       },
@@ -760,6 +766,9 @@
       },
       "gas_import_price": {
         "name": "Gaspreis"
+      },
+      "gas_price_per_m3": {
+        "name": "Gaspreis pro m³"
       },
       "gas_import_band": {
         "name": "Gastarifstufe"
@@ -1158,6 +1167,7 @@
           "export_history": "Eingespeiste Energie, aus einem Verlauf ohne Sensor",
           "history_start": "Beginn des Verlaufs",
           "max_meter_kw": "Größter Anstieg, den ein Zähler zeigen kann (kW)",
+          "peak_meter_entity": "Vom Zähler gemessene Monatsspitze",
           "backfill_now": "Verlauf jetzt auffüllen"
         },
         "data_description": {
@@ -1168,6 +1178,7 @@
           "export_history": "Nur wenn dein Versorger die verkaufte Energie in einem eigenen Verlauf liefert.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr.",
           "max_meter_kw": "Optional. Die höchste Leistung, die dein Haushalt beziehen könnte. Ein Zählerstand, der schneller steigt, wird nicht in die Rechnung aufgenommen. Leer lassen für 100 kW.",
+          "peak_meter_entity": "Optional. Ein Sensor deines Smart Meters mit der höchsten Viertelstundenleistung des laufenden Monats, in kW oder W. Dein Netzbetreiber rechnet nach diesem Wert ab, und er kann höher sein als die hier erfassten halben Stunden. Wähle keinen Sensor für die aktuelle Leistung. Ein Sensor, der diesen Wert bekanntermaßen liefert, wird für dich eingetragen.",
           "backfill_now": "Liest die Statistiken deiner Zähler und füllt die halben Stunden auf, für die nichts gebucht wurde, ab dem Beginn des Verlaufs oder sonst ab dem letzten Jahr. Das geschieht beim Speichern. Benötigt den Bezugszähler."
         }
       },

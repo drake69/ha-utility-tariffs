@@ -4,6 +4,12 @@
       "peak_demand": {
         "default": "mdi:chart-bell-curve"
       },
+      "peak_demand_today": {
+        "default": "mdi:chart-bell-curve"
+      },
+      "peak_demand_month": {
+        "default": "mdi:chart-bell-curve"
+      },
       "import_price": {
         "default": "mdi:transmission-tower-import"
       },
@@ -15,6 +21,9 @@
       },
       "next_import_price": {
         "default": "mdi:arrow-right-bold-circle-outline"
+      },
+      "gas_price_per_m3": {
+        "default": "mdi:meter-gas"
       },
       "previous_import_price": {
         "default": "mdi:arrow-left-bold-circle-outline"

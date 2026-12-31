@@ -14,7 +14,7 @@ from .entity import AddEntities, TariffEntity, per_fuel
 from .forecast import is_spike, percents_of
 from .info_sensor import info_binary_sensors
 from .off_peak import around, off_peak_stretches
-from .peak_sensor import add_peak_entity
+from .peak_sensor import add_peak_entities
 from .price_figures import export_moves
 from .solar_forecast import solar_of
 from .solar_sensor import NONE, level_of, outlook_of
@@ -46,7 +46,7 @@ async def async_setup_entry(
             if data.accountant is not None:
                 async_setup_solar_active(data, add)
         add(info_binary_sensors(data))
-        add_peak_entity(data, add, "binary_sensor")
+        add_peak_entities(data, add, "binary_sensor")
         if data.data.on_a_feed:  # only a published price can fall below zero
             add([NegativePrice(data, "negative_price"), PriceSpike(data, "price_spike")])
 
