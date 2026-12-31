@@ -1,4 +1,5 @@
-"""The repair issues about the followed plan: ended, ending, a discount ending, prices late.
+"""The repair issues about the followed plan: ended, ending, a discount or the contract ending,
+prices late.
 
 Each is raised with its text and clears itself once the cause has gone. One fuel has one set,
 named by its subentry.
@@ -13,6 +14,7 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.util import dt as dt_util
 
 from .const import CONF_MANUAL, DOMAIN
+from .contract import contract_end
 from .discounts import discount_end, ends_soon, price_text
 from .freshness import days_unreached, plan_ending
 from .meter_check import reused_meter
@@ -33,6 +35,8 @@ ISSUE_PRICES_WAITING = "prices_waiting"
 LATE_AFTER = timedelta(hours=1)  # a price this late holds the bill up, and is raised
 ISSUE_PLAN_ENDING = "plan_ending"
 ISSUE_DISCOUNT_ENDING = "discount_ending"
+ISSUE_CONTRACT_ENDING = "contract_ending"
+ISSUE_CONTRACT_ENDED = "contract_ended"
 ISSUE_STORE_UNREACHED = "store_unreached"
 ISSUE_PLAN_ENDED = "plan_ended"
 ISSUE_PLAN_WITHDRAWN = "plan_withdrawn"
@@ -80,6 +84,7 @@ class PlanRepairs:
         """Raise a repair when the plan is about to end or the store has gone unreached for days."""
         now = dt_util.now()
         title = self._fuel.title
+        self._check_contract(now.date())
         discount = discount_end(data.revisions, self._fuel.options, now.date())
         self._set(
             ISSUE_DISCOUNT_ENDING,
@@ -101,6 +106,15 @@ class PlanRepairs:
             ISSUE_STORE_UNREACHED,
             None if unreached is None else {"tariff": title, "days": str(unreached)},
         )
+
+    def _check_contract(self, today: date) -> None:
+        """Remind of the end of the household's contract, and say so once it has passed."""
+        end = contract_end(self._fuel.options)
+        text = {} if end is None else {"tariff": self._fuel.title, "date": end.day.isoformat()}
+        soon = end is not None and end.ends_soon(today)
+        ended = end is not None and end.ended(today)
+        self._set(ISSUE_CONTRACT_ENDING, text if soon else None)
+        self._set(ISSUE_CONTRACT_ENDED, text if ended else None)
 
     def check_published(self, runs: Mapping[str, Sequence[PriceSeries]]) -> None:
         """Raise a repair when tomorrow's prices are still missing late in the evening."""

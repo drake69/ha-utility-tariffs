@@ -219,6 +219,8 @@
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
           "conditions": "Wat u hebt of doet",
+          "contract_ends_on": "Contract eindigt op",
+          "contract_reminder_days": "Herinner mij zoveel dagen ervoor",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
           "history_start": "Begin van de geschiedenis"
@@ -235,6 +237,8 @@
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
+          "contract_ends_on": "De laatste dag van uw contract bij deze leverancier, als het er een heeft. Een sensor toont die dag en een reparatie herinnert u er vooraf aan.",
+          "contract_reminder_days": "1 tot 180. Houd rekening met de opzegtermijn van uw leverancier. 30 als het leeg is.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar."
@@ -253,6 +257,8 @@
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
           "conditions": "Wat u hebt of doet",
+          "contract_ends_on": "Contract eindigt op",
+          "contract_reminder_days": "Herinner mij zoveel dagen ervoor",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
           "typical_amount": "Typical use",
@@ -268,6 +274,8 @@
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
+          "contract_ends_on": "De laatste dag van uw contract bij deze leverancier, als het er een heeft. Een sensor toont die dag en een reparatie herinnert u er vooraf aan.",
+          "contract_reminder_days": "1 tot 180. Houd rekening met de opzegtermijn van uw leverancier. 30 als het leeg is.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "typical_amount": "Optioneel. Wordt gebruikt voor een geschatte rekening als er geen meter is. In kWh, zoals op je rekening.",
@@ -284,6 +292,8 @@
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
           "conditions": "Wat u hebt of doet",
+          "contract_ends_on": "Contract eindigt op",
+          "contract_reminder_days": "Herinner mij zoveel dagen ervoor",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
           "typical_amount": "Typical use",
@@ -296,6 +306,8 @@
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
+          "contract_ends_on": "De laatste dag van uw contract bij deze leverancier, als het er een heeft. Een sensor toont die dag en een reparatie herinnert u er vooraf aan.",
+          "contract_reminder_days": "1 tot 180. Houd rekening met de opzegtermijn van uw leverancier. 30 als het leeg is.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -562,6 +574,9 @@
       },
       "valid_to": {
         "name": "Prijzen geldig tot"
+      },
+      "contract_end": {
+        "name": "Einde contract"
       },
       "last_priced_day": {
         "name": "Laatste dag met prijs"
@@ -1274,6 +1289,8 @@
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
           "conditions": "Wat u hebt of doet",
+          "contract_ends_on": "Contract eindigt op",
+          "contract_reminder_days": "Herinner mij zoveel dagen ervoor",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
           "bill_days": "Dagen per rekening",
@@ -1284,6 +1301,8 @@
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
+          "contract_ends_on": "De laatste dag van uw contract bij deze leverancier, als het er een heeft. Een sensor toont die dag en een reparatie herinnert u er vooraf aan.",
+          "contract_reminder_days": "1 tot 180. Houd rekening met de opzegtermijn van uw leverancier. 30 als het leeg is.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "bill_days": "Alleen als je leverancier in dagen rekent, zoals een rekening om de 28 dagen. Vervangt de dag van de maand en de maanden hierboven. Laat leeg bij rekeningen per maand.",
@@ -1522,6 +1541,8 @@
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
           "conditions": "Wat u hebt of doet",
+          "contract_ends_on": "Contract eindigt op",
+          "contract_reminder_days": "Herinner mij zoveel dagen ervoor",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
           "history_start": "Begin van de geschiedenis"
@@ -1538,6 +1559,8 @@
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
+          "contract_ends_on": "De laatste dag van uw contract bij deze leverancier, als het er een heeft. Een sensor toont die dag en een reparatie herinnert u er vooraf aan.",
+          "contract_reminder_days": "1 tot 180. Houd rekening met de opzegtermijn van uw leverancier. 30 als het leeg is.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "history_start": "Optioneel. De eerste dag die wordt gevuld met de statistieken van je meters als het contract begint. Laat leeg voor het afgelopen jaar."
@@ -1556,6 +1579,8 @@
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
           "conditions": "Wat u hebt of doet",
+          "contract_ends_on": "Contract eindigt op",
+          "contract_reminder_days": "Herinner mij zoveel dagen ervoor",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
           "typical_amount": "Typical use",
@@ -1571,6 +1596,8 @@
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
+          "contract_ends_on": "De laatste dag van uw contract bij deze leverancier, als het er een heeft. Een sensor toont die dag en een reparatie herinnert u er vooraf aan.",
+          "contract_reminder_days": "1 tot 180. Houd rekening met de opzegtermijn van uw leverancier. 30 als het leeg is.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "typical_amount": "Optioneel. Wordt gebruikt voor een geschatte rekening als er geen meter is. In kWh, zoals op je rekening.",
@@ -1587,6 +1614,8 @@
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
           "conditions": "Wat u hebt of doet",
+          "contract_ends_on": "Contract eindigt op",
+          "contract_reminder_days": "Herinner mij zoveel dagen ervoor",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
           "typical_amount": "Typical use",
@@ -1599,6 +1628,8 @@
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
+          "contract_ends_on": "De laatste dag van uw contract bij deze leverancier, als het er een heeft. Een sensor toont die dag en een reparatie herinnert u er vooraf aan.",
+          "contract_reminder_days": "1 tot 180. Houd rekening met de opzegtermijn van uw leverancier. 30 als het leeg is.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1612,6 +1643,8 @@
           "bill_start_day": "Dag van de maand waarop een rekening begint",
           "signed_up_on": "Aangemeld op",
           "conditions": "Wat u hebt of doet",
+          "contract_ends_on": "Contract eindigt op",
+          "contract_reminder_days": "Herinner mij zoveel dagen ervoor",
           "bill_months": "Maanden per rekening",
           "bill_start_month": "Een maand waarin een rekening begint",
           "bill_days": "Dagen per rekening",
@@ -1622,6 +1655,8 @@
           "bill_start_day": "1 tot 28. Laat leeg om het tarief te volgen.",
           "signed_up_on": "De dag waarop u dit tarief afsloot. Een korting met een vaste looptijd eindigt zo lang erna. Laat leeg als u geen korting van dit soort hebt.",
           "conditions": "Kies wat voor u geldt. Een korting die er een vereist, zoals betalen via automatische incasso, telt alleen mee als u die kiest.",
+          "contract_ends_on": "De laatste dag van uw contract bij deze leverancier, als het er een heeft. Een sensor toont die dag en een reparatie herinnert u er vooraf aan.",
+          "contract_reminder_days": "1 tot 180. Houd rekening met de opzegtermijn van uw leverancier. 30 als het leeg is.",
           "bill_months": "1, 2, 3, 4, 6 of 12. Laat leeg om het tarief te volgen.",
           "bill_start_month": "Alleen voor rekeningen die langer zijn dan een maand, zodat ze aansluiten op die van je leverancier. Bijvoorbeeld 2 bij een rekening van twee maanden die in februari begint.",
           "bill_days": "Alleen als je leverancier in dagen rekent, zoals een rekening om de 28 dagen. Vervangt de dag van de maand en de maanden hierboven. Laat leeg bij rekeningen per maand.",
@@ -2434,6 +2469,14 @@
     "discount_ending": {
       "title": "Een korting loopt bijna af",
       "description": "De korting op {tariff} eindigt op {date}. De prijs wordt dan {price}. Kijk of een ander tarief goedkoper zou zijn."
+    },
+    "contract_ending": {
+      "title": "Uw contract loopt bijna af",
+      "description": "Uw contract voor {tariff} eindigt op {date}. Kijk wat uw leverancier daarna rekent, wat de opzegtermijn is en of een ander tarief goedkoper zou zijn. Pas na verlengen of overstappen de datum aan onder Configureren."
+    },
+    "contract_ended": {
+      "title": "Uw contract is afgelopen",
+      "description": "Uw contract voor {tariff} eindigde op {date}, dus uw prijzen kunnen veranderd zijn. Hebt u verlengd of bent u overgestapt, kies dan het tarief dat u nu hebt en wijzig of wis de datum onder Configureren."
     },
     "meter_reused": {
       "title": "Twee energiemeters gebruiken dezelfde sensor",

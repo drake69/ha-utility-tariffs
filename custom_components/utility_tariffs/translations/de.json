@@ -219,6 +219,8 @@
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
           "conditions": "Was Sie haben oder tun",
+          "contract_ends_on": "Vertrag endet am",
+          "contract_reminder_days": "So viele Tage vorher erinnern",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
           "history_start": "Beginn des Verlaufs"
@@ -235,6 +237,8 @@
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
           "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
+          "contract_ends_on": "Der letzte Tag Ihres Vertrags mit diesem Anbieter, falls es einen gibt. Ein Sensor zeigt ihn, und eine Reparatur erinnert Sie vorher daran.",
+          "contract_reminder_days": "1 bis 180. Berücksichtigen Sie die Kündigungsfrist Ihres Anbieters. 30, wenn das Feld leer ist.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr."
@@ -253,6 +257,8 @@
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
           "conditions": "Was Sie haben oder tun",
+          "contract_ends_on": "Vertrag endet am",
+          "contract_reminder_days": "So viele Tage vorher erinnern",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
           "typical_amount": "Typical use",
@@ -268,6 +274,8 @@
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
           "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
+          "contract_ends_on": "Der letzte Tag Ihres Vertrags mit diesem Anbieter, falls es einen gibt. Ein Sensor zeigt ihn, und eine Reparatur erinnert Sie vorher daran.",
+          "contract_reminder_days": "1 bis 180. Berücksichtigen Sie die Kündigungsfrist Ihres Anbieters. 30, wenn das Feld leer ist.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "typical_amount": "Optional. Wird für eine geschätzte Rechnung verwendet, wenn es keinen Zähler gibt. In kWh, wie auf deiner Rechnung.",
@@ -284,6 +292,8 @@
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
           "conditions": "Was Sie haben oder tun",
+          "contract_ends_on": "Vertrag endet am",
+          "contract_reminder_days": "So viele Tage vorher erinnern",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
           "typical_amount": "Typical use",
@@ -296,6 +306,8 @@
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
           "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
+          "contract_ends_on": "Der letzte Tag Ihres Vertrags mit diesem Anbieter, falls es einen gibt. Ein Sensor zeigt ihn, und eine Reparatur erinnert Sie vorher daran.",
+          "contract_reminder_days": "1 bis 180. Berücksichtigen Sie die Kündigungsfrist Ihres Anbieters. 30, wenn das Feld leer ist.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -562,6 +574,9 @@
       },
       "valid_to": {
         "name": "Preise gültig bis"
+      },
+      "contract_end": {
+        "name": "Vertragsende"
       },
       "last_priced_day": {
         "name": "Letzter Tag mit Preis"
@@ -1274,6 +1289,8 @@
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
           "conditions": "Was Sie haben oder tun",
+          "contract_ends_on": "Vertrag endet am",
+          "contract_reminder_days": "So viele Tage vorher erinnern",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
           "bill_days": "Tage pro Abrechnung",
@@ -1284,6 +1301,8 @@
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
           "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
+          "contract_ends_on": "Der letzte Tag Ihres Vertrags mit diesem Anbieter, falls es einen gibt. Ein Sensor zeigt ihn, und eine Reparatur erinnert Sie vorher daran.",
+          "contract_reminder_days": "1 bis 180. Berücksichtigen Sie die Kündigungsfrist Ihres Anbieters. 30, wenn das Feld leer ist.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "bill_days": "Nur wenn dein Versorger nach Tagen abrechnet, zum Beispiel alle 28 Tage. Ersetzt den Tag des Monats und die Monate oben. Leer lassen bei Abrechnung nach Monaten.",
@@ -1522,6 +1541,8 @@
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
           "conditions": "Was Sie haben oder tun",
+          "contract_ends_on": "Vertrag endet am",
+          "contract_reminder_days": "So viele Tage vorher erinnern",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
           "history_start": "Beginn des Verlaufs"
@@ -1538,6 +1559,8 @@
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
           "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
+          "contract_ends_on": "Der letzte Tag Ihres Vertrags mit diesem Anbieter, falls es einen gibt. Ein Sensor zeigt ihn, und eine Reparatur erinnert Sie vorher daran.",
+          "contract_reminder_days": "1 bis 180. Berücksichtigen Sie die Kündigungsfrist Ihres Anbieters. 30, wenn das Feld leer ist.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "history_start": "Optional. Der erste Tag, ab dem beim Start des Tarifs aus den Statistiken deiner Zähler aufgefüllt wird. Leer lassen für das letzte Jahr."
@@ -1556,6 +1579,8 @@
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
           "conditions": "Was Sie haben oder tun",
+          "contract_ends_on": "Vertrag endet am",
+          "contract_reminder_days": "So viele Tage vorher erinnern",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
           "typical_amount": "Typical use",
@@ -1571,6 +1596,8 @@
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
           "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
+          "contract_ends_on": "Der letzte Tag Ihres Vertrags mit diesem Anbieter, falls es einen gibt. Ein Sensor zeigt ihn, und eine Reparatur erinnert Sie vorher daran.",
+          "contract_reminder_days": "1 bis 180. Berücksichtigen Sie die Kündigungsfrist Ihres Anbieters. 30, wenn das Feld leer ist.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "typical_amount": "Optional. Wird für eine geschätzte Rechnung verwendet, wenn es keinen Zähler gibt. In kWh, wie auf deiner Rechnung.",
@@ -1587,6 +1614,8 @@
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
           "conditions": "Was Sie haben oder tun",
+          "contract_ends_on": "Vertrag endet am",
+          "contract_reminder_days": "So viele Tage vorher erinnern",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
           "typical_amount": "Typical use",
@@ -1599,6 +1628,8 @@
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
           "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
+          "contract_ends_on": "Der letzte Tag Ihres Vertrags mit diesem Anbieter, falls es einen gibt. Ein Sensor zeigt ihn, und eine Reparatur erinnert Sie vorher daran.",
+          "contract_reminder_days": "1 bis 180. Berücksichtigen Sie die Kündigungsfrist Ihres Anbieters. 30, wenn das Feld leer ist.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1612,6 +1643,8 @@
           "bill_start_day": "Tag des Monats, an dem eine Abrechnung beginnt",
           "signed_up_on": "Angemeldet am",
           "conditions": "Was Sie haben oder tun",
+          "contract_ends_on": "Vertrag endet am",
+          "contract_reminder_days": "So viele Tage vorher erinnern",
           "bill_months": "Monate pro Abrechnung",
           "bill_start_month": "Ein Monat, in dem eine Abrechnung beginnt",
           "bill_days": "Tage pro Abrechnung",
@@ -1622,6 +1655,8 @@
           "bill_start_day": "1 bis 28. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "signed_up_on": "Der Tag, an dem Sie diesen Tarif abgeschlossen haben. Ein Rabatt mit fester Laufzeit endet so lange danach. Lassen Sie das Feld leer, wenn Sie keinen solchen Rabatt haben.",
           "conditions": "Wählen Sie, was auf Sie zutrifft. Ein Rabatt, der eines davon verlangt, etwa Zahlung per Lastschrift, zählt nur, wenn Sie es auswählen.",
+          "contract_ends_on": "Der letzte Tag Ihres Vertrags mit diesem Anbieter, falls es einen gibt. Ein Sensor zeigt ihn, und eine Reparatur erinnert Sie vorher daran.",
+          "contract_reminder_days": "1 bis 180. Berücksichtigen Sie die Kündigungsfrist Ihres Anbieters. 30, wenn das Feld leer ist.",
           "bill_months": "1, 2, 3, 4, 6 oder 12. Leer lassen, um den Angaben des Tarifs zu folgen.",
           "bill_start_month": "Nur für Abrechnungen, die länger als einen Monat dauern, damit sie mit denen deines Anbieters übereinstimmen. Zum Beispiel 2 bei einer zweimonatigen Abrechnung, die im Februar beginnt.",
           "bill_days": "Nur wenn dein Versorger nach Tagen abrechnet, zum Beispiel alle 28 Tage. Ersetzt den Tag des Monats und die Monate oben. Leer lassen bei Abrechnung nach Monaten.",
@@ -2434,6 +2469,14 @@
     "discount_ending": {
       "title": "Ein Rabatt läuft bald aus",
       "description": "Der Rabatt auf {tariff} endet am {date}. Danach gilt der Preis {price}. Prüfen Sie, ob ein anderer Tarif günstiger wäre."
+    },
+    "contract_ending": {
+      "title": "Ihr Vertrag läuft bald aus",
+      "description": "Ihr Vertrag für {tariff} endet am {date}. Prüfen Sie, was Ihr Anbieter danach berechnet, welche Kündigungsfrist gilt und ob ein anderer Tarif günstiger wäre. Nach einer Verlängerung oder einem Wechsel ändern Sie das Datum unter Konfigurieren."
+    },
+    "contract_ended": {
+      "title": "Ihr Vertrag ist ausgelaufen",
+      "description": "Ihr Vertrag für {tariff} endete am {date}, daher können sich Ihre Preise geändert haben. Wenn Sie verlängert oder gewechselt haben, wählen Sie Ihren jetzigen Tarif und ändern oder leeren Sie das Datum unter Konfigurieren."
     },
     "meter_reused": {
       "title": "Zwei Energiezähler nutzen denselben Sensor",

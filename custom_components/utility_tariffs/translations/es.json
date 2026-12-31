@@ -219,6 +219,8 @@
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
           "conditions": "Lo que tiene o hace",
+          "contract_ends_on": "El contrato termina el",
+          "contract_reminder_days": "Recordármelo estos días antes",
           "bill_months": "Meses de una factura",
           "bill_start_month": "Un mes en que empieza una factura",
           "history_start": "Inicio del historial"
@@ -235,6 +237,8 @@
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
           "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
+          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
+          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas de tus contadores cuando empieza el plan. Déjalo vacío para el último año."
@@ -253,6 +257,8 @@
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
           "conditions": "Lo que tiene o hace",
+          "contract_ends_on": "El contrato termina el",
+          "contract_reminder_days": "Recordármelo estos días antes",
           "bill_months": "Meses de una factura",
           "bill_start_month": "Un mes en que empieza una factura",
           "typical_amount": "Typical use",
@@ -268,6 +274,8 @@
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
           "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
+          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
+          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
           "typical_amount": "Opcional. Se usa para una factura estimada cuando no hay contador. En kWh, como en tu factura.",
@@ -284,6 +292,8 @@
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
           "conditions": "Lo que tiene o hace",
+          "contract_ends_on": "El contrato termina el",
+          "contract_reminder_days": "Recordármelo estos días antes",
           "bill_months": "Meses de una factura",
           "bill_start_month": "Un mes en que empieza una factura",
           "typical_amount": "Typical use",
@@ -296,6 +306,8 @@
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
           "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
+          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
+          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -562,6 +574,9 @@
       },
       "valid_to": {
         "name": "Precios válidos hasta"
+      },
+      "contract_end": {
+        "name": "Fin del contrato"
       },
       "last_priced_day": {
         "name": "Último día con precio"
@@ -1274,6 +1289,8 @@
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
           "conditions": "Lo que tiene o hace",
+          "contract_ends_on": "El contrato termina el",
+          "contract_reminder_days": "Recordármelo estos días antes",
           "bill_months": "Meses de una factura",
           "bill_start_month": "Un mes en que empieza una factura",
           "bill_days": "Días de una factura",
@@ -1284,6 +1301,8 @@
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
           "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
+          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
+          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
           "bill_days": "Solo si tu compañía cuenta días, por ejemplo una factura cada 28 días. Sustituye al día del mes y a los meses de arriba. Déjalo vacío si las facturas van por meses.",
@@ -1522,6 +1541,8 @@
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
           "conditions": "Lo que tiene o hace",
+          "contract_ends_on": "El contrato termina el",
+          "contract_reminder_days": "Recordármelo estos días antes",
           "bill_months": "Meses de una factura",
           "bill_start_month": "Un mes en que empieza una factura",
           "history_start": "Inicio del historial"
@@ -1538,6 +1559,8 @@
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
           "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
+          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
+          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas de tus contadores cuando empieza el plan. Déjalo vacío para el último año."
@@ -1556,6 +1579,8 @@
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
           "conditions": "Lo que tiene o hace",
+          "contract_ends_on": "El contrato termina el",
+          "contract_reminder_days": "Recordármelo estos días antes",
           "bill_months": "Meses de una factura",
           "bill_start_month": "Un mes en que empieza una factura",
           "typical_amount": "Typical use",
@@ -1571,6 +1596,8 @@
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
           "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
+          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
+          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
           "typical_amount": "Opcional. Se usa para una factura estimada cuando no hay contador. En kWh, como en tu factura.",
@@ -1587,6 +1614,8 @@
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
           "conditions": "Lo que tiene o hace",
+          "contract_ends_on": "El contrato termina el",
+          "contract_reminder_days": "Recordármelo estos días antes",
           "bill_months": "Meses de una factura",
           "bill_start_month": "Un mes en que empieza una factura",
           "typical_amount": "Typical use",
@@ -1599,6 +1628,8 @@
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
           "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
+          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
+          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1612,6 +1643,8 @@
           "bill_start_day": "Día del mes en que empieza una factura",
           "signed_up_on": "Contratado el",
           "conditions": "Lo que tiene o hace",
+          "contract_ends_on": "El contrato termina el",
+          "contract_reminder_days": "Recordármelo estos días antes",
           "bill_months": "Meses de una factura",
           "bill_start_month": "Un mes en que empieza una factura",
           "bill_days": "Días de una factura",
@@ -1622,6 +1655,8 @@
           "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
           "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
           "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
+          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
+          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
           "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
           "bill_days": "Solo si tu compañía cuenta días, por ejemplo una factura cada 28 días. Sustituye al día del mes y a los meses de arriba. Déjalo vacío si las facturas van por meses.",
@@ -2434,6 +2469,14 @@
     "discount_ending": {
       "title": "Un descuento está a punto de terminar",
       "description": "El descuento de {tariff} termina el {date}. El precio pasará a ser {price}. Compruebe si otra tarifa costaría menos."
+    },
+    "contract_ending": {
+      "title": "Su contrato está a punto de terminar",
+      "description": "Su contrato de {tariff} termina el {date}. Compruebe qué cobrará su proveedor después, qué preaviso pide y si otra tarifa costaría menos. Cuando haya renovado o cambiado, modifique la fecha en Configurar."
+    },
+    "contract_ended": {
+      "title": "Su contrato ha terminado",
+      "description": "Su contrato de {tariff} terminó el {date}, así que sus precios pueden haber cambiado. Si ha renovado o cambiado, elija la tarifa que tiene ahora y cambie o borre la fecha en Configurar."
     },
     "meter_reused": {
       "title": "Dos contadores de energía usan el mismo sensor",

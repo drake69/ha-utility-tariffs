@@ -83,6 +83,18 @@ the price is never lower than you can get. With no sign-up day, no discount ends
 **Months the discount lasts** sets how long the discount you typed lasts, and 0 means it never ends.
 The **Next tariff change** sensor shows the day the discount ends and the prices before and after it, and the **Import price** sensor gains `discount_ends` and `standard_price` while the discount runs. Fourteen days before the end, a repair says when it ends and what the price will be, so you can look for a cheaper plan. It clears on its own after the day.
 
+## When your contract ends
+
+If your contract has an end date, give it as **Contract ends on**, on the same page as the bill dates.
+Use the last day the contract covers. **Remind me this many days before** sets how early the reminder
+comes, from 1 to 180 days. It is 30 when left empty. Set it longer than the notice your supplier asks
+for, such as 45 days for a notice of one month.
+
+The **Contract end** sensor then shows the day, with `days_left` and `remind_on` as attributes for an
+automation. From the reminder day a repair says when the contract ends. Once the day has passed,
+another says your prices may have changed. Both go when you change or clear the date. No price, bill
+or plan comparison reads it.
+
 ## Your own rates
 
 When your plan is not in the store, choose **Type in my own rates** at setup, or in Reconfigure.

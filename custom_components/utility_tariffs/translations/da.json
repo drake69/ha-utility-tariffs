@@ -219,6 +219,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder på én regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "history_start": "Start på historikken"
@@ -235,6 +237,8 @@
           "bill_start_day": "1 til 28. Lad den stå tom for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad den stå tom for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. Fx 2 for en regning på to måneder, der starter i februar.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år."
@@ -253,6 +257,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "typical_amount": "Typical use",
@@ -268,6 +274,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
@@ -284,6 +292,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "typical_amount": "Typical use",
@@ -296,6 +306,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -562,6 +574,9 @@
       },
       "valid_to": {
         "name": "Priser gælder til"
+      },
+      "contract_end": {
+        "name": "Kontrakten slutter"
       },
       "last_priced_day": {
         "name": "Sidste prissatte dag"
@@ -1274,6 +1289,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "bill_days": "Dage i en regning",
@@ -1284,6 +1301,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "bill_days": "Kun hvis din leverandør regner i dage, for eksempel en regning hver 28. dag. Erstatter dagen i måneden og månederne ovenfor. Lad feltet stå tomt ved regninger pr. måned.",
@@ -1522,6 +1541,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "history_start": "Start på historikken"
@@ -1538,6 +1559,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år."
@@ -1556,6 +1579,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "typical_amount": "Typical use",
@@ -1571,6 +1596,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
@@ -1587,6 +1614,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "typical_amount": "Typical use",
@@ -1599,6 +1628,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1612,6 +1643,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "bill_days": "Dage i en regning",
@@ -1622,6 +1655,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "bill_days": "Kun hvis din leverandør regner i dage, for eksempel en regning hver 28. dag. Erstatter dagen i måneden og månederne ovenfor. Lad feltet stå tomt ved regninger pr. måned.",
@@ -2434,6 +2469,14 @@
     "discount_ending": {
       "title": "En rabat er ved at slutte",
       "description": "Rabatten på {tariff} slutter den {date}. Prisen er derefter {price}. Tjek, om en anden tarif vil koste mindre."
+    },
+    "contract_ending": {
+      "title": "Din kontrakt er ved at slutte",
+      "description": "Din kontrakt for {tariff} slutter den {date}. Tjek, hvad din leverandør tager derefter, hvor langt varsel der kræves, og om en anden tarif vil koste mindre. Når du har fornyet eller skiftet, så ret datoen under Konfigurer."
+    },
+    "contract_ended": {
+      "title": "Din kontrakt er slut",
+      "description": "Din kontrakt for {tariff} sluttede den {date}, så dine priser kan være ændret. Hvis du har fornyet eller skiftet, så vælg den plan, du har nu, og ret eller ryd datoen under Konfigurer."
     },
     "meter_reused": {
       "title": "To energimålere bruger den samme sensor",
