@@ -239,6 +239,10 @@ const showing = (language) => {
 const r2 = (v) => Math.round(v * 1000) / 1000;
 const pages = {};
 for (const language of Object.keys(WORDS)) for (const page of Object.keys(DRAW)) (pages[language] ??= {})[page] = drawn(language, page);
+const offer = (start, end, more) => ({ name: "Happy <b>", start, end, percent_off: 100, price: null, covers: "all", ...more });
+const later = (hours) => new Date(Date.now() + hours * 3600000).toISOString();
+const offers = [offer(later(-1), later(1), {}), offer(later(24), later(25), { percent_off: 50 }), offer(later(72), later(74), { covers: "energy" }), offer(later(96), later(97), { percent_off: null, price: 0.45 })];
+const offered = Object.fromEntries(Object.keys(WORDS).map((language) => [language, drawn(language, "prices", { one: { ...tile, offers } })]));
 const stepped = drawn("en", "one", { one: { ...tile, service: "gas" }, over: { "sensor.bill_so_far": state(40, { projected_bill: 900, tier: 2, tier_count: 2, tier_price: 0.5, tier_kwh_left: null, rows: [{ line: "tier_1", paid: 30, projected: 700, last: null }, { line: "Total", paid: 40, projected: 900, last: 100, total: true }] }) } });
 globalThis.CustomEvent = class { constructor(type, init) { Object.assign(this, { type }, init); } };
 const picked = (config, look) => {
@@ -309,7 +313,7 @@ await dating.changed({ target: { dataset: { bill: "amount" }, value: "105" } });
 dating.dateClicked("datesave", "");
 await settle(); await settle();
 const datesRun = { shown: datesShown, wrote: wrote.filter((one) => one.type.includes("bill_end")), refusedAs, bill: dating.bill, open: dating.dates.end };
-console.log(JSON.stringify({ dates: datesRun, english, pages, stepped, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
+console.log(JSON.stringify({ dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
 """
 
 
@@ -466,6 +470,22 @@ def test_with_no_meter_for_the_home_only_the_devices_are_shown(card_run: dict[st
     assert "Priced as if every kWh came from the grid." in body
     for absent in ("Rest of the home", "What powered it", "How this adds up", "would have been"):
         assert absent not in body
+
+
+def test_the_hours_a_supplier_offered_are_listed_with_their_terms(
+    card_run: dict[str, Any],
+) -> None:
+    drawn = card_run["offered"]["en"]
+    said = drawn["body"][drawn["body"].index("Hours at another price"):]
+
+    assert re.search(r"Now, until \d\d:\d\d Free ", said)
+    assert re.search(r"tomorrow \d\d:\d\d to \d\d:\d\d 50% off", said)
+    assert re.search(r", \d\d:\d\d to \d\d:\d\d Free, on the energy only", said)
+    assert "€0.450" in said
+    assert "Happy <b>" not in drawn["raw"]
+    assert "Hours at another price" not in card_run["pages"]["en"]["prices"]["body"]
+    for language, page in card_run["offered"].items():
+        assert not re.search(r"[{}]|undefined|offers_", page["body"]), language
 
 
 def test_the_overview_shows_the_three_that_cost_most_today(card_run: dict[str, Any]) -> None:

@@ -24,7 +24,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import PriceSlot, Revision, price_timeline
+from utility_tariffs_lib.tariff import PriceSlot, Revision
 from utility_tariffs_lib.tariffstore import StoreError
 
 from .const import (
@@ -42,6 +42,7 @@ from .export_plan import export_of
 from .manual import revisions_between, revisions_of
 from .pair import merge_slots
 from .price_history import hourly_prices
+from .price_windows import timeline_over, windowed, windows_by_plan
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -154,10 +155,13 @@ class PriceRebuilder:
         """The prices of the plan over *span*, or of both plans of a pair added."""
         coordinator = self._coordinator
         found = []
-        for plan in plans_followed(coordinator):
+        timeline = timeline_over(span, {}, coordinator.data.is_holiday)
+        for plan, windows in zip(
+            plans_followed(coordinator), windows_by_plan(coordinator), strict=True
+        ):
             revisions = await revisions_since(coordinator, first_day, span[1].date(), plan)
             found.append(await self._hass.async_add_executor_job(
-                price_timeline, revisions, *span, {}, coordinator.data.is_holiday
+                windowed, timeline, revisions, windows
             ))
         return found[0] if len(found) == 1 else merge_slots(found[0], found[1])
 
