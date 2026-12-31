@@ -5,16 +5,20 @@
 The last page of setup asks for the meters and bill dates below, with the meters from your Energy
 dashboard suggested. Leave it empty to show prices only. The same fields are in the options.
 
-Open the integration, choose the three dots, then **Configure**. Configure is a list of pages, each
-with a line saying what is set now. Open a page, change it and you come back to the list. Coming back saves the change and reloads the integration once. Choose **Done** to close Configure.
+Open the integration, choose the three dots, then **Configure**. The first page has a row for each
+tariff you follow, saying its plan, and a row to add each service you do not follow yet. Open a
+tariff and you get the same three choices for every service: **Plan**, **Bills** and **Meters**.
+Change a page and choose **Save and go back** to return to where you opened it from, and **Back**
+on a menu to go up one. Going back saves the change and reloads the integration once. Choose
+**Done** to close Configure.
 
-| Page | What is on it |
+| Where | What is on it |
 | --- | --- |
-| Electricity tariff, Gas tariff, Water tariff | **Choose a different plan** with the same pages as setup: country, supplier and plan, area, or your own rates. A Bills page follows, for the day a bill starts, how long it runs and, for electricity, the connected load. The same page, and the window length and cheap rule, can also be opened from the tariff page without changing the plan, because they belong to that fuel's tariff. The sensors keep their entity IDs and history. Each service is changed from this one Configure. A fuel that is not followed yet shows "not followed yet" and is added when you come back to the list |
-| Energy meters (Gas meter for gas, Water meter for water) | The import, export and whole-home sensors, the start of history and the largest rise a meter can show. **Fill history now** reads the meters' statistics and fills the half hours nothing was booked for when you save. It is the same as the `backfill` action |
-| Battery | The battery's discharge and charge meters, charge level, size and wear. Electricity only |
-| Payback | What the solar system and the battery cost and the day each was installed. Electricity only |
-| Tariff store | Read the store again, or delete the saved files. Both happen when you save |
+| Electricity, Gas, Water | The tariff's own page: Plan, Bills and Meters. A service not followed yet shows as **Add electricity**, **Add gas** or **Add water**, and is added with the same pages as setup |
+| Plan | **Choose a different plan** with the same pages as setup: country, supplier and plan, area, or your own rates. A Bills page follows. Also here: **Edit my rates** for your own rates, the **Selling price** where the store holds export tariffs, and **Cheap and dear windows** for the window length and cheap rule. The sensors keep their entity IDs and history |
+| Bills | The day a bill starts, how long it runs and, for electricity, the connected load |
+| Meters | For electricity a short menu: **Energy meters** (the import, export and whole-home sensors, the start of history and the largest rise a meter can show), **Battery** (its discharge and charge meters, charge level, size and wear) and **Payback** (what the solar system and the battery cost and the day each was installed). Gas and water have one meter page. **Fill history now** reads the meters' statistics and fills the half hours nothing was booked for when you save. It is the same as the `backfill` action |
+| Get the latest prices | The Tariff store page: read the store again, or delete the saved files. Both happen when you save |
 
 | Option | Meaning |
 | --- | --- |
@@ -35,7 +39,7 @@ Two tick boxes on the Tariff store page act once and are not saved: **Read the t
 
 ## Selling price
 
-Where the store holds export tariffs for your country, **Electricity tariff** in Configure has a **Selling price** page. Choose what you are paid for the power you send to the grid. Left empty, the plan's own export price applies.
+Where the store holds export tariffs for your country, **Electricity > Plan** in Configure has a **Selling price** page. Choose what you are paid for the power you send to the grid. Left empty, the plan's own export price applies.
 
 **Contract started** is the day your agreement to sell began, which is often not the day you joined your supplier. It is only needed where the price changes with the age of the contract, for example 20 a kWh for four years and 7 after that. Without it, the first price is used.
 
@@ -123,7 +127,7 @@ two overlap, the highest applies.
 A plan that is closed to new customers is often published nowhere, so the store cannot hold it. Your
 own rates are the way to follow one.
 
-To change the rates, open **Configure**, choose the tariff, then **Edit my rates**, or use
+To change the rates, open **Configure**, choose the tariff, then **Plan** and **Edit my rates**, or use
 Reconfigure. The form starts from the rates you have. The timed rates are listed, and each can be
 changed or removed. When a price changes you are asked for the first day of the new rates, today or earlier: days before it keep the old ones. Turn on
 **These correct a mistake** to use the new rates for every day instead.
@@ -226,7 +230,7 @@ earliest first), `in_force` and `maximum`. `set_rates` and `remove_rates` answer
 
 ## Water
 
-A water tariff is added like gas: choose **Water** at setup, or **Water tariff** in Configure. The
+A water tariff is added like gas: choose **Water** at setup, or **Add water** in Configure. The
 meter is a sensor in m³ or litres that only rises. Prices are per m³.
 
 Some suppliers bill every two months or longer and price the steps over that span. Set **Months in
@@ -275,8 +279,8 @@ meter, the real bill replaces the estimate.
 
 ## Changing plan
 
-Open the integration, choose the three dots, then **Reconfigure** (or use the Electricity tariff or
-Gas tariff page in Configure), and pick another country, supplier, plan or area. The sensors keep their entity IDs, history and place in the Energy
+Open the integration, choose the three dots, then **Reconfigure** (or open the tariff in Configure
+and choose **Plan**), and pick another country, supplier, plan or area. The sensors keep their entity IDs, history and place in the Energy
 dashboard and your automations, and the saved energy history is priced again under the new plan.
 ## One integration, a tariff for each service
 

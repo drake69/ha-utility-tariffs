@@ -1,10 +1,14 @@
 """Configure: a menu of pages, each opened, changed and returned from, and saved together.
 
-  init        the menu: Electricity tariff, Gas tariff, the meters of each, Battery, Tariff store,
-              each with a line on what is set now, and Done. Coming back to it saves
-  tariff      choose a different plan for a fuel, through the same pages as setup (country, plan,
-              area or own rates), or change its bills or windows. A fuel not followed yet is added
-  meters, battery, store    one topic each, and gas has its own meters page
+  init        the first page: a row for each tariff followed, a row to add each of the others,
+              the store and Done. Coming back to it saves
+  tariff      one tariff: Plan, Bills and Meters, the same for every fuel, and Back
+  plan_menu   choose a different plan through the same pages as setup (country, plan, area or
+              own rates), the selling price and the windows
+  meters_menu the electricity meters, the battery and the payback. Gas and water have one page
+  store       read the store again, or delete the saved files
+
+A page goes back to the menu it was opened from (`_BACK_TO`), and saves on the way.
 
 One entry holds both fuels, so this one flow changes either. A page keeps its answers on the flow
 until the menu opens again. Then the plans, a new fuel and the settings of each fuel are applied
@@ -164,6 +168,13 @@ _BILL_KEYS = (
     CONF_CONTRACT_REMINDER_DAYS,
 )
 _WINDOW_KEYS = (CONF_WINDOW_MINUTES, CONF_CHEAP_RULE)
+# The menu a page was opened from. Saving the page goes back there.
+_BACK_TO = {
+    "bills": "tariff", "meters_gas": "tariff", "meters_water": "tariff",
+    "windows": "plan_menu", "export": "plan_menu",
+    "meters": "meters_menu", "battery": "meters_menu", "payback": "meters_menu",
+}
+_SERVICES = (SERVICE_ELECTRICITY, SERVICE_GAS, SERVICE_WATER)
 
 
 @dataclass
@@ -256,6 +267,7 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         self._refresh = False
         self._clear = False
         self._backfill: set[str] = set()  # fuels whose history is filled when saved
+        self._saved_on_the_way = False  # saved going back to a tariff page, not yet said
 
     # -- what each fuel is and what would change -------------------------------------------------
 
@@ -333,17 +345,16 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
+        """The first page: a row for each tariff followed, and one to add each of the others."""
         self._service = SERVICE_ELECTRICITY
-        pages = ["tariff_electricity", "tariff_gas", "tariff_water"]
-        if self._sub(SERVICE_ELECTRICITY):
-            pages += ["meters", "battery", "payback"]
-        if self._sub(SERVICE_GAS):
-            pages.append("meters_gas")
-        if self._sub(SERVICE_WATER):
-            pages.append("meters_water")
+        saved = await self._apply() if self._dirty() else self._saved_on_the_way
+        self._saved_on_the_way = False
+        pages = [
+            f"tariff_{service}" if self._sub(service) else f"add_{service}"
+            for service in _SERVICES
+        ]
         if self._has_store():
             pages.append("store")
-        saved = await self._apply() if self._dirty() else False
         pages.append("done")
         return self.async_show_menu(
             step_id="init",
@@ -353,11 +364,6 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
                 "electricity_summary": self._tariff_line(SERVICE_ELECTRICITY),
                 "gas_summary": self._tariff_line(SERVICE_GAS),
                 "water_summary": self._tariff_line(SERVICE_WATER),
-                "meters_water_summary": self._meters_line(SERVICE_WATER),
-                "meters_summary": self._meters_line(SERVICE_ELECTRICITY),
-                "meters_gas_summary": self._meters_line(SERVICE_GAS),
-                "battery_summary": battery_line(self._options_of(SERVICE_ELECTRICITY)),
-                "payback_summary": payback_line(self._options_of(SERVICE_ELECTRICITY)),
                 "store_summary": self._store_line(),
             },
         )
@@ -390,8 +396,23 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
     ) -> ConfigFlowResult:
         return await self._tariff_of(SERVICE_WATER)
 
+    async def async_step_add_electricity(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._tariff_of(SERVICE_ELECTRICITY)
+
+    async def async_step_add_gas(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._tariff_of(SERVICE_GAS)
+
+    async def async_step_add_water(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._tariff_of(SERVICE_WATER)
+
     async def _tariff_of(self, service: str) -> ConfigFlowResult:
-        """Choose the plan of one fuel, with the setup pages. A fuel not followed yet is added."""
+        """Open one fuel. A fuel not followed yet is added with the setup pages."""
         self._service = service
         self._reset_pick()
         if self._sub(service) is None:
@@ -401,19 +422,49 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
     async def async_step_tariff(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Choose a different plan, or go back. The sensors keep their names and history."""
-        pages = ["country", "bills", "windows"]
-        if self._saved_rates() is not None:
-            pages.insert(0, "manual_edit")
-        if await self._export_choices():
-            pages.append("export")
+        """One tariff: its plan, its bills and its meters. The same three for every fuel."""
+        one_meter = self._service in ONE_METER_SERVICES
+        meters = f"meters_{self._service}" if one_meter else "meters_menu"
         return self.async_show_menu(
             step_id="tariff",
-            menu_options=[*pages, "init"],
+            menu_options=["plan_menu", "bills", meters, "init"],
             description_placeholders={
                 "tariff_summary": self._tariff_line(self._service),
                 "bills_summary": bills_line(self._options_of(self._service)),
+                "meters_summary": self._meters_line(self._service),
+            },
+        )
+
+    async def async_step_plan_menu(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The plan of one tariff. The sensors keep their names and history."""
+        pages = ["country", "windows"]
+        if self._saved_rates() is not None:
+            pages.insert(0, "manual_edit")
+        if await self._export_choices():
+            pages.insert(-1, "export")
+        return self.async_show_menu(
+            step_id="plan_menu",
+            menu_options=[*pages, "tariff"],
+            description_placeholders={
+                "tariff_summary": self._tariff_line(self._service),
                 "windows_summary": windows_line(self._options_of(self._service)),
+            },
+        )
+
+    async def async_step_meters_menu(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The electricity meters, with the battery and what solar and the battery cost."""
+        options = self._options_of(SERVICE_ELECTRICITY)
+        return self.async_show_menu(
+            step_id="meters_menu",
+            menu_options=["meters", "battery", "payback", "tariff"],
+            description_placeholders={
+                "meters_summary": self._meters_line(SERVICE_ELECTRICITY),
+                "battery_summary": battery_line(options),
+                "payback_summary": payback_line(options),
             },
         )
 
@@ -528,7 +579,13 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
             return self.async_show_form(step_id=step_id, data_schema=_schema(fields))
         changes = self._changes.setdefault(self._service, {})
         changes.update({key: _clean(key, user_input.get(key)) for key in keys})
-        return await self.async_step_init()
+        back = _BACK_TO.get(step_id)
+        if back is None:
+            return await self.async_step_init()
+        if self._dirty():  # the first page is not passed on the way, so save here
+            self._saved_on_the_way = await self._apply()
+        menu: ConfigFlowResult = await getattr(self, f"async_step_{back}")()
+        return menu
 
     async def async_step_meters(
         self, user_input: dict[str, Any] | None = None

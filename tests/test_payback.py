@@ -21,7 +21,7 @@ from custom_components.utility_tariffs.const import (
     CONF_IMPORT_ENERGY,
 )
 from custom_components.utility_tariffs.payback import Equipment, payback
-from tests.options_support import configure, open_menu
+from tests.options_support import configure, open_menu, open_page
 from tests.support.fuel import NOON, coordinator_of, options_of, setup_fuel
 from tests.support.meters import HOUSE, METER, set_meter
 
@@ -178,7 +178,7 @@ async def test_a_cost_with_no_day_is_refused(
     menu = await open_menu(hass, entry.entry_id)
 
     flow = hass.config_entries.options
-    await flow.async_configure(menu["flow_id"], {"next_step_id": "payback"})
+    await open_page(hass, menu["flow_id"], "payback")
     page = await flow.async_configure(menu["flow_id"], {"battery_cost": 900})
 
     assert page["step_id"] == "payback"

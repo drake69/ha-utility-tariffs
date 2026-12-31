@@ -409,7 +409,8 @@
         "description": "Cada alteração de preço aplica-se desde o seu dia até à seguinte. As faturas mantêm os preços em vigor em cada dia.\n\n{summary}",
         "menu_options": {
           "rate_add": "Adicionar uma alteração de preço",
-          "rate_pick": "Editar uma alteração de preço"
+          "rate_pick": "Editar uma alteração de preço",
+          "reconfigure": "Voltar"
         }
       },
       "rate_add": {
@@ -1150,40 +1151,39 @@
         "title": "Configurar",
         "description": "{saved}Escolha uma página para alterar. Cada alteração é guardada quando volta a este ecrã. Escolha **Concluído** quando terminar.",
         "menu_options": {
-          "tariff_electricity": "Tarifário de eletricidade",
-          "tariff_gas": "Tarifário de gás",
-          "tariff_water": "Tarifário de água",
-          "meters": "Contadores de energia",
-          "meters_gas": "Contador de gás",
-          "meters_water": "Contador de água",
-          "battery": "Bateria",
-          "payback": "Retorno do investimento",
-          "store": "Repositório de tarifários",
+          "tariff_electricity": "Eletricidade",
+          "tariff_gas": "Gás",
+          "tariff_water": "Água",
+          "add_electricity": "+ Adicionar eletricidade",
+          "add_gas": "+ Adicionar gás",
+          "add_water": "+ Adicionar água",
+          "store": "Obter os preços mais recentes",
           "done": "Concluído"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Fechar Configurar. Tudo o que é mostrado aqui já está guardado."
         }
       },
       "tariff": {
         "title": "Tarifário",
-        "description": "Seguido agora: {tariff_summary}. Faturas: {bills_summary}. Janelas: {windows_summary}. Escolher outro plano mantém os seus sensores, os seus nomes e o seu histórico.",
         "menu_options": {
-          "manual_edit": "Editar os meus preços",
-          "country": "Escolher outro plano",
+          "plan_menu": "Tarifário",
           "bills": "Faturas",
-          "windows": "Janelas baratas e caras",
-          "init": "Voltar",
-          "export": "Preço de venda (tarifa de exportação)"
+          "meters_menu": "Contadores",
+          "meters_gas": "Contador de gás",
+          "meters_water": "Contador de água",
+          "init": "Voltar"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}"
         }
       },
       "meters": {
@@ -1210,7 +1210,8 @@
           "max_meter_kw": "Opcional. A potência máxima que a sua casa poderia consumir. Uma leitura que suba mais depressa do que isto fica fora da fatura. Deixe vazio para 100 kW.",
           "peak_meter_entity": "Opcional. Um sensor do seu contador inteligente com a maior potência de quarto de hora do mês até agora, em kW ou W. O operador da rede fatura esse valor, que pode ser superior às meias horas registadas aqui. Não escolha um sensor da potência atual. Um sensor conhecido por o fornecer é preenchido por si.",
           "backfill_now": "Lê as estatísticas dos seus contadores e preenche as meias horas sem registo, desde o início do histórico ou, se não, o último ano. Acontece ao guardar. Requer o contador de importação."
-        }
+        },
+        "submit": "Guardar e voltar"
       },
       "meters_gas": {
         "title": "Contador de gás",
@@ -1238,7 +1239,8 @@
           "backfill_now": "Lê as estatísticas dos seus contadores e preenche as meias horas sem registo, desde o início do histórico ou, se não, o último ano. Acontece ao guardar. Requer o contador de importação.",
           "typical_amount": "Opcional. Usado para uma fatura estimada quando não há contador. Em kWh, como na sua fatura.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Guardar e voltar"
       },
       "meters_water": {
         "title": "Contador de água",
@@ -1258,7 +1260,8 @@
           "backfill_now": "Lê as estatísticas dos seus contadores e preenche as meias horas sem registo, desde o início do histórico ou, se não, o último ano. Acontece ao guardar. Requer o contador de importação.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Guardar e voltar"
       },
       "battery": {
         "title": "Bateria",
@@ -1276,7 +1279,8 @@
           "battery_soc_entity": "Opcional. Com o tamanho da bateria, avalia a energia que a bateria contém.",
           "battery_capacity_kwh": "Opcional. Tamanho útil da bateria.",
           "battery_wear_per_kwh": "Opcional. O que cada kWh retirado da bateria custa em desgaste, na moeda do tarifário."
-        }
+        },
+        "submit": "Guardar e voltar"
       },
       "payback": {
         "title": "Quanto custaram o solar e a bateria",
@@ -1292,7 +1296,8 @@
           "solar_installed_on": "O dia em que o solar começou a funcionar.",
           "battery_cost": "O que pagou depois de qualquer apoio, na moeda do tarifário.",
           "battery_installed_on": "O dia em que a bateria começou a funcionar."
-        }
+        },
+        "submit": "Guardar e voltar"
       },
       "bills": {
         "title": "Faturas",
@@ -1320,7 +1325,8 @@
           "bill_days": "Só se o seu fornecedor contar dias, por exemplo uma fatura a cada 28 dias. Substitui o dia do mês e os meses acima. Deixe vazio para faturas por meses.",
           "bill_from": "Serve qualquer fatura. As outras são contadas a partir dela, para trás e para a frente.",
           "connected_load_kw": "Apenas para um tarifário cobrado por kW de potência contratada (autorizada). Encontra-a na fatura ou no contrato de fornecimento. Sem ela, esse tarifário não mostra fatura."
-        }
+        },
+        "submit": "Guardar e voltar"
       },
       "windows": {
         "title": "Janelas baratas e caras",
@@ -1329,7 +1335,8 @@
           "window_minutes": "Duração da janela (minutos)",
           "cheap_rule": "Que meias horas contam como baratas"
         },
-        "data_description": {}
+        "data_description": {},
+        "submit": "Guardar e voltar"
       },
       "store": {
         "title": "Repositório de tarifários",
@@ -1343,7 +1350,8 @@
           "refresh_now": "Lê novamente o índice do repositório e o seu plano ao guardar, em vez de esperar por esta noite. Use depois de o repositório publicar uma alteração.",
           "clear_cache": "Apaga as cópias guardadas do tarifário e dos seus preços e depois lê-os de novo do repositório. Use se os preços parecerem errados. É preciso que o repositório esteja acessível.",
           "corrections": "Uma correção substitui uma revisão que o repositório de tarifários publicou por engano. Automático escreve os preços que os seus sensores de preço deveriam ter tido desde então sobre o histórico guardado, para que os gráficos e o painel Energia acompanhem. Perguntar cria uma reparação e espera que execute Reconstruir preços. Nunca deixa o histórico guardado como está."
-        }
+        },
+        "submit": "Guardar e voltar"
       },
       "country": {
         "title": "Escolher um país",
@@ -1685,7 +1693,8 @@
         },
         "data_description": {
           "export_started_on": "Só é preciso quando o preço muda com a idade do contrato. Sem data, usa-se o primeiro preço."
-        }
+        },
+        "submit": "Guardar e voltar"
       },
       "manual_pick": {
         "title": "Alterar um preço por horário",
@@ -1723,6 +1732,35 @@
         "data_description": {
           "switch_day": "Hoje ou antes.",
           "correction": "Ative para usar os novos preços em todos os dias, incluindo os anteriores. A data é então ignorada."
+        }
+      },
+      "plan_menu": {
+        "title": "Tarifário",
+        "description": "Escolher outro plano mantém os seus sensores, os seus nomes e o seu histórico.",
+        "menu_options": {
+          "manual_edit": "Editar os meus preços",
+          "country": "Escolher outro plano",
+          "export": "Preço de venda (tarifa de exportação)",
+          "windows": "Janelas baratas e caras",
+          "tariff": "Voltar"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Contadores",
+        "menu_options": {
+          "meters": "Contadores de energia",
+          "battery": "Bateria",
+          "payback": "Retorno do investimento",
+          "tariff": "Voltar"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
         }
       }
     },
@@ -2622,7 +2660,8 @@
           "description": "Cada alteração de preço aplica-se desde o seu dia até à seguinte. As faturas mantêm os preços em vigor em cada dia.\n\n{summary}",
           "menu_options": {
             "rate_add": "Adicionar uma alteração de preço",
-            "rate_pick": "Editar uma alteração de preço"
+            "rate_pick": "Editar uma alteração de preço",
+            "reconfigure": "Voltar"
           }
         },
         "rate_add": {

@@ -409,7 +409,8 @@
         "description": "Hver prisændring gælder fra sin dag til den næste. Regninger beholder de priser, der gjaldt hver dag.\n\n{summary}",
         "menu_options": {
           "rate_add": "Tilføj en prisændring",
-          "rate_pick": "Rediger en prisændring"
+          "rate_pick": "Rediger en prisændring",
+          "reconfigure": "Tilbage"
         }
       },
       "rate_add": {
@@ -1150,40 +1151,39 @@
         "title": "Konfigurer",
         "description": "{saved}Vælg en side, du vil ændre. Hver ændring gemmes, når du vender tilbage til denne skærm. Vælg **Færdig**, når du er færdig.",
         "menu_options": {
-          "tariff_electricity": "Eltarif",
-          "tariff_gas": "Gastarif",
-          "tariff_water": "Vandtarif",
-          "meters": "Energimålere",
-          "meters_gas": "Gasmåler",
-          "meters_water": "Vandmåler",
-          "battery": "Batteri",
-          "payback": "Tilbagebetaling",
-          "store": "Tarifdatabase",
+          "tariff_electricity": "El",
+          "tariff_gas": "Gas",
+          "tariff_water": "Vand",
+          "add_electricity": "+ Tilføj el",
+          "add_gas": "+ Tilføj gas",
+          "add_water": "+ Tilføj vand",
+          "store": "Hent de nyeste priser",
           "done": "Færdig"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Luk Konfigurer. Alt, hvad der vises her, er allerede gemt."
         }
       },
       "tariff": {
         "title": "Tarif",
-        "description": "Følges nu: {tariff_summary}. Regninger: {bills_summary}. Tidsrum: {windows_summary}. Hvis du vælger en anden plan, beholdes dine sensorer, deres navne og deres historik.",
         "menu_options": {
-          "manual_edit": "Rediger mine priser",
-          "country": "Vælg en anden plan",
+          "plan_menu": "Aftale",
           "bills": "Regninger",
-          "windows": "Billige og dyre tidsrum",
-          "init": "Tilbage",
-          "export": "Salgspris (eksporttarif)"
+          "meters_menu": "Målere",
+          "meters_gas": "Gasmåler",
+          "meters_water": "Vandmåler",
+          "init": "Tilbage"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}"
         }
       },
       "meters": {
@@ -1210,7 +1210,8 @@
           "max_meter_kw": "Valgfrit. Den højeste effekt, dit hjem kan trække. En måleraflæsning, der stiger hurtigere end dette, udelades af regningen. Lad feltet stå tomt for 100 kW.",
           "peak_meter_entity": "Valgfrit. En sensor fra din smarte måler med månedens hidtil højeste kvartersværdi, i kW eller W. Netselskabet afregner efter det tal, og det kan være højere end de halve timer, der registreres her. Vælg ikke en sensor for den aktuelle effekt. En sensor, der er kendt for at give tallet, udfyldes for dig.",
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren."
-        }
+        },
+        "submit": "Gem og gå tilbage"
       },
       "meters_gas": {
         "title": "Gasmåler",
@@ -1238,7 +1239,8 @@
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
           "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Gem og gå tilbage"
       },
       "meters_water": {
         "title": "Vandmåler",
@@ -1258,7 +1260,8 @@
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Gem og gå tilbage"
       },
       "battery": {
         "title": "Batteri",
@@ -1276,7 +1279,8 @@
           "battery_soc_entity": "Valgfrit. Sammen med batteriets størrelse værdisættes den energi, batteriet indeholder.",
           "battery_capacity_kwh": "Valgfrit. Batteriets anvendelige størrelse.",
           "battery_wear_per_kwh": "Valgfrit. Hvad hver kWh taget ud af batteriet koster i slid, i tarifens valuta."
-        }
+        },
+        "submit": "Gem og gå tilbage"
       },
       "payback": {
         "title": "Hvad solceller og batteri kostede",
@@ -1292,7 +1296,8 @@
           "solar_installed_on": "Dagen, hvor solcellerne begyndte at virke.",
           "battery_cost": "Det, du betalte efter eventuelt tilskud, i tariffens valuta.",
           "battery_installed_on": "Dagen, hvor batteriet begyndte at virke."
-        }
+        },
+        "submit": "Gem og gå tilbage"
       },
       "bills": {
         "title": "Regninger",
@@ -1320,7 +1325,8 @@
           "bill_days": "Kun hvis din leverandør regner i dage, for eksempel en regning hver 28. dag. Erstatter dagen i måneden og månederne ovenfor. Lad feltet stå tomt ved regninger pr. måned.",
           "bill_from": "En hvilken som helst regning kan bruges. De andre tælles derfra, både før og efter.",
           "connected_load_kw": "Kun for en tarif, der afregner pr. kW tilsluttet (godkendt) effekt. Du finder den på din regning eller leveringsaftale. Uden den viser tariffen ingen regning."
-        }
+        },
+        "submit": "Gem og gå tilbage"
       },
       "windows": {
         "title": "Billige og dyre tidsrum",
@@ -1329,7 +1335,8 @@
           "window_minutes": "Tidsrummets længde (minutter)",
           "cheap_rule": "Hvilke halve timer der tæller som billige"
         },
-        "data_description": {}
+        "data_description": {},
+        "submit": "Gem og gå tilbage"
       },
       "store": {
         "title": "Tarifdatabase",
@@ -1343,7 +1350,8 @@
           "refresh_now": "Læser tarifdatabasens indeks og din plan igen, når du gemmer, i stedet for at vente til i nat. Brug det, når tarifdatabasen har offentliggjort en ændring.",
           "clear_cache": "Sletter de gemte kopier af tariffen og dens priser og læser dem derefter igen fra tarifdatabasen. Brug det, hvis priserne ser forkerte ud. Tarifdatabasen skal kunne nås.",
           "corrections": "En rettelse erstatter en revision, som tarifdatabasen har publiceret forkert. Automatisk skriver de priser, dine prissensorer skulle have haft siden da, over deres gemte historik, så diagrammer og Energi-dashboardet følger med. Spørg opretter en reparation og venter på, at du kører Genopbyg priser. Aldrig lader den gemte historik være, som den er."
-        }
+        },
+        "submit": "Gem og gå tilbage"
       },
       "country": {
         "title": "Vælg et land",
@@ -1685,7 +1693,8 @@
         },
         "data_description": {
           "export_started_on": "Kun nødvendig, når prisen ændrer sig med aftalens alder. Uden dato bruges den første pris."
-        }
+        },
+        "submit": "Gem og gå tilbage"
       },
       "manual_pick": {
         "title": "Ret en tidsbestemt pris",
@@ -1723,6 +1732,35 @@
         "data_description": {
           "switch_day": "I dag eller tidligere.",
           "correction": "Slå til for at bruge de nye priser for alle dage, også tidligere. Datoen ignoreres så."
+        }
+      },
+      "plan_menu": {
+        "title": "Aftale",
+        "description": "Hvis du vælger en anden plan, beholdes dine sensorer, deres navne og deres historik.",
+        "menu_options": {
+          "manual_edit": "Rediger mine priser",
+          "country": "Vælg en anden plan",
+          "export": "Salgspris (eksporttarif)",
+          "windows": "Billige og dyre tidsrum",
+          "tariff": "Tilbage"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Målere",
+        "menu_options": {
+          "meters": "Energimålere",
+          "battery": "Batteri",
+          "payback": "Tilbagebetaling",
+          "tariff": "Tilbage"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
         }
       }
     },
@@ -2622,7 +2660,8 @@
           "description": "Hver prisændring gælder fra sin dag til den næste. Regninger beholder de priser, der gjaldt hver dag.\n\n{summary}",
           "menu_options": {
             "rate_add": "Tilføj en prisændring",
-            "rate_pick": "Rediger en prisændring"
+            "rate_pick": "Rediger en prisændring",
+            "reconfigure": "Tilbage"
           }
         },
         "rate_add": {

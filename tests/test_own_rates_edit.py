@@ -14,7 +14,7 @@ from homeassistant.core import HomeAssistant
 from custom_components.utility_tariffs.const import CONF_PAST_PLANS, CONF_SWITCH_DAY, DOMAIN
 from custom_components.utility_tariffs.plan_memory import plans_to_remember
 from custom_components.utility_tariffs.plan_steps import PLAN_KEYS
-from tests.options_support import open_menu
+from tests.options_support import open_menu, open_page
 from tests.support.fuel import NOON, setup_fuel, subentry_of
 from tests.support.manual import BASE
 
@@ -120,7 +120,8 @@ async def test_configure_edits_the_saved_rates_and_one_timed_rate(
     entry = await _setup(hass, freezer)
     menu = await open_menu(hass, entry.entry_id)
     flow, flow_id = hass.config_entries.options, menu["flow_id"]
-    result = await flow.async_configure(flow_id, {"next_step_id": "tariff_electricity"})
+    await flow.async_configure(flow_id, {"next_step_id": "tariff_electricity"})
+    result = await flow.async_configure(flow_id, {"next_step_id": "plan_menu"})
     assert result["menu_options"][0] == "manual_edit"
     result = await flow.async_configure(flow_id, {"next_step_id": "manual_edit"})
     assert result["step_id"] == "manual"
@@ -187,8 +188,7 @@ async def test_editing_gas_rates_per_cubic_metre_keeps_their_unit(
     entry = await setup_fuel(hass, {**own, "manual": {**RATES, "quantity_unit": "m3"}})
     menu = await open_menu(hass, entry.entry_id)
     flow, flow_id = hass.config_entries.options, menu["flow_id"]
-    await flow.async_configure(flow_id, {"next_step_id": "tariff_gas"})
-    result = await flow.async_configure(flow_id, {"next_step_id": "manual_edit"})
+    result = await open_page(hass, flow_id, "manual_edit", "gas")
     price = next(key for key in result["data_schema"].schema if key == "base_rate")
     assert result["data_schema"].schema[price].config["unit_of_measurement"].endswith("/m\u00b3")
 

@@ -409,7 +409,8 @@
         "description": "Chaque changement de prix s'applique à partir de son jour jusqu'au suivant. Les factures gardent les prix en vigueur chaque jour.\n\n{summary}",
         "menu_options": {
           "rate_add": "Ajouter un changement de prix",
-          "rate_pick": "Modifier un changement de prix"
+          "rate_pick": "Modifier un changement de prix",
+          "reconfigure": "Retour"
         }
       },
       "rate_add": {
@@ -1150,40 +1151,39 @@
         "title": "Configurer",
         "description": "{saved}Choisissez une page à modifier. Chaque modification est enregistrée quand vous revenez à cet écran. Choisissez **Terminé** quand vous avez fini.",
         "menu_options": {
-          "tariff_electricity": "Tarif d'électricité",
-          "tariff_gas": "Tarif du gaz",
-          "tariff_water": "Tarif de l'eau",
-          "meters": "Compteurs d'énergie",
-          "meters_gas": "Compteur de gaz",
-          "meters_water": "Compteur d'eau",
-          "battery": "Batterie",
-          "payback": "Amortissement",
-          "store": "Base de tarifs",
+          "tariff_electricity": "Électricité",
+          "tariff_gas": "Gaz",
+          "tariff_water": "Eau",
+          "add_electricity": "+ Ajouter l'électricité",
+          "add_gas": "+ Ajouter le gaz",
+          "add_water": "+ Ajouter l'eau",
+          "store": "Obtenir les derniers prix",
           "done": "Terminé"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Fermer Configurer. Tout ce qui est affiché ici est déjà enregistré."
         }
       },
       "tariff": {
         "title": "Tarif",
-        "description": "Suivi actuellement : {tariff_summary}. Factures : {bills_summary}. Périodes : {windows_summary}. Choisir une autre offre conserve vos capteurs, leurs noms et leur historique.",
         "menu_options": {
-          "manual_edit": "Modifier mes tarifs",
-          "country": "Choisir une autre offre",
+          "plan_menu": "Offre",
           "bills": "Factures",
-          "windows": "Périodes bon marché et chères",
-          "init": "Retour",
-          "export": "Prix de vente (tarif d'injection)"
+          "meters_menu": "Compteurs",
+          "meters_gas": "Compteur de gaz",
+          "meters_water": "Compteur d'eau",
+          "init": "Retour"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}"
         }
       },
       "meters": {
@@ -1210,7 +1210,8 @@
           "max_meter_kw": "Facultatif. La puissance maximale que votre logement pourrait appeler. Un relevé qui augmente plus vite que cela est écarté de la facture. Laissez vide pour 100 kW.",
           "peak_meter_entity": "Facultatif. Un capteur de votre compteur intelligent donnant la plus forte puissance quart-horaire du mois en cours, en kW ou en W. Votre gestionnaire de réseau facture ce chiffre, qui peut dépasser les demi-heures enregistrées ici. Ne choisissez pas un capteur de la puissance instantanée. Un capteur connu pour donner ce chiffre est rempli pour vous.",
           "backfill_now": "Lit les statistiques de vos compteurs et remplit les demi-heures pour lesquelles rien n'a été enregistré, depuis le début de l'historique ou sinon la dernière année. Cela se fait à l'enregistrement. Nécessite le compteur d'achat."
-        }
+        },
+        "submit": "Enregistrer et revenir"
       },
       "meters_gas": {
         "title": "Compteur de gaz",
@@ -1238,7 +1239,8 @@
           "backfill_now": "Lit les statistiques de vos compteurs et remplit les demi-heures pour lesquelles rien n'a été enregistré, depuis le début de l'historique ou sinon la dernière année. Cela se fait à l'enregistrement. Nécessite le compteur d'achat.",
           "typical_amount": "Facultatif. Sert à une facture estimée quand il n'y a pas de compteur. En kWh, comme sur votre facture.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Enregistrer et revenir"
       },
       "meters_water": {
         "title": "Compteur d'eau",
@@ -1258,7 +1260,8 @@
           "backfill_now": "Lit les statistiques de vos compteurs et remplit les demi-heures pour lesquelles rien n'a été enregistré, depuis le début de l'historique ou sinon la dernière année. Cela se fait à l'enregistrement. Nécessite le compteur d'achat.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Enregistrer et revenir"
       },
       "battery": {
         "title": "Batterie",
@@ -1276,7 +1279,8 @@
           "battery_soc_entity": "Facultatif. Avec la capacité de la batterie, valorise l'énergie qu'elle contient.",
           "battery_capacity_kwh": "Facultatif. Capacité utile de la batterie.",
           "battery_wear_per_kwh": "Facultatif. Ce que chaque kWh sorti de la batterie coûte en usure, dans la devise du tarif."
-        }
+        },
+        "submit": "Enregistrer et revenir"
       },
       "payback": {
         "title": "Ce que le solaire et la batterie ont coûté",
@@ -1292,7 +1296,8 @@
           "solar_installed_on": "Le jour où le solaire a commencé à fonctionner.",
           "battery_cost": "Ce que vous avez payé après toute aide, dans la devise du tarif.",
           "battery_installed_on": "Le jour où la batterie a commencé à fonctionner."
-        }
+        },
+        "submit": "Enregistrer et revenir"
       },
       "bills": {
         "title": "Factures",
@@ -1320,7 +1325,8 @@
           "bill_days": "Seulement si votre fournisseur compte en jours, par exemple une facture tous les 28 jours. Remplace le jour du mois et les mois ci-dessus. Laissez vide pour des factures au mois.",
           "bill_from": "N'importe quelle facture convient. Les autres sont comptées à partir d'elle, avant et après.",
           "connected_load_kw": "Uniquement pour un tarif facturé par kW de puissance raccordée (souscrite). Vous la trouverez sur votre facture ou votre contrat de fourniture. Sans elle, ce tarif n'affiche aucune facture."
-        }
+        },
+        "submit": "Enregistrer et revenir"
       },
       "windows": {
         "title": "Périodes bon marché et chères",
@@ -1329,7 +1335,8 @@
           "window_minutes": "Durée de la période (minutes)",
           "cheap_rule": "Quelles demi-heures comptent comme bon marché"
         },
-        "data_description": {}
+        "data_description": {},
+        "submit": "Enregistrer et revenir"
       },
       "store": {
         "title": "Base de tarifs",
@@ -1343,7 +1350,8 @@
           "refresh_now": "Relit l'index de la base de tarifs et votre offre à l'enregistrement, au lieu d'attendre ce soir. À utiliser après une modification publiée par la base de tarifs.",
           "clear_cache": "Supprime les copies enregistrées du tarif et de ses prix, puis les relit depuis la base de tarifs. À utiliser si les prix semblent faux. La base de tarifs doit être accessible.",
           "corrections": "Une correction remplace une révision que la base de tarifs a publiée par erreur. Automatique écrit les prix que vos capteurs de prix auraient dû avoir depuis, sur leur historique enregistré, de sorte que les graphiques et le tableau de bord Énergie suivent. Demander crée une réparation et attend que vous lanciez Recalculer les prix. Jamais laisse l'historique enregistré tel quel."
-        }
+        },
+        "submit": "Enregistrer et revenir"
       },
       "country": {
         "title": "Choisir un pays",
@@ -1685,7 +1693,8 @@
         },
         "data_description": {
           "export_started_on": "Utile seulement si le prix change avec l'ancienneté du contrat. Sans date, le premier prix est utilisé."
-        }
+        },
+        "submit": "Enregistrer et revenir"
       },
       "manual_pick": {
         "title": "Modifier un tarif horaire",
@@ -1723,6 +1732,35 @@
         "data_description": {
           "switch_day": "Aujourd'hui ou avant.",
           "correction": "Activez pour appliquer les nouveaux tarifs à tous les jours, y compris les précédents. La date est alors ignorée."
+        }
+      },
+      "plan_menu": {
+        "title": "Offre",
+        "description": "Choisir une autre offre conserve vos capteurs, leurs noms et leur historique.",
+        "menu_options": {
+          "manual_edit": "Modifier mes tarifs",
+          "country": "Choisir une autre offre",
+          "export": "Prix de vente (tarif d'injection)",
+          "windows": "Périodes bon marché et chères",
+          "tariff": "Retour"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Compteurs",
+        "menu_options": {
+          "meters": "Compteurs d'énergie",
+          "battery": "Batterie",
+          "payback": "Amortissement",
+          "tariff": "Retour"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
         }
       }
     },
@@ -2622,7 +2660,8 @@
           "description": "Chaque changement de prix s'applique à partir de son jour jusqu'au suivant. Les factures gardent les prix en vigueur chaque jour.\n\n{summary}",
           "menu_options": {
             "rate_add": "Ajouter un changement de prix",
-            "rate_pick": "Modifier un changement de prix"
+            "rate_pick": "Modifier un changement de prix",
+            "reconfigure": "Retour"
           }
         },
         "rate_add": {

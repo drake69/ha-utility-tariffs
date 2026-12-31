@@ -131,7 +131,7 @@ HARNESS = """
 globalThis.HTMLElement = class {};
 const [, , tileFile, boardFile, words] = process.argv;
 const { WORDS, story, store, nearest, scale } = await import(tileFile);
-const { DRAW, View, bannerWords, boards, devices, freshDates, freshDevices, DashboardEditor, TariffDashboard } = await import(boardFile);
+const { DRAW, View, bannerWords, boards, devices, freshDates, freshDevices, DashboardEditor, sizeOf, TariffDashboard } = await import(boardFile);
 const { freshPay } = await import("./utility-tariffs-year.js");
 const fs = await import("node:fs");
 const english = { ...WORDS.en };
@@ -380,7 +380,15 @@ const budgets = Object.fromEntries(Object.keys(WORDS).map((language) => {
   delete boards.held.e.budget;
   return [language, { ...none, ...set }];
 }));
-console.log(JSON.stringify({ budgets, year: yearRun, waits, dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
+const needsOf = (user) => {
+  const one = { ...tile, powers: null }, hass = { locale: { language: "en", time_format: "24" }, config: { time_zone: "UTC" }, states, user };
+  return plain(TariffDashboard.prototype.needs(new View({ _hass: hass, config: {}, bill: null, dev: freshDevices() }, one, story(one, hass))));
+};
+const settings = Object.fromEntries([["admin", {}], ["visitor", visitor]].map(([who, user]) => [who, {
+  plan: drawn("en", "plan", user).raw, home: drawn("en", "home", user).body, needs: needsOf({ is_admin: who === "admin" }),
+}]));
+const sizes = [390, 699, 700, 799, 800, 890, 943, 944, 1240].map((width) => sizeOf(width));
+console.log(JSON.stringify({ settings, sizes, budgets, year: yearRun, waits, dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
 """
 
 
@@ -714,6 +722,13 @@ def test_the_bar_over_or_under_the_pointer_is_the_one_read(card_run: dict[str, A
     }
 
 
+def test_a_tablet_has_the_larger_chart_text_only_while_its_cards_are_narrow(
+    card_run: dict[str, Any],
+) -> None:
+    """Two cards fit beside each other from 800 wide, and have the room of a computer from 944."""
+    assert card_run["sizes"] == ["phone"] * 2 + [""] * 2 + ["tablet"] * 3 + [""] * 2
+
+
 def test_a_chart_has_up_to_three_round_amounts_beside_it(card_run: dict[str, Any]) -> None:
     assert card_run["lines"] == [[0.02, 0.04], [2, 4], [500, 1000, 1500]]
 
@@ -779,3 +794,18 @@ def test_a_budget_shows_only_once_set(card_run: dict[str, Any]) -> None:
     assert said in shown["bills"] and "Change your budget" in shown["bills"]
     assert said in shown["overview"]
     assert 'value="9&quot;&gt;&lt;b&gt;"' in shown["form"]
+
+
+def test_only_an_administrator_gets_the_controls_that_change_a_setting(
+    card_run: dict[str, Any],
+) -> None:
+    admin, visitor = card_run["settings"]["admin"], card_run["settings"]["visitor"]
+    ranges = re.compile(r'<button type="button" data-do="over"[^>]*>')
+
+    assert any("disabled" not in button for button in ranges.findall(admin["plan"]))
+    assert ranges.findall(visitor["plan"])  # the range is still shown
+    assert all("disabled" in button for button in ranges.findall(visitor["plan"]))
+    assert "More you can turn on" in admin["home"]
+    assert "More you can turn on" not in visitor["home"]
+    assert "Add your meter to see what you spend" in admin["needs"]
+    assert visitor["needs"].strip() == ""

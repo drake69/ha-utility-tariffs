@@ -409,7 +409,8 @@
         "description": "Elke prijswijziging geldt vanaf haar dag tot de volgende. Rekeningen houden de prijzen aan die op elke dag golden.\n\n{summary}",
         "menu_options": {
           "rate_add": "Een prijswijziging toevoegen",
-          "rate_pick": "Een prijswijziging bewerken"
+          "rate_pick": "Een prijswijziging bewerken",
+          "reconfigure": "Terug"
         }
       },
       "rate_add": {
@@ -1150,40 +1151,39 @@
         "title": "Configureren",
         "description": "{saved}Kies een pagina om te wijzigen. Elke wijziging wordt opgeslagen als je terugkeert naar dit scherm. Kies **Klaar** als je klaar bent.",
         "menu_options": {
-          "tariff_electricity": "Stroomtarief",
-          "tariff_gas": "Gastarief",
-          "tariff_water": "Watertarief",
-          "meters": "Energiemeters",
-          "meters_gas": "Gasmeter",
-          "meters_water": "Watermeter",
-          "battery": "Batterij",
-          "payback": "Terugverdientijd",
-          "store": "Tarievenarchief",
+          "tariff_electricity": "Elektriciteit",
+          "tariff_gas": "Gas",
+          "tariff_water": "Water",
+          "add_electricity": "+ Elektriciteit toevoegen",
+          "add_gas": "+ Gas toevoegen",
+          "add_water": "+ Water toevoegen",
+          "store": "Nieuwste prijzen ophalen",
           "done": "Klaar"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Sluit Configureren. Alles wat hier staat, is al opgeslagen."
         }
       },
       "tariff": {
         "title": "Tarief",
-        "description": "Nu gevolgd: {tariff_summary}. Rekeningen: {bills_summary}. Vensters: {windows_summary}. Als je een ander contract kiest, blijven je sensoren, hun namen en hun geschiedenis behouden.",
         "menu_options": {
-          "manual_edit": "Mijn tarieven bewerken",
-          "country": "Kies een ander contract",
+          "plan_menu": "Contract",
           "bills": "Rekeningen",
-          "windows": "Goedkope en dure vensters",
-          "init": "Terug",
-          "export": "Verkoopprijs (terugleveringstarief)"
+          "meters_menu": "Meters",
+          "meters_gas": "Gasmeter",
+          "meters_water": "Watermeter",
+          "init": "Terug"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}"
         }
       },
       "meters": {
@@ -1210,7 +1210,8 @@
           "max_meter_kw": "Optioneel. Het meeste vermogen dat je huis kan afnemen. Een meterstand die sneller stijgt, wordt buiten de rekening gelaten. Laat leeg voor 100 kW.",
           "peak_meter_entity": "Optioneel. Een sensor van je slimme meter met het hoogste kwartiervermogen van de maand tot nu toe, in kW of W. Je netbeheerder rekent met dat cijfer, en het kan hoger zijn dan de halve uren die hier worden bijgehouden. Kies geen sensor van het huidige vermogen. Een sensor waarvan bekend is dat hij dit geeft, wordt voor je ingevuld.",
           "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig."
-        }
+        },
+        "submit": "Opslaan en teruggaan"
       },
       "meters_gas": {
         "title": "Gasmeter",
@@ -1238,7 +1239,8 @@
           "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig.",
           "typical_amount": "Optioneel. Wordt gebruikt voor een geschatte rekening als er geen meter is. In kWh, zoals op je rekening.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Opslaan en teruggaan"
       },
       "meters_water": {
         "title": "Watermeter",
@@ -1258,7 +1260,8 @@
           "backfill_now": "Leest de statistieken van je meters en vult de halve uren waarvoor niets is geboekt, vanaf het begin van de geschiedenis of anders het afgelopen jaar. Gebeurt bij het opslaan. Heeft de afnamemeter nodig.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Opslaan en teruggaan"
       },
       "battery": {
         "title": "Batterij",
@@ -1276,7 +1279,8 @@
           "battery_soc_entity": "Optioneel. Waardeert samen met de batterijgrootte de energie die de batterij bevat.",
           "battery_capacity_kwh": "Optioneel. Bruikbare grootte van de batterij.",
           "battery_wear_per_kwh": "Optioneel. Wat elke uit de batterij gehaalde kWh aan slijtage kost, in de valuta van het tarief."
-        }
+        },
+        "submit": "Opslaan en teruggaan"
       },
       "payback": {
         "title": "Wat zonnepanelen en de batterij kostten",
@@ -1292,7 +1296,8 @@
           "solar_installed_on": "De dag waarop de zonnepanelen begonnen te werken.",
           "battery_cost": "Wat je na aftrek van subsidie hebt betaald, in de valuta van het tarief.",
           "battery_installed_on": "De dag waarop de batterij begon te werken."
-        }
+        },
+        "submit": "Opslaan en teruggaan"
       },
       "bills": {
         "title": "Rekeningen",
@@ -1320,7 +1325,8 @@
           "bill_days": "Alleen als je leverancier in dagen rekent, zoals een rekening om de 28 dagen. Vervangt de dag van de maand en de maanden hierboven. Laat leeg bij rekeningen per maand.",
           "bill_from": "Elke rekening is goed. De andere worden vanaf die dag geteld, ervoor en erna.",
           "connected_load_kw": "Alleen voor een tarief dat per kW aansluitwaarde (toegestaan vermogen) rekent. Je vindt het op je rekening of in je leveringsovereenkomst. Zonder deze waarde toont dat tarief geen rekening."
-        }
+        },
+        "submit": "Opslaan en teruggaan"
       },
       "windows": {
         "title": "Goedkope en dure vensters",
@@ -1329,7 +1335,8 @@
           "window_minutes": "Lengte van het venster (minuten)",
           "cheap_rule": "Welke halve uren als goedkoop tellen"
         },
-        "data_description": {}
+        "data_description": {},
+        "submit": "Opslaan en teruggaan"
       },
       "store": {
         "title": "Tarievenarchief",
@@ -1343,7 +1350,8 @@
           "refresh_now": "Leest bij het opslaan de index van het archief en je contract opnieuw, in plaats van tot vanavond te wachten. Gebruik dit nadat het archief een wijziging heeft gepubliceerd.",
           "clear_cache": "Verwijdert de opgeslagen kopieën van het tarief en zijn prijzen en leest ze daarna opnieuw uit het archief. Gebruik dit als prijzen er verkeerd uitzien. Het archief moet bereikbaar zijn.",
           "corrections": "Een correctie vervangt een versie die het archief ten onrechte heeft gepubliceerd. «Automatisch» schrijft de prijzen die je prijssensoren sindsdien hadden moeten hebben over hun opgeslagen geschiedenis, zodat grafieken en het Energiedashboard meegaan. «Vragen» maakt een reparatie aan en wacht tot je Prijzen herberekenen uitvoert. «Nooit» laat de opgeslagen geschiedenis zoals ze is."
-        }
+        },
+        "submit": "Opslaan en teruggaan"
       },
       "country": {
         "title": "Kies een land",
@@ -1685,7 +1693,8 @@
         },
         "data_description": {
           "export_started_on": "Alleen nodig als de prijs verandert met de ouderdom van het contract. Zonder datum geldt de eerste prijs."
-        }
+        },
+        "submit": "Opslaan en teruggaan"
       },
       "manual_pick": {
         "title": "Een tijdtarief wijzigen",
@@ -1723,6 +1732,35 @@
         "data_description": {
           "switch_day": "Vandaag of eerder.",
           "correction": "Zet aan om de nieuwe tarieven voor alle dagen te gebruiken, ook eerdere. De datum wordt dan genegeerd."
+        }
+      },
+      "plan_menu": {
+        "title": "Contract",
+        "description": "Als je een ander contract kiest, blijven je sensoren, hun namen en hun geschiedenis behouden.",
+        "menu_options": {
+          "manual_edit": "Mijn tarieven bewerken",
+          "country": "Kies een ander contract",
+          "export": "Verkoopprijs (terugleveringstarief)",
+          "windows": "Goedkope en dure vensters",
+          "tariff": "Terug"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Meters",
+        "menu_options": {
+          "meters": "Energiemeters",
+          "battery": "Batterij",
+          "payback": "Terugverdientijd",
+          "tariff": "Terug"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
         }
       }
     },
@@ -2622,7 +2660,8 @@
           "description": "Elke prijswijziging geldt vanaf haar dag tot de volgende. Rekeningen houden de prijzen aan die op elke dag golden.\n\n{summary}",
           "menu_options": {
             "rate_add": "Een prijswijziging toevoegen",
-            "rate_pick": "Een prijswijziging bewerken"
+            "rate_pick": "Een prijswijziging bewerken",
+            "reconfigure": "Terug"
           }
         },
         "rate_add": {

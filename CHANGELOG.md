@@ -5,13 +5,22 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.12.0b9
 
+This beta makes the settings simpler, gives you a way back in them and keeps the dashboard's settings for administrators. Tell us if something does not look right.
+
 **Upgrading**
 
-- Restart Home Assistant after updating. Your settings and history are kept.
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
 
 **Changed**
 
+- **Simpler settings.** Configure now opens on a row for each tariff you follow, with a row to add each of the others. Every tariff opens the same three choices: **Plan**, **Bills** and **Meters**. Battery and payback are under the electricity meters, and the selling price and the cheap and dear windows are under the plan. Nothing was removed and no setting changes.
+- **Back where you came from.** In Configure, a page's button now reads **Save and go back**. Each page returns to the menu it was opened from, not the first page, and every menu has a **Back** row. The price changes menu of your own utility has a **Back** row.
+- **Settings on the dashboard are for administrators.** Someone who is not an administrator sees every figure, but no longer the choice of how many bills the plans are compared over, the list of meters still to choose, or the note that asks for a meter. The other settings were hidden already.
 - **Half-hourly prices have a second place to come from.** When the tariff store cannot be reached, the prices of a price-feed tariff are read from a copy on the maintained service, as your tariff already was. There is nothing to set up.
+
+**Fixes**
+
+- **Charts fit a tablet.** On a tablet, one chart could fill the screen. Two cards now sit side by side, as on a computer, and a chart no longer grows past a readable size. Phones and computers look the same as before.
 
 ## 1.12.0b8
 
