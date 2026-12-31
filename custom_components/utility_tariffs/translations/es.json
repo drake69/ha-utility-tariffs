@@ -1080,6 +1080,9 @@
       },
       "suggested_payment": {
         "name": "Cuota mensual recomendada"
+      },
+      "budget_left": {
+        "name": "Presupuesto restante de esta factura"
       }
     },
     "binary_sensor": {

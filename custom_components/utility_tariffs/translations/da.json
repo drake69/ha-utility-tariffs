@@ -1080,6 +1080,9 @@
       },
       "suggested_payment": {
         "name": "Foreslået månedlig betaling"
+      },
+      "budget_left": {
+        "name": "Budget tilbage på denne regning"
       }
     },
     "binary_sensor": {

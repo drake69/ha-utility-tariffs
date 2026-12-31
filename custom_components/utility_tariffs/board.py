@@ -21,6 +21,7 @@ from .bill_days import DayCache
 from .bill_ends import asks_for, bounds_on, saved_ends
 from .bill_lines import line_amounts, pieces_of
 from .bill_period import dates_mark
+from .budget import budget_row
 from .const import (
     CONF_COMPARE_BILLS,
     CONF_IMPORT_ENERGY,
@@ -204,6 +205,7 @@ async def board_of(
         "bills": book.bills if home else [],
         "dates": _dates(home, book) if home else None,
         "this_bill": _this_bill(coordinator, home, book) if home else None,
+        "budget": budget_row(coordinator) if home else None,
         "unset": _unset(hass, coordinator),
         "drawn": await pictured(hass) if coordinator.service == SERVICE_ELECTRICITY else [],
         "power_sensors": await live_power(hass, coordinator),

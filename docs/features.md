@@ -280,6 +280,16 @@ Type what the solar system and the battery cost, and the day each was installed,
   them the whole saving counts as solar, as the two cannot be told apart.
 - It is worked out once a day, and again when the plan is read again.
 
+## A budget for each bill
+
+Give the most you mean to spend on one bill, on the Bills page under **Budget for each bill**, for
+example 150. The page and the overview then say whether this bill is heading over or under it, and
+by how much. **Budget left this bill** is a sensor, below zero when the bill is heading over, so an
+automation can warn you. Its `verdict` attribute is `within`, `heading_over` or `over`.
+
+There is no budget, and no sensor, until you set one. Each tariff has its own. Only an administrator
+can set it.
+
 ## The year ahead
 
 Open **Bills** on the dashboard. **Your year ahead** says what the next 12 months are likely to cost,

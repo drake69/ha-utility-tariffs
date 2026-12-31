@@ -5,8 +5,13 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.12.0b8
 
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
 **Added**
 
+- **A budget for each bill.** Give an amount on the Bills page and it says whether this bill is heading over or under it. A sensor shows what is left, for your own warnings. Nothing changes until you set one. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#a-budget-for-each-bill). The translations were not written by native speakers, so tell us about a wrong one.
 - **Live power from your power sensors.** When the grid, solar and battery each have a power sensor in Home Assistant's Energy settings, the picture of your home reads those. All figures are then of the same moment, also right after a restart. There is nothing to set here.
 
 **Fixes**
