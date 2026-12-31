@@ -5,21 +5,23 @@ tariff's country and area is priced over the last whole bill and the ranking is 
 sensors. The same is done over the last 3, 6 and 12 bills while the history holds them, because
 one bill cannot tell a summer plan from a winter one. The dashboard and the suggestion of a
 cheaper plan use the range the household chose, or the longest one held. It re-prices measured
-usage and writes nothing, and it never changes the tariff. A store that cannot be read leaves
-the last ranking in place.
+usage and never changes the tariff. The last ranking is saved (`plan_saved.py`) and shown after
+a restart until the new one is ready. A store that cannot be read leaves the last ranking in place,
+and is tried again a quarter of an hour later.
 """
 
 from __future__ import annotations
 
+import asyncio
 import logging
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.core import callback
 from homeassistant.helpers import issue_registry as ir
-from homeassistant.helpers.event import async_track_time_change
+from homeassistant.helpers.event import async_call_later, async_track_time_change
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import (
     MissingLoad,
@@ -54,6 +56,7 @@ from .const import (
     DOMAIN,
 )
 from .discounts import conditions_of
+from .plan_saved import Compared, SavedComparison
 from .plan_search import (
     CURRENT,
     READ_ERRORS,
@@ -75,6 +78,7 @@ RANK_MINUTE = 30  # after the day's slots are final
 ISSUE_ID = "cheaper_plan"
 MONTHS_IN_A_YEAR = 12
 DAYS_IN_A_YEAR = 365  # plans are compared over a year at most, so each season counts once
+TRY_AGAIN = timedelta(minutes=15)  # after the store could not be read
 WHOLE_BILL = 0.95  # the share of a period's half hours a bill needs to count as a whole bill
 
 
@@ -99,6 +103,10 @@ class PlanRanker:
         self.range_lines: dict[int, dict[str, list[dict[str, Any]]]] = {}
         self.months = 1  # in one bill
         self.bills_in_year = MONTHS_IN_A_YEAR  # so that a reader can tell a year of bills
+        self.comparing = False  # a ranking is being worked out, or waits to be tried again
+        self._turn = asyncio.Lock()  # the start and a filled history can both ask for a ranking
+        self._cancel_retry: Callable[[], None] | None = None
+        self._saved = SavedComparison(coordinator.hass, coordinator.fuel.store_key)
 
     @property
     def ranking(self) -> PlanRanking | None:
@@ -139,14 +147,36 @@ class PlanRanker:
 
     async def async_refresh(self, today: date) -> PlanRanking | None:
         """Price every plan again. Returns the new ranking, or None when none could be made."""
+        async with self._turn:
+            self.comparing, again = True, False
+            try:
+                found = await self._find(today - timedelta(days=1))
+                again = found is None
+                return None if found is None else await self._compare(found, today)
+            finally:
+                self.comparing = again
+                if again:
+                    self._try_again_later()
+
+    async def async_restore(self) -> None:
+        """Show the comparison saved before the restart, if it is still of the last whole bill."""
+        coordinator = self._coordinator
+        held = await self._saved.async_load(coordinator.fuel.data)
+        if held is None or 1 not in held.rankings:
+            return
+        year = self._year(dt_util.now().date() - timedelta(days=1), self._rules())
+        if held.rankings[1].last_day != year[-1].last:
+            return
+        self.rankings, self.range_lines = held.rankings, held.lines
+        self.async_range_changed()
+
+    async def _compare(self, found: Gathered, today: date) -> PlanRanking | None:
+        """Rank the plans found over each range held, and save the result."""
         coordinator = self._coordinator
         if coordinator.accountant is None:
             return None
-        through = today - timedelta(days=1)
-        found = await self._find(through)
-        if found is None:
-            return None
-        compared = self._comparison(found, today)
+        settings = coordinator.fuel.data
+        through, compared = today - timedelta(days=1), self._comparison(found, today)
         history, year = coordinator.accountant.store.history, self._year(through, compared.rules)
         rankings: dict[int, PlanRanking] = {}
         lines: dict[int, dict[str, list[dict[str, Any]]]] = {}
@@ -160,6 +190,7 @@ class PlanRanker:
             lines[count] = await self._price_lines(ranking, compared, ends)
         self.rankings, self.range_lines = rankings, lines
         self.async_range_changed()
+        await self._saved.async_save(settings, Compared(rankings, lines))
         return self.ranking
 
     async def _find(self, through: date) -> Gathered | None:
@@ -194,12 +225,15 @@ class PlanRanker:
         return _Comparison(
             [Candidate(CURRENT, "Your plan", definition), *others],
             plans,
-            # Every plan is priced over the household's bills, never those of its own start day.
-            with_dates_of(definition, replace(
-                period_rules(options, data.is_holiday), month_peaks=data.month_peaks,
-            )),
+            self._rules(),
             (found.other_area + found.unreadable, found.other_kind),
         )
+
+    def _rules(self) -> PeriodRules:
+        """The household's own bills. No plan is priced over those of its own start day."""
+        data = self._coordinator.data
+        rules = period_rules(self._coordinator.fuel.options, data.is_holiday)
+        return with_dates_of(data.definition, replace(rules, month_peaks=data.month_peaks))
 
     def _year(self, through: date, rules: PeriodRules) -> Sequence[DayRange]:
         """The whole bills of the last year, the oldest first."""
@@ -276,18 +310,34 @@ class PlanRanker:
         """Rank once now and every day at 00:30 local time, until the entry unloads."""
         entry = self._coordinator.fuel
         hass = self._coordinator.hass
-
-        @callback
-        def rank(_now: object = None) -> None:
-            entry.async_create_background_task(
-                hass, self.async_rank_again(), "utility_tariffs plan ranking"
-            )
-
-        rank()
-        entry.async_on_unload(
-            async_track_time_change(hass, rank, hour=RANK_HOUR, minute=RANK_MINUTE, second=0)
-        )
+        self._rank_soon()
+        entry.async_on_unload(async_track_time_change(
+            hass, self._rank_soon, hour=RANK_HOUR, minute=RANK_MINUTE, second=0
+        ))
+        entry.async_on_unload(self._stop_retry)
         entry.async_on_unload(lambda: ir.async_delete_issue(hass, DOMAIN, ISSUE_ID))
+
+    @callback
+    def _rank_soon(self, _now: object = None) -> None:
+        self._coordinator.fuel.async_create_background_task(
+            self._coordinator.hass, self.async_rank_again(), "utility_tariffs plan ranking"
+        )
+
+    @callback
+    def _try_again_later(self) -> None:
+        self._stop_retry()
+        self._cancel_retry = async_call_later(self._coordinator.hass, TRY_AGAIN, self._retry)
+
+    @callback
+    def _retry(self, _now: object) -> None:
+        self._cancel_retry = None
+        self._rank_soon()
+
+    @callback
+    def _stop_retry(self) -> None:
+        if self._cancel_retry is not None:
+            self._cancel_retry()
+            self._cancel_retry = None
 
 
 def ranges_held(history: SlotHistory, year: Sequence[DayRange]) -> list[int]:

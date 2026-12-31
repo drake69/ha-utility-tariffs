@@ -199,6 +199,7 @@ async def board_of(
     return {
         "key": coordinator.fuel.key,
         "comparison": _comparison(hass, coordinator),
+        "comparing": coordinator.ranker is not None and coordinator.ranker.comparing,
         "bills": book.bills if home else [],
         "dates": _dates(home, book) if home else None,
         "this_bill": _this_bill(coordinator, home, book) if home else None,

@@ -3,6 +3,24 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b7
+
+This beta gives price planners a week of prices and adds ready-made automation triggers. Tell us if something does not look right.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Added**
+
+- **A week of prices.** The `forecast` list of the price sensors runs 7 days ahead on a plan with fixed prices, not 48 hours, so a planner or a chart can look further.
+- **Prices for HAEO.** The **Import price** and **Export price** sensors have a `currency` attribute, so HAEO should read their price lists directly. Tell us if it does not.
+
+**Fixes**
+
+- **The comparison of plans no longer disappears after a restart.** It was worked out again each time, which can take minutes, and until then the Plan page said a whole bill had to be recorded first. The last comparison is now kept and shown until the new one is ready. When there is none yet, the page says it is being worked out and shows it as soon as it is done.
+- When the plans cannot be read, they are tried again after 15 minutes, not the next night.
+
 ## 1.12.0b6
 
 This beta gives homes in Flanders a whole bill, with the capacity charge worked out as the network does. Tell us if your peaks or your bill differ from what your network or your meter says.
@@ -10,6 +28,7 @@ This beta gives homes in Flanders a whole bill, with the capacity charge worked 
 **Upgrading**
 
 - Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+- This version needs tariff library 0.25.0. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more.
 
 **Added**
 
@@ -18,8 +37,7 @@ This beta gives homes in Flanders a whole bill, with the capacity charge worked 
 - **Your meter's own monthly peak.** On a plan that averages the peaks of several months, choose the sensor of your smart meter that gives it, on the Energy meters page. The bill then uses the quarter hours your network bills. The sensor of DSMR Smart Meter and of HomeWizard is filled in for you.
 - **Gas price per m³**, on a gas plan priced per kWh, once the energy in 1 m³ of gas is filled in on the Gas meter page.
 - **Bills by the quarter hour.** On a plan whose price changes every quarter hour, as day-ahead prices in most of Europe do, your use is now kept and billed by the quarter hour. Until now each half hour took the average of its two prices. It starts by itself, and the use recorded before it stays as it was.
-- **A week of prices.** The `forecast` list of the price sensors runs 7 days ahead on a plan with fixed prices, not 48 hours, so a planner or a chart can look further.
-- **Prices for HAEO.** The **Import price** and **Export price** sensors have a `currency` attribute, so HAEO should read their price lists directly. Tell us if it does not.
+- **Free hours and other offers.** When your supplier announces hours that are free, cheaper or dearer, state them with the action `set_price_window`, by hand or from an automation. The price, the cheapest hours, the costs and the bill follow, and the bill shows what the offer was worth. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#free-hours-and-other-offers).
 
 **Fixes**
 

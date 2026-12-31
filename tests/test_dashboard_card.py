@@ -239,6 +239,10 @@ const showing = (language) => {
 const r2 = (v) => Math.round(v * 1000) / 1000;
 const pages = {};
 for (const language of Object.keys(WORDS)) for (const page of Object.keys(DRAW)) (pages[language] ??= {})[page] = drawn(language, page);
+const offer = (start, end, more) => ({ name: "Happy <b>", start, end, percent_off: 100, price: null, covers: "all", ...more });
+const later = (hours) => new Date(Date.now() + hours * 3600000).toISOString();
+const offers = [offer(later(-1), later(1), {}), offer(later(24), later(25), { percent_off: 50 }), offer(later(72), later(74), { covers: "energy" }), offer(later(96), later(97), { percent_off: null, price: 0.45 })];
+const offered = Object.fromEntries(Object.keys(WORDS).map((language) => [language, drawn(language, "prices", { one: { ...tile, offers } })]));
 const stepped = drawn("en", "one", { one: { ...tile, service: "gas" }, over: { "sensor.bill_so_far": state(40, { projected_bill: 900, tier: 2, tier_count: 2, tier_price: 0.5, tier_kwh_left: null, rows: [{ line: "tier_1", paid: 30, projected: 700, last: null }, { line: "Total", paid: 40, projected: 900, last: 100, total: true }] }) } });
 globalThis.CustomEvent = class { constructor(type, init) { Object.assign(this, { type }, init); } };
 const picked = (config, look) => {
@@ -298,6 +302,22 @@ const datesShown = Object.fromEntries(Object.keys(WORDS).map((language) => [lang
   refused: dated(language, { ...october, failed: "bill_end_outside" }), saved: dated(language, october, { billed: { confirmed: true, billed: 90, difference: -4, difference_percent: -4.3 } }),
   visitor: dated(language, {}, { ask: "2026-10-31", user: { user: { is_admin: false } } }),
 }]));
+const unranked = (comparing) => {
+  const board = boards.held.e;
+  boards.held.e = { ...board, comparison: null, comparing };
+  const page = drawn("en", "plan").body;
+  boards.held.e = board;
+  return page;
+};
+const waits = { none: unranked(false), soon: unranked(true) };
+const clock = Date.now, asks = [];
+for (const [key, board] of [["soon", { comparison: null, comparing: true }], ["held", { comparison: {}, comparing: true }]]) {
+  Object.assign(boards, { held: { ...boards.held, [key]: board }, asked: { ...boards.asked, [key]: clock() } });
+  Date.now = () => clock() + 25000;
+  await boards.refresh({ callWS: async () => { asks.push(key); return board; } }, key);
+  Date.now = clock;
+}
+waits.asks = asks;
 const wrote = [], dating = new TariffDashboard();
 Object.assign(dating, { config: { tariff: "e", page: "bills" }, page: "bills", bill: "2026-10-31", draw() {}, shadowRoot: { querySelector: () => null } });
 dating._hass = { locale: { language: "en" }, config: { time_zone: "UTC" }, states, callWS: async (message) => { wrote.push(message); if (message.last_day === "2026-12-24") throw Object.assign(new Error("no"), { code: "bill_end_future" }); return message.type.endsWith("board") ? boards.held.e : seen; } };
@@ -309,7 +329,7 @@ await dating.changed({ target: { dataset: { bill: "amount" }, value: "105" } });
 dating.dateClicked("datesave", "");
 await settle(); await settle();
 const datesRun = { shown: datesShown, wrote: wrote.filter((one) => one.type.includes("bill_end")), refusedAs, bill: dating.bill, open: dating.dates.end };
-console.log(JSON.stringify({ dates: datesRun, english, pages, stepped, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
+console.log(JSON.stringify({ waits, dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
 """
 
 
@@ -468,6 +488,22 @@ def test_with_no_meter_for_the_home_only_the_devices_are_shown(card_run: dict[st
         assert absent not in body
 
 
+def test_the_hours_a_supplier_offered_are_listed_with_their_terms(
+    card_run: dict[str, Any],
+) -> None:
+    drawn = card_run["offered"]["en"]
+    said = drawn["body"][drawn["body"].index("Hours at another price"):]
+
+    assert re.search(r"Now, until \d\d:\d\d Free ", said)
+    assert re.search(r"tomorrow \d\d:\d\d to \d\d:\d\d 50% off", said)
+    assert re.search(r", \d\d:\d\d to \d\d:\d\d Free, on the energy only", said)
+    assert "€0.450" in said
+    assert "Happy <b>" not in drawn["raw"]
+    assert "Hours at another price" not in card_run["pages"]["en"]["prices"]["body"]
+    for language, page in card_run["offered"].items():
+        assert not re.search(r"[{}]|undefined|offers_", page["body"]), language
+
+
 def test_the_overview_shows_the_three_that_cost_most_today(card_run: dict[str, Any]) -> None:
     body = card_run["pages"]["en"]["overview"]["body"]
 
@@ -592,6 +628,15 @@ def test_the_plan_page_compares_over_the_range_chosen(card_run: dict[str, Any]) 
     assert "Winter plan on your last bill, Summer plan over 3 bills" in page["body"]
     assert "Keep the battery for the dear hours" in page["body"]
     assert "about 4.1 kWh short" in page["body"]
+
+
+def test_the_plan_page_says_when_plans_are_still_being_compared(card_run: dict[str, Any]) -> None:
+    waits = card_run["waits"]
+
+    assert "once a whole bill of energy is recorded" in waits["none"]
+    assert "Working out what your bills would cost" in waits["soon"]
+    assert "once a whole bill" not in waits["soon"]
+    assert waits["asks"] == ["soon"]  # asked again soon only while there is nothing to show
 
 
 def test_the_home_page_leads_with_what_was_saved(card_run: dict[str, Any]) -> None:
