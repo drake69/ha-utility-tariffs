@@ -65,6 +65,13 @@ give one (`amount`). `replaces` is the last day shown before, when you move a bi
 corrected. `remove_bill_end` goes back to the estimate. See
 [bills that end early or late](configuration.md#bills-that-end-early-or-late).
 
+The `set_price_window` action states hours your supplier announced at another price: `start`, `end`, an
+optional `name`, and `percent_off` or `price` (free with neither). `covers: energy` leaves the network
+charges and taxes as they are. `remove_price_window` forgets the hours that begin at `start`, and
+`get_price_windows` lists them. Once you state the first one there is a **Special price hours** binary
+sensor, on while they last, with the hours under way (`current`) and the ones that follow (`next`). See
+[free hours and other offers](features.md#free-hours-and-other-offers).
+
 The `get_solar_surplus` action returns the solar energy expected to be to spare, by half hour, with
 the advice below. Give `energy` (kWh) and `duration` to get the best time to run something
 (`best_time`), with the sun counted at what selling it would pay.

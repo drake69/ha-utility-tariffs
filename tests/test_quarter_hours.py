@@ -13,7 +13,7 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from utility_tariffs_lib.tariff import Revision, SlotEnergy, price_timeline
 
-from custom_components.utility_tariffs.const import CONF_HOUSE_ENERGY, CONF_IMPORT_ENERGY
+from custom_components.utility_tariffs.const import CONF_HOUSE_ENERGY, CONF_IMPORT_ENERGY, DOMAIN
 from custom_components.utility_tariffs.cost_hours import CostBasis, HourCost, hourly_costs
 from custom_components.utility_tariffs.device_prices import DayPricer
 from custom_components.utility_tariffs.slot_length import half_hours_of
@@ -82,6 +82,30 @@ async def test_the_cost_of_the_hour_and_of_the_devices_agree_with_the_bill(
                             data.series, data.is_holiday)
     hours = hourly_costs([day], "import", CostBasis(prices, Decimal(0), FIRST + timedelta(hours=1)))
     assert hours[-1] == HourCost(FIRST, pytest.approx(cost))
+
+
+async def test_a_free_half_hour_takes_both_its_quarter_hours_off_the_bill(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
+) -> None:
+    feed.publish(date(2026, 11, 1), date(2026, 11, 15), 15, QUARTERS)
+    coordinator = await _home(hass, freezer)
+    await coordinator.async_read_bill_prices()
+    before = float(hass.states.get(BILL).state)
+    day = _use(coordinator)
+
+    await hass.services.async_call(DOMAIN, "set_price_window", {
+        "config_entry_id": coordinator.config_entry.entry_id,
+        "start": FIRST.isoformat(), "end": (FIRST + 2 * MINUTES).isoformat(),
+    }, blocking=True, return_response=True)
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert float(hass.states.get(BILL).state) - before == pytest.approx(0, abs=0.011)
+    pricer = DayPricer(
+        coordinator.accountant.store.history, coordinator.data, coordinator.fuel.options,
+        date(2026, 11, 14),
+    )
+    paid = pricer.prices(day).paid
+    assert paid[35:39] == pytest.approx([0.30, 0.0, 0.0, 0.10])
 
 
 async def test_the_use_already_kept_by_the_half_hour_is_split_when_prices_change_faster(

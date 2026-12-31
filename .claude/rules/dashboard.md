@@ -26,7 +26,9 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
   record the replay is hourly. A step of the replay redraws the picture only (`move`): the pages follow
   each hour. The charger with its cars, the hot water and the heating come from the board's `drawn`
   (`pictured` in `device_looks.py`, the part of each kind in `PICTURED`). A part is always drawn and has
-  a label only while it runs, and `repaint` draws the picture alone when a power moves. A page's icon means that page, and is not one of the GivEnergy integration's.
+  a label only while it runs, and `repaint` draws the picture alone when a power moves.
+  The home never shows less than its devices draw (`atLeast`), and a part whose meter has no power yet
+  shows the newest five minutes recorded (`lately`). A page's icon means that page, and is not one of the GivEnergy integration's.
 - What is said of a device by its kind is in `frontend/utility-tariffs-devices.js`: the icon, the live
   line, the cars, the advice and the choices. A live line carries `data-live` and is written again in
   place (`relive`), so a power that moves each second never redraws the page.

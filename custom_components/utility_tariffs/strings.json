@@ -1097,6 +1097,9 @@
       },
       "solar_surplus_active": {
         "name": "Solar surplus expected"
+      },
+      "price_window_active": {
+        "name": "Special price hours"
       }
     },
     "number": {
@@ -1904,6 +1907,88 @@
         }
       }
     },
+    "set_price_window": {
+      "name": "Set hours at another price",
+      "description": "States hours when your supplier charges another price than your plan: free, cheaper or dearer. The prices, the cheapest hours, the costs and the bill follow it. A window with the same start is replaced.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff to search."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Start",
+          "description": "When it starts, on the hour or the half hour."
+        },
+        "end": {
+          "name": "End",
+          "description": "When it ends, on the hour or the half hour."
+        },
+        "name": {
+          "name": "Name",
+          "description": "What to call it on the bill and as the band. Optional."
+        },
+        "percent_off": {
+          "name": "Percent off",
+          "description": "How much comes off the price of a kWh. 100, or nothing filled in, is free."
+        },
+        "price": {
+          "name": "Price",
+          "description": "What a kWh costs in these hours, everything included, in place of a percentage."
+        },
+        "covers": {
+          "name": "What it covers",
+          "description": "The whole price of a kWh, or only your supplier's energy charge, when you still pay the network charges and taxes."
+        }
+      }
+    },
+    "remove_price_window": {
+      "name": "Remove hours at another price",
+      "description": "Forgets hours you stated, so they cost what your plan says.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff to search."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Start",
+          "description": "The start of the hours to forget."
+        }
+      }
+    },
+    "get_price_windows": {
+      "name": "Get hours at another price",
+      "description": "Lists the hours you stated, past and to come.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff to search."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use: electricity, gas or water. Electricity when left out."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
     "get_prices": {
       "name": "Get prices",
       "description": "Returns the import and export price of every stretch of time in a range, over every revision the store holds. For a tariff on a price feed it stops where the prices are published, and says so.",
@@ -2163,6 +2248,12 @@
         "custom": "Your own utility"
       }
     },
+    "price_window_covers": {
+      "options": {
+        "all": "The whole price",
+        "energy": "Only the energy charge"
+      }
+    },
     "weekday": {
       "options": {
         "mon": "Monday",
@@ -2221,6 +2312,8 @@
         "summary_last_bill": "The last bill would have been cheapest on {plan}, {saving} less.",
         "year_yours": "Over the next twelve months, discounts included, your plan is the cheapest.",
         "year_other": "Over the next twelve months, discounts included, a typical bill would be cheapest on {plan}, {saving} less.",
+        "free_hours": "Free hours",
+        "special_hours": "Special price",
         "after_yours": "Once the discounts end, your plan is the cheapest.",
         "after_other": "Once the discounts end, {plan} is the cheapest."
       }
@@ -2318,6 +2411,21 @@
     },
     "bill_end_not_saved": {
       "message": "No bill is saved with that last day."
+    },
+    "price_window_overlap": {
+      "message": "These hours overlap others you stated. Remove those first."
+    },
+    "price_window_half_hours": {
+      "message": "Use a start and an end on the hour or the half hour."
+    },
+    "price_window_name": {
+      "message": "Your plan has a rate with that name. Choose another name."
+    },
+    "price_window_not_saved": {
+      "message": "No hours are saved with that start."
+    },
+    "price_window_energy_price": {
+      "message": "A set price is for the whole kWh. Leave the price out, or let it cover everything."
     },
     "no_solar_forecast": {
       "message": "No solar forecast was found. Choose one on your solar panels in the settings of the Energy dashboard, and set an import meter in the options."

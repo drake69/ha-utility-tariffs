@@ -63,12 +63,13 @@ Object.assign(WORDS.en, {
   your_plan: "Your plan", cheapest_plan: "Cheapest plan", next_plan: "Next cheapest", saving: "Saving", your_plan_named: "Your plan, {plan}",
   span_1: "your last bill", span_n: "your last {n} bills", over_1: "Last bill", over_n: "{n} bills", over_year: "1 year", compare_over: "Compare over", ranks_title: "Your last bill on other plans", ranks_title_n: "Your last {n} bills on other plans",
   flips: "The cheapest plan depends on how far back you look: {first} on your last bill, {last} over {n} bills. A longer range evens out summer and winter.", same_best: "The same plan is cheapest over every range held.", more_later: "Longer ranges open as more whole bills are held.", range_needs: "“Needs you” uses the range you pick here, and starts on the longest one held.",
-  ranks_note: "Past use at today’s prices, not a forecast. Check a plan’s terms before you switch.", no_ranks: "Plans are compared once a whole bill of energy is recorded.", switch_title: "What if you switched", switch_note: "{span} on {plan}, line by line.", yours_head: "Yours", other_head: "Theirs", same: "Same",
+  ranks_note: "Past use at today’s prices, not a forecast. Check a plan’s terms before you switch.", no_ranks: "Plans are compared once a whole bill of energy is recorded.", ranks_soon: "Working out what your bills would cost on every plan. It can take a few minutes, and appears here by itself.", switch_title: "What if you switched", switch_note: "{span} on {plan}, line by line.", yours_head: "Yours", other_head: "Theirs", same: "Same",
   ways_title: "Ways to pay less", ways_none: "The last {n} days show no saving to make.", ways_sum: "Together worth up to {amount} a month. From the last {n} days, at today’s prices.", a_month: "a month",
   way_battery_empty: "Keep the battery for the dear hours", way_battery_empty_note: "It ran out around {time} on {days} of {of} days, about {kwh} kWh short each time.", way_filled: "It had been full on {n} of those days.",
   way_always_on: "Trim what is always on", way_always_on_note: "The home rarely drops below {watts} W. Every {per} W less saves this much.",
   way_move_load: "Move a tenth of dear use to the cheapest rate", way_move_load_note: "{dear} kWh a month is bought at the dearer rates. This is worth it for moving {moved} kWh.",
   estimate_title: "What a bill would be", estimate_note: "An estimate for a typical use of {amount}, not from a meter.",
+  offers_title: "Hours at another price", offers_now: "Now, until {end}", offers_span: "{start} to {end}", offers_free: "Free", offers_off: "{percent} off", offers_energy: "{terms}, on the energy only", offers_note: "Stated with the action Set hours at another price. The prices, the costs and the bill count them.",
   unset_title: "More you can turn on", unset_intro: "Choose a sensor for each meter and more of this dashboard fills in.", unset_export: "Energy exported to the grid shows what selling paid you.", unset_house: "Energy used by the whole home shows what solar and a battery saved.",
   unset_battery_discharge: "Energy taken out of the battery splits the saving between solar and the battery.", unset_battery_charge: "Energy put into the battery makes that split exact.", unset_fits: "This looks right: {sensors}.", unset_none: "No sensor here looks right.", open_settings: "Open the settings",
   bill_feed: "Too many of the prices for this bill are not published yet. It appears here when they are.",
@@ -111,7 +112,8 @@ const boards = {
 
   async refresh(hass, key, force = false) {
     const now = Date.now();
-    if (!force && now - (this.asked[key] ?? 0) < 290000) return;
+    const board = this.held[key], wait = board?.comparing && !board.comparison ? 20000 : 290000; // soon, while plans are compared
+    if (!force && now - (this.asked[key] ?? 0) < wait) return;
     this.asked[key] = now;
     try {
       this.held[key] = await hass.callWS({ type: "utility_tariffs/board", key });
@@ -328,7 +330,7 @@ function banner(view, page, width, replay) {
   const stats = b.stats.map((x) => `<span class="stat"><span class="l">${esc(x.label)}</span><span class="v">${esc(x.value)}</span></span>`).join("");
   const words = `<div class="words"><h1 class="lead">${esc(b.lead)}</h1><span class="big">${esc(b.big)}${b.unit ? `<span class="unit">${esc(b.unit)}</span>` : ""}</span>${b.flow}${b.until || b.pill ? `<span class="until">${b.pill}${esc(b.until)}</span>` : ""}</div>`;
   const foot = Boolean(stats || replay);
-  if (st.electricity) return { top: `<div class="hero${st.old ? " old" : ""}" style="background:${SKIES[st.light]}">${words}${powerPicture(st, phone)}</div>`, stats, h: phone ? 332 : 262, foot };
+  if (st.electricity) return { top: `<div class="hero${st.old ? " old" : ""}" style="background:${SKIES[st.light]}">${words}${powerPicture(st, phone)}</div>`, stats, h: phone ? null : 262, foot };
   const h = phone ? 200 : 164, pic = scene(st, { w: width, h, s: phone ? 0.95 : 1.4, ...(phone ? { east: 0.86 } : {}) }); // beside the words, not under them
   return { top: `${pic.svg}${words}`, stats, h, foot };
 }
@@ -370,6 +372,25 @@ function bestCard(view, count, more) {
 function solarCard(view, more) {
   const body = view.st.old ? "" : solarBody(view);
   return body && card(view.say("solar_title"), body, more ? { more: view.say("see_more"), page: "prices" } : {});
+}
+
+/* Hours the supplier announced at another price, under way or to come. The bill has those gone by. */
+function offersCard(view) {
+  const { voice, st } = view, offers = view.tile.offers;
+  if (!offers?.length || st.old || st.at !== null) return "";
+  const when = ({ start, end }) => {
+    const from = Date.parse(start), to = voice.clock(Date.parse(end)), day = voice.local(from).day;
+    if (from <= st.now) return view.say("offers_now", { end: to });
+    const span = view.say("offers_span", { start: voice.clock(from), end: to });
+    if (day === voice.local(st.now).day) return span;
+    return day === voice.local(st.now + 24 * HOUR).day ? view.say("when_tomorrow", { time: span }) : `${voice.day(from)}, ${span}`;
+  };
+  const terms = (offer) => {
+    if (offer.price !== null) return voice.price(offer.price);
+    const off = offer.percent_off === 100 ? view.say("offers_free") : view.say("offers_off", { percent: `${voice.number(offer.percent_off)}%` });
+    return offer.covers === "energy" ? view.say("offers_energy", { terms: off }) : off;
+  };
+  return card(view.say("offers_title"), `${rowsOf(offers.map((offer) => [offer.name, when(offer), terms(offer)]))}${view.note("offers_note")}`);
 }
 
 function billSoFarCard(view) {
@@ -860,7 +881,7 @@ function rangeNote(view) {
 
 function ranksCard(view) {
   const { voice } = view, range = rangeOf(view);
-  if (!range) return view.board && view.st.known && view.tile.service !== "water" && view.tile.service !== "custom" ? card(view.say("ranks_title"), view.note("no_ranks")) : "";
+  if (!range) return view.board && view.st.known && view.tile.service !== "water" && view.tile.service !== "custom" ? card(view.say("ranks_title"), view.note(view.board.comparing ? "ranks_soon" : "no_ranks")) : "";
   const { mine } = rivals(range), top = Math.max(0.01, ...range.plans.map((plan) => plan.bill));
   const rows = range.plans.map((plan) => {
     const gap = plan.bill - mine.bill, name = plan.yours ? view.say("your_plan_named", { plan: view.tile.title }) : plan.name;
@@ -915,8 +936,8 @@ function usesCards(view) {
 const yearOf = (view) => (view.board?.dates ? yearCard(view, devices.year(view.hass, view.tile.key), { admin: isAdmin(view), pay: (view.card.pay ??= freshPay()) }) : "");
 
 const DRAW = {
-  overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), solarCard(view, true), bestCard(view, 3, true), topDevicesCard(view)) + unsetCard(view),
-  prices: (view) => grid(priceCard(view, true), solarCard(view, false), bestCard(view, 5, false), ratesCard(view), changesCard(view)),
+  overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), offersCard(view), solarCard(view, true), bestCard(view, 3, true), topDevicesCard(view)) + unsetCard(view),
+  prices: (view) => grid(priceCard(view, true), offersCard(view), solarCard(view, false), bestCard(view, 5, false), ratesCard(view), changesCard(view)),
   home: (view) => grid(devicesCard(view), deviceWaysCard(view), savedCard(view), sourcesCard(view), savedDaysCard(view), useCard(view), todayCard(view, false), heatCard(view)) + unsetCard(view),
   bills: (view) => dateAsk(view) + loose(stackOf(linesCard(view), datesCard(view)), stackOf(daysCard(view), stackCard(view), yearOf(view))),
   plan: (view) => loose(stackOf(ranksCard(view), waysCard(view)), switchCard(view)),
@@ -1453,7 +1474,7 @@ class TariffDashboard extends HTMLElement {
     const replay = stops.length ? `<div class="replay"><button type="button" data-do="play" aria-label="${view.text(this.playing ? "pause" : "replay")}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="${this.playing ? "M6 4h4v14H6zM13 4h4v14h-4z" : "M6 3l12 8-12 8z"}"/></svg></button><span>${esc(st.voice.clock(day ? stops[0] : stops[0] - HOUR))}</span><input type="range" data-do="slide" min="0" max="${stops.length}" step="1" value="${index}" aria-label="${view.text("replay")}" aria-valuetext="${esc(`${st.voice.clock(st.shown)}, ${st.big} ${st.unit}`)}"><span class="clock">${esc(clock)}</span></div>` : "";
     const nav = pages.length > 1 ? `<nav aria-label="${view.text("pages")}">${pages.map((key) => `<button type="button" data-do="page" data-v="${key}" ${key === page ? 'aria-current="page"' : ""}>${pageIcon(key)}<span>${view.text(phone && key === "home" ? "page_home_short" : `page_${key}`)}</span></button>`).join("")}</nav>` : "";
     const held = root.activeElement, mark = held?.id ? `#${CSS_.escape(held.id)}` : held?.dataset.do ? `[data-do="${held.dataset.do}"]${held.dataset.v === undefined ? "" : `[data-v="${CSS_.escape(held.dataset.v)}"]`}` : held?.matches?.("summary") ? `[data-key="${held.parentElement.dataset.key}"] > summary` : null;
-    root.innerHTML = `<style>${CSS}${POWER_CSS}${SOLAR_CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="height:${top.h}px">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
+    root.innerHTML = `<style>${CSS}${POWER_CSS}${SOLAR_CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="${top.h === null ? "" : `height:${top.h}px`}">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
     this.unfold();
     if (mark) root.querySelector(mark)?.focus({ preventScroll: true });
     back();

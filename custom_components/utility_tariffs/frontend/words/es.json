@@ -283,6 +283,7 @@
   "range_needs": "«Por hacer» usa el periodo que elija aquí y empieza con el más largo guardado.",
   "ranks_note": "Consumo pasado a precios de hoy, no una previsión. Revise las condiciones de una tarifa antes de cambiar.",
   "no_ranks": "Las tarifas se comparan cuando haya una factura completa registrada.",
+  "ranks_soon": "Calculando lo que costarían sus facturas con cada tarifa. Puede tardar unos minutos y aparecerá aquí solo.",
   "switch_title": "Y si cambiara",
   "switch_note": "{span} con {plan}, línea a línea.",
   "yours_head": "La suya",
@@ -626,5 +627,12 @@
   "pay_alone": "Solo para esta tarifa. Si una cuota cubre la luz y el gas, pon solo la parte de esta tarifa.",
   "pay_missing": "Rellena el importe, el día del mes y la fecha.",
   "pay_late": "Elige un día de los próximos 12 meses.",
-  "pay_stop": "Dejar de comprobar"
+  "pay_stop": "Dejar de comprobar",
+  "offers_title": "Horas con otro precio",
+  "offers_now": "Ahora, hasta las {end}",
+  "offers_span": "{start} a {end}",
+  "offers_free": "Gratis",
+  "offers_off": "{percent} de descuento",
+  "offers_energy": "{terms}, solo en la energía",
+  "offers_note": "Indicadas con la acción Indicar horas con otro precio. Los precios, los costes y la factura las tienen en cuenta."
 }

@@ -22,8 +22,8 @@ from utility_tariffs_lib.tariff import (
     SlotHistory,
     TariffDefinition,
     band_at,
-    price_steps,
-    price_timeline,
+    one_off_at,
+    paid_steps,
     priced_by_usage,
     series_names,
 )
@@ -33,6 +33,7 @@ from .coordinator import TariffData
 from .cost_hours import step_cost
 from .device_costs import DayPrices
 from .in_force import in_force
+from .price_windows import timeline_over, windowed
 
 _MONTH = timedelta(days=31)
 
@@ -56,7 +57,9 @@ class DayPricer:
     _curves: dict[tuple[int, date], tuple[list[datetime], Sequence[PriceSlot]]] = field(
         default_factory=dict
     )
-    _steps: dict[tuple[int, str], tuple[PriceStep, ...] | None] = field(default_factory=dict)
+    _steps: dict[tuple[int, str, datetime | None], tuple[PriceStep, ...] | None] = field(
+        default_factory=dict
+    )
     _counts: dict[tuple[int, str], _Counted] = field(default_factory=dict)
     _held: dict[int, TariffDefinition] = field(default_factory=dict)  # so no id is used again
 
@@ -113,8 +116,9 @@ class DayPricer:
             start, end = (
                 datetime(edge.year, edge.month, edge.day, tzinfo=zone) for edge in (first, after)
             )
-            slots = price_timeline(
-                [Revision(first, definition)], start, end, rules.series, rules.is_holiday
+            slots = windowed(
+                timeline_over((start, end), rules.series, rules.is_holiday),
+                [Revision(first, definition)], rules.one_offs,
             )
             self._curves[key] = ([slot.start for slot in slots], slots)
         return self._curves[key]
@@ -152,9 +156,11 @@ class DayPricer:
     def _steps_at(
         self, definition: TariffDefinition, rules: PeriodRules, moment: datetime
     ) -> tuple[PriceStep, ...] | None:
-        key = (self._id(definition), band_at(definition, moment, rules.is_holiday))
+        window = one_off_at(rules.one_offs, moment)
+        band = band_at(definition, moment, rules.is_holiday)
+        key = (self._id(definition), band, None if window is None else window.start)
         if key not in self._steps:
-            self._steps[key] = price_steps(definition, moment, rules)
+            self._steps[key] = paid_steps(definition, moment, rules)
         return self._steps[key]
 
 

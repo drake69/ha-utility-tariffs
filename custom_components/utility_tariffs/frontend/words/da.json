@@ -283,6 +283,7 @@
   "range_needs": "”At gøre” bruger den periode, du vælger her, og starter med den længste gemte.",
   "ranks_note": "Tidligere forbrug til dagens priser, ikke en prognose. Tjek vilkårene for en aftale, før du skifter.",
   "no_ranks": "Aftaler sammenlignes, når en hel regning er registreret.",
+  "ranks_soon": "Vi beregner, hvad dine regninger ville koste med hver aftale. Det kan tage et par minutter og vises her af sig selv.",
   "switch_title": "Hvis du skiftede",
   "switch_note": "{span} på {plan}, linje for linje.",
   "yours_head": "Din",
@@ -626,5 +627,12 @@
   "pay_alone": "Kun for denne aftale. Dækker én betaling både el og gas, så skriv kun denne aftales del.",
   "pay_missing": "Udfyld beløbet, dagen i måneden og datoen.",
   "pay_late": "Vælg en dag inden for de næste 12 måneder.",
-  "pay_stop": "Stop med at tjekke"
+  "pay_stop": "Stop med at tjekke",
+  "offers_title": "Timer med en anden pris",
+  "offers_now": "Nu, indtil {end}",
+  "offers_span": "{start} til {end}",
+  "offers_free": "Gratis",
+  "offers_off": "{percent} rabat",
+  "offers_energy": "{terms}, kun på energien",
+  "offers_note": "Angivet med handlingen Angiv timer med en anden pris. Priserne, udgifterne og regningen tager dem med."
 }

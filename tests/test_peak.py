@@ -195,5 +195,5 @@ def test_a_meter_that_reports_once_is_not_a_burst_of_power() -> None:
     for minute, value in enumerate((100.0, 100.0, 101.5, 101.5)):
         tracker.update(value, start + timedelta(minutes=minute))
 
-    assert tracker.power_kw() == pytest.approx(30)
+    assert tracker.power_kw() is None
     assert tracker.steady_power_kw() is None

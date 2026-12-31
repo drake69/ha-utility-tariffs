@@ -27,6 +27,10 @@ MAX_KEPT_EXCLUSIONS = 20
 # The span of readings the live power is averaged over. A meter that updates every few minutes
 # still shows a steady figure, not a spike once in a while.
 POWER_WINDOW = timedelta(minutes=5)
+# A meter that moves by this much, in kWh, shows steps rather than power: one step of 0.1 in a
+# minute reads as 6 kW. Its power is taken from when it stepped instead.
+COARSE_STEP = 0.02
+_POLL = timedelta(minutes=1)  # how late a step can be seen
 # A meter that reports now and then steps by all it counted since its last report. Its rise is
 # judged over that time, up to this long, so a jump after a long idle spell is still caught.
 MAX_STEP_WINDOW = timedelta(hours=1)
@@ -95,22 +99,49 @@ class RiseTracker:
         self.latest_suspect: Exclusion | None = None
         self.excluded: deque[Exclusion] = deque(maxlen=MAX_KEPT_EXCLUSIONS)
         self._window: deque[tuple[datetime, float]] = deque()
+        self._steps: deque[tuple[datetime, float]] = deque()  # when it rose, and to what
+        self._step_sizes: deque[float] = deque(maxlen=60)
 
-    def update(self, value_kwh: float | None, now: datetime) -> Rise | None:
-        """The rise since the previous reading, or None when there is none to book."""
+    def update(
+        self, value_kwh: float | None, now: datetime, changed: datetime | None = None
+    ) -> Rise | None:
+        """The rise since the previous reading, or None when there is none to book.
+
+        *changed* is when the sensor took this value, which is sharper than when it was read."""
         before = self.excluded[-1] if self.excluded else None
         rise = self._book(value_kwh, now)
         left_out = (self.excluded[-1] if self.excluded else None) is not before
+        self._note_step(value_kwh, (now, changed or now), restart=left_out)
         self._note_reading(value_kwh, now, restart=left_out)
         return rise
 
     def power_kw(self) -> float | None:
-        """The average power over the last few minutes, or None until two readings are held."""
+        """The average power over the last few minutes, or None until the readings can tell."""
         if len(self._window) < 2:
             return None
+        step = self._smallest_step()
+        if step >= COARSE_STEP and len(self._steps) >= 2:
+            return self._stepped_power_kw(step)
+        if step >= COARSE_STEP and self._window[-1][0] - self._window[0][0] < POWER_WINDOW - _POLL:
+            return None  # one step in a minute or two says little of the power
         (first_at, first), (last_at, last) = self._window[0], self._window[-1]
         hours = (last_at - first_at).total_seconds() / 3600
         return (last - first) / hours if hours > 0 else None
+
+    def _smallest_step(self) -> float:
+        """The least the meter was seen to rise by, or 0 when it has not risen."""
+        return min(self._step_sizes, default=0.0)
+
+    def _stepped_power_kw(self, step: float) -> float:
+        """The power between the first and the last step held, less when the next one is overdue."""
+        (first_at, first), (before_at, _), (last_at, last) = (
+            self._steps[0], self._steps[-2], self._steps[-1]
+        )
+        power = (last - first) / ((last_at - first_at).total_seconds() / 3600)
+        quiet = self._window[-1][0] - last_at
+        if quiet <= last_at - before_at + _POLL:
+            return power
+        return min(power, step / (quiet.total_seconds() / 3600))
 
     def steady_power_kw(self) -> float | None:
         """The same power, or None when the meter moved fewer than twice in that time.
@@ -120,6 +151,22 @@ class RiseTracker:
         values = [value for _, value in self._window]
         moves = sum(later != earlier for earlier, later in pairwise(values))
         return self.power_kw() if moves >= 2 else None
+
+    def _note_step(
+        self, value_kwh: float | None, times: tuple[datetime, datetime], *, restart: bool
+    ) -> None:
+        """Keep when the meter rose, over the power window and never fewer than two steps."""
+        now, changed = times
+        if value_kwh is None or value_kwh < 0 or restart or not self._window:
+            self._steps.clear()
+            return
+        read_at, before = self._window[-1]
+        if value_kwh > before:
+            self._step_sizes.append(value_kwh - before)
+            moment = changed if read_at < changed <= now else now
+            self._steps.append((moment, value_kwh))
+        while len(self._steps) > 2 and now - self._steps[1][0] >= POWER_WINDOW:
+            self._steps.popleft()
 
     def _note_reading(self, value_kwh: float | None, now: datetime, *, restart: bool) -> None:
         """Keep the readings that power is averaged over. A step left out starts them afresh."""

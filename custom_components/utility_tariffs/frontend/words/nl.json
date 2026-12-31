@@ -283,6 +283,7 @@
   "range_needs": "“Te doen” gebruikt de periode die u hier kiest en begint met de langste bewaarde.",
   "ranks_note": "Eerder verbruik tegen de prijzen van vandaag, geen voorspelling. Controleer de voorwaarden van een contract voordat u overstapt.",
   "no_ranks": "Contracten worden vergeleken zodra een hele rekening is vastgelegd.",
+  "ranks_soon": "We berekenen wat uw rekeningen met elk contract zouden kosten. Dit kan een paar minuten duren en verschijnt hier vanzelf.",
   "switch_title": "Als u zou overstappen",
   "switch_note": "{span} op {plan}, regel voor regel.",
   "yours_head": "Dat van u",
@@ -626,5 +627,12 @@
   "pay_alone": "Alleen voor dit contract. Dekt één bedrag stroom en gas, vul dan alleen het deel van dit contract in.",
   "pay_missing": "Vul het bedrag, de dag van de maand en de datum in.",
   "pay_late": "Kies een dag in de komende 12 maanden.",
-  "pay_stop": "Stop met controleren"
+  "pay_stop": "Stop met controleren",
+  "offers_title": "Uren met een andere prijs",
+  "offers_now": "Nu, tot {end}",
+  "offers_span": "{start} tot {end}",
+  "offers_free": "Gratis",
+  "offers_off": "{percent} korting",
+  "offers_energy": "{terms}, alleen op de energie",
+  "offers_note": "Opgegeven met de actie Uren met een andere prijs instellen. De prijzen, de kosten en de rekening tellen ze mee."
 }

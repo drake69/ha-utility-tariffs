@@ -283,6 +283,7 @@
   "range_needs": "Úsáideann “Le déanamh” an tréimhse a roghnaíonn tú anseo, agus tosaíonn sé leis an gceann is faide ar taifead.",
   "ranks_note": "Úsáid roimhe seo ar phraghsanna an lae inniu, ní réamhaisnéis. Seiceáil téarmaí plean sula n-athraíonn tú.",
   "no_ranks": "Cuirtear pleananna i gcomparáid nuair a bheidh bille iomlán fuinnimh taifeadta.",
+  "ranks_soon": "Tá costas do bhillí ar gach plean á ríomh. D’fhéadfadh sé cúpla nóiméad a thógáil, agus taispeánfar anseo é leis féin.",
   "switch_title": "Dá n-athrófá",
   "switch_note": "{span} ar {plan}, líne ar líne.",
   "yours_head": "Do cheannsa",
@@ -626,5 +627,12 @@
   "pay_alone": "Don taraif seo amháin. Má chlúdaíonn íocaíocht amháin leictreachas agus gás, cuir isteach cuid na taraife seo amháin.",
   "pay_missing": "Líon isteach an méid, an lá den mhí agus an dáta.",
   "pay_late": "Roghnaigh lá sna 12 mhí atá romhainn.",
-  "pay_stop": "Stop ag seiceáil"
+  "pay_stop": "Stop ag seiceáil",
+  "offers_title": "Uaireanta ar phraghas eile",
+  "offers_now": "Anois, go dtí {end}",
+  "offers_span": "{start} go {end}",
+  "offers_free": "Saor in aisce",
+  "offers_off": "{percent} de lascaine",
+  "offers_energy": "{terms}, ar an bhfuinneamh amháin",
+  "offers_note": "Socraithe leis an ngníomh Socraigh uaireanta ar phraghas eile. Cuirtear san áireamh iad sna praghsanna, sna costais agus sa bhille."
 }

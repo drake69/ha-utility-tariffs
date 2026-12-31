@@ -283,6 +283,7 @@
   "range_needs": "«Da fare» usa il periodo che scegli qui e parte dal più lungo salvato.",
   "ranks_note": "Consumo passato ai prezzi di oggi, non una previsione. Controlla le condizioni di un’offerta prima di cambiare.",
   "no_ranks": "Le offerte si confrontano quando è registrata una bolletta intera.",
+  "ranks_soon": "Stiamo calcolando quanto costerebbero le tue bollette con ogni offerta. Può richiedere qualche minuto e apparirà qui da solo.",
   "switch_title": "E se cambiassi",
   "switch_note": "{span} con {plan}, riga per riga.",
   "yours_head": "La tua",
@@ -626,5 +627,12 @@
   "pay_alone": "Solo per questa tariffa. Se una rata copre luce e gas, inserisci solo la parte di questa tariffa.",
   "pay_missing": "Inserisci l’importo, il giorno del mese e la data.",
   "pay_late": "Scegli un giorno nei prossimi 12 mesi.",
-  "pay_stop": "Smetti di controllare"
+  "pay_stop": "Smetti di controllare",
+  "offers_title": "Ore a un altro prezzo",
+  "offers_now": "Adesso, fino alle {end}",
+  "offers_span": "{start} - {end}",
+  "offers_free": "Gratis",
+  "offers_off": "{percent} di sconto",
+  "offers_energy": "{terms}, solo sull’energia",
+  "offers_note": "Indicate con l’azione Indica ore a un altro prezzo. I prezzi, i costi e la bolletta ne tengono conto."
 }

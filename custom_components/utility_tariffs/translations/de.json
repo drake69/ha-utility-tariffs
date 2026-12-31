@@ -1097,6 +1097,9 @@
       },
       "solar_surplus_active": {
         "name": "Solarüberschuss erwartet"
+      },
+      "price_window_active": {
+        "name": "Stunden mit Sonderpreis"
       }
     },
     "number": {
@@ -1904,6 +1907,88 @@
         }
       }
     },
+    "set_price_window": {
+      "name": "Stunden mit anderem Preis festlegen",
+      "description": "Legt Stunden fest, in denen dein Anbieter einen anderen Preis als dein Tarif berechnet: kostenlos, günstiger oder teurer. Die Preise, die günstigsten Stunden, die Kosten und die Rechnung richten sich danach. Ein Zeitraum mit demselben Beginn wird ersetzt.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, in dem gesucht werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Beginn",
+          "description": "Wann es beginnt, zur vollen oder halben Stunde."
+        },
+        "end": {
+          "name": "Ende",
+          "description": "Wann es endet, zur vollen oder halben Stunde."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Wie es auf der Rechnung und als Tarifzeit heißen soll. Optional."
+        },
+        "percent_off": {
+          "name": "Rabatt in Prozent",
+          "description": "Wie viel vom Preis einer kWh abgezogen wird. 100 oder keine Angabe heißt kostenlos."
+        },
+        "price": {
+          "name": "Preis",
+          "description": "Was eine kWh in diesen Stunden kostet, alles inbegriffen, statt eines Prozentsatzes."
+        },
+        "covers": {
+          "name": "Was es umfasst",
+          "description": "Den ganzen Preis einer kWh oder nur den Energiepreis deines Anbieters, wenn du Netzentgelte und Steuern weiter zahlst."
+        }
+      }
+    },
+    "remove_price_window": {
+      "name": "Stunden mit anderem Preis entfernen",
+      "description": "Vergisst festgelegte Stunden, sodass sie wieder kosten, was dein Tarif sagt.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, in dem gesucht werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Beginn",
+          "description": "Der Beginn der Stunden, die vergessen werden sollen."
+        }
+      }
+    },
+    "get_price_windows": {
+      "name": "Stunden mit anderem Preis abrufen",
+      "description": "Listet die festgelegten Stunden auf, vergangene und kommende.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Der Tarif, in dem gesucht werden soll."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird: Strom, Gas oder Wasser. Strom, wenn nicht angegeben."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
     "get_prices": {
       "name": "Preise abrufen",
       "description": "Liefert den Bezugs- und Einspeisepreis jedes Zeitabschnitts in einem Bereich, über alle im Tarifspeicher vorhandenen Fassungen. Bei einem Tarif mit Preis-Feed endet die Ausgabe dort, wo die Preise veröffentlicht sind, und weist darauf hin.",
@@ -2163,6 +2248,12 @@
         "custom": "Your own utility"
       }
     },
+    "price_window_covers": {
+      "options": {
+        "all": "Der ganze Preis",
+        "energy": "Nur der Energiepreis"
+      }
+    },
     "weekday": {
       "options": {
         "mon": "Montag",
@@ -2221,6 +2312,8 @@
         "summary_last_bill": "Die letzte Rechnung wäre mit {plan} am günstigsten gewesen, {saving} weniger.",
         "year_yours": "Über die nächsten zwölf Monate, Rabatte eingerechnet, ist Ihr Tarif der günstigste.",
         "year_other": "Über die nächsten zwölf Monate, Rabatte eingerechnet, wäre eine typische Rechnung mit {plan} am günstigsten, {saving} weniger.",
+        "free_hours": "Kostenlose Stunden",
+        "special_hours": "Sonderpreis",
         "after_yours": "Sobald die Rabatte enden, ist Ihr Tarif der günstigste.",
         "after_other": "Sobald die Rabatte enden, ist {plan} der günstigste."
       }
@@ -2318,6 +2411,21 @@
     },
     "bill_end_not_saved": {
       "message": "Es ist keine Rechnung mit diesem letzten Tag gespeichert."
+    },
+    "price_window_overlap": {
+      "message": "Diese Stunden überschneiden sich mit anderen, die du festgelegt hast. Entferne diese zuerst."
+    },
+    "price_window_half_hours": {
+      "message": "Verwende einen Beginn und ein Ende zur vollen oder halben Stunde."
+    },
+    "price_window_name": {
+      "message": "Dein Tarif hat eine Tarifzeit mit diesem Namen. Wähle einen anderen Namen."
+    },
+    "price_window_not_saved": {
+      "message": "Es sind keine Stunden mit diesem Beginn gespeichert."
+    },
+    "price_window_energy_price": {
+      "message": "Ein fester Preis gilt für die ganze kWh. Lass den Preis weg oder lass ihn alles umfassen."
     },
     "no_solar_forecast": {
       "message": "Keine Solarprognose gefunden. Wähle eine für deine Module in den Einstellungen des Energie-Dashboards und gib in den Optionen einen Bezugszähler an."
