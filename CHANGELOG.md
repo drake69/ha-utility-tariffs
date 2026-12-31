@@ -3,6 +3,16 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b8
+
+**Added**
+
+- **A budget for each bill.** Give an amount on the Bills page and it says whether this bill is heading over or under it. A sensor shows what is left, for your own warnings. Nothing changes until you set one. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#a-budget-for-each-bill). The translations were not written by native speakers, so tell us about a wrong one.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
 ## 1.12.0b7
 
 This beta says what your next year is likely to cost and whether your monthly payment covers it, gives price planners a week of prices and adds ready-made automation triggers. Tell us if something does not look right.

@@ -1080,6 +1080,9 @@
       },
       "suggested_payment": {
         "name": "Íocaíocht mhíosúil mholta"
+      },
+      "budget_left": {
+        "name": "Buiséad fágtha ar an mbille seo"
       }
     },
     "binary_sensor": {

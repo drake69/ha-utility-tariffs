@@ -371,7 +371,16 @@ paying.payClicked("payopen"); paying.payClicked("payopen");
 const closedAgain = !paying.pay.open;
 paying.payClicked("paystop"); await settle();
 const yearRun = { shown: yearShown, paid, opensWith, heldWhileOpen, faults, closed: closed && closedAgain };
-console.log(JSON.stringify({ year: yearRun, waits, dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
+const budget = { amount: 80, spent: 40, heading: 90.4, left: -10.4, verdict: "heading_over" };
+const budgets = Object.fromEntries(Object.keys(WORDS).map((language) => {
+  const none = { unset: drawn(language, "bills").body, seen: drawn(language, "bills", visitor).body };
+  boards.held.e.budget = budget;
+  const set = { bills: drawn(language, "bills").body, overview: drawn(language, "overview").body,
+    form: drawn(language, "bills", { card: { budget: { open: true, amount: '9"><b>', busy: false, failed: true } } }).raw };
+  delete boards.held.e.budget;
+  return [language, { ...none, ...set }];
+}));
+console.log(JSON.stringify({ budgets, year: yearRun, waits, dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
 """
 
 
@@ -759,3 +768,14 @@ def test_a_price_in_steps_shows_its_steps_its_heading_and_its_days(
     assert "tier_1" not in body
     assert "€900" in body
     assert "This bill, day by day" in body
+
+
+def test_a_budget_shows_only_once_set(card_run: dict[str, Any]) -> None:
+    shown = card_run["budgets"]["en"]
+    said = "Heading €10.40 over your budget of €80.00."
+
+    assert "Set a budget for each bill" in shown["unset"] and "Heading €10.40" not in shown["unset"]
+    assert "budget" not in shown["seen"].lower()
+    assert said in shown["bills"] and "Change your budget" in shown["bills"]
+    assert said in shown["overview"]
+    assert 'value="9&quot;&gt;&lt;b&gt;"' in shown["form"]

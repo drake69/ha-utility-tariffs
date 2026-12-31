@@ -1080,6 +1080,9 @@
       },
       "suggested_payment": {
         "name": "Mensalidade sugerida"
+      },
+      "budget_left": {
+        "name": "Orçamento restante nesta fatura"
       }
     },
     "binary_sensor": {

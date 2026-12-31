@@ -1080,6 +1080,9 @@
       },
       "suggested_payment": {
         "name": "Aanbevolen maandbedrag"
+      },
+      "budget_left": {
+        "name": "Budget over op deze rekening"
       }
     },
     "binary_sensor": {
