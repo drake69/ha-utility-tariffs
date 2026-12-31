@@ -644,5 +644,14 @@
   "offers_free": "Gratis",
   "offers_off": "{percent} korting",
   "offers_energy": "{terms}, alleen op de energie",
-  "offers_note": "Opgegeven met de actie Uren met een andere prijs instellen. De prijzen, de kosten en de rekening tellen ze mee."
+  "offers_note": "Opgegeven met de actie Uren met een andere prijs instellen. De prijzen, de kosten en de rekening tellen ze mee.",
+  "budget_title": "Budget per rekening",
+  "budget_set": "Stel een budget per rekening in",
+  "budget_change": "Wijzig je budget",
+  "budget_amount": "Bedrag",
+  "budget_stop": "Geen budget meer gebruiken",
+  "budget_over": "Al {amount} erover.",
+  "budget_heading_over": "Op weg naar {amount} boven je budget van {budget}.",
+  "budget_within": "Op weg naar {amount} onder je budget van {budget}.",
+  "budget_left": "Tot nu toe is er {amount} over van je budget van {budget}."
 }

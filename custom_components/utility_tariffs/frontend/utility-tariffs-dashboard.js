@@ -62,6 +62,7 @@ Object.assign(WORDS.en, {
   two_plans: "This bill was on more than one plan", plan_days: "{n} days",
   plan_lead: "Your plan ranks", plan_best: "Your plan is", cheapest_word: "the cheapest", of_plans: "of {n}", cheapest_less: "The cheapest is {amount} less over {span}", next_more: "The next is {amount} more over {span}", past_prices: "On the energy you used, at today’s prices",
   your_plan: "Your plan", cheapest_plan: "Cheapest plan", next_plan: "Next cheapest", saving: "Saving", your_plan_named: "Your plan, {plan}",
+  budget_title: "Budget for each bill", budget_set: "Set a budget for each bill", budget_change: "Change your budget", budget_amount: "Amount", budget_stop: "Stop using a budget", budget_over: "Over by {amount} already.", budget_heading_over: "Heading {amount} over your budget of {budget}.", budget_within: "Heading {amount} under your budget of {budget}.", budget_left: "{amount} of your {budget} budget is left so far.",
   span_1: "your last bill", span_n: "your last {n} bills", over_1: "Last bill", over_n: "{n} bills", over_year: "1 year", compare_over: "Compare over", ranks_title: "Your last bill on other plans", ranks_title_n: "Your last {n} bills on other plans",
   flips: "The cheapest plan depends on how far back you look: {first} on your last bill, {last} over {n} bills. A longer range evens out summer and winter.", same_best: "The same plan is cheapest over every range held.", more_later: "Longer ranges open as more whole bills are held.", range_needs: "“Needs you” uses the range you pick here, and starts on the longest one held.",
   ranks_note: "Past use at today’s prices, not a forecast. Check a plan’s terms before you switch.", no_ranks: "Plans are compared once a whole bill of energy is recorded.", ranks_soon: "Working out what your bills would cost on every plan. It can take a few minutes, and appears here by itself.", switch_title: "What if you switched", switch_note: "{span} on {plan}, line by line.", yours_head: "Yours", other_head: "Theirs", same: "Same",
@@ -398,7 +399,7 @@ function billSoFarCard(view) {
   const so = view.value("bill_so_far");
   if (!view.st.known) return "";
   if (so === null) return card(view.say("this_bill"), view.note(view.tile.dynamic ? "bill_feed" : "bill_wait"));
-  return card(billTitle(view.st, view.of("bill_so_far")), `${billBars(view.st, so)}${billNote(view.st)}${waitNote(view, view.of("bill_so_far").half_hours_waiting)}`, { more: view.say("see_bill"), page: "bills" });
+  return card(billTitle(view.st, view.of("bill_so_far")), `${billBars(view.st, so)}${billNote(view.st)}${budgetLine(view)}${waitNote(view, view.of("bill_so_far").half_hours_waiting)}`, { more: view.say("see_bill"), page: "bills" });
 }
 
 function estimateCard(view) {
@@ -788,6 +789,30 @@ function dateForm(view, bill) {
   return `<div class="asking"><label for="bill-day">${view.text("dates_last")}</label><input type="date" id="bill-day" data-bill="day" min="${esc(bill.start)}" max="${esc(latest)}" value="${esc(day)}"><label for="bill-amount">${view.text("dates_total")}</label><input type="number" id="bill-amount" data-bill="amount" step="any" inputmode="decimal" autocomplete="off" value="${esc(amount)}"><div class="preview" id="bill-preview" aria-live="polite">${previewOf(view)}</div><div class="two">${button("datesave", "", view.text("dates_save"), "yes", busy ? "disabled" : "")}${bill.confirmed ? button("dateback", bill.end, view.text("dates_back"), "", busy ? "disabled" : "") : ""}${button("dateopen", bill.end, view.text("dev_cancel"))}</div></div>`;
 }
 
+const freshBudget = () => ({ open: false, amount: "", busy: false, failed: false });
+
+/* The budget against this bill, in a sentence. */
+function budgetWords(view, found) {
+  const money = (v) => view.voice.money(v);
+  const values = { amount: money(Math.abs(found.left)), budget: money(found.amount) };
+  if (found.verdict === "over") return view.say("budget_over", { amount: money(found.spent - found.amount) });
+  if (found.heading === null) return view.say("budget_left", values);
+  return view.say(found.verdict === "heading_over" ? "budget_heading_over" : "budget_within", values);
+}
+
+const budgetLine = (view) => { const found = view.board?.budget; return found ? `<p class="note${found.verdict === "within" ? "" : " warn"}">${esc(budgetWords(view, found))}</p>` : ""; };
+
+/* Nothing to see for someone who cannot set one and has none. */
+function budgetCard(view) {
+  const found = view.board?.budget, admin = isAdmin(view), held = (view.card.budget ??= freshBudget());
+  if (!view.board?.dates || (!found && !admin)) return "";
+  const off = held.busy ? "disabled" : "";
+  const fault = held.failed ? `<p class="note warn" role="alert">${view.text("dev_not_saved")}</p>` : "";
+  const form = `<div class="asking"><label for="budget-amount">${view.text("budget_amount")}</label><input id="budget-amount" data-budget type="number" min="0" step="any" inputmode="decimal" autocomplete="off" value="${esc(held.amount)}">${fault}<div class="two">${button("budgetsave", "", view.text("dates_save"), "yes", off)}${found ? button("budgetstop", "", view.text("budget_stop"), "", off) : ""}${button("budgetopen", "", view.text("dev_cancel"))}</div></div>`;
+  const change = !admin ? "" : held.open ? form : wide("budgetopen", view.say(found ? "budget_change" : "budget_set"));
+  return card(view.say("budget_title"), `${budgetLine(view)}${change}`);
+}
+
 /* Each bill with where its last day comes from, the one that is running first. */
 function datesCard(view) {
   const dates = view.board?.dates;
@@ -953,11 +978,11 @@ const DRAW = {
   overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), offersCard(view), solarCard(view, true), bestCard(view, 3, true), topDevicesCard(view)) + unsetCard(view),
   prices: (view) => grid(priceCard(view, true), offersCard(view), solarCard(view, false), bestCard(view, 5, false), ratesCard(view), changesCard(view)),
   home: (view) => grid(devicesCard(view), deviceWaysCard(view), savedCard(view), sourcesCard(view), savedDaysCard(view), useCard(view), todayCard(view, false), heatCard(view)) + unsetCard(view),
-  bills: (view) => dateAsk(view) + loose(stackOf(linesCard(view), datesCard(view)), stackOf(daysCard(view), stackCard(view), yearOf(view))),
+  bills: (view) => dateAsk(view) + loose(stackOf(linesCard(view), budgetCard(view), datesCard(view)), stackOf(daysCard(view), stackCard(view), yearOf(view))),
   plan: (view) => loose(stackOf(ranksCard(view), waysCard(view)), switchCard(view)),
   // Gas, water and a utility of your own have one meter, so everything fits one page.
   one: (view) => { const [tank, uses, less, setup] = usesCards(view), side = tank || uses || less; return dateAsk(view) + loose(...(view.st.known
-    ? [stackOf(linesCard(view), datesCard(view)), stackOf(view.st.hours.some((v) => v !== null) ? todayCard(view, false) : "", daysCard(view), stackCard(view), yearOf(view)), stackOf(ranksCard(view), waysCard(view)), switchCard(view)]
+    ? [stackOf(linesCard(view), budgetCard(view), datesCard(view)), stackOf(view.st.hours.some((v) => v !== null) ? todayCard(view, false) : "", daysCard(view), stackCard(view), yearOf(view)), stackOf(ranksCard(view), waysCard(view)), switchCard(view)]
     : [estimateCard(view)]), ...(side ? [stackOf(tank, uses), stackOf(less, ratesCard(view), changesCard(view), setup)] : [ratesCard(view), changesCard(view), setup])); },
 };
 
@@ -1053,7 +1078,7 @@ details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-wei
 class TariffDashboard extends HTMLElement {
   constructor() {
     super();
-    Object.assign(this, { bill: null, at: null, playing: null, page: null, folds: new Set(), dev: freshDevices(), dates: freshDates(), pay: freshPay() });
+    Object.assign(this, { bill: null, at: null, playing: null, page: null, folds: new Set(), dev: freshDevices(), dates: freshDates(), pay: freshPay(), budget: freshBudget() });
   }
 
   static getStubConfig() { return { tariff: "electricity" }; }
@@ -1154,6 +1179,7 @@ class TariffDashboard extends HTMLElement {
     if (what.startsWith("dev")) this.devClicked(what, v);
     if (what.startsWith("date")) this.dateClicked(what, v);
     if (what.startsWith("pay")) this.payClicked(what);
+    if (what.startsWith("budget")) this.budgetClicked(what);
   }
 
   /* Draw for news from Home Assistant, but not under someone typing, with a choice open or holding
@@ -1162,7 +1188,7 @@ class TariffDashboard extends HTMLElement {
     if (this.playing) return;
     if (this.at !== null) { this.draw(true); return; }
     const typing = this.shadowRoot?.activeElement?.matches?.("input[type=text], input[type=number], select");
-    if ((this.dates.end || this.pay.open) && (this.page === "bills" || this.tile()?.service !== "electricity")) return;
+    if ((this.dates.end || this.pay.open || this.budget.open) && (this.page === "bills" || this.tile()?.service !== "electricity")) return;
     if (typing && this.tile()?.service !== "electricity") return;
     if (this.dev.choosing && (this.dev.asking || typing) && this.page === "home") return;
     this.draw();
@@ -1206,6 +1232,32 @@ class TariffDashboard extends HTMLElement {
     this.draw();
     this.shadowRoot.querySelector("#pay-amount")?.focus({ preventScroll: true });
     return undefined;
+  }
+
+  budgetClicked(what) {
+    const { budget } = this, set = boards.held[this.tile().key]?.budget;
+    if (what !== "budgetopen") return this.changeBudget(what === "budgetsave");
+    this.budget = budget.open ? freshBudget() : { ...freshBudget(), open: true, amount: set?.amount ?? "" };
+    this.draw();
+    this.shadowRoot.querySelector("#budget-amount")?.focus({ preventScroll: true });
+    return undefined;
+  }
+
+  async changeBudget(save) {
+    const { budget } = this, amount = save ? Number(budget.amount) : null;
+    if (save && !(amount > 0)) return;
+    budget.busy = true;
+    this.draw();
+    try {
+      const { key } = this.tile();
+      await this._hass.callWS({ type: "utility_tariffs/budget_save", key, amount });
+      await boards.refresh(this._hass, key, true);
+      this.budget = freshBudget();
+    } catch (err) {
+      console.error("Utility Tariffs: could not save the budget", err);
+      Object.assign(budget, { busy: false, failed: true });
+    }
+    this.draw();
   }
 
   async changePayment(what) {
@@ -1326,6 +1378,7 @@ class TariffDashboard extends HTMLElement {
   async changed(event) {
     const { name, group, bill } = event.target.dataset, value = event.target.value.trim(), look = lookChange(event.target.dataset, value, (id) => this.sensor(id));
     if (event.target.dataset.use) { await this.changeUse(event.target.dataset.use, value); return; }
+    if (event.target.hasAttribute?.("data-budget")) { this.budget.amount = value; return; }
     if (event.target.dataset.pay) { this.pay[event.target.dataset.pay] = value; return; }
     if (bill) { this.dates[bill] = value; await this.previewDate(); return; }
     if (look) await this.changeDevice(look);

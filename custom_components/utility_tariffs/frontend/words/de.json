@@ -644,5 +644,14 @@
   "offers_free": "Kostenlos",
   "offers_off": "{percent} Rabatt",
   "offers_energy": "{terms}, nur auf die Energie",
-  "offers_note": "Festgelegt mit der Aktion Stunden mit anderem Preis festlegen. Preise, Kosten und Rechnung berücksichtigen sie."
+  "offers_note": "Festgelegt mit der Aktion Stunden mit anderem Preis festlegen. Preise, Kosten und Rechnung berücksichtigen sie.",
+  "budget_title": "Budget je Rechnung",
+  "budget_set": "Budget je Rechnung festlegen",
+  "budget_change": "Budget ändern",
+  "budget_amount": "Betrag",
+  "budget_stop": "Kein Budget mehr verwenden",
+  "budget_over": "Schon {amount} darüber.",
+  "budget_heading_over": "Voraussichtlich {amount} über deinem Budget von {budget}.",
+  "budget_within": "Voraussichtlich {amount} unter deinem Budget von {budget}.",
+  "budget_left": "Bisher sind {amount} deines Budgets von {budget} übrig."
 }

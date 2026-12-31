@@ -644,5 +644,14 @@
   "offers_free": "Gratis",
   "offers_off": "{percent} de descuento",
   "offers_energy": "{terms}, solo en la energía",
-  "offers_note": "Indicadas con la acción Indicar horas con otro precio. Los precios, los costes y la factura las tienen en cuenta."
+  "offers_note": "Indicadas con la acción Indicar horas con otro precio. Los precios, los costes y la factura las tienen en cuenta.",
+  "budget_title": "Presupuesto por factura",
+  "budget_set": "Fijar un presupuesto por factura",
+  "budget_change": "Cambiar tu presupuesto",
+  "budget_amount": "Importe",
+  "budget_stop": "Dejar de usar presupuesto",
+  "budget_over": "Ya te has pasado en {amount}.",
+  "budget_heading_over": "Vas camino de pasarte {amount} de tu presupuesto de {budget}.",
+  "budget_within": "Vas camino de quedar {amount} por debajo de tu presupuesto de {budget}.",
+  "budget_left": "Por ahora quedan {amount} de tu presupuesto de {budget}."
 }

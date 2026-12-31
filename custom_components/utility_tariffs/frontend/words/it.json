@@ -644,5 +644,14 @@
   "offers_free": "Gratis",
   "offers_off": "{percent} di sconto",
   "offers_energy": "{terms}, solo sull’energia",
-  "offers_note": "Indicate con l’azione Indica ore a un altro prezzo. I prezzi, i costi e la bolletta ne tengono conto."
+  "offers_note": "Indicate con l’azione Indica ore a un altro prezzo. I prezzi, i costi e la bolletta ne tengono conto.",
+  "budget_title": "Budget per bolletta",
+  "budget_set": "Imposta un budget per bolletta",
+  "budget_change": "Cambia il budget",
+  "budget_amount": "Importo",
+  "budget_stop": "Non usare più un budget",
+  "budget_over": "Già oltre di {amount}.",
+  "budget_heading_over": "Stai andando oltre di {amount} il tuo budget di {budget}.",
+  "budget_within": "Stai andando sotto di {amount} il tuo budget di {budget}.",
+  "budget_left": "Per ora restano {amount} del tuo budget di {budget}."
 }

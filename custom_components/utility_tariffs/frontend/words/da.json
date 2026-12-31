@@ -644,5 +644,14 @@
   "offers_free": "Gratis",
   "offers_off": "{percent} rabat",
   "offers_energy": "{terms}, kun på energien",
-  "offers_note": "Angivet med handlingen Angiv timer med en anden pris. Priserne, udgifterne og regningen tager dem med."
+  "offers_note": "Angivet med handlingen Angiv timer med en anden pris. Priserne, udgifterne og regningen tager dem med.",
+  "budget_title": "Budget for hver regning",
+  "budget_set": "Sæt et budget for hver regning",
+  "budget_change": "Skift dit budget",
+  "budget_amount": "Beløb",
+  "budget_stop": "Stop med budget",
+  "budget_over": "Allerede {amount} over.",
+  "budget_heading_over": "På vej til {amount} over dit budget på {budget}.",
+  "budget_within": "På vej til {amount} under dit budget på {budget}.",
+  "budget_left": "{amount} af dit budget på {budget} er tilbage indtil nu."
 }
