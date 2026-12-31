@@ -16,11 +16,14 @@ This beta gives price planners a week of prices and adds ready-made automation t
 - **A week of prices.** The `forecast` list of the price sensors runs 7 days ahead on a plan with fixed prices, not 48 hours, so a planner or a chart can look further.
 - **Prices for HAEO.** The **Import price** and **Export price** sensors have a `currency` attribute, so HAEO should read their price lists directly. Tell us if it does not.
 - **Automation triggers for the cheapest and dearest time of the day.** Choose **Utility Tariffs** in the automation editor and set how long the stretch is. There is nothing else to set up.
+- **A reminder before your contract ends.** Type in the day under **Contract ends on**, on the page with the bill dates. A sensor shows it, a repair reminds you 30 days before or as many as you choose, and another says so once it has passed. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#when-your-contract-ends).
 
 **Fixes**
 
 - **The comparison of plans no longer disappears after a restart.** It was worked out again each time, which can take minutes, and until then the Plan page said a whole bill had to be recorded first. The last comparison is now kept and shown until the new one is ready. When there is none yet, the page says it is being worked out and shows it as soon as it is done.
 - When the plans cannot be read, they are tried again after 15 minutes, not the next night.
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
 
 ## 1.12.0b6
 
@@ -39,7 +42,6 @@ This beta gives homes in Flanders a whole bill, with the capacity charge worked 
 - **Gas price per m³**, on a gas plan priced per kWh, once the energy in 1 m³ of gas is filled in on the Gas meter page.
 - **Bills by the quarter hour.** On a plan whose price changes every quarter hour, as day-ahead prices in most of Europe do, your use is now kept and billed by the quarter hour. Until now each half hour took the average of its two prices. It starts by itself, and the use recorded before it stays as it was.
 - **Free hours and other offers.** When your supplier announces hours that are free, cheaper or dearer, state them with the action `set_price_window`, by hand or from an automation. The price, the cheapest hours, the costs and the bill follow, and the bill shows what the offer was worth. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#free-hours-and-other-offers).
-- **A reminder before your contract ends.** Type in the day under **Contract ends on**, on the page with the bill dates. A sensor shows it, a repair reminds you 30 days before or as many as you choose, and another says so once it has passed. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#when-your-contract-ends).
 
 **Fixes**
 
