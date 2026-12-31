@@ -121,6 +121,17 @@ Object.assign(painter, { config: { tariff: "e", page: "overview" }, page: "overv
 store.tiles = [tile];
 painter.hass = { ...hass, callWS: async () => ({}), states: { ...painter._hass.states, "p.tank": { state: "2500", attributes: { unit_of_measurement: "W" } } } };
 out.repainted = [view.innerHTML.includes("Hot water 2.5 kW"), draws];
+// The car's 7.2 kW is told at once, and the meters still show 2 kW in and 1 kW used, 3 going into the battery.
+const lines = (h, over, list, more = {}, held = full) => {
+  const here = { ...hass, states: { ...states, ...over } }, st = moment(story({ ...tile, ...more }, here, h), here, held, list);
+  return { power: st.power && round(st.power), flow: st.flow.long, big: st.big, tile: st.tile.powers?.house, waiting: Boolean(st.waiting), picture: powerPicture(st, true) };
+};
+const fresh = { ...full, first: now - (full.stops.length * STEP), stops: full.stops.map((_, i) => now - (full.stops.length - i) * STEP) };
+const unread = { "sensor.rate": { state: "unknown", attributes: {} } };
+out.agree = {
+  short: lines(null, powered([7.2, 0, 0]), drawn), within: lines(null, powered([0, 900, 800]), [{ ...drawn[1], within: true }, drawn[2]]),
+  waiting: lines(null, { ...powered([7.2, 0, 0]), ...unread }, drawn, { powers: {} }, fresh), late: lines(null, unread, [], { powers: {} }, { ...fresh, stops: fresh.stops.map((at) => at - HOUR) }),
+};
 const single = [one("ev", "charger", { power: "p.ev" }, [{ id: "blue.soc", name: "A very long name for a car", charging: null, plugged: null }])];
 out.devices = {
   asked: [requests.length, requests[2].statistic_ids.slice(-4), requests[3].entity_ids.length],
@@ -353,6 +364,28 @@ def test_the_replay_shows_what_ran_and_which_car_was_charging(told: dict[str, An
     assert "Blue 7.2 kW" in told["devices"]["filling"]["said"]  # only its battery rose
     assert morning["kw"] == {"charger": 0, "water": 0, "heating": 1.5}
     assert told["devices"]["hourly"]["kw"] == {}  # no record says what ran then
+
+
+def test_the_home_never_uses_less_than_its_devices_draw(told: dict[str, Any]) -> None:
+    short, within = told["agree"]["short"], told["agree"]["within"]
+
+    # 7.2 for the car and 3 into the battery: what the meters do not show yet came from the grid.
+    assert short["power"]["home"] == 7.2
+    assert short["power"]["grid"] == 10.2 - short["power"]["solar"]
+    assert short["flow"].startswith(f"Buying {short['power']['grid']:.1f} kW")
+    assert short["tile"] == 7.2
+    # A tank measured inside the heat pump is not added to it: 0.8 kW is less than the home's 1.
+    assert within["power"]["home"] == 1
+
+
+def test_the_labels_stay_while_the_meters_start(told: dict[str, Any]) -> None:
+    waiting, late = told["agree"]["waiting"], told["agree"]["late"]
+
+    assert waiting["waiting"] is True
+    assert waiting["power"]["home"] == 7.2
+    for label in ("Grid", "Home", "Solar", "Battery"):
+        assert label in waiting["picture"]
+    assert late["power"] is None  # an hour old says nothing of now
 
 
 def test_a_power_that_moves_redraws_the_picture_alone(told: dict[str, Any]) -> None:
