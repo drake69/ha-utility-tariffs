@@ -615,6 +615,19 @@ data:
 response_variable: bill
 ```
 
+## Automation triggers
+
+In the automation editor, choose **Utility Tariffs** and one of these triggers. Nothing is set up
+first:
+
+- **Cheapest time of the day started** and **ended**
+- **Most expensive time of the day started** and **ended**
+
+Set the **Length**, such as 3 hours to charge a car (1 hour if you leave it). The day runs from
+midnight to midnight, so each trigger runs at most once a day. The action can use `trigger.start`,
+`trigger.end` and `trigger.price` (the average price of the stretch). For gas, water or your own
+utility, choose the **Service**.
+
 ## Cheapest hours blueprints
 
 Three automation blueprints run a device in the cheapest hours of your electricity plan. Import one

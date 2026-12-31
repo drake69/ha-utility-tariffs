@@ -2563,5 +2563,79 @@
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
       }
     }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Thosaigh an t-am is saoire den lá",
+      "description": "Ritheann sé nuair a thosaíonn an tréimhse is saoire inniu, de réir phraghsanna do phlean. Níl aon rud le socrú.",
+      "fields": {
+        "duration": {
+          "name": "Fad",
+          "description": "Cé chomh fada is atá an tréimhse, mar shampla 3 uair chun carr a luchtú."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid."
+        },
+        "utility": {
+          "name": "Ainm an tsoláthair",
+          "description": "Cé acu de do sholáthairtí féin, de réir ainm. Ní gá é ach má tá níos mó ná ceann amháin agat."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Chríochnaigh an t-am is saoire den lá",
+      "description": "Ritheann sé nuair a chríochnaíonn an tréimhse is saoire inniu.",
+      "fields": {
+        "duration": {
+          "name": "Fad",
+          "description": "Cé chomh fada is atá an tréimhse, mar shampla 3 uair chun carr a luchtú."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid."
+        },
+        "utility": {
+          "name": "Ainm an tsoláthair",
+          "description": "Cé acu de do sholáthairtí féin, de réir ainm. Ní gá é ach má tá níos mó ná ceann amháin agat."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Thosaigh an t-am is daoire den lá",
+      "description": "Ritheann sé nuair a thosaíonn an tréimhse is daoire inniu.",
+      "fields": {
+        "duration": {
+          "name": "Fad",
+          "description": "Cé chomh fada is atá an tréimhse, mar shampla 3 uair chun carr a luchtú."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid."
+        },
+        "utility": {
+          "name": "Ainm an tsoláthair",
+          "description": "Cé acu de do sholáthairtí féin, de réir ainm. Ní gá é ach má tá níos mó ná ceann amháin agat."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Chríochnaigh an t-am is daoire den lá",
+      "description": "Ritheann sé nuair a chríochnaíonn an tréimhse is daoire inniu.",
+      "fields": {
+        "duration": {
+          "name": "Fad",
+          "description": "Cé chomh fada is atá an tréimhse, mar shampla 3 uair chun carr a luchtú."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid."
+        },
+        "utility": {
+          "name": "Ainm an tsoláthair",
+          "description": "Cé acu de do sholáthairtí féin, de réir ainm. Ní gá é ach má tá níos mó ná ceann amháin agat."
+        }
+      }
+    }
   }
 }

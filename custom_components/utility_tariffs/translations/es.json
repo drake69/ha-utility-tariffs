@@ -2563,5 +2563,79 @@
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
       }
     }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Empieza el tramo más barato del día",
+      "description": "Se ejecuta cuando empieza el tramo más barato de hoy, según los precios de su tarifa. Sin configurar nada.",
+      "fields": {
+        "duration": {
+          "name": "Duración",
+          "description": "Cuánto dura el tramo, por ejemplo 3 horas para cargar un coche."
+        },
+        "service": {
+          "name": "Servicio",
+          "description": "Qué tarifa usar."
+        },
+        "utility": {
+          "name": "Nombre del suministro",
+          "description": "Cuál de sus propios suministros, por su nombre. Solo hace falta si tiene más de uno."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Termina el tramo más barato del día",
+      "description": "Se ejecuta cuando termina el tramo más barato de hoy.",
+      "fields": {
+        "duration": {
+          "name": "Duración",
+          "description": "Cuánto dura el tramo, por ejemplo 3 horas para cargar un coche."
+        },
+        "service": {
+          "name": "Servicio",
+          "description": "Qué tarifa usar."
+        },
+        "utility": {
+          "name": "Nombre del suministro",
+          "description": "Cuál de sus propios suministros, por su nombre. Solo hace falta si tiene más de uno."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Empieza el tramo más caro del día",
+      "description": "Se ejecuta cuando empieza el tramo más caro de hoy.",
+      "fields": {
+        "duration": {
+          "name": "Duración",
+          "description": "Cuánto dura el tramo, por ejemplo 3 horas para cargar un coche."
+        },
+        "service": {
+          "name": "Servicio",
+          "description": "Qué tarifa usar."
+        },
+        "utility": {
+          "name": "Nombre del suministro",
+          "description": "Cuál de sus propios suministros, por su nombre. Solo hace falta si tiene más de uno."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Termina el tramo más caro del día",
+      "description": "Se ejecuta cuando termina el tramo más caro de hoy.",
+      "fields": {
+        "duration": {
+          "name": "Duración",
+          "description": "Cuánto dura el tramo, por ejemplo 3 horas para cargar un coche."
+        },
+        "service": {
+          "name": "Servicio",
+          "description": "Qué tarifa usar."
+        },
+        "utility": {
+          "name": "Nombre del suministro",
+          "description": "Cuál de sus propios suministros, por su nombre. Solo hace falta si tiene más de uno."
+        }
+      }
+    }
   }
 }

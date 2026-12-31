@@ -2563,5 +2563,79 @@
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
       }
     }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Goedkoopste tijd van de dag begonnen",
+      "description": "Wordt uitgevoerd als de goedkoopste periode van vandaag begint, volgens de prijzen van uw contract. Niets in te stellen.",
+      "fields": {
+        "duration": {
+          "name": "Duur",
+          "description": "Hoe lang de periode is, bijvoorbeeld 3 uur om een auto te laden."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief wordt gebruikt."
+        },
+        "utility": {
+          "name": "Naam van de voorziening",
+          "description": "Welke van uw eigen voorzieningen, op naam. Alleen nodig als u er meer hebt."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Goedkoopste tijd van de dag voorbij",
+      "description": "Wordt uitgevoerd als de goedkoopste periode van vandaag eindigt.",
+      "fields": {
+        "duration": {
+          "name": "Duur",
+          "description": "Hoe lang de periode is, bijvoorbeeld 3 uur om een auto te laden."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief wordt gebruikt."
+        },
+        "utility": {
+          "name": "Naam van de voorziening",
+          "description": "Welke van uw eigen voorzieningen, op naam. Alleen nodig als u er meer hebt."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Duurste tijd van de dag begonnen",
+      "description": "Wordt uitgevoerd als de duurste periode van vandaag begint.",
+      "fields": {
+        "duration": {
+          "name": "Duur",
+          "description": "Hoe lang de periode is, bijvoorbeeld 3 uur om een auto te laden."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief wordt gebruikt."
+        },
+        "utility": {
+          "name": "Naam van de voorziening",
+          "description": "Welke van uw eigen voorzieningen, op naam. Alleen nodig als u er meer hebt."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Duurste tijd van de dag voorbij",
+      "description": "Wordt uitgevoerd als de duurste periode van vandaag eindigt.",
+      "fields": {
+        "duration": {
+          "name": "Duur",
+          "description": "Hoe lang de periode is, bijvoorbeeld 3 uur om een auto te laden."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welk tarief wordt gebruikt."
+        },
+        "utility": {
+          "name": "Naam van de voorziening",
+          "description": "Welke van uw eigen voorzieningen, op naam. Alleen nodig als u er meer hebt."
+        }
+      }
+    }
   }
 }

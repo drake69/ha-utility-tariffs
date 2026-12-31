@@ -218,5 +218,19 @@
         "default": "mdi:calendar-range"
       }
     }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "trigger": "mdi:cash-clock"
+    },
+    "cheapest_period_ended": {
+      "trigger": "mdi:cash-clock"
+    },
+    "dearest_period_started": {
+      "trigger": "mdi:cash-remove"
+    },
+    "dearest_period_ended": {
+      "trigger": "mdi:cash-remove"
+    }
   }
 }

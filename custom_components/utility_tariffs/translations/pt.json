@@ -2563,5 +2563,79 @@
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
       }
     }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Começou o período mais barato do dia",
+      "description": "Executa quando começa o período mais barato de hoje, segundo os preços do seu plano. Nada a configurar.",
+      "fields": {
+        "duration": {
+          "name": "Duração",
+          "description": "Quanto dura o período, por exemplo 3 horas para carregar um carro."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifa usar."
+        },
+        "utility": {
+          "name": "Nome do fornecimento",
+          "description": "Qual dos seus próprios fornecimentos, pelo nome. Só é preciso se tiver mais de um."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Terminou o período mais barato do dia",
+      "description": "Executa quando termina o período mais barato de hoje.",
+      "fields": {
+        "duration": {
+          "name": "Duração",
+          "description": "Quanto dura o período, por exemplo 3 horas para carregar um carro."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifa usar."
+        },
+        "utility": {
+          "name": "Nome do fornecimento",
+          "description": "Qual dos seus próprios fornecimentos, pelo nome. Só é preciso se tiver mais de um."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Começou o período mais caro do dia",
+      "description": "Executa quando começa o período mais caro de hoje.",
+      "fields": {
+        "duration": {
+          "name": "Duração",
+          "description": "Quanto dura o período, por exemplo 3 horas para carregar um carro."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifa usar."
+        },
+        "utility": {
+          "name": "Nome do fornecimento",
+          "description": "Qual dos seus próprios fornecimentos, pelo nome. Só é preciso se tiver mais de um."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Terminou o período mais caro do dia",
+      "description": "Executa quando termina o período mais caro de hoje.",
+      "fields": {
+        "duration": {
+          "name": "Duração",
+          "description": "Quanto dura o período, por exemplo 3 horas para carregar um carro."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifa usar."
+        },
+        "utility": {
+          "name": "Nome do fornecimento",
+          "description": "Qual dos seus próprios fornecimentos, pelo nome. Só é preciso se tiver mais de um."
+        }
+      }
+    }
   }
 }
