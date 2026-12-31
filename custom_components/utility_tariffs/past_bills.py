@@ -134,7 +134,8 @@ def without_system(home: Home, bill: RevisedBill) -> float | None:
         shared = in_step(home.data, home.options)
         views = (network_view(home.data), supply_view(home.data))
         parts = [
-            _without(replace(home, options=shared), bill.latest, view.definition) for view in views
+            _without(replace(home, data=view, options=shared), bill.latest, view.definition)
+            for view in views
         ]
     else:
         parts = [_without(home, piece, rev.definition) for rev, piece in bill.pieces]

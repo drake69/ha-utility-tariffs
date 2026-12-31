@@ -219,6 +219,8 @@
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
           "conditions": "Co masz lub robisz",
+          "contract_ends_on": "Umowa kończy się",
+          "contract_reminder_days": "Przypomnij tyle dni wcześniej",
           "bill_months": "Liczba miesięcy w jednym rachunku",
           "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
           "history_start": "Początek historii"
@@ -235,6 +237,8 @@
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "contract_ends_on": "Ostatni dzień umowy z tym dostawcą, jeśli jest zawarta na czas określony. Pokazuje go czujnik, a naprawa przypomina o nim wcześniej.",
+          "contract_reminder_days": "Od 1 do 180. Uwzględnij okres wypowiedzenia u dostawcy. 30, gdy pole jest puste.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok."
@@ -253,6 +257,8 @@
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
           "conditions": "Co masz lub robisz",
+          "contract_ends_on": "Umowa kończy się",
+          "contract_reminder_days": "Przypomnij tyle dni wcześniej",
           "bill_months": "Liczba miesięcy w jednym rachunku",
           "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
           "typical_amount": "Typical use",
@@ -268,6 +274,8 @@
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "contract_ends_on": "Ostatni dzień umowy z tym dostawcą, jeśli jest zawarta na czas określony. Pokazuje go czujnik, a naprawa przypomina o nim wcześniej.",
+          "contract_reminder_days": "Od 1 do 180. Uwzględnij okres wypowiedzenia u dostawcy. 30, gdy pole jest puste.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
           "typical_amount": "Opcjonalnie. Służy do szacowanego rachunku, gdy nie ma licznika. W kWh, tak jak na rachunku.",
@@ -284,6 +292,8 @@
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
           "conditions": "Co masz lub robisz",
+          "contract_ends_on": "Umowa kończy się",
+          "contract_reminder_days": "Przypomnij tyle dni wcześniej",
           "bill_months": "Liczba miesięcy w jednym rachunku",
           "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
           "typical_amount": "Typical use",
@@ -296,6 +306,8 @@
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "contract_ends_on": "Ostatni dzień umowy z tym dostawcą, jeśli jest zawarta na czas określony. Pokazuje go czujnik, a naprawa przypomina o nim wcześniej.",
+          "contract_reminder_days": "Od 1 do 180. Uwzględnij okres wypowiedzenia u dostawcy. 30, gdy pole jest puste.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -562,6 +574,9 @@
       },
       "valid_to": {
         "name": "Ceny obowiązują do"
+      },
+      "contract_end": {
+        "name": "Koniec umowy"
       },
       "last_priced_day": {
         "name": "Ostatni dzień z ceną"
@@ -1088,6 +1103,9 @@
       },
       "solar_surplus_active": {
         "name": "Spodziewana nadwyżka ze słońca"
+      },
+      "price_window_active": {
+        "name": "Godziny ze specjalną ceną"
       }
     },
     "number": {
@@ -1271,6 +1289,8 @@
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
           "conditions": "Co masz lub robisz",
+          "contract_ends_on": "Umowa kończy się",
+          "contract_reminder_days": "Przypomnij tyle dni wcześniej",
           "bill_months": "Liczba miesięcy w jednym rachunku",
           "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
           "bill_days": "Liczba dni w jednym rachunku",
@@ -1281,6 +1301,8 @@
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "contract_ends_on": "Ostatni dzień umowy z tym dostawcą, jeśli jest zawarta na czas określony. Pokazuje go czujnik, a naprawa przypomina o nim wcześniej.",
+          "contract_reminder_days": "Od 1 do 180. Uwzględnij okres wypowiedzenia u dostawcy. 30, gdy pole jest puste.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
           "bill_days": "Tylko gdy dostawca liczy dni, na przykład rachunek co 28 dni. Zastępuje dzień miesiąca i liczbę miesięcy powyżej. Zostaw puste przy rachunkach miesięcznych.",
@@ -1519,6 +1541,8 @@
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
           "conditions": "Co masz lub robisz",
+          "contract_ends_on": "Umowa kończy się",
+          "contract_reminder_days": "Przypomnij tyle dni wcześniej",
           "bill_months": "Liczba miesięcy w jednym rachunku",
           "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
           "history_start": "Początek historii"
@@ -1535,6 +1559,8 @@
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "contract_ends_on": "Ostatni dzień umowy z tym dostawcą, jeśli jest zawarta na czas określony. Pokazuje go czujnik, a naprawa przypomina o nim wcześniej.",
+          "contract_reminder_days": "Od 1 do 180. Uwzględnij okres wypowiedzenia u dostawcy. 30, gdy pole jest puste.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok."
@@ -1553,6 +1579,8 @@
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
           "conditions": "Co masz lub robisz",
+          "contract_ends_on": "Umowa kończy się",
+          "contract_reminder_days": "Przypomnij tyle dni wcześniej",
           "bill_months": "Liczba miesięcy w jednym rachunku",
           "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
           "typical_amount": "Typical use",
@@ -1568,6 +1596,8 @@
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "contract_ends_on": "Ostatni dzień umowy z tym dostawcą, jeśli jest zawarta na czas określony. Pokazuje go czujnik, a naprawa przypomina o nim wcześniej.",
+          "contract_reminder_days": "Od 1 do 180. Uwzględnij okres wypowiedzenia u dostawcy. 30, gdy pole jest puste.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
           "typical_amount": "Opcjonalnie. Służy do szacowanego rachunku, gdy nie ma licznika. W kWh, tak jak na rachunku.",
@@ -1584,6 +1614,8 @@
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
           "conditions": "Co masz lub robisz",
+          "contract_ends_on": "Umowa kończy się",
+          "contract_reminder_days": "Przypomnij tyle dni wcześniej",
           "bill_months": "Liczba miesięcy w jednym rachunku",
           "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
           "typical_amount": "Typical use",
@@ -1596,6 +1628,8 @@
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "contract_ends_on": "Ostatni dzień umowy z tym dostawcą, jeśli jest zawarta na czas określony. Pokazuje go czujnik, a naprawa przypomina o nim wcześniej.",
+          "contract_reminder_days": "Od 1 do 180. Uwzględnij okres wypowiedzenia u dostawcy. 30, gdy pole jest puste.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1609,6 +1643,8 @@
           "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
           "signed_up_on": "Data podpisania umowy",
           "conditions": "Co masz lub robisz",
+          "contract_ends_on": "Umowa kończy się",
+          "contract_reminder_days": "Przypomnij tyle dni wcześniej",
           "bill_months": "Liczba miesięcy w jednym rachunku",
           "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
           "bill_days": "Liczba dni w jednym rachunku",
@@ -1619,6 +1655,8 @@
           "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
           "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
           "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "contract_ends_on": "Ostatni dzień umowy z tym dostawcą, jeśli jest zawarta na czas określony. Pokazuje go czujnik, a naprawa przypomina o nim wcześniej.",
+          "contract_reminder_days": "Od 1 do 180. Uwzględnij okres wypowiedzenia u dostawcy. 30, gdy pole jest puste.",
           "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
           "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
           "bill_days": "Tylko gdy dostawca liczy dni, na przykład rachunek co 28 dni. Zastępuje dzień miesiąca i liczbę miesięcy powyżej. Zostaw puste przy rachunkach miesięcznych.",
@@ -1895,6 +1933,88 @@
         }
       }
     },
+    "set_price_window": {
+      "name": "Ustaw godziny z inną ceną",
+      "description": "Określa godziny, w których sprzedawca pobiera inną cenę niż w taryfie: za darmo, taniej lub drożej. Ceny, najtańsze godziny, koszty i rachunek to uwzględniają. Okres z tym samym początkiem zostaje zastąpiony.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Początek",
+          "description": "Kiedy się zaczyna, o pełnej godzinie lub o wpół do."
+        },
+        "end": {
+          "name": "Koniec",
+          "description": "Kiedy się kończy, o pełnej godzinie lub o wpół do."
+        },
+        "name": {
+          "name": "Nazwa",
+          "description": "Nazwa na rachunku i jako strefa. Opcjonalnie."
+        },
+        "percent_off": {
+          "name": "Procent zniżki",
+          "description": "Ile odejmuje się od ceny kWh. 100 lub brak wartości oznacza za darmo."
+        },
+        "price": {
+          "name": "Cena",
+          "description": "Ile kosztuje kWh w tych godzinach, ze wszystkim, zamiast procentu."
+        },
+        "covers": {
+          "name": "Co obejmuje",
+          "description": "Całą cenę kWh albo tylko cenę energii sprzedawcy, gdy nadal płacisz za sieć i podatki."
+        }
+      }
+    },
+    "remove_price_window": {
+      "name": "Usuń godziny z inną ceną",
+      "description": "Zapomina podane godziny, więc znowu kosztują tyle, ile mówi taryfa.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Początek",
+          "description": "Początek godzin do zapomnienia."
+        }
+      }
+    },
+    "get_price_windows": {
+      "name": "Pobierz godziny z inną ceną",
+      "description": "Pokazuje podane godziny, minione i przyszłe.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
     "get_prices": {
       "name": "Pobierz ceny",
       "description": "Zwraca cenę importu i eksportu każdego odcinka czasu w zakresie, we wszystkich wersjach, jakie zawiera magazyn. Dla taryfy opartej na kanale cen kończy się tam, gdzie ceny są publikowane, i informuje o tym.",
@@ -2154,6 +2274,12 @@
         "custom": "Your own utility"
       }
     },
+    "price_window_covers": {
+      "options": {
+        "all": "Cała cena",
+        "energy": "Tylko cena energii"
+      }
+    },
     "weekday": {
       "options": {
         "mon": "Poniedziałek",
@@ -2212,6 +2338,8 @@
         "summary_last_bill": "Ostatni rachunek byłby najniższy w planie {plan}, o {saving} niższy.",
         "year_yours": "W ciągu najbliższych dwunastu miesięcy, łącznie z rabatami, Twój plan jest najtańszy.",
         "year_other": "W ciągu najbliższych dwunastu miesięcy, łącznie z rabatami, typowy rachunek byłby najniższy w planie {plan}, o {saving} niższy.",
+        "free_hours": "Darmowe godziny",
+        "special_hours": "Cena specjalna",
         "after_yours": "Gdy rabaty się skończą, Twój plan będzie najtańszy.",
         "after_other": "Gdy rabaty się skończą, najtańszy będzie plan {plan}."
       }
@@ -2310,6 +2438,21 @@
     "bill_end_not_saved": {
       "message": "Nie ma zapisanego rachunku z takim ostatnim dniem."
     },
+    "price_window_overlap": {
+      "message": "Te godziny nakładają się na inne podane. Najpierw usuń tamte."
+    },
+    "price_window_half_hours": {
+      "message": "Podaj początek i koniec o pełnej godzinie lub o wpół do."
+    },
+    "price_window_name": {
+      "message": "Twoja taryfa ma strefę o tej nazwie. Wybierz inną nazwę."
+    },
+    "price_window_not_saved": {
+      "message": "Nie ma zapisanych godzin z takim początkiem."
+    },
+    "price_window_energy_price": {
+      "message": "Stała cena dotyczy całej kWh. Pomiń cenę albo niech obejmuje wszystko."
+    },
     "no_solar_forecast": {
       "message": "Nie znaleziono prognozy słonecznej. Wybierz ją dla swoich paneli w ustawieniach panelu Energia i ustaw licznik importu w opcjach."
     }
@@ -2326,6 +2469,14 @@
     "discount_ending": {
       "title": "Rabat wkrótce się kończy",
       "description": "Rabat na taryfie {tariff} kończy się {date}. Cena wyniesie wtedy {price}. Sprawdź, czy inny plan nie byłby tańszy."
+    },
+    "contract_ending": {
+      "title": "Twoja umowa wkrótce się kończy",
+      "description": "Umowa na {tariff} kończy się {date}. Sprawdź, ile dostawca będzie potem pobierać, jaki jest okres wypowiedzenia i czy inny plan nie byłby tańszy. Po przedłużeniu lub zmianie umowy zmień datę w sekcji Konfiguruj."
+    },
+    "contract_ended": {
+      "title": "Twoja umowa się skończyła",
+      "description": "Umowa na {tariff} skończyła się {date}, więc ceny mogły się zmienić. Jeśli umowa została przedłużona lub zmieniona, wybierz obecny plan i zmień lub usuń datę w sekcji Konfiguruj."
     },
     "meter_reused": {
       "title": "Dwa liczniki energii używają tego samego czujnika",
@@ -2561,6 +2712,80 @@
       "abort": {
         "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
+      }
+    }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Zaczął się najtańszy czas dnia",
+      "description": "Uruchamia się, gdy zaczyna się dzisiejszy najtańszy okres, według cen Twojej taryfy. Nic nie trzeba ustawiać.",
+      "fields": {
+        "duration": {
+          "name": "Długość",
+          "description": "Jak długi jest okres, np. 3 godziny na ładowanie samochodu."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć."
+        },
+        "utility": {
+          "name": "Nazwa mediów",
+          "description": "Które z Twoich własnych mediów, po nazwie. Potrzebne tylko, gdy masz więcej niż jedne."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Skończył się najtańszy czas dnia",
+      "description": "Uruchamia się, gdy kończy się dzisiejszy najtańszy okres.",
+      "fields": {
+        "duration": {
+          "name": "Długość",
+          "description": "Jak długi jest okres, np. 3 godziny na ładowanie samochodu."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć."
+        },
+        "utility": {
+          "name": "Nazwa mediów",
+          "description": "Które z Twoich własnych mediów, po nazwie. Potrzebne tylko, gdy masz więcej niż jedne."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Zaczął się najdroższy czas dnia",
+      "description": "Uruchamia się, gdy zaczyna się dzisiejszy najdroższy okres.",
+      "fields": {
+        "duration": {
+          "name": "Długość",
+          "description": "Jak długi jest okres, np. 3 godziny na ładowanie samochodu."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć."
+        },
+        "utility": {
+          "name": "Nazwa mediów",
+          "description": "Które z Twoich własnych mediów, po nazwie. Potrzebne tylko, gdy masz więcej niż jedne."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Skończył się najdroższy czas dnia",
+      "description": "Uruchamia się, gdy kończy się dzisiejszy najdroższy okres.",
+      "fields": {
+        "duration": {
+          "name": "Długość",
+          "description": "Jak długi jest okres, np. 3 godziny na ładowanie samochodu."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć."
+        },
+        "utility": {
+          "name": "Nazwa mediów",
+          "description": "Które z Twoich własnych mediów, po nazwie. Potrzebne tylko, gdy masz więcej niż jedne."
+        }
       }
     }
   }

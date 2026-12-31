@@ -47,6 +47,7 @@ from .migrate import async_merge_entries
 from .peak_meter import PeakMeter
 from .plan_memory import counted_since
 from .plan_ranker import PlanRanker
+from .plan_saved import SavedComparison
 from .services import async_register_services
 from .slot_length import use_slot_seconds
 from .solar_forecast import solar_of
@@ -175,7 +176,7 @@ async def _async_start_accounting(
     if fuel.service == SERVICE_ELECTRICITY:
         entry.async_on_unload(solar_of(coordinator).async_start())
     if fuel.service != SERVICE_CUSTOM:  # no store plans, and no Energy dashboard costs
-        _async_keep_comparisons(hass, entry, coordinator)
+        await _async_keep_comparisons(hass, entry, coordinator)
     entry.async_create_background_task(
         hass, _async_backfill(coordinator, accountant), "utility_tariffs backfill"
     )
@@ -197,7 +198,7 @@ def _async_keep_slot_length(
     entry.async_on_unload(coordinator.async_add_listener(look))
 
 
-def _async_keep_comparisons(
+async def _async_keep_comparisons(
     hass: HomeAssistant, entry: TariffConfigEntry, coordinator: TariffCoordinator
 ) -> None:
     """Rank the store's plans over the use, and write the Energy dashboard's costs.
@@ -207,6 +208,7 @@ def _async_keep_comparisons(
     fuel, unit = coordinator.fuel, coordinator.data.definition.unit
     if coordinator.service != SERVICE_WATER and not _gas_by_volume(fuel, unit):
         coordinator.ranker = PlanRanker(coordinator)
+        await coordinator.ranker.async_restore()
         coordinator.ranker.async_start()
     coordinator.cost_stats = CostStatistics(hass, coordinator)
     entry.async_on_unload(_async_keep_cost_statistics(hass, coordinator.cost_stats))
@@ -215,6 +217,7 @@ def _async_keep_comparisons(
 async def _async_remove_history(hass: HomeAssistant, key: str) -> None:
     for name in (key, f"{key}{_M3_HISTORY}"):
         await EnergyStore(hass, name, dt_util.get_default_time_zone()).async_remove()
+    await SavedComparison(hass, key).async_remove()
 
 
 def _gas_by_volume(fuel: Fuel, unit: str) -> bool:

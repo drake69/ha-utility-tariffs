@@ -150,6 +150,9 @@
       },
       "solar_surplus_advice": {
         "default": "mdi:lightbulb-on-outline"
+      },
+      "contract_end": {
+        "default": "mdi:file-sign"
       }
     },
     "binary_sensor": {
@@ -200,6 +203,12 @@
         "state": {
           "on": "mdi:white-balance-sunny"
         }
+      },
+      "price_window_active": {
+        "default": "mdi:tag-outline",
+        "state": {
+          "on": "mdi:tag-heart"
+        }
       }
     },
     "number": {
@@ -217,6 +226,20 @@
       "compare_bills": {
         "default": "mdi:calendar-range"
       }
+    }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "trigger": "mdi:cash-clock"
+    },
+    "cheapest_period_ended": {
+      "trigger": "mdi:cash-clock"
+    },
+    "dearest_period_started": {
+      "trigger": "mdi:cash-remove"
+    },
+    "dearest_period_ended": {
+      "trigger": "mdi:cash-remove"
     }
   }
 }

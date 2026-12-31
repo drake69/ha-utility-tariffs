@@ -16,6 +16,7 @@ from homeassistant.components.sensor import SensorEntity, SensorEntityDescriptio
 from homeassistant.util import dt as dt_util
 
 from .entity import TariffEntity
+from .price_windows import usual
 from .units import price_unit
 
 if TYPE_CHECKING:
@@ -89,9 +90,10 @@ class PairSensor(TariffEntity, SensorEntity):
         current, following = self._now()
         if current is None:
             return None
-        lowest = min(s.import_price for s in self.entity_description.slots(self.coordinator.data))
+        slots = self.entity_description.slots(self.coordinator.data)
+        lowest = min((s.import_price for s in usual(slots)), default=current.import_price)
         return {
-            "cheapest": current.import_price == lowest,
+            "cheapest": current.import_price <= lowest,
             "next_start": _iso(following.start if following else None),
             "next_band": following.import_band if following else None,
             "next_price": float(following.import_price) if following else None,

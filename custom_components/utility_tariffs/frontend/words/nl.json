@@ -293,6 +293,7 @@
   "range_needs": "“Te doen” gebruikt de periode die u hier kiest en begint met de langste bewaarde.",
   "ranks_note": "Eerder verbruik tegen de prijzen van vandaag, geen voorspelling. Controleer de voorwaarden van een contract voordat u overstapt.",
   "no_ranks": "Contracten worden vergeleken zodra een hele rekening is vastgelegd.",
+  "ranks_soon": "We berekenen wat uw rekeningen met elk contract zouden kosten. Dit kan een paar minuten duren en verschijnt hier vanzelf.",
   "switch_title": "Als u zou overstappen",
   "switch_note": "{span} op {plan}, regel voor regel.",
   "yours_head": "Dat van u",
@@ -605,5 +606,12 @@
   "solar_bar": "{from} tot {to}: {kwh} over",
   "solar_note": "Bleke staven zijn wat de panelen naar verwachting maken, felle staven wat over is. Een schatting, uit de verwachting op uw Energie-dashboard en uw gewone verbruik. Een batterij wordt eerst gevuld.",
   "job_solar": ", {kwh} van de zon",
-  "best_note_solar": "Besparing ten opzichte van nu starten. Zon telt mee voor wat verkopen zou opleveren."
+  "best_note_solar": "Besparing ten opzichte van nu starten. Zon telt mee voor wat verkopen zou opleveren.",
+  "offers_title": "Uren met een andere prijs",
+  "offers_now": "Nu, tot {end}",
+  "offers_span": "{start} tot {end}",
+  "offers_free": "Gratis",
+  "offers_off": "{percent} korting",
+  "offers_energy": "{terms}, alleen op de energie",
+  "offers_note": "Opgegeven met de actie Uren met een andere prijs instellen. De prijzen, de kosten en de rekening tellen ze mee."
 }

@@ -35,6 +35,8 @@ from .const import (
     CONF_BILL_START_MONTH,
     CONF_CONDITIONS,
     CONF_CONNECTED_LOAD,
+    CONF_CONTRACT_ENDS_ON,
+    CONF_CONTRACT_REMINDER_DAYS,
     CONF_EXPORT_ENERGY,
     CONF_GAS_FROM,
     CONF_HEATING_VALUE,
@@ -50,6 +52,7 @@ from .const import (
     DEFAULT_TYPICAL_PER,
     MAX_BILL_DAYS,
     MAX_BILL_START_DAY,
+    MAX_REMINDER_DAYS,
     MIN_BILL_DAYS,
     ONE_METER_SERVICES,
     SERVICE_GAS,
@@ -251,6 +254,22 @@ def _bill_fields(options: Any) -> dict[Any, Any]:
                 mode=SelectSelectorMode.DROPDOWN,
             )
         ),
+        **_contract_fields(options),
+    }
+
+
+def _contract_fields(options: Any) -> dict[Any, Any]:
+    """When the household's contract ends, and how many days before it to be reminded."""
+    days = NumberSelectorConfig(min=1, max=MAX_REMINDER_DAYS, step=1, mode=NumberSelectorMode.BOX)
+    return {
+        vol.Optional(
+            CONF_CONTRACT_ENDS_ON,
+            description={"suggested_value": options.get(CONF_CONTRACT_ENDS_ON)},
+        ): DateSelector(),
+        vol.Optional(
+            CONF_CONTRACT_REMINDER_DAYS,
+            description={"suggested_value": options.get(CONF_CONTRACT_REMINDER_DAYS)},
+        ): NumberSelector(days),
     }
 
 
@@ -295,6 +314,10 @@ def _saved_setup(user_input: dict[str, Any]) -> dict[str, Any]:
     data.update({key: value for key, value in figures.items() if value})
     bills = (CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH)
     data.update({k: int(user_input[k]) for k in bills if user_input.get(k)})
+    if user_input.get(CONF_CONTRACT_ENDS_ON):
+        data[CONF_CONTRACT_ENDS_ON] = user_input[CONF_CONTRACT_ENDS_ON]
+        if days := user_input.get(CONF_CONTRACT_REMINDER_DAYS):
+            data[CONF_CONTRACT_REMINDER_DAYS] = int(days)
     if user_input.get(CONF_CONDITIONS):
         data[CONF_CONDITIONS] = list(user_input[CONF_CONDITIONS])
     return data | saved_typical(user_input)

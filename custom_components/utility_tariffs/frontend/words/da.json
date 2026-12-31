@@ -293,6 +293,7 @@
   "range_needs": "”At gøre” bruger den periode, du vælger her, og starter med den længste gemte.",
   "ranks_note": "Tidligere forbrug til dagens priser, ikke en prognose. Tjek vilkårene for en aftale, før du skifter.",
   "no_ranks": "Aftaler sammenlignes, når en hel regning er registreret.",
+  "ranks_soon": "Vi beregner, hvad dine regninger ville koste med hver aftale. Det kan tage et par minutter og vises her af sig selv.",
   "switch_title": "Hvis du skiftede",
   "switch_note": "{span} på {plan}, linje for linje.",
   "yours_head": "Din",
@@ -605,5 +606,12 @@
   "solar_bar": "{from} til {to}: {kwh} til overs",
   "solar_note": "Lyse søjler er alt, panelerne ventes at lave, klare søjler er det, der er til overs. Et skøn ud fra prognosen på dit energidashboard og dit sædvanlige forbrug. Et batteri fyldes først.",
   "job_solar": ", {kwh} fra solen",
-  "best_note_solar": "Besparelse i forhold til at starte nu. Sol tæller med det, salg ville give."
+  "best_note_solar": "Besparelse i forhold til at starte nu. Sol tæller med det, salg ville give.",
+  "offers_title": "Timer med en anden pris",
+  "offers_now": "Nu, indtil {end}",
+  "offers_span": "{start} til {end}",
+  "offers_free": "Gratis",
+  "offers_off": "{percent} rabat",
+  "offers_energy": "{terms}, kun på energien",
+  "offers_note": "Angivet med handlingen Angiv timer med en anden pris. Priserne, udgifterne og regningen tager dem med."
 }

@@ -293,6 +293,7 @@
   "range_needs": "“A fazer” usa o período que escolher aqui e começa no mais longo guardado.",
   "ranks_note": "Consumo passado aos preços de hoje, não uma previsão. Verifique as condições de um tarifário antes de mudar.",
   "no_ranks": "Os tarifários são comparados quando houver uma fatura completa registada.",
+  "ranks_soon": "A calcular quanto custariam as suas faturas em cada tarifário. Pode demorar alguns minutos e aparece aqui sozinho.",
   "switch_title": "E se mudasse",
   "switch_note": "{span} com {plan}, linha a linha.",
   "yours_head": "O seu",
@@ -605,5 +606,12 @@
   "solar_bar": "{from} às {to}: {kwh} a mais",
   "solar_note": "As barras claras são o que os painéis devem produzir, as vivas o que sobra. Uma estimativa, a partir da previsão do seu painel Energia e do seu consumo habitual. A bateria enche primeiro.",
   "job_solar": ", {kwh} do sol",
-  "best_note_solar": "Poupança face a começar agora. O solar conta pelo que renderia vendê-lo."
+  "best_note_solar": "Poupança face a começar agora. O solar conta pelo que renderia vendê-lo.",
+  "offers_title": "Horas a outro preço",
+  "offers_now": "Agora, até às {end}",
+  "offers_span": "{start} a {end}",
+  "offers_free": "Grátis",
+  "offers_off": "{percent} de desconto",
+  "offers_energy": "{terms}, só na energia",
+  "offers_note": "Indicadas com a ação Indicar horas a outro preço. Os preços, os custos e a fatura têm-nas em conta."
 }

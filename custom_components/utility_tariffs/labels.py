@@ -38,6 +38,8 @@ ENGLISH = {
         "Over the next twelve months, discounts included, a typical bill would be cheapest "
         "on {plan}, {saving} less."
     ),
+    "free_hours": "Free hours",
+    "special_hours": "Special price",
     "after_yours": "Once the discounts end, your plan is the cheapest.",
     "after_other": "Once the discounts end, {plan} is the cheapest.",
 }

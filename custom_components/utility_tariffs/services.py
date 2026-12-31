@@ -37,6 +37,7 @@ from .const import (
     SERVICE_ELECTRICITY,
 )
 from .manual import HOLIDAY_RULES, WEEKDAYS, RateChangeError, changes_of, rates_in_force
+from .price_window_actions import register_price_windows
 from .rate_changes import async_remove, async_set, check_custom
 from .solar_answer import place, placed_row, solar_answer
 from .solar_sensor import outlook_of
@@ -253,7 +254,7 @@ REMOVE_RATES_SCHEMA: Any = vol.Schema({**CUSTOM_ONLY, vol.Required("from"): cv.d
 GET_RATES_SCHEMA: Any = vol.Schema(CUSTOM_ONLY)
 
 
-def _coordinator(call: ServiceCall, only: str | None = None) -> TariffCoordinator:
+def coordinator_of_call(call: ServiceCall, only: str | None = None) -> TariffCoordinator:
     """The coordinator of the tariff the call names, from the integration's one entry."""
     entry = _entry(call.hass, call.data[ATTR_ENTRY])
     service, name = only or call.data[ATTR_SERVICE], call.data.get(ATTR_UTILITY)
@@ -292,7 +293,7 @@ def _aware(value: datetime | None) -> datetime | None:
 
 
 async def _find_window(call: ServiceCall) -> ServiceResponse:
-    data = _coordinator(call).data
+    data = coordinator_of_call(call).data
     search = WindowSearch(
         duration=call.data["duration"],
         flow=call.data["flow"],
@@ -318,7 +319,7 @@ async def _find_window(call: ServiceCall) -> ServiceResponse:
 
 async def _find_cheapest_slots(call: ServiceCall) -> ServiceResponse:
     """The cheapest slots that add up to the duration, together or apart."""
-    data = _coordinator(call).data
+    data = coordinator_of_call(call).data
     search = SlotSearch(
         duration=call.data["duration"],
         mode=call.data["mode"],
@@ -353,7 +354,7 @@ async def _find_cheapest_slots(call: ServiceCall) -> ServiceResponse:
 
 async def _check_bill(call: ServiceCall) -> ServiceResponse:
     """A supplier's bill against what the meters recorded over the same days."""
-    coordinator = _coordinator(call)
+    coordinator = coordinator_of_call(call)
     accountant = coordinator.accountant
     if accountant is None:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_meter")
@@ -407,7 +408,7 @@ def _notify_gap(hass: HomeAssistant, reply: dict[str, Any], first: date, last: d
 
 async def _set_bill_end(call: ServiceCall) -> ServiceResponse:
     """Save the last day of a bill that came. Every bill and estimate then follows it."""
-    coordinator = _coordinator(call)
+    coordinator = coordinator_of_call(call)
     if coordinator.accountant is None:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_meter")
     end = BillEnd(call.data["last_day"], call.data.get("amount"))
@@ -421,14 +422,14 @@ async def _set_bill_end(call: ServiceCall) -> ServiceResponse:
 async def _remove_bill_end(call: ServiceCall) -> None:
     """Forget a saved last day, so that bill is estimated again."""
     try:
-        await async_remove_end(_coordinator(call), call.data["last_day"])
+        await async_remove_end(coordinator_of_call(call), call.data["last_day"])
     except BillEndRefused as err:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key=err.key) from err
 
 
 async def _get_solar_surplus(call: ServiceCall) -> ServiceResponse:
     """The solar energy to spare, and when to run something of a given size."""
-    coordinator = _coordinator(call, SERVICE_ELECTRICITY)
+    coordinator = coordinator_of_call(call, SERVICE_ELECTRICITY)
     answer = solar_answer(coordinator)
     if answer is None:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_solar_forecast")
@@ -441,7 +442,7 @@ async def _get_solar_surplus(call: ServiceCall) -> ServiceResponse:
 
 async def _get_prices(call: ServiceCall) -> ServiceResponse:
     """The held prices that overlap the range, cut to it. Defaults to the next 24 hours."""
-    data = _coordinator(call).data
+    data = coordinator_of_call(call).data
     start = _aware(call.data.get("start")) or dt_util.now()
     end = _aware(call.data.get("end")) or start + timedelta(days=1)
     if end <= start:
@@ -472,7 +473,7 @@ async def _get_prices(call: ServiceCall) -> ServiceResponse:
 
 async def _bill_summary(call: ServiceCall) -> ServiceResponse:
     """The bill so far as an HTML page, with its total and period."""
-    coordinator = _coordinator(call)
+    coordinator = coordinator_of_call(call)
     accountant = coordinator.accountant
     if accountant is None:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_meter")
@@ -493,7 +494,7 @@ async def _bill_summary(call: ServiceCall) -> ServiceResponse:
 
 async def _backfill(call: ServiceCall) -> ServiceResponse:
     """Fill the half hours nothing was booked for from the meters' hourly statistics."""
-    coordinator = _coordinator(call)
+    coordinator = coordinator_of_call(call)
     accountant = coordinator.accountant
     if accountant is None:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_meter_history")
@@ -511,7 +512,7 @@ async def _backfill(call: ServiceCall) -> ServiceResponse:
 
 async def _import_usage(call: ServiceCall) -> ServiceResponse:
     """Fill half hours from usage rows in a CSV, where no live reading or statistic did."""
-    coordinator = _coordinator(call)
+    coordinator = coordinator_of_call(call)
     accountant = coordinator.accountant
     if accountant is None:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_meter_history")
@@ -564,7 +565,7 @@ def _read_allowed(hass: HomeAssistant, name: str) -> str:
 
 async def _rebuild_prices(call: ServiceCall) -> ServiceResponse:
     """Write the price statistics again from a day, under the revision in force each hour."""
-    result = await _coordinator(call).rebuilder.async_rebuild(call.data["start"])
+    result = await coordinator_of_call(call).rebuilder.async_rebuild(call.data["start"])
     return {
         "hours_written": result.hours,
         "sensors": result.sensors,
@@ -574,7 +575,7 @@ async def _rebuild_prices(call: ServiceCall) -> ServiceResponse:
 
 def _custom(call: ServiceCall) -> TariffCoordinator:
     """The utility of your own the call names. Any other kind is refused."""
-    coordinator = _coordinator(call, SERVICE_CUSTOM)
+    coordinator = coordinator_of_call(call, SERVICE_CUSTOM)
     try:
         check_custom(coordinator)
     except RateChangeError as err:
@@ -715,3 +716,4 @@ def async_register_services(hass: HomeAssistant) -> None:
         hass.services.async_register(
             DOMAIN, name, handler, schema=schema, supports_response=SupportsResponse.ONLY
         )
+    register_price_windows(hass, coordinator_of_call)

@@ -34,7 +34,83 @@ Every feature below that uses energy needs an import meter set in the
 - Fill history from a supplier's usage download or some bills, for the time before your meter was
   set: call `utility_tariffs.import_usage` with a CSV of `start,end,kwh` rows. Half hours your
   meter booked live are never touched.
+- Tell it about free, cheaper or dearer hours your supplier announced: call
+  `utility_tariffs.set_price_window` (see [Free hours and other offers](#free-hours-and-other-offers)).
 - Find out whether another plan would have cost less with **Cheapest plan saving**.
+
+## Free hours and other offers
+
+Some suppliers announce hours at another price than the plan says: free energy on a sunny afternoon,
+half price on a Sunday, or a dearer hour when the grid is short. The store holds plans, not
+announcements, so you or an automation state them with the action `utility_tariffs.set_price_window`:
+
+```yaml
+action: utility_tariffs.set_price_window
+data:
+  config_entry_id: YOUR_ENTRY_ID
+  start: "2027-06-12 13:00:00"
+  end: "2027-06-12 16:00:00"
+  name: Happy hours
+```
+
+You can also fill it in by hand under **Developer tools**, **Actions**. The hours are free unless you
+give one of these:
+
+- `percent_off`: how much comes off the price of a kWh, such as `50` for half price.
+- `price`: what a kWh costs in those hours, everything included. A price above the plan's makes them
+  dearer.
+
+Set `covers` to `energy` when only your supplier's energy charge is free and you still pay the
+network charges and taxes. Read the offer to know which it is. For a plan stored or typed with one
+price for everything, the two are the same, because the parts are not known.
+
+**What follows the offer:** the price and band sensors, the price chart, the cheapest hours and the
+cheapest-hours blueprints, the best times, the bill, the cost of each hour and of each device. The bill
+shows it as a line of its own, with what it took off. A charge for your highest power is not
+changed: a free hour can still set the peak of the month.
+
+**A network plan and a supply plan:** the offer comes from your supplier. With `covers: energy` the
+network price stays. A set `price` is for both together, and a percentage comes off each.
+
+State an offer before or after it happened. Hours gone by change the bill and the costs at once. The
+history of the price sensors keeps what they showed then: `utility_tariffs.rebuild_prices` puts it
+right. Hours start and end on the hour or the half hour, and two offers cannot overlap. One with the same
+start is replaced, so an automation may state it twice. `remove_price_window` forgets one, and
+`get_price_windows` lists them. They are not used when [plans are compared](#cheaper-plans), because
+another supplier would not have made the offer.
+
+This automation states free hours for every Sunday, on the day before:
+
+```yaml
+triggers:
+  - trigger: time
+    at: "12:00:00"
+    weekday: sat
+actions:
+  - action: utility_tariffs.set_price_window
+    data:
+      config_entry_id: YOUR_ENTRY_ID
+      start: "{{ today_at('11:00') + timedelta(days=1) }}"
+      end: "{{ today_at('17:00') + timedelta(days=1) }}"
+      name: Free Sunday
+```
+
+This one takes them from a calendar you keep the offers in, a day before each starts:
+
+```yaml
+triggers:
+  - trigger: calendar
+    event: start
+    offset: "-24:00:00"
+    entity_id: calendar.free_hours
+actions:
+  - action: utility_tariffs.set_price_window
+    data:
+      config_entry_id: YOUR_ENTRY_ID
+      start: "{{ trigger.calendar_event.start }}"
+      end: "{{ trigger.calendar_event.end }}"
+      name: "{{ trigger.calendar_event.summary }}"
+```
 
 ## Bill so far
 
@@ -616,6 +692,19 @@ data:
   service: electricity  # or gas or water, electricity when left out
 response_variable: bill
 ```
+
+## Automation triggers
+
+In the automation editor, choose **Utility Tariffs** and one of these triggers. Nothing is set up
+first:
+
+- **Cheapest time of the day started** and **ended**
+- **Most expensive time of the day started** and **ended**
+
+Set the **Length**, such as 3 hours to charge a car (1 hour if you leave it). The day runs from
+midnight to midnight, so each trigger runs at most once a day. The action can use `trigger.start`,
+`trigger.end` and `trigger.price` (the average price of the stretch). For gas, water or your own
+utility, choose the **Service**.
 
 ## Cheapest hours blueprints
 

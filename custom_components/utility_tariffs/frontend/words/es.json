@@ -293,6 +293,7 @@
   "range_needs": "«Por hacer» usa el periodo que elija aquí y empieza con el más largo guardado.",
   "ranks_note": "Consumo pasado a precios de hoy, no una previsión. Revise las condiciones de una tarifa antes de cambiar.",
   "no_ranks": "Las tarifas se comparan cuando haya una factura completa registrada.",
+  "ranks_soon": "Calculando lo que costarían sus facturas con cada tarifa. Puede tardar unos minutos y aparecerá aquí solo.",
   "switch_title": "Y si cambiara",
   "switch_note": "{span} con {plan}, línea a línea.",
   "yours_head": "La suya",
@@ -605,5 +606,12 @@
   "solar_bar": "{from} a {to}: sobran {kwh}",
   "solar_note": "Las barras pálidas son lo que se espera que produzcan los paneles, las vivas lo que sobra. Una estimación, según la previsión de su panel Energía y su consumo habitual. La batería se llena primero.",
   "job_solar": ", {kwh} del sol",
-  "best_note_solar": "Ahorro frente a empezar ahora. El sol cuenta por lo que pagaría venderlo."
+  "best_note_solar": "Ahorro frente a empezar ahora. El sol cuenta por lo que pagaría venderlo.",
+  "offers_title": "Horas con otro precio",
+  "offers_now": "Ahora, hasta las {end}",
+  "offers_span": "{start} a {end}",
+  "offers_free": "Gratis",
+  "offers_off": "{percent} de descuento",
+  "offers_energy": "{terms}, solo en la energía",
+  "offers_note": "Indicadas con la acción Indicar horas con otro precio. Los precios, los costes y la factura las tienen en cuenta."
 }

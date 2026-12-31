@@ -219,6 +219,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder på én regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "history_start": "Start på historikken"
@@ -235,6 +237,8 @@
           "bill_start_day": "1 til 28. Lad den stå tom for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad den stå tom for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. Fx 2 for en regning på to måneder, der starter i februar.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år."
@@ -253,6 +257,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "typical_amount": "Typical use",
@@ -268,6 +274,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
@@ -284,6 +292,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "typical_amount": "Typical use",
@@ -296,6 +306,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -562,6 +574,9 @@
       },
       "valid_to": {
         "name": "Priser gælder til"
+      },
+      "contract_end": {
+        "name": "Kontrakten slutter"
       },
       "last_priced_day": {
         "name": "Sidste prissatte dag"
@@ -1088,6 +1103,9 @@
       },
       "solar_surplus_active": {
         "name": "Soloverskud ventes"
+      },
+      "price_window_active": {
+        "name": "Timer med særpris"
       }
     },
     "number": {
@@ -1271,6 +1289,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "bill_days": "Dage i en regning",
@@ -1281,6 +1301,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "bill_days": "Kun hvis din leverandør regner i dage, for eksempel en regning hver 28. dag. Erstatter dagen i måneden og månederne ovenfor. Lad feltet stå tomt ved regninger pr. måned.",
@@ -1519,6 +1541,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "history_start": "Start på historikken"
@@ -1535,6 +1559,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år."
@@ -1553,6 +1579,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "typical_amount": "Typical use",
@@ -1568,6 +1596,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "typical_amount": "Valgfrit. Bruges til en anslået regning, når der ikke er en måler. I kWh, som på din regning.",
@@ -1584,6 +1614,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "typical_amount": "Typical use",
@@ -1596,6 +1628,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1609,6 +1643,8 @@
           "bill_start_day": "Dag i måneden, hvor en regning starter",
           "signed_up_on": "Tilmeldt den",
           "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
           "bill_months": "Måneder pr. regning",
           "bill_start_month": "En måned, hvor en regning starter",
           "bill_days": "Dage i en regning",
@@ -1619,6 +1655,8 @@
           "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
           "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
           "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
           "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
           "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
           "bill_days": "Kun hvis din leverandør regner i dage, for eksempel en regning hver 28. dag. Erstatter dagen i måneden og månederne ovenfor. Lad feltet stå tomt ved regninger pr. måned.",
@@ -1895,6 +1933,88 @@
         }
       }
     },
+    "set_price_window": {
+      "name": "Angiv timer med en anden pris",
+      "description": "Angiver timer, hvor din leverandør tager en anden pris end din aftale: gratis, billigere eller dyrere. Priserne, de billigste timer, udgifterne og regningen følger med. En periode med samme start erstattes.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Den tarif, der skal søges i."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Start",
+          "description": "Hvornår det starter, på hele eller halve timer."
+        },
+        "end": {
+          "name": "Slut",
+          "description": "Hvornår det slutter, på hele eller halve timer."
+        },
+        "name": {
+          "name": "Navn",
+          "description": "Hvad det skal hedde på regningen og som takst. Valgfrit."
+        },
+        "percent_off": {
+          "name": "Procent rabat",
+          "description": "Hvor meget der trækkes fra prisen pr. kWh. 100, eller intet udfyldt, er gratis."
+        },
+        "price": {
+          "name": "Pris",
+          "description": "Hvad en kWh koster i disse timer, alt inklusive, i stedet for en procentsats."
+        },
+        "covers": {
+          "name": "Hvad det dækker",
+          "description": "Hele prisen pr. kWh, eller kun leverandørens energipris, når du stadig betaler nettarif og afgifter."
+        }
+      }
+    },
+    "remove_price_window": {
+      "name": "Fjern timer med en anden pris",
+      "description": "Glemmer timer, du har angivet, så de koster det, din aftale siger.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Den tarif, der skal søges i."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Start",
+          "description": "Starten på de timer, der skal glemmes."
+        }
+      }
+    },
+    "get_price_windows": {
+      "name": "Hent timer med en anden pris",
+      "description": "Viser de timer, du har angivet, både tidligere og kommende.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Den tarif, der skal søges i."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
     "get_prices": {
       "name": "Hent priser",
       "description": "Returnerer import- og eksportprisen for hvert tidsrum i et interval, over alle de revisioner, lageret rummer. For en tarif på en prisfeed stopper den, hvor priserne er offentliggjort, og siger det.",
@@ -2154,6 +2274,12 @@
         "custom": "Your own utility"
       }
     },
+    "price_window_covers": {
+      "options": {
+        "all": "Hele prisen",
+        "energy": "Kun energiprisen"
+      }
+    },
     "weekday": {
       "options": {
         "mon": "Mandag",
@@ -2212,6 +2338,8 @@
         "summary_last_bill": "Den sidste regning ville have været billigst på {plan}, {saving} mindre.",
         "year_yours": "Over de næste tolv måneder, rabatter medregnet, er din aftale den billigste.",
         "year_other": "Over de næste tolv måneder, rabatter medregnet, ville en typisk regning være billigst på {plan}, {saving} mindre.",
+        "free_hours": "Gratis timer",
+        "special_hours": "Særpris",
         "after_yours": "Når rabatterne ophører, er din aftale den billigste.",
         "after_other": "Når rabatterne ophører, er {plan} den billigste."
       }
@@ -2310,6 +2438,21 @@
     "bill_end_not_saved": {
       "message": "Der er ikke gemt en regning med den sidste dag."
     },
+    "price_window_overlap": {
+      "message": "Disse timer overlapper andre, du har angivet. Fjern dem først."
+    },
+    "price_window_half_hours": {
+      "message": "Brug en start og en slutning på hele eller halve timer."
+    },
+    "price_window_name": {
+      "message": "Din aftale har en takst med det navn. Vælg et andet navn."
+    },
+    "price_window_not_saved": {
+      "message": "Der er ikke gemt timer med den start."
+    },
+    "price_window_energy_price": {
+      "message": "En fast pris gælder hele kWh-prisen. Udelad prisen, eller lad den dække det hele."
+    },
     "no_solar_forecast": {
       "message": "Ingen solprognose fundet. Vælg en til dine solpaneler i indstillingerne for energidashboardet, og angiv en importmåler i indstillingerne."
     }
@@ -2326,6 +2469,14 @@
     "discount_ending": {
       "title": "En rabat er ved at slutte",
       "description": "Rabatten på {tariff} slutter den {date}. Prisen er derefter {price}. Tjek, om en anden tarif vil koste mindre."
+    },
+    "contract_ending": {
+      "title": "Din kontrakt er ved at slutte",
+      "description": "Din kontrakt for {tariff} slutter den {date}. Tjek, hvad din leverandør tager derefter, hvor langt varsel der kræves, og om en anden tarif vil koste mindre. Når du har fornyet eller skiftet, så ret datoen under Konfigurer."
+    },
+    "contract_ended": {
+      "title": "Din kontrakt er slut",
+      "description": "Din kontrakt for {tariff} sluttede den {date}, så dine priser kan være ændret. Hvis du har fornyet eller skiftet, så vælg den plan, du har nu, og ret eller ryd datoen under Konfigurer."
     },
     "meter_reused": {
       "title": "To energimålere bruger den samme sensor",
@@ -2561,6 +2712,80 @@
       "abort": {
         "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
+      }
+    }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Dagens billigste tid begyndte",
+      "description": "Kører, når dagens billigste periode begynder, ud fra priserne i din aftale. Intet skal sættes op.",
+      "fields": {
+        "duration": {
+          "name": "Længde",
+          "description": "Hvor lang perioden er, f.eks. 3 timer til opladning af en bil."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der bruges."
+        },
+        "utility": {
+          "name": "Forsyningens navn",
+          "description": "Hvilken af dine egne forsyninger, efter navn. Kun nødvendigt, hvis du har flere."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Dagens billigste tid sluttede",
+      "description": "Kører, når dagens billigste periode slutter.",
+      "fields": {
+        "duration": {
+          "name": "Længde",
+          "description": "Hvor lang perioden er, f.eks. 3 timer til opladning af en bil."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der bruges."
+        },
+        "utility": {
+          "name": "Forsyningens navn",
+          "description": "Hvilken af dine egne forsyninger, efter navn. Kun nødvendigt, hvis du har flere."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Dagens dyreste tid begyndte",
+      "description": "Kører, når dagens dyreste periode begynder.",
+      "fields": {
+        "duration": {
+          "name": "Længde",
+          "description": "Hvor lang perioden er, f.eks. 3 timer til opladning af en bil."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der bruges."
+        },
+        "utility": {
+          "name": "Forsyningens navn",
+          "description": "Hvilken af dine egne forsyninger, efter navn. Kun nødvendigt, hvis du har flere."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Dagens dyreste tid sluttede",
+      "description": "Kører, når dagens dyreste periode slutter.",
+      "fields": {
+        "duration": {
+          "name": "Længde",
+          "description": "Hvor lang perioden er, f.eks. 3 timer til opladning af en bil."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der bruges."
+        },
+        "utility": {
+          "name": "Forsyningens navn",
+          "description": "Hvilken af dine egne forsyninger, efter navn. Kun nødvendigt, hvis du har flere."
+        }
       }
     }
   }
