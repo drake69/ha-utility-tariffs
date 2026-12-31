@@ -6,6 +6,7 @@ from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.binary_sensor import BinarySensorEntity
+from homeassistant.core import callback
 from homeassistant.util import dt as dt_util
 
 from .const import CONF_WINDOW_MINUTES, DEFAULT_WINDOW_MINUTES, SERVICE_ELECTRICITY
@@ -16,6 +17,8 @@ from .info_sensor import info_binary_sensors
 from .off_peak import around, off_peak_stretches
 from .peak_sensor import add_peak_entity
 from .price_figures import export_moves
+from .price_windows import around as windows_around
+from .price_windows import saved_windows, window_row
 from .solar_forecast import solar_of
 from .solar_sensor import NONE, level_of, outlook_of
 from .windows import best_export_window, current_window
@@ -23,7 +26,7 @@ from .windows import best_export_window, current_window
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-    from utility_tariffs_lib.tariff import Window
+    from utility_tariffs_lib.tariff import OneOffPrice, Window
 
 PARALLEL_UPDATES = 0
 
@@ -45,6 +48,7 @@ async def async_setup_entry(
             add([BestExportActive(data)])
             if data.accountant is not None:
                 async_setup_solar_active(data, add)
+        async_setup_price_window(data, add)
         add(info_binary_sensors(data))
         add_peak_entity(data, add, "binary_sensor")
         if data.data.on_a_feed:  # only a published price can fall below zero
@@ -161,6 +165,46 @@ class OffPeak(TariffEntity, BinarySensorEntity):
             key: moment.isoformat() if moment else None
             for key, moment in zip(keys, self._around(), strict=True)
         }
+
+
+class PriceWindowActive(TariffEntity, BinarySensorEntity):
+    """On during hours a supplier announced at another price. It is there once one was stated."""
+
+    _attr_translation_key = "price_window_active"
+
+    def __init__(self, coordinator: TariffCoordinator) -> None:
+        super().__init__(coordinator, "price_window_active")
+
+    def _around(self) -> tuple[OneOffPrice | None, OneOffPrice | None]:
+        return windows_around(saved_windows(self.coordinator.fuel.options), dt_util.utcnow())
+
+    @property
+    def is_on(self) -> bool:
+        return self._around()[0] is not None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """The window under way and the one that follows, each as the actions show it."""
+        current, upcoming = self._around()
+        return {
+            "current": None if current is None else window_row(current),
+            "next": None if upcoming is None else window_row(upcoming),
+        }
+
+
+def async_setup_price_window(coordinator: TariffCoordinator, add: AddEntities) -> None:
+    """Add the entity now, or when the first window is stated."""
+    added = False
+
+    @callback
+    def look() -> None:
+        nonlocal added
+        if not added and saved_windows(coordinator.fuel.options):
+            added = True
+            add([PriceWindowActive(coordinator)])
+
+    look()
+    coordinator.fuel.async_on_unload(coordinator.async_add_listener(look))
 
 
 class NegativePrice(TariffEntity, BinarySensorEntity):

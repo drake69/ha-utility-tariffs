@@ -38,7 +38,6 @@ from utility_tariffs_lib.tariff import (
     marginal_prices,
     no_holidays,
     price_stats,
-    price_timeline,
 )
 from utility_tariffs_lib.tariffstore import StoreError
 
@@ -51,6 +50,8 @@ from .const import (
     CONF_PROVIDER,
     CONF_TARIFF,
     DOMAIN,
+    PART_NETWORK,
+    PART_SUPPLY,
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
 )
@@ -69,6 +70,7 @@ from .plan_memory import PastPlan
 from .plan_reader import FEED_PAST_DAYS, STORE_ERRORS, PlanReader, feed_names
 from .plan_repairs import FEED_HORIZON_DAYS, PRICES_LATE_HOUR, PlanRepairs
 from .price_rebuild import PriceRebuilder, revisions_since
+from .price_windows import Timeline, timeline_over, windowed, windows_of
 from .store import price_access, store_access
 
 if TYPE_CHECKING:
@@ -136,6 +138,7 @@ class TariffData:
     # The published prices of each series the plans of the recorded days read, to price the bills
     series: Mapping[str, Sequence[PriceSeries]] = field(default_factory=dict)
     network_slots: tuple[PriceSlot, ...] = ()  # of a pair, the network plan's own prices
+    part: str = ""  # which plan of a pair this is, once a pair is priced plan by plan
 
     @property
     def paired(self) -> bool:
@@ -464,14 +467,10 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
                                  past_plans, today)
         start, end = self._range(definition, today, feed=bool(names))
         try:
-            slots = await self.hass.async_add_executor_job(
-                price_timeline, revisions, start, end, runs, is_holiday
-            )
+            slots = await self._priced(revisions, timeline_over((start, end), runs, is_holiday))
         except StoreError:  # a year the store holds no holidays for
             holidays_known = False
-            slots = await self.hass.async_add_executor_job(
-                price_timeline, revisions, start, end, runs, no_holidays
-            )
+            slots = await self._priced(revisions, timeline_over((start, end), runs, no_holidays))
         network = slots
         pair, slots = await self._with_supply(today, (start, end), is_holiday, slots)
         classes = await self._day_classes(definition, is_holiday, today)
@@ -490,6 +489,14 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             series=runs,
             network_slots=network if pair else (),
         )
+
+    async def _priced(
+        self, revisions: Sequence[Revision], timeline: Timeline, part: str = "",
+    ) -> tuple[PriceSlot, ...]:
+        """The prices of one plan, with the hours its supplier announced at another price."""
+        paired = self.reader.supply_keys() is not None
+        windows = windows_of(self.fuel.options, part or (PART_NETWORK if paired else ""))
+        return await self.hass.async_add_executor_job(windowed, timeline, revisions, windows)
 
     async def _day_classes(
         self, definition: TariffDefinition, calendar: Callable[[date], bool], today: date
@@ -567,9 +574,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             return None, slots
         definition, priced_on = await self.reader.definition_on(keys, today)
         revisions = [Revision(today, definition), *await self.reader.later_revisions(today, keys)]
-        supply = await self.hass.async_add_executor_job(
-            price_timeline, revisions, span[0], span[1], {}, is_holiday
-        )
+        supply = await self._priced(revisions, timeline_over(span, {}, is_holiday), PART_SUPPLY)
         period = await self._period_revisions(definition, is_holiday, today, keys)
         return (
             SupplyPlan(

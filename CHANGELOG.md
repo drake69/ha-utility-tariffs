@@ -10,6 +10,7 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 **Upgrading**
 
 - Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+- This version needs tariff library 0.24.0. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more.
 
 **Added**
 
@@ -22,6 +23,7 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 - **Your charger, cars, hot water and heating in the picture** at the top of the electricity dashboard, live and as you play back the day. The charger shows which car is charging and how full each one is. An immersion or other electric water heater, and heat pumps and electric heaters, light up while they run and say what they draw. They come from the devices you chose. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#devices-in-the-picture).
 - **A notice when a standing charge is counted twice.** Home Assistant 2027.1 has fixed costs in the energy settings. Our import cost already has your standing charge in it, so a repair asks you to check a fixed cost for the same energy.
 - **Solar to spare.** Choose a solar forecast for your panels on the Energy dashboard, and a card shows what they will have to spare today and tomorrow, after what you usually use and what the battery takes. It says whether to use it now, use it later or sell it, from your own prices. **Best time to run something** counts the sun too. There are sensors for automations, and the action `get_solar_surplus` gives the best time for a load of any size. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#solar-to-spare).
+- **Free hours and other offers.** When your supplier announces hours that are free, cheaper or dearer, state them with the action `set_price_window`, by hand or from an automation. The price, the cheapest hours, the costs and the bill follow, and the bill shows what the offer was worth. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#free-hours-and-other-offers).
 - **When selling pays most.** On a plan with export prices by time of day, new sensors give the export band now, the next export price, and the best time to sell. They are off on a plan with one export price.
 - **Each plan of a pair by itself.** A home on a network plan and a supply plan has the band and the price of each, beside the two added.
 - **Two new kinds of device**: ventilation that is always on, and an internet box, network or server. Neither is told to switch off at the plug.

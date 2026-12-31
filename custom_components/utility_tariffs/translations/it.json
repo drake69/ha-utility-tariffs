@@ -1079,6 +1079,9 @@
       },
       "solar_surplus_active": {
         "name": "Eccedenza solare prevista"
+      },
+      "price_window_active": {
+        "name": "Ore a prezzo speciale"
       }
     },
     "number": {
@@ -1884,6 +1887,88 @@
         }
       }
     },
+    "set_price_window": {
+      "name": "Indica ore a un altro prezzo",
+      "description": "Indica ore in cui il tuo fornitore applica un prezzo diverso da quello del contratto: gratis, più basso o più alto. I prezzi, le ore più economiche, i costi e la bolletta ne tengono conto. Un periodo con lo stesso inizio viene sostituito.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa in cui cercare."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare: elettricità, gas o acqua. Elettricità se omesso."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Inizio",
+          "description": "Quando inizia, all'ora esatta o alla mezz'ora."
+        },
+        "end": {
+          "name": "Fine",
+          "description": "Quando finisce, all'ora esatta o alla mezz'ora."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "Come chiamarlo in bolletta e come fascia. Facoltativo."
+        },
+        "percent_off": {
+          "name": "Percentuale di sconto",
+          "description": "Quanto si toglie dal prezzo di un kWh. 100, o niente, vuol dire gratis."
+        },
+        "price": {
+          "name": "Prezzo",
+          "description": "Quanto costa un kWh in queste ore, tutto compreso, al posto di una percentuale."
+        },
+        "covers": {
+          "name": "Che cosa copre",
+          "description": "L'intero prezzo di un kWh, o solo l'energia del fornitore, quando paghi ancora la rete e le imposte."
+        }
+      }
+    },
+    "remove_price_window": {
+      "name": "Togli ore a un altro prezzo",
+      "description": "Dimentica ore che hai indicato, che tornano a costare quanto dice il contratto.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa in cui cercare."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare: elettricità, gas o acqua. Elettricità se omesso."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Inizio",
+          "description": "L'inizio delle ore da dimenticare."
+        }
+      }
+    },
+    "get_price_windows": {
+      "name": "Leggi le ore a un altro prezzo",
+      "description": "Elenca le ore che hai indicato, passate e future.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa in cui cercare."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare: elettricità, gas o acqua. Elettricità se omesso."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
     "get_prices": {
       "name": "Ottieni prezzi",
       "description": "Restituisce il prezzo di prelievo e di immissione di ogni intervallo di tempo in un periodo, su tutte le revisioni presenti nell'archivio. Per una tariffa con feed di prezzi si ferma dove i prezzi sono pubblicati, e lo segnala.",
@@ -2143,6 +2228,12 @@
         "custom": "Your own utility"
       }
     },
+    "price_window_covers": {
+      "options": {
+        "all": "L'intero prezzo",
+        "energy": "Solo l'energia"
+      }
+    },
     "weekday": {
       "options": {
         "mon": "Lunedì",
@@ -2201,6 +2292,8 @@
         "summary_last_bill": "L'ultima bolletta sarebbe stata più economica con {plan}, {saving} in meno.",
         "year_yours": "Nei prossimi dodici mesi, sconti inclusi, la tua offerta è la più economica.",
         "year_other": "Nei prossimi dodici mesi, sconti inclusi, una bolletta tipica sarebbe più economica con {plan}, {saving} in meno.",
+        "free_hours": "Ore gratuite",
+        "special_hours": "Prezzo speciale",
         "after_yours": "Quando gli sconti finiscono, la tua offerta è la più economica.",
         "after_other": "Quando gli sconti finiscono, {plan} è la più economica."
       }
@@ -2298,6 +2391,21 @@
     },
     "bill_end_not_saved": {
       "message": "Nessuna bolletta è salvata con quell'ultimo giorno."
+    },
+    "price_window_overlap": {
+      "message": "Queste ore si sovrappongono ad altre che hai indicato. Togli prima quelle."
+    },
+    "price_window_half_hours": {
+      "message": "Usa un inizio e una fine all'ora esatta o alla mezz'ora."
+    },
+    "price_window_name": {
+      "message": "Il tuo contratto ha una fascia con quel nome. Scegli un altro nome."
+    },
+    "price_window_not_saved": {
+      "message": "Nessuna ora è salvata con quell'inizio."
+    },
+    "price_window_energy_price": {
+      "message": "Un prezzo fisso vale per l'intero kWh. Togli il prezzo o lascia che copra tutto."
     },
     "no_solar_forecast": {
       "message": "Nessuna previsione solare trovata. Scegline una per i tuoi pannelli nelle impostazioni della plancia Energia e imposta un contatore di prelievo nelle opzioni."

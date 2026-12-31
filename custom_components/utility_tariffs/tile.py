@@ -16,7 +16,12 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import WindowSearch, find_window, price_level
+from utility_tariffs_lib.tariff import (
+    PriceSlot,
+    WindowSearch,
+    find_window,
+    price_level,
+)
 
 from .const import (
     CONF_BATTERY_CHARGE_ENERGY,
@@ -33,12 +38,15 @@ from .const import (
 from .cost_statistics import statistic_id
 from .dashboard import TABS
 from .forecast import percents_of, window_points
+from .price_windows import rows_ahead, usual
 from .priced import cost_window_now, saving_window_now
 from .solar_answer import job_times, solar_answer
 from .units import UNIT_ICONS, price_unit
 from .windows import end_of_tomorrow
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from homeassistant.core import HomeAssistant
 
     from .coordinator import TariffCoordinator, TariffData
@@ -84,7 +92,7 @@ def _midnight(data: TariffData, now: datetime) -> datetime:
 def _band_levels(data: TariffData, first: datetime) -> dict[str, str]:
     """Low, mid or high for each band of fixed prices: the cheapest and the dearest stand out."""
     prices: dict[str, Decimal] = {}
-    for slot in data.slots:
+    for slot in usual(data.slots):
         if slot.end > first:
             prices.setdefault(slot.import_band, slot.import_price)
     if len(set(prices.values())) < 2:
@@ -94,6 +102,14 @@ def _band_levels(data: TariffData, first: datetime) -> dict[str, str]:
         band: "low" if price == low else "high" if price == high else "mid"
         for band, price in prices.items()
     }
+
+
+def _window_level(slot: PriceSlot, slots: Sequence[PriceSlot]) -> str:
+    """The level of hours announced at another price, against the plan's own prices."""
+    prices = [one.import_price for one in usual(slots)]
+    if not prices or min(prices) < slot.import_price < max(prices):
+        return "mid"
+    return "low" if slot.import_price <= min(prices) else "high"
 
 
 def price_rows(coordinator: TariffCoordinator, now: datetime) -> list[dict[str, Any]]:
@@ -115,7 +131,7 @@ def price_rows(coordinator: TariffCoordinator, now: datetime) -> list[dict[str, 
         if points is not None:
             level = str(price_level(slot.import_price, points, percents.low, percents.high))
         else:
-            level = bands.get(slot.import_band, "mid")
+            level = bands.get(slot.import_band) or _window_level(slot, data.slots)
         rows.append({
             "start": max(slot.start, first).isoformat(),
             "end": min(slot.end, limit).isoformat(),
@@ -246,6 +262,7 @@ def tile_of(hass: HomeAssistant, coordinator: TariffCoordinator) -> dict[str, An
         "cost_today": _cost_today(coordinator),
         "best_times": _best_times(coordinator, now) if electricity else [],
         "solar": solar_answer(coordinator),
+        "offers": rows_ahead(coordinator, now),
         "saved_today": _saved_today(coordinator),
         "cheaper": _cheaper(coordinator),
     }

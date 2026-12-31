@@ -191,6 +191,12 @@
         "state": {
           "on": "mdi:white-balance-sunny"
         }
+      },
+      "price_window_active": {
+        "default": "mdi:tag-outline",
+        "state": {
+          "on": "mdi:tag-heart"
+        }
       }
     },
     "number": {

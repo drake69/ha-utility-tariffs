@@ -1079,6 +1079,9 @@
       },
       "solar_surplus_active": {
         "name": "Soloverskud ventes"
+      },
+      "price_window_active": {
+        "name": "Timer med særpris"
       }
     },
     "number": {
@@ -1884,6 +1887,88 @@
         }
       }
     },
+    "set_price_window": {
+      "name": "Angiv timer med en anden pris",
+      "description": "Angiver timer, hvor din leverandør tager en anden pris end din aftale: gratis, billigere eller dyrere. Priserne, de billigste timer, udgifterne og regningen følger med. En periode med samme start erstattes.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Den tarif, der skal søges i."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Start",
+          "description": "Hvornår det starter, på hele eller halve timer."
+        },
+        "end": {
+          "name": "Slut",
+          "description": "Hvornår det slutter, på hele eller halve timer."
+        },
+        "name": {
+          "name": "Navn",
+          "description": "Hvad det skal hedde på regningen og som takst. Valgfrit."
+        },
+        "percent_off": {
+          "name": "Procent rabat",
+          "description": "Hvor meget der trækkes fra prisen pr. kWh. 100, eller intet udfyldt, er gratis."
+        },
+        "price": {
+          "name": "Pris",
+          "description": "Hvad en kWh koster i disse timer, alt inklusive, i stedet for en procentsats."
+        },
+        "covers": {
+          "name": "Hvad det dækker",
+          "description": "Hele prisen pr. kWh, eller kun leverandørens energipris, når du stadig betaler nettarif og afgifter."
+        }
+      }
+    },
+    "remove_price_window": {
+      "name": "Fjern timer med en anden pris",
+      "description": "Glemmer timer, du har angivet, så de koster det, din aftale siger.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Den tarif, der skal søges i."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Start",
+          "description": "Starten på de timer, der skal glemmes."
+        }
+      }
+    },
+    "get_price_windows": {
+      "name": "Hent timer med en anden pris",
+      "description": "Viser de timer, du har angivet, både tidligere og kommende.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Den tarif, der skal søges i."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
     "get_prices": {
       "name": "Hent priser",
       "description": "Returnerer import- og eksportprisen for hvert tidsrum i et interval, over alle de revisioner, lageret rummer. For en tarif på en prisfeed stopper den, hvor priserne er offentliggjort, og siger det.",
@@ -2143,6 +2228,12 @@
         "custom": "Your own utility"
       }
     },
+    "price_window_covers": {
+      "options": {
+        "all": "Hele prisen",
+        "energy": "Kun energiprisen"
+      }
+    },
     "weekday": {
       "options": {
         "mon": "Mandag",
@@ -2201,6 +2292,8 @@
         "summary_last_bill": "Den sidste regning ville have været billigst på {plan}, {saving} mindre.",
         "year_yours": "Over de næste tolv måneder, rabatter medregnet, er din aftale den billigste.",
         "year_other": "Over de næste tolv måneder, rabatter medregnet, ville en typisk regning være billigst på {plan}, {saving} mindre.",
+        "free_hours": "Gratis timer",
+        "special_hours": "Særpris",
         "after_yours": "Når rabatterne ophører, er din aftale den billigste.",
         "after_other": "Når rabatterne ophører, er {plan} den billigste."
       }
@@ -2298,6 +2391,21 @@
     },
     "bill_end_not_saved": {
       "message": "Der er ikke gemt en regning med den sidste dag."
+    },
+    "price_window_overlap": {
+      "message": "Disse timer overlapper andre, du har angivet. Fjern dem først."
+    },
+    "price_window_half_hours": {
+      "message": "Brug en start og en slutning på hele eller halve timer."
+    },
+    "price_window_name": {
+      "message": "Din aftale har en takst med det navn. Vælg et andet navn."
+    },
+    "price_window_not_saved": {
+      "message": "Der er ikke gemt timer med den start."
+    },
+    "price_window_energy_price": {
+      "message": "En fast pris gælder hele kWh-prisen. Udelad prisen, eller lad den dække det hele."
     },
     "no_solar_forecast": {
       "message": "Ingen solprognose fundet. Vælg en til dine solpaneler i indstillingerne for energidashboardet, og angiv en importmåler i indstillingerne."

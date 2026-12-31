@@ -68,6 +68,7 @@ Object.assign(WORDS.en, {
   way_always_on: "Trim what is always on", way_always_on_note: "The home rarely drops below {watts} W. Every {per} W less saves this much.",
   way_move_load: "Move a tenth of dear use to the cheapest rate", way_move_load_note: "{dear} kWh a month is bought at the dearer rates. This is worth it for moving {moved} kWh.",
   estimate_title: "What a bill would be", estimate_note: "An estimate for a typical use of {amount}, not from a meter.",
+  offers_title: "Hours at another price", offers_now: "Now, until {end}", offers_span: "{start} to {end}", offers_free: "Free", offers_off: "{percent} off", offers_energy: "{terms}, on the energy only", offers_note: "Stated with the action Set hours at another price. The prices, the costs and the bill count them.",
   unset_title: "More you can turn on", unset_intro: "Choose a sensor for each meter and more of this dashboard fills in.", unset_export: "Energy exported to the grid shows what selling paid you.", unset_house: "Energy used by the whole home shows what solar and a battery saved.",
   unset_battery_discharge: "Energy taken out of the battery splits the saving between solar and the battery.", unset_battery_charge: "Energy put into the battery makes that split exact.", unset_fits: "This looks right: {sensors}.", unset_none: "No sensor here looks right.", open_settings: "Open the settings",
   bill_feed: "Too many of the prices for this bill are not published yet. It appears here when they are.",
@@ -363,6 +364,25 @@ function bestCard(view, count, more) {
 function solarCard(view, more) {
   const body = view.st.old ? "" : solarBody(view);
   return body && card(view.say("solar_title"), body, more ? { more: view.say("see_more"), page: "prices" } : {});
+}
+
+/* Hours the supplier announced at another price, under way or to come. The bill has those gone by. */
+function offersCard(view) {
+  const { voice, st } = view, offers = view.tile.offers;
+  if (!offers?.length || st.old || st.at !== null) return "";
+  const when = ({ start, end }) => {
+    const from = Date.parse(start), to = voice.clock(Date.parse(end)), day = voice.local(from).day;
+    if (from <= st.now) return view.say("offers_now", { end: to });
+    const span = view.say("offers_span", { start: voice.clock(from), end: to });
+    if (day === voice.local(st.now).day) return span;
+    return day === voice.local(st.now + 24 * HOUR).day ? view.say("when_tomorrow", { time: span }) : `${voice.day(from)}, ${span}`;
+  };
+  const terms = (offer) => {
+    if (offer.price !== null) return voice.price(offer.price);
+    const off = offer.percent_off === 100 ? view.say("offers_free") : view.say("offers_off", { percent: `${voice.number(offer.percent_off)}%` });
+    return offer.covers === "energy" ? view.say("offers_energy", { terms: off }) : off;
+  };
+  return card(view.say("offers_title"), `${rowsOf(offers.map((offer) => [offer.name, when(offer), terms(offer)]))}${view.note("offers_note")}`);
 }
 
 function billSoFarCard(view) {
@@ -905,8 +925,8 @@ function usesCards(view) {
 }
 
 const DRAW = {
-  overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), solarCard(view, true), bestCard(view, 3, true), topDevicesCard(view)) + unsetCard(view),
-  prices: (view) => grid(priceCard(view, true), solarCard(view, false), bestCard(view, 5, false), ratesCard(view), changesCard(view)),
+  overview: (view) => grid(priceCard(view, false), todayCard(view), billSoFarCard(view), estimateCard(view), offersCard(view), solarCard(view, true), bestCard(view, 3, true), topDevicesCard(view)) + unsetCard(view),
+  prices: (view) => grid(priceCard(view, true), offersCard(view), solarCard(view, false), bestCard(view, 5, false), ratesCard(view), changesCard(view)),
   home: (view) => grid(devicesCard(view), deviceWaysCard(view), savedCard(view), sourcesCard(view), savedDaysCard(view), useCard(view), todayCard(view, false), heatCard(view)) + unsetCard(view),
   bills: (view) => dateAsk(view) + loose(stackOf(linesCard(view), datesCard(view)), stackOf(daysCard(view), stackCard(view))),
   plan: (view) => loose(stackOf(ranksCard(view), waysCard(view)), switchCard(view)),
