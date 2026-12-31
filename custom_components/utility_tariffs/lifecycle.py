@@ -45,6 +45,7 @@ from .migrate import async_merge_entries
 from .plan_memory import counted_since
 from .plan_ranker import PlanRanker
 from .services import async_register_services
+from .slot_length import use_slot_seconds
 from .strategy import async_register_strategy, async_remove_resource
 from .units import MAX_RISE_PER_HOUR
 from .use_setup import SetupStore
@@ -162,6 +163,7 @@ async def _async_start_accounting(
     entry.async_on_unload(store.save_on_stop())
     entry.async_on_unload(accountant.clear_issue)
     coordinator.accountant = accountant
+    _async_keep_slot_length(entry, coordinator, store)
     if fuel.service != SERVICE_CUSTOM:  # no store plans, and no Energy dashboard costs
         _async_keep_comparisons(hass, entry, coordinator)
     entry.async_create_background_task(
@@ -169,6 +171,20 @@ async def _async_start_accounting(
     )
     if not accountant.live:
         entry.async_on_unload(_async_follow_history(hass, entry, coordinator, accountant))
+
+
+@callback
+def _async_keep_slot_length(
+    entry: TariffConfigEntry, coordinator: TariffCoordinator, store: EnergyStore
+) -> None:
+    """Keep the use as finely as the plan is billed, also when its prices start to change faster."""
+
+    @callback
+    def look() -> None:
+        store.history.slot_seconds = use_slot_seconds(coordinator.data)
+
+    look()
+    entry.async_on_unload(coordinator.async_add_listener(look))
 
 
 def _async_keep_comparisons(

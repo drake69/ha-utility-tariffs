@@ -214,6 +214,18 @@ def test_rounded_parts_add_up_to_the_whole() -> None:
     assert to_cents({}, 0.0) == {}
 
 
+def test_a_day_kept_by_the_quarter_hour_is_priced_by_its_quarters() -> None:
+    day = SlotDay(DAY, DUBLIN, slot_seconds=900)
+    day.flows["import"][40:44] = day.loads["house"][40:44] = [1.0, 2.0, 0.0, 0.0]
+    prices: list[float | None] = [0.1, 0.4] * 48
+
+    found = _priced(day, DayPrices(prices, prices))
+
+    cell = found.cells[10]
+    assert (cell.hour, cell.share) == (_at(10), 1.0)
+    assert cell.home.total_cost == pytest.approx(0.1 + 2 * 0.4)
+
+
 @pytest.mark.parametrize("seed", range(25))
 def test_no_money_is_made_or_lost(seed: int) -> None:
     """Whatever the meters say, what was bought is what the home cost, holds and sold."""

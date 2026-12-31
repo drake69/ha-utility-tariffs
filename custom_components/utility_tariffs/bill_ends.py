@@ -21,6 +21,7 @@ from .bill_check import difference
 from .bill_period import bill_bounds, period_rules
 from .const import CONF_BILL_ENDS
 from .plan_ranker import WHOLE_BILL
+from .slot_length import half_hours_of
 
 if TYPE_CHECKING:
     from utility_tariffs_lib.tariff import RevisedBill
@@ -147,7 +148,7 @@ def priced_to(
         "total": round(float(bill.total), 2) if bill is not None and held else None,
         "coverage": 0.0 if bill is None else round(bill.coverage, 3),
         "whole": bill is not None and bill.coverage >= WHOLE_BILL,
-        "waiting": 0 if bill is None else len(bill.unpriced),
+        "waiting": 0 if bill is None else half_hours_of(bill.unpriced),
         "billed": billed,
         **against_meters(bill, billed),
     }

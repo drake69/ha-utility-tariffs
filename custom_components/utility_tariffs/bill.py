@@ -28,6 +28,7 @@ from .bill_period import bill_starts, plan_rules
 from .const import CONF_BILL_MONTHS, CONF_BILL_START_DAY, CONF_BILL_START_MONTH
 from .coordinator import TariffData
 from .plan_memory import plans_between
+from .slot_length import half_hours_of
 
 # A price is a difference of two bills, so it is exact only to about a millionth.
 PRICE_PLACES = 6
@@ -40,7 +41,7 @@ MAX_WAITING = 48
 
 def is_priced(bill: PeriodBill | RevisedBill) -> bool:
     """Whether enough of a bill has a price for its total to be worth showing."""
-    return len(bill.unpriced) <= MAX_WAITING
+    return half_hours_of(bill.unpriced) <= MAX_WAITING
 
 
 def waiting_attributes(data: TariffData, waiting: int) -> dict[str, Any]:

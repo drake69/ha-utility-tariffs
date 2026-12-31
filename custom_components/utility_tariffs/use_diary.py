@@ -20,6 +20,7 @@ from homeassistant.core import State
 from homeassistant.helpers.recorder import get_instance
 from homeassistant.util import dt as dt_util
 from homeassistant.util.unit_conversion import TemperatureConverter, VolumeConverter
+from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 from utility_tariffs_lib.tariff.slots import local_midnight
 
 from .board import home_of
@@ -141,7 +142,8 @@ def _slots(home: Home, asked: Asked) -> list[Slot]:
         return []
     first, today = (at.astimezone(asked.zone).date() for at in (asked.since, asked.now))
     pricer, found = DayPricer(home.history, home.data, home.options, today), []
-    for day in home.history.between(first, today):
+    for held in home.history.between(first, today):
+        day = held.by_slots_of(SLOT_SECONDS)
         begin = day.start.astimezone(timezone.utc)
         rows = zip(day.flows["import"], pricer.prices(day).paid, day.seconds, strict=True)
         found += [

@@ -1,10 +1,10 @@
 """What the energy the meters counted cost, hour by hour, for the Energy dashboard.
 
-Each half hour of recorded energy is priced at the all-in price in force at its start, the same
-price the Import and Export price sensors show. The standing charge is spread evenly over the
-half hours of every recorded day, so the running total follows the bill. A demand charge is not
-a price per kWh and is not in an hour's figure. On a tier table the import energy is priced by the
-block each kWh fell in, counted from the first day of the bill period (`TierBasis`).
+Each slot of recorded energy, a half hour or a quarter hour, is priced at the all-in price in force
+at its start, the same price the Import and Export price sensors show. The standing charge is
+spread evenly over the slots of every recorded day, so the running total follows the bill. A demand
+charge is not a price per kWh and is not in an hour's figure. On a tier table the import energy is
+priced by the block each kWh fell in, counted from the first day of the bill period (`TierBasis`).
 
 Pure Python: no Home Assistant import.
 """
@@ -20,10 +20,8 @@ from functools import cached_property
 from typing import Literal
 
 from utility_tariffs_lib.tariff import PriceSlot, PriceStep, SlotDay
-from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 
 HOUR = timedelta(hours=1)
-_SLOT = timedelta(seconds=SLOT_SECONDS)
 Flow = Literal["import", "export"]
 
 
@@ -69,7 +67,7 @@ def hourly_costs(days: Iterable[SlotDay], flow: Flow, basis: CostBasis) -> list[
     totals: dict[datetime, float] = {}
     count = _Count(basis.tiers) if flow == "import" and basis.tiers else None
     for day in days:
-        for moment, amount in _half_hours(day, flow, basis, count):
+        for moment, amount in _slot_costs(day, flow, basis, count):
             hour = moment.replace(minute=0, second=0, microsecond=0)
             totals[hour] = totals.get(hour, 0.0) + amount
     return [
@@ -82,10 +80,10 @@ def unpriced_kwh(days: Iterable[SlotDay], flow: Flow, basis: CostBasis) -> float
     total = 0.0
     for day in days:
         series = day.flows[flow]
-        begin = day.start.astimezone(timezone.utc)
+        begin, length = _start_and_length(day)
         for index in range(day.slot_count):
-            moment = begin + _SLOT * index
-            if moment + _SLOT > basis.until:
+            moment = begin + length * index
+            if moment + length > basis.until:
                 break
             if series[index] and _price_at(moment, basis.prices, basis.starts) is None:
                 total += series[index]
@@ -97,7 +95,7 @@ def export_credit(days: Iterable[SlotDay], basis: CostBasis) -> float:
 
     A half hour with no price held earns nothing here, as in the hourly statistic.
     """
-    return sum(amount for day in days for _, amount in _half_hours(day, "export", basis))
+    return sum(amount for day in days for _, amount in _slot_costs(day, "export", basis))
 
 
 class _Count:
@@ -139,24 +137,28 @@ def step_cost(steps: Sequence[PriceStep], before: float, kwh: float) -> float:
     return total
 
 
-def _half_hours(
+def _slot_costs(
     day: SlotDay, flow: Flow, basis: CostBasis, count: _Count | None = None
 ) -> Iterator[tuple[datetime, float]]:
-    """Each finished half hour of *day* with its cost."""
+    """Each finished slot of *day* with its cost."""
     if count is not None:
         count.enter(day.day)
     series = day.flows[flow]
     share = float(basis.standing_per_day) / day.slot_count if flow == "import" else 0.0
-    begin = day.start.astimezone(timezone.utc)
+    begin, length = _start_and_length(day)
     for index in range(day.slot_count):
-        moment = begin + _SLOT * index
-        if moment + _SLOT > basis.until:
+        moment = begin + length * index
+        if moment + length > basis.until:
             return
         slot = _price_at(moment, basis.prices, basis.starts)
         if count is not None:
             yield moment, share + count.cost(moment, series[index], slot)
         else:
             yield moment, share + _energy_cost(series[index], slot, flow)
+
+
+def _start_and_length(day: SlotDay) -> tuple[datetime, timedelta]:
+    return day.start.astimezone(timezone.utc), timedelta(seconds=day.slot_seconds)
 
 
 def _price_at(

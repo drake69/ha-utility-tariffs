@@ -27,7 +27,6 @@ from utility_tariffs_lib.tariff import (
     priced_by_usage,
     series_names,
 )
-from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 
 from .bill_period import bill_bounds
 from .coordinator import TariffData
@@ -35,7 +34,6 @@ from .cost_hours import step_cost
 from .device_costs import DayPrices
 from .in_force import in_force
 
-_SLOT = timedelta(seconds=SLOT_SECONDS)
 _MONTH = timedelta(days=31)
 
 
@@ -84,8 +82,7 @@ class DayPricer:
 
     def sold(self, day: SlotDay) -> list[float]:
         """What one more kWh sold in each half hour paid. 0 where the plan pays nothing."""
-        begin = day.start.astimezone(timezone.utc)
-        moments = [begin + _SLOT * index for index in range(day.slot_count)]
+        moments = _moments(day)
         paid = [0.0] * day.slot_count
         for plan in in_force(self.data, self.options, day.day, self.today):
             starts, slots = self._curve(*plan.on(day.day), day)
@@ -98,8 +95,7 @@ class DayPricer:
         self, definition: TariffDefinition, rules: PeriodRules, day: SlotDay, count: tuple[int, str]
     ) -> list[float | None]:
         starts, slots = self._curve(definition, rules, day)
-        begin = day.start.astimezone(timezone.utc)
-        moments = [begin + _SLOT * index for index in range(day.slot_count)]
+        moments = _moments(day)
         flat = [_price_at(moment, starts, slots) for moment in moments]
         if not _stepped(definition):
             return flat
@@ -164,6 +160,12 @@ class DayPricer:
 
 def _stepped(definition: TariffDefinition) -> bool:
     return priced_by_usage(definition.total) and not series_names(definition)
+
+
+def _moments(day: SlotDay) -> list[datetime]:
+    """The start of each slot of *day*."""
+    begin, length = day.start.astimezone(timezone.utc), timedelta(seconds=day.slot_seconds)
+    return [begin + length * index for index in range(day.slot_count)]
 
 
 def _series(day: SlotDay, name: str) -> Sequence[float]:

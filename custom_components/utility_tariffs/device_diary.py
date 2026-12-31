@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.const import UnitOfTemperature
 from homeassistant.util import dt as dt_util
+from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 from utility_tariffs_lib.tariff.slots import local_midnight
 
 from .board import home_of
@@ -124,7 +125,8 @@ def past_prices(home: Home, now: datetime) -> dict[datetime, Price]:
     the home sold in it."""
     today = now.astimezone(home.data.definition.timezone).date()
     pricer, found = DayPricer(home.history, home.data, home.options, today), {}
-    for day in home.history.between(today - timedelta(days=RUN_DAYS), today):
+    for held in home.history.between(today - timedelta(days=RUN_DAYS), today):
+        day = held.by_slots_of(SLOT_SECONDS)
         begin = day.start.astimezone(timezone.utc)
         rows = zip(pricer.prices(day).paid, pricer.sold(day), day.flows["export"], strict=True)
         for index, (paid, sold, spare) in enumerate(rows):
