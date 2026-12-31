@@ -515,6 +515,8 @@ function scale(top, y, word) {
 const moneyScale = (voice) => (v, step) => voice.money(v, step >= 1 ? 0 : 2);
 
 const READ_CSS = `
+/* A chart grows with its card, text and all, so it stops before its amounts are larger than a heading. */
+.chart,.read{box-sizing:border-box;width:100%;max-width:560px;margin-inline:auto}
 .read{position:relative;cursor:pointer;touch-action:pan-y}.read:focus-visible{outline:3px solid #2f8fd6;outline-offset:4px;border-radius:4px}
 .tip{position:absolute;z-index:2;max-width:100%;width:max-content;padding:5px 10px;border-radius:8px;background:var(--primary-text-color,#16202b);color:var(--card-background-color,#fff);font-size:15px;line-height:20px;font-weight:600;pointer-events:none;box-sizing:border-box;white-space:pre-line}
 path.hit{stroke:var(--primary-text-color,#16202b);stroke-width:2;paint-order:stroke}i.hit{outline:2px solid var(--primary-text-color,#16202b)}`;

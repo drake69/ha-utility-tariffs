@@ -1019,7 +1019,7 @@ nav button[aria-current=page],.overs button[aria-pressed=true]{border-color:tran
 nav button{min-height:68px;border-radius:12px;font-size:15px}.overs{display:flex;flex-wrap:wrap;gap:6px}.overs button{padding:0 6px;font-size:15px}.overs button:disabled{border-style:dashed;color:var(--utt-soft)}
 .needs{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border:1px solid #e0a526;border-radius:12px;background:var(--utt-card);text-align:left}.needs svg{flex:none}.needs span{flex:1}
 .needs:hover,.more:hover,.step:hover:enabled,nav button:hover:not([aria-current]){background:rgba(127,140,155,.14)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px;align-items:stretch}.grid.loose{align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(max(360px,45%),100%),1fr));gap:16px;align-items:stretch}.grid.loose{align-items:start}
 #ranks{display:none}.col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .card{display:flex;flex-direction:column;gap:14px;min-width:0;padding:18px 20px 20px;border:1px solid var(--utt-line);border-radius:12px;background:var(--utt-card)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -1071,10 +1071,13 @@ details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-wei
 .phone .wrap{padding:0 0 28px}.phone .banner{border-radius:0}.phone .wrap>.body{padding:0 16px}.body{display:flex;flex-direction:column;gap:16px}
 .phone .words{left:20px;top:12px}.phone .lead{font-size:17px;line-height:22px}.phone .big{font-size:42px}.phone .unit{font-size:18px}.phone .flowrow{font-size:16px;line-height:23px;max-width:74%}.phone .until{font-size:15px}
 .phone .foot{gap:4px 8px;padding:6px 20px}.phone .stats{flex:1 1 100%;gap:8px}.phone .stat{flex:1 1 0}.phone .stat .l{font-size:13.5px}.phone .stat .v{font-size:19px;line-height:24px}
-.phone nav{gap:5px}.phone nav button{padding:0 4px;font-size:15px}.phone .card{padding:16px 16px 18px}.phone .chart{font-size:14.5px}.phone table{font-size:15px}.phone .falls .fall>span:first-child{width:96px}
+.phone nav{gap:5px}.phone nav button{padding:0 4px;font-size:15px}.phone .card{padding:16px 16px 18px}.phone .chart,.tablet .chart{font-size:14.5px}.phone table,.tablet table{font-size:15px}.phone .falls .fall>span:first-child{width:96px}
 .flow{animation:flow 1.6s linear infinite}.flow.out{animation-direction:reverse}
 @keyframes flow{to{stroke-dashoffset:-10}}
 @media (prefers-reduced-motion:reduce){.flow{animation:none}}${READ_CSS}${DEVICES_CSS}${USES_CSS}`;
+
+/* On a tablet two cards are side by side, each about as wide as on a phone. */
+const sizeOf = (width) => (width < 700 ? "phone" : width >= 800 && width < 944 ? "tablet" : "");
 
 class TariffDashboard extends HTMLElement {
   constructor() {
@@ -1525,7 +1528,7 @@ class TariffDashboard extends HTMLElement {
     const back = this.read.keep();
     const day = record.of(tile, new Voice(hass, tile));
     if (day && this.at !== null && this.at < day.first) { this.stop(); this.at = null; } // midnight passed
-    const st = moment(story(tile, hass, this.at), hass, day, drawnOf(tile), powerSensorsOf(tile)), view = new View(this, tile, st), phone = (this.width || 1200) < 700;
+    const st = moment(story(tile, hass, this.at), hass, day, drawnOf(tile), powerSensorsOf(tile)), view = new View(this, tile, st), phone = sizeOf(this.width || 1200) === "phone";
     const pages = !st.electricity ? [] : st.metered ? PAGES : ["overview", "prices"], page = pages.includes(this.page) ? this.page : "overview";
     const stops = page === "overview" && st.known && st.electricity && !st.tile.late && st.hours.some((v) => v !== null) ? momentsOf(hass, day) : [], shown = [page, phone ? this.width || 390 : Math.min((this.width || 1200) - 48, 1152), stops.length], top = banner(view, ...shown);
     this.shown = shown;
@@ -1545,7 +1548,7 @@ class TariffDashboard extends HTMLElement {
     const replay = stops.length ? `<div class="replay"><button type="button" data-do="play" aria-label="${view.text(this.playing ? "pause" : "replay")}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="${this.playing ? "M6 4h4v14H6zM13 4h4v14h-4z" : "M6 3l12 8-12 8z"}"/></svg></button><span>${esc(st.voice.clock(day ? stops[0] : stops[0] - HOUR))}</span><input type="range" data-do="slide" min="0" max="${stops.length}" step="1" value="${index}" aria-label="${view.text("replay")}" aria-valuetext="${esc(`${st.voice.clock(st.shown)}, ${st.big} ${st.unit}`)}"><span class="clock">${esc(clock)}</span></div>` : "";
     const nav = pages.length > 1 ? `<nav aria-label="${view.text("pages")}">${pages.map((key) => `<button type="button" data-do="page" data-v="${key}" ${key === page ? 'aria-current="page"' : ""}>${pageIcon(key)}<span>${view.text(phone && key === "home" ? "page_home_short" : `page_${key}`)}</span></button>`).join("")}</nav>` : "";
     const held = root.activeElement, mark = held?.id ? `#${CSS_.escape(held.id)}` : held?.dataset.do ? `[data-do="${held.dataset.do}"]${held.dataset.v === undefined ? "" : `[data-v="${CSS_.escape(held.dataset.v)}"]`}` : held?.matches?.("summary") ? `[data-key="${held.parentElement.dataset.key}"] > summary` : null;
-    root.innerHTML = `<style>${CSS}${POWER_CSS}${SOLAR_CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="${top.h === null ? "" : `height:${top.h}px`}">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
+    root.innerHTML = `<style>${CSS}${POWER_CSS}${SOLAR_CSS}</style><div class="${sizeOf(this.width || 1200)}"><div class="wrap"><div class="banner"><div class="view" style="${top.h === null ? "" : `height:${top.h}px`}">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
     this.unfold();
     if (mark) root.querySelector(mark)?.focus({ preventScroll: true });
     back();
@@ -1604,4 +1607,4 @@ if (typeof document !== "undefined") {
   const again = setInterval(() => { define(); if (++tries > 300) clearInterval(again); }, 100);
 }
 
-export { View, DRAW, boards, devices, freshDevices, freshDates, bannerWords, rangeOf, rangeNote, TariffDashboard, DashboardEditor };
+export { View, DRAW, boards, devices, freshDevices, freshDates, bannerWords, rangeOf, rangeNote, sizeOf, TariffDashboard, DashboardEditor };
