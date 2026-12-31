@@ -2,6 +2,7 @@
   "electricity": "Elettricità",
   "gas": "Gas",
   "water": "Acqua",
+  "heating": "Riscaldamento",
   "costing": "{name} ti sta costando",
   "earning": "{name} ti sta rendendo",
   "cost_at": "Dalle {from} alle {to} hai speso",

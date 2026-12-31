@@ -921,7 +921,7 @@ function rangeNote(view) {
 
 function ranksCard(view) {
   const { voice } = view, range = rangeOf(view);
-  if (!range) return view.board && view.st.known && view.tile.service !== "water" && view.tile.service !== "custom" ? card(view.say("ranks_title"), view.note(view.board.comparing ? "ranks_soon" : "no_ranks")) : "";
+  if (!range) return view.board && view.st.known && !["water", "heating", "custom"].includes(view.tile.service) ? card(view.say("ranks_title"), view.note(view.board.comparing ? "ranks_soon" : "no_ranks")) : "";
   const { mine } = rivals(range), top = Math.max(0.01, ...range.plans.map((plan) => plan.bill));
   const rows = range.plans.map((plan) => {
     const gap = plan.bill - mine.bill, name = plan.yours ? view.say("your_plan_named", { plan: view.tile.title }) : plan.name;

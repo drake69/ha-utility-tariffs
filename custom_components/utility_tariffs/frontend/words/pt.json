@@ -2,6 +2,7 @@
   "electricity": "Eletricidade",
   "gas": "Gás",
   "water": "Água",
+  "heating": "Aquecimento",
   "costing": "{name} está a custar-lhe",
   "earning": "{name} está a render-lhe",
   "cost_at": "Das {from} às {to} custou-lhe",

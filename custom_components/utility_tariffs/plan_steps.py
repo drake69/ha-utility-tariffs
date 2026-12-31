@@ -45,6 +45,7 @@ from .const import (
     PRICE_UNITS,
     SERVICE_ELECTRICITY,
     SERVICE_GAS,
+    SERVICE_HEATING,
     SERVICE_WATER,
 )
 from .country_reason import PAIRED, reason_for
@@ -90,6 +91,17 @@ def service_data(service: str) -> dict[str, str]:
 def entry_data(plan: dict[str, Any], service: str, title: str, key: str) -> dict[str, Any]:
     """What an entry stores for a plan. The key fixes its entity ids, so a new plan keeps them."""
     return {**plan, **service_data(service), CONF_NAME: title, CONF_ENTITY_KEY: key}
+
+
+async def heating_offered(hass: HomeAssistant) -> bool:
+    """Whether the store holds district heating plans for the home's country. Few countries
+    publish them, so heating is offered only there."""
+    try:
+        rows = await store_access(hass, SERVICE_HEATING).async_countries()
+    except STORE_ERRORS:
+        return False
+    row = rows.get(hass.config.country or "", {})
+    return "path" in row and row.get("tariffs") != 0
 
 
 @dataclass(frozen=True)

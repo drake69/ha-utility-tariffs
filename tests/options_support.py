@@ -11,6 +11,7 @@ WAY = {
     "bills": (),
     "meters_gas": (),
     "meters_water": (),
+    "meters_heating": (),
     "windows": ("plan_menu",),
     "export": ("plan_menu",),
     "country": ("plan_menu",),
@@ -19,7 +20,7 @@ WAY = {
     "battery": ("meters_menu",),
     "payback": ("meters_menu",),
 }
-SERVICE_OF = {"meters_gas": "gas", "meters_water": "water"}
+SERVICE_OF = {"meters_gas": "gas", "meters_water": "water", "meters_heating": "heating"}
 
 
 async def open_menu(hass: HomeAssistant, entry_id: str) -> dict[str, Any]:

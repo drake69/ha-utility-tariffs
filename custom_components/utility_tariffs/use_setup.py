@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any
 from homeassistant.helpers import entity_registry
 from homeassistant.helpers.storage import Store
 
-from .const import DOMAIN, SERVICE_CUSTOM, SERVICE_GAS, SERVICE_WATER
+from .const import DOMAIN, SERVICE_CUSTOM, SERVICE_GAS, SERVICE_HEATING, SERVICE_WATER
 from .device_groups import Grouping
 from .device_types import plain
 
@@ -60,6 +60,8 @@ def use_of(coordinator: TariffCoordinator) -> str | None:
         return WATER_USE
     if coordinator.service == SERVICE_GAS:
         return GAS_USE
+    if coordinator.service == SERVICE_HEATING:
+        return HEAT_USE
     if coordinator.service != SERVICE_CUSTOM:
         return None
     return {"m3": WATER_USE, "l": TANK_USE, "kg": TANK_USE, "kWh": HEAT_USE}.get(unit)

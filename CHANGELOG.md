@@ -5,11 +5,15 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.12.0b9
 
-This beta makes the settings simpler, gives you a way back in them and keeps the dashboard's settings for administrators. Tell us if something does not look right.
+This beta adds district heating, makes the settings simpler, gives you a way back in them and keeps the dashboard's settings for administrators. Tell us if something does not look right.
 
 **Upgrading**
 
 - Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Added**
+
+- **District heating.** Homes in Estonia and Latvia can follow their heat network's price, with a heat meter, bills and a tab of its own. Heating is offered only where the store has plans for your country. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#district-heating). The translations were not written by native speakers, so tell us about a wrong one.
 
 **Changed**
 

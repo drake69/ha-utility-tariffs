@@ -17,6 +17,7 @@ const SERVICES = {
   electricity: { colour: "#ffc857", d: "M13 2 5 13h6l-1 9 8-11h-6z" },
   gas: { colour: "#ffc857", d: "M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z" },
   water: { colour: "#7cc8f5", d: "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" },
+  heating: { colour: "#ff9a76", d: "M5 6v12M10 6v12M14 6v12M19 6v12M3 9h18M3 15h18" },
   custom: { colour: "#c9b6f5", d: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2" },
 };
 
@@ -24,7 +25,7 @@ const SERVICES = {
 // language when the page opens. A word one of them lacks is shown in English.
 const WORDS = {
   en: {
-    electricity: "Electricity", gas: "Gas", water: "Water",
+    electricity: "Electricity", gas: "Gas", water: "Water", heating: "Heating",
     costing: "{name} is costing you", earning: "{name} is earning you",
     cost_at: "{from} to {to} cost you", earned_at: "{from} to {to} earned you",
     costs: "{name} costs", has_cost: "{name} has cost you", has_made: "{name} has made you",
@@ -397,7 +398,7 @@ class TariffTile extends HTMLElement {
     const pick = (options) => ({ select: { mode: "dropdown", custom_value: true, options } });
     return {
       schema: [
-        { name: "tariff", selector: pick(["electricity", "gas", "water"]) },
+        { name: "tariff", selector: pick(["electricity", "gas", "water", "heating"]) },
         { name: "size", selector: pick(["auto", "large", "wide", "half", "small"]) },
         { name: "tap", selector: pick(["popup", "dashboard"]) },
         { name: "dashboard", selector: { text: {} } },

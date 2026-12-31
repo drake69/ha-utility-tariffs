@@ -5,7 +5,7 @@
   tariff      one tariff: Plan, Bills and Meters, the same for every fuel, and Back
   plan_menu   choose a different plan through the same pages as setup (country, plan, area or
               own rates), the selling price and the windows
-  meters_menu the electricity meters, the battery and the payback. Gas and water have one page
+  meters_menu the electricity meters, the battery and the payback. Every other service has one page
   store       read the store again, or delete the saved files
 
 A page goes back to the menu it was opened from (`_BACK_TO`), and saves on the way.
@@ -97,6 +97,7 @@ from .const import (
     ONE_METER_SERVICES,
     SERVICE_ELECTRICITY,
     SERVICE_GAS,
+    SERVICE_HEATING,
     SERVICE_WATER,
     WINDOW_STEP_MINUTES,
 )
@@ -128,7 +129,7 @@ from .options_summary import (
 from .peak import averages_months
 from .peak_meter import known_peak_sensor
 from .plan_memory import plans_to_remember
-from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data
+from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data, heating_offered
 from .rates_day import RatesDaySteps, prices_differ
 
 _LOGGER = logging.getLogger(__name__)
@@ -171,10 +172,11 @@ _WINDOW_KEYS = (CONF_WINDOW_MINUTES, CONF_CHEAP_RULE)
 # The menu a page was opened from. Saving the page goes back there.
 _BACK_TO = {
     "bills": "tariff", "meters_gas": "tariff", "meters_water": "tariff",
+    "meters_heating": "tariff",
     "windows": "plan_menu", "export": "plan_menu",
     "meters": "meters_menu", "battery": "meters_menu", "payback": "meters_menu",
 }
-_SERVICES = (SERVICE_ELECTRICITY, SERVICE_GAS, SERVICE_WATER)
+_SERVICES = (SERVICE_ELECTRICITY, SERVICE_GAS, SERVICE_WATER)  # heating only where it is offered
 
 
 @dataclass
@@ -353,6 +355,10 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
             f"tariff_{service}" if self._sub(service) else f"add_{service}"
             for service in _SERVICES
         ]
+        if self._sub(SERVICE_HEATING):
+            pages.append("tariff_heating")
+        elif self._has_store() and await heating_offered(self.hass):
+            pages.append("add_heating")
         if self._has_store():
             pages.append("store")
         pages.append("done")
@@ -364,6 +370,7 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
                 "electricity_summary": self._tariff_line(SERVICE_ELECTRICITY),
                 "gas_summary": self._tariff_line(SERVICE_GAS),
                 "water_summary": self._tariff_line(SERVICE_WATER),
+                "heating_summary": self._tariff_line(SERVICE_HEATING),
                 "store_summary": self._store_line(),
             },
         )
@@ -396,6 +403,11 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
     ) -> ConfigFlowResult:
         return await self._tariff_of(SERVICE_WATER)
 
+    async def async_step_tariff_heating(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._tariff_of(SERVICE_HEATING)
+
     async def async_step_add_electricity(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
@@ -410,6 +422,11 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         return await self._tariff_of(SERVICE_WATER)
+
+    async def async_step_add_heating(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._tariff_of(SERVICE_HEATING)
 
     async def _tariff_of(self, service: str) -> ConfigFlowResult:
         """Open one fuel. A fuel not followed yet is added with the setup pages."""
@@ -649,6 +666,11 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
     ) -> ConfigFlowResult:
         return await self._one_meter_page(SERVICE_WATER, user_input)
 
+    async def async_step_meters_heating(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._one_meter_page(SERVICE_HEATING, user_input)
+
     async def _one_meter_page(
         self, service: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
@@ -789,6 +811,11 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         return await self._new_options_page(user_input)
 
     async def async_step_new_options_water(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._new_options_page(user_input)
+
+    async def async_step_new_options_heating(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         return await self._new_options_page(user_input)

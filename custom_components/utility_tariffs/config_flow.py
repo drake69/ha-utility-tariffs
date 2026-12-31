@@ -42,6 +42,7 @@ from .const import (
     ONE_METER_SERVICES,
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
+    SERVICE_HEATING,
     SERVICES,
 )
 from .energy_suggest import energy_dashboard_meters, one_meter_dashboard_meter
@@ -54,7 +55,14 @@ from .option_fields import (
 )
 from .options_flow import TariffOptionsFlow
 from .plan_memory import plans_to_remember
-from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data, service_data
+from .plan_steps import (
+    PLAN_KEYS,
+    PlanSteps,
+    _schema,
+    entry_data,
+    heating_offered,
+    service_data,
+)
 from .rates_day import RatesDaySteps, prices_differ
 from .utility_flow import CustomUtilityFlow
 from .utility_steps import UtilitySteps
@@ -122,13 +130,16 @@ class UtilityTariffsConfigFlow(
                 result: ConfigFlowResult = await self.async_step_utility()
                 return result
             return await self.async_step_country()
+        services = list(ALL_SERVICES)
+        if not await heating_offered(self.hass):
+            services.remove(SERVICE_HEATING)
         return self.async_show_form(
             step_id="user",
             data_schema=_schema(
                 {
                     vol.Required(CONF_SERVICE, default=SERVICE_ELECTRICITY): SelectSelector(
                         SelectSelectorConfig(
-                            options=list(ALL_SERVICES),
+                            options=services,
                             translation_key="service",
                             mode=SelectSelectorMode.LIST,
                         )
@@ -190,6 +201,12 @@ class UtilityTariffsConfigFlow(
     ) -> ConfigFlowResult:
         """The same page for water."""
         return await self._options_page("options_water", user_input)
+
+    async def async_step_options_heating(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """The same page for district heating."""
+        return await self._options_page("options_heating", user_input)
 
     async def _options_page(
         self, step_id: str, user_input: dict[str, Any] | None

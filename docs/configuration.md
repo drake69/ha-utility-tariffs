@@ -14,7 +14,7 @@ on a menu to go up one. Going back saves the change and reloads the integration 
 
 | Where | What is on it |
 | --- | --- |
-| Electricity, Gas, Water | The tariff's own page: Plan, Bills and Meters. A service not followed yet shows as **Add electricity**, **Add gas** or **Add water**, and is added with the same pages as setup |
+| Electricity, Gas, Water, Heating | The tariff's own page: Plan, Bills and Meters. A service not followed yet shows as **Add electricity**, **Add gas**, **Add water** or, where it is offered, **Add heating**, and is added with the same pages as setup |
 | Plan | **Choose a different plan** with the same pages as setup: country, supplier and plan, area, or your own rates. A Bills page follows. Also here: **Edit my rates** for your own rates, the **Selling price** where the store holds export tariffs, and **Cheap and dear windows** for the window length and cheap rule. The sensors keep their entity IDs and history |
 | Bills | The day a bill starts, how long it runs and, for electricity, the connected load |
 | Meters | For electricity a short menu: **Energy meters** (the import, export and whole-home sensors, the start of history and the largest rise a meter can show), **Battery** (its discharge and charge meters, charge level, size and wear) and **Payback** (what the solar system and the battery cost and the day each was installed). Gas and water have one meter page. **Fill history now** reads the meters' statistics and fills the half hours nothing was booked for when you save. It is the same as the `backfill` action |
@@ -239,6 +239,17 @@ example, two months starting in February gives bills for February and March, Apr
 on.
 
 A home cannot choose its water supplier, so water has no plan ranking or saving against other plans.
+
+## District heating
+
+**Heating** is offered at setup, and as **Add heating** in Configure, where the store holds district
+heating plans for your home's country. Elsewhere, add your heat as a utility of your own, priced per
+kWh.
+
+Pick your heat supplier and then your network. The meter is an energy sensor, such as in kWh, MWh or
+GJ, that only rises. A home cannot choose its heat network, so heating has no plan ranking.
+
+Some published prices are the most a supplier may charge, and the plan's name says so.
 
 ## A gas meter that counts volume
 

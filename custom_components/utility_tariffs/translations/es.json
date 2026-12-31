@@ -528,12 +528,44 @@
           "after": "Empieza después de este consumo en la factura",
           "rate": "Precio por unidad"
         }
+      },
+      "options_heating": {
+        "title": "Tu contador de calor y tu factura",
+        "description": "Ambos son opcionales y se pueden cambiar más tarde en las opciones. Un contador es un sensor de energía, por ejemplo en kWh, MWh o GJ, que solo sube, como el total de tu contador de calor. Sin contador solo ves los precios.",
+        "data": {
+          "import_energy_entity": "Calor consumido",
+          "import_history": "Calor consumido, de un historial sin sensor",
+          "history_start": "Inicio del historial",
+          "bill_start_day": "Día del mes en que empieza una factura",
+          "signed_up_on": "Contratado el",
+          "conditions": "Lo que tiene o hace",
+          "contract_ends_on": "El contrato termina el",
+          "contract_reminder_days": "Recordármelo estos días antes",
+          "bill_months": "Meses de una factura",
+          "bill_start_month": "Un mes en que empieza una factura",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Necesario para la factura. Un sensor de energía que solo sube. Se lee cada minuto.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
+          "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
+          "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
+          "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
+          "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
+          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
+          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
+          "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
+          "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
       }
     },
     "abort": {
       "cannot_connect": "No se pudo leer el repositorio de tarifas. Comprueba la conexión e inténtalo de nuevo.",
       "no_tariffs": "Este proveedor no tiene ningún plan con precios en vigor hoy.",
-      "single_instance_allowed": "Utility Tariffs ya está configurado. Abre Configurar para añadir gas, agua o electricidad, o para cambiar un plan.",
+      "single_instance_allowed": "Utility Tariffs ya está configurado. Abre Configurar para añadir gas, agua, calefacción o electricidad, o para cambiar un plan.",
       "already_configured": "Este plan ya está configurado.",
       "reconfigure_successful": "Se cambió el plan. Los sensores conservan sus nombres y su historial.",
       "no_tariff": "Todavía no se sigue ninguna tarifa.",
@@ -1084,6 +1116,60 @@
       },
       "budget_left": {
         "name": "Presupuesto restante de esta factura"
+      },
+      "heating_import_price": {
+        "name": "Precio del calor"
+      },
+      "heating_import_band": {
+        "name": "Tramo del calor"
+      },
+      "heating_next_import_price": {
+        "name": "Próximo precio del calor"
+      },
+      "heating_previous_import_price": {
+        "name": "Precio del calor anterior"
+      },
+      "heating_import_price_rating": {
+        "name": "Valoración del precio del calor"
+      },
+      "heating_lowest_import_price_today": {
+        "name": "Precio del calor más bajo hoy"
+      },
+      "heating_highest_import_price_today": {
+        "name": "Precio del calor más alto hoy"
+      },
+      "heating_average_import_price_today": {
+        "name": "Precio del calor medio hoy"
+      },
+      "heating_period_import": {
+        "name": "Calor consumido en este periodo de facturación"
+      },
+      "heating_import_band_price": {
+        "name": "Precio del calor: {band}"
+      },
+      "heating_lowest_import_price_tomorrow": {
+        "name": "Precio del calor más bajo mañana"
+      },
+      "heating_highest_import_price_tomorrow": {
+        "name": "Precio del calor más alto mañana"
+      },
+      "heating_average_import_price_tomorrow": {
+        "name": "Precio del calor medio mañana"
+      },
+      "heating_lowest_price_time_today": {
+        "name": "Hora del precio del calor más bajo hoy"
+      },
+      "heating_lowest_price_time_tomorrow": {
+        "name": "Hora del precio del calor más bajo mañana"
+      },
+      "heating_highest_price_time_today": {
+        "name": "Hora del precio del calor más alto hoy"
+      },
+      "heating_highest_price_time_tomorrow": {
+        "name": "Hora del precio del calor más alto mañana"
+      },
+      "heating_import_price_percent_of_highest": {
+        "name": "Precio del calor como parte del más alto de hoy"
       }
     },
     "binary_sensor": {
@@ -1154,9 +1240,11 @@
           "tariff_electricity": "Electricidad",
           "tariff_gas": "Gas",
           "tariff_water": "Agua",
+          "tariff_heating": "Calefacción",
           "add_electricity": "+ Añadir electricidad",
           "add_gas": "+ Añadir gas",
           "add_water": "+ Añadir agua",
+          "add_heating": "+ Añadir calefacción",
           "store": "Obtener los precios más recientes",
           "done": "Hecho"
         },
@@ -1164,6 +1252,7 @@
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
+          "tariff_heating": "{heating_summary}",
           "store": "{store_summary}",
           "done": "Cierra Configurar. Todo lo que se muestra aquí ya está guardado."
         }
@@ -1176,6 +1265,7 @@
           "meters_menu": "Contadores",
           "meters_gas": "Contador de gas",
           "meters_water": "Contador de agua",
+          "meters_heating": "Contador de calor",
           "init": "Atrás"
         },
         "menu_option_descriptions": {
@@ -1183,7 +1273,8 @@
           "bills": "{bills_summary}",
           "meters_menu": "{meters_summary}",
           "meters_gas": "{meters_summary}",
-          "meters_water": "{meters_summary}"
+          "meters_water": "{meters_summary}",
+          "meters_heating": "{meters_summary}"
         }
       },
       "meters": {
@@ -1762,6 +1853,59 @@
           "battery": "{battery_summary}",
           "payback": "{payback_summary}"
         }
+      },
+      "meters_heating": {
+        "title": "Contador de calor",
+        "description": "Un contador es un sensor de energía, por ejemplo en kWh, MWh o GJ, que solo sube, como el total de tu contador de calor. Déjalo vacío para mostrar solo los precios.",
+        "data": {
+          "import_energy_entity": "Calor consumido",
+          "import_history": "Calor consumido, de un historial sin sensor",
+          "history_start": "Inicio del historial",
+          "backfill_now": "Rellenar el historial ahora",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Necesario para la factura. Un sensor de energía que solo sube. Se lee cada minuto.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
+          "history_start": "Opcional. El primer día que se rellena con las estadísticas de tus contadores cuando empieza el plan. Déjalo vacío para el último año.",
+          "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        },
+        "submit": "Guardar y volver"
+      },
+      "new_options_heating": {
+        "title": "Contador de calor y factura de la nueva tarifa",
+        "description": "Ambos son opcionales y se pueden cambiar más tarde.",
+        "data": {
+          "import_energy_entity": "Calor consumido",
+          "import_history": "Calor consumido, de un historial sin sensor",
+          "history_start": "Inicio del historial",
+          "bill_start_day": "Día del mes en que empieza una factura",
+          "signed_up_on": "Contratado el",
+          "conditions": "Lo que tiene o hace",
+          "contract_ends_on": "El contrato termina el",
+          "contract_reminder_days": "Recordármelo estos días antes",
+          "bill_months": "Meses de una factura",
+          "bill_start_month": "Un mes en que empieza una factura",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Necesario para la factura. Un sensor de energía que solo sube. Se lee cada minuto.",
+          "import_history": "Para una compañía cuya integración no crea un sensor, como Opower. Elige esto o el sensor, no ambos. La factura va tan retrasada como los datos de la compañía.",
+          "history_start": "Opcional. El primer día que se rellena con las estadísticas del contador cuando empieza el plan. Déjalo vacío para el último año.",
+          "bill_start_day": "De 1 a 28. Déjalo vacío para seguir la tarifa.",
+          "signed_up_on": "El día en que contrató esta tarifa. Un descuento de duración fija termina pasado ese tiempo. Déjelo vacío si no tiene un descuento así.",
+          "conditions": "Elija lo que se aplique a usted. Un descuento que exige una de estas opciones, como pagar por domiciliación, solo cuenta cuando la elige.",
+          "contract_ends_on": "El último día de su contrato con este proveedor, si tiene uno. Un sensor lo muestra y una reparación se lo recuerda antes.",
+          "contract_reminder_days": "De 1 a 180. Tenga en cuenta el preaviso que pide su proveedor. 30 si se deja vacío.",
+          "bill_months": "1, 2, 3, 4, 6 o 12. Déjalo vacío para seguir la tarifa.",
+          "bill_start_month": "Solo para facturas de más de un mes, de modo que coincidan con las de tu proveedor. Por ejemplo, 2 para una factura de dos meses que empieza en febrero.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
       }
     },
     "error": {
@@ -1799,7 +1943,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "duration": {
           "name": "Duración",
@@ -1841,7 +1985,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "utility": {
           "name": "Utility name",
@@ -1899,7 +2043,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "utility": {
           "name": "Utility name",
@@ -1941,7 +2085,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "utility": {
           "name": "Utility name",
@@ -1971,7 +2115,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "utility": {
           "name": "Utility name",
@@ -1993,7 +2137,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "utility": {
           "name": "Utility name",
@@ -2035,7 +2179,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "utility": {
           "name": "Utility name",
@@ -2057,7 +2201,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "utility": {
           "name": "Utility name",
@@ -2075,7 +2219,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "start": {
           "name": "Inicio",
@@ -2101,7 +2245,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "utility": {
           "name": "Utility name",
@@ -2119,7 +2263,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "start": {
           "name": "Primer día",
@@ -2141,7 +2285,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "utility": {
           "name": "Utility name",
@@ -2167,7 +2311,7 @@
         },
         "service": {
           "name": "Servicio",
-          "description": "Qué tarifa usar: electricidad, gas o agua. Electricidad si se omite."
+          "description": "Qué tarifa usar: electricidad, gas, agua o calefacción. Electricidad si se omite."
         },
         "start": {
           "name": "Primer día",
@@ -2321,7 +2465,8 @@
         "electricity": "Electricidad",
         "gas": "Gas",
         "water": "Agua",
-        "custom": "Your own utility"
+        "custom": "Your own utility",
+        "heating": "Calefacción"
       }
     },
     "price_window_covers": {
