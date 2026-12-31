@@ -12,15 +12,18 @@ from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from decimal import Decimal
+from itertools import pairwise
 from typing import Any
 
 from utility_tariffs_lib.tariff import (
+    BillFigures,
     PeriodBill,
     RevisedBill,
     SavingsOptions,
     SlotHistory,
     TariffDefinition,
     definition_savings,
+    explain_change,
 )
 
 from .bill import earlier_bills, in_step, is_priced, network_view, supply_view
@@ -191,7 +194,25 @@ def _summary(home: Home, bill: RevisedBill) -> dict[str, Any]:
 def past_bills(home: Home, now: datetime) -> list[dict[str, Any]]:
     """Each whole bill period before this one, the oldest first."""
     found = earlier_bills(home.history, home.data, home.options, now)
-    return [_summary(home, bill) for bill in reversed(found)]
+    bills = [_summary(home, bill) for bill in reversed(found)]
+    for bill in bills[:1]:
+        bill["why"] = {}
+    for before, after in pairwise(bills):
+        after["why"] = _why(before, after)
+    return bills
+
+
+def _why(before: dict[str, Any], after: dict[str, Any]) -> dict[str, float]:
+    """What made a bill differ from the one before. Empty unless both are whole and priced."""
+    if not all(bill["whole"] and not bill["waiting"] for bill in (before, after)):
+        return {}
+    parts = explain_change(_figures(before), _figures(after))
+    return {name: float(amount) for name, amount in parts.items()}
+
+
+def _figures(bill: Mapping[str, Any]) -> BillFigures:
+    lines = [(line["kind"], Decimal(str(line["paid"]))) for line in bill["lines"]]
+    return BillFigures(bill["days"], Decimal(str(bill["kwh"])), lines)
 
 
 def past_bill_days(home: Home, now: datetime, end: date) -> list[dict[str, Any]]:

@@ -219,6 +219,8 @@
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
           "conditions": "O que tem ou faz",
+          "contract_ends_on": "O contrato termina em",
+          "contract_reminder_days": "Lembrar-me estes dias antes",
           "bill_months": "Meses numa fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
           "history_start": "Início do histórico"
@@ -235,6 +237,8 @@
           "bill_start_day": "De 1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
           "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
+          "contract_ends_on": "O último dia do seu contrato com este fornecedor, se tiver um. Um sensor mostra-o e uma reparação lembra-o antes.",
+          "contract_reminder_days": "De 1 a 180. Conte com o pré-aviso pedido pelo fornecedor. 30 se ficar vazio.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas dos seus contadores quando o plano começa. Deixe vazio para o último ano."
@@ -253,6 +257,8 @@
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
           "conditions": "O que tem ou faz",
+          "contract_ends_on": "O contrato termina em",
+          "contract_reminder_days": "Lembrar-me estes dias antes",
           "bill_months": "Meses por fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
           "typical_amount": "Typical use",
@@ -268,6 +274,8 @@
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
           "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
+          "contract_ends_on": "O último dia do seu contrato com este fornecedor, se tiver um. Um sensor mostra-o e uma reparação lembra-o antes.",
+          "contract_reminder_days": "De 1 a 180. Conte com o pré-aviso pedido pelo fornecedor. 30 se ficar vazio.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "typical_amount": "Opcional. Usado para uma fatura estimada quando não há contador. Em kWh, como na sua fatura.",
@@ -284,6 +292,8 @@
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
           "conditions": "O que tem ou faz",
+          "contract_ends_on": "O contrato termina em",
+          "contract_reminder_days": "Lembrar-me estes dias antes",
           "bill_months": "Meses por fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
           "typical_amount": "Typical use",
@@ -296,6 +306,8 @@
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
           "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
+          "contract_ends_on": "O último dia do seu contrato com este fornecedor, se tiver um. Um sensor mostra-o e uma reparação lembra-o antes.",
+          "contract_reminder_days": "De 1 a 180. Conte com o pré-aviso pedido pelo fornecedor. 30 se ficar vazio.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -562,6 +574,9 @@
       },
       "valid_to": {
         "name": "Preços válidos até"
+      },
+      "contract_end": {
+        "name": "Fim do contrato"
       },
       "last_priced_day": {
         "name": "Último dia com preço"
@@ -1283,6 +1298,8 @@
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
           "conditions": "O que tem ou faz",
+          "contract_ends_on": "O contrato termina em",
+          "contract_reminder_days": "Lembrar-me estes dias antes",
           "bill_months": "Meses por fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
           "bill_days": "Dias por fatura",
@@ -1293,6 +1310,8 @@
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
           "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
+          "contract_ends_on": "O último dia do seu contrato com este fornecedor, se tiver um. Um sensor mostra-o e uma reparação lembra-o antes.",
+          "contract_reminder_days": "De 1 a 180. Conte com o pré-aviso pedido pelo fornecedor. 30 se ficar vazio.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "bill_days": "Só se o seu fornecedor contar dias, por exemplo uma fatura a cada 28 dias. Substitui o dia do mês e os meses acima. Deixe vazio para faturas por meses.",
@@ -1531,6 +1550,8 @@
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
           "conditions": "O que tem ou faz",
+          "contract_ends_on": "O contrato termina em",
+          "contract_reminder_days": "Lembrar-me estes dias antes",
           "bill_months": "Meses por fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
           "history_start": "Início do histórico"
@@ -1547,6 +1568,8 @@
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
           "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
+          "contract_ends_on": "O último dia do seu contrato com este fornecedor, se tiver um. Um sensor mostra-o e uma reparação lembra-o antes.",
+          "contract_reminder_days": "De 1 a 180. Conte com o pré-aviso pedido pelo fornecedor. 30 se ficar vazio.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "history_start": "Opcional. O primeiro dia a preencher a partir das estatísticas dos seus contadores quando o plano começa. Deixe vazio para o último ano."
@@ -1565,6 +1588,8 @@
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
           "conditions": "O que tem ou faz",
+          "contract_ends_on": "O contrato termina em",
+          "contract_reminder_days": "Lembrar-me estes dias antes",
           "bill_months": "Meses por fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
           "typical_amount": "Typical use",
@@ -1580,6 +1605,8 @@
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
           "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
+          "contract_ends_on": "O último dia do seu contrato com este fornecedor, se tiver um. Um sensor mostra-o e uma reparação lembra-o antes.",
+          "contract_reminder_days": "De 1 a 180. Conte com o pré-aviso pedido pelo fornecedor. 30 se ficar vazio.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "typical_amount": "Opcional. Usado para uma fatura estimada quando não há contador. Em kWh, como na sua fatura.",
@@ -1596,6 +1623,8 @@
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
           "conditions": "O que tem ou faz",
+          "contract_ends_on": "O contrato termina em",
+          "contract_reminder_days": "Lembrar-me estes dias antes",
           "bill_months": "Meses por fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
           "typical_amount": "Typical use",
@@ -1608,6 +1637,8 @@
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
           "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
+          "contract_ends_on": "O último dia do seu contrato com este fornecedor, se tiver um. Um sensor mostra-o e uma reparação lembra-o antes.",
+          "contract_reminder_days": "De 1 a 180. Conte com o pré-aviso pedido pelo fornecedor. 30 se ficar vazio.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1621,6 +1652,8 @@
           "bill_start_day": "Dia do mês em que começa uma fatura",
           "signed_up_on": "Aderiu em",
           "conditions": "O que tem ou faz",
+          "contract_ends_on": "O contrato termina em",
+          "contract_reminder_days": "Lembrar-me estes dias antes",
           "bill_months": "Meses por fatura",
           "bill_start_month": "Um mês em que começa uma fatura",
           "bill_days": "Dias por fatura",
@@ -1631,6 +1664,8 @@
           "bill_start_day": "1 a 28. Deixe vazio para seguir o tarifário.",
           "signed_up_on": "O dia em que aderiu a esta tarifa. Um desconto com duração fixa termina passado esse tempo. Deixe vazio se não tiver esse desconto.",
           "conditions": "Escolha o que se aplica a si. Um desconto que exige uma destas opções, como pagar por débito direto, só conta quando a escolher.",
+          "contract_ends_on": "O último dia do seu contrato com este fornecedor, se tiver um. Um sensor mostra-o e uma reparação lembra-o antes.",
+          "contract_reminder_days": "De 1 a 180. Conte com o pré-aviso pedido pelo fornecedor. 30 se ficar vazio.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Deixe vazio para seguir o tarifário.",
           "bill_start_month": "Apenas para faturas com mais de um mês, para que coincidam com as do seu fornecedor. Por exemplo, 2 para uma fatura de dois meses que começa em fevereiro.",
           "bill_days": "Só se o seu fornecedor contar dias, por exemplo uma fatura a cada 28 dias. Substitui o dia do mês e os meses acima. Deixe vazio para faturas por meses.",
@@ -2444,6 +2479,14 @@
       "title": "Um desconto está prestes a terminar",
       "description": "O desconto em {tariff} termina em {date}. O preço passa então a {price}. Veja se outra tarifa custaria menos."
     },
+    "contract_ending": {
+      "title": "O seu contrato está prestes a terminar",
+      "description": "O seu contrato de {tariff} termina em {date}. Veja quanto o fornecedor vai cobrar depois, que pré-aviso pede e se outra tarifa custaria menos. Depois de renovar ou mudar, altere a data em Configurar."
+    },
+    "contract_ended": {
+      "title": "O seu contrato terminou",
+      "description": "O seu contrato de {tariff} terminou em {date}, por isso os seus preços podem ter mudado. Se renovou ou mudou, escolha a tarifa que tem agora e altere ou apague a data em Configurar."
+    },
     "meter_reused": {
       "title": "Dois contadores de energia usam o mesmo sensor",
       "description": "{entity} está escolhido para mais de um contador de energia em {tariff}, por isso a fatura e a poupança ficam erradas. Abra Configurar, depois Contadores de energia (e Bateria), e dê a cada contador o seu próprio sensor. O contador de toda a casa deve contar toda a energia usada pela casa, incluindo solar e bateria, e não só o que veio da rede."
@@ -2678,6 +2721,80 @@
       "abort": {
         "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
+      }
+    }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Começou o período mais barato do dia",
+      "description": "Executa quando começa o período mais barato de hoje, segundo os preços do seu plano. Nada a configurar.",
+      "fields": {
+        "duration": {
+          "name": "Duração",
+          "description": "Quanto dura o período, por exemplo 3 horas para carregar um carro."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifa usar."
+        },
+        "utility": {
+          "name": "Nome do fornecimento",
+          "description": "Qual dos seus próprios fornecimentos, pelo nome. Só é preciso se tiver mais de um."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Terminou o período mais barato do dia",
+      "description": "Executa quando termina o período mais barato de hoje.",
+      "fields": {
+        "duration": {
+          "name": "Duração",
+          "description": "Quanto dura o período, por exemplo 3 horas para carregar um carro."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifa usar."
+        },
+        "utility": {
+          "name": "Nome do fornecimento",
+          "description": "Qual dos seus próprios fornecimentos, pelo nome. Só é preciso se tiver mais de um."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Começou o período mais caro do dia",
+      "description": "Executa quando começa o período mais caro de hoje.",
+      "fields": {
+        "duration": {
+          "name": "Duração",
+          "description": "Quanto dura o período, por exemplo 3 horas para carregar um carro."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifa usar."
+        },
+        "utility": {
+          "name": "Nome do fornecimento",
+          "description": "Qual dos seus próprios fornecimentos, pelo nome. Só é preciso se tiver mais de um."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Terminou o período mais caro do dia",
+      "description": "Executa quando termina o período mais caro de hoje.",
+      "fields": {
+        "duration": {
+          "name": "Duração",
+          "description": "Quanto dura o período, por exemplo 3 horas para carregar um carro."
+        },
+        "service": {
+          "name": "Serviço",
+          "description": "Que tarifa usar."
+        },
+        "utility": {
+          "name": "Nome do fornecimento",
+          "description": "Qual dos seus próprios fornecimentos, pelo nome. Só é preciso se tiver mais de um."
+        }
       }
     }
   }

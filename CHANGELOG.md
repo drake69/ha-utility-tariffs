@@ -3,6 +3,27 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b7
+
+This beta says what your next year is likely to cost and whether your monthly payment covers it, gives price planners a week of prices and adds ready-made automation triggers. Tell us if something does not look right.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+- This version needs tariff library 0.26.0. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more.
+
+**Added**
+
+- **A week of prices.** The `forecast` list of the price sensors runs 7 days ahead on a plan with fixed prices, not 48 hours, so a planner or a chart can look further.
+- **Prices for HAEO.** The **Import price** and **Export price** sensors have a `currency` attribute, so HAEO should read their price lists directly. Tell us if it does not.
+- **Automation triggers for the cheapest and dearest time of the day.** Choose **Utility Tariffs** in the automation editor and set how long the stretch is. There is nothing else to set up.
+- **Why a bill changed.** An earlier bill on the Bills page now says what moved it from the one before: a longer or shorter bill, more or less use a day, the price of each kWh, standing charges, your highest power and what selling paid. The amounts add up to the difference. There is nothing to set up.
+- **Your year ahead.** The Bills page says what the next 12 months are likely to cost, from what you used on the same days last year, with a low and a high. With no year of history it uses your last four weeks and says so.
+- **Does your fixed monthly payment cover it?** Give the amount, the day it is taken and the day your supplier settles. The dashboard says whether it is about right, what would cover it, and what you will owe or be owed on that day. Nothing changes until you set one. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#the-year-ahead).
+- **A reminder before your contract ends.** Type in the day under **Contract ends on**, on the page with the bill dates. A sensor shows it, a repair reminds you 30 days before or as many as you choose, and another says so once it has passed. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#when-your-contract-ends).
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+
 ## 1.12.0b6
 
 This beta gives homes in Flanders a whole bill, with the capacity charge worked out as the network does. Tell us if your peaks or your bill differ from what your network or your meter says.

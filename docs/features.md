@@ -154,6 +154,8 @@ Energy used in a half hour whose price is not published yet is left out of the t
 
 **Last bill** is what the bill period before this one cost, priced from the half-hourly history under the plan you followed then, where the change of plan is remembered (see below), and otherwise under the plan you follow now. Its `plan` attribute names it. Use it to see whether this bill is running higher or lower, with one plan or many. It has `period_start`, `period_end`, `days_priced`, `days_in_period`, `coverage`, `import_kwh`, `lines` (each with `line`, `paid` and `included`) and `days` (each recorded day with its `date`, `total` and `lines`) as attributes. Its `bills` attribute lists up to twelve earlier bills, the oldest first, each with `period_start`, `period_end`, `days_priced`, `days_in_period`, `days_recorded`, `coverage`, `total`, `import_kwh` and `plan`. Each also says whether it is `whole` (95% of its half hours are held), its `per_day` cost when it is, and `new_plan` when its plan differs from the bill before. `dates_confirmed` is true for a bill whose last day you gave. When you also gave its total, `billed` is that total, and `difference` and `difference_percent` say how far it is from what your meter makes it. `bills_per_day` gives the `cost` a day over the whole bills and the `days` they cover. Each is priced at the prices of the plan followed then as they stand today, so two bills differ by what was used and by a change of plan, not by a price the same plan changed since. It is unknown until the history holds a day of that period. When the history starts partway through it, only the days held are priced and `coverage` and `days_priced` say so. It needs an import meter, not a house consumption meter.
 
+On the Bills page of the dashboard, an earlier bill says **why it changed** from the one before. The difference is split into a longer or shorter bill, more or less use a day, what each kWh cost on average, standing charges, your highest power and what selling paid. The amounts add up to the difference. Tax and discounts are shared between them. It appears when both bills are whole.
+
 **Cost rate** is what the home is costing right now, in the plan's currency per hour: the power your import meter shows, averaged over the last five minutes, at the import price in force, less the export power at the export price. A negative figure means you are earning. It needs no power sensor, because the power comes from the energy meters you already chose. The standing charge is not in it. Attributes: `import_power_kw`, `export_power_kw` and `import_price`. A meter that updates only every few minutes shows a steadier figure than a fast one, and the sensor is unknown until two readings are held.
 
 **Solar savings this bill period** and **Battery savings this bill period** split the saving by source. They appear when both a battery discharge meter and a battery charge meter are set, and they add up to **Savings this bill period**. The battery's part is what the bill would have been without it: each half hour is priced again with the energy it gave back added to the grid exchange and the energy it took in taken off, then its wear is taken off and the change in the energy it holds is added. Energy that charged it from the grid at a low price and was used at a higher one therefore counts as saved only by the difference, and a battery that costs more than it returns shows as negative. Solar is the rest.
@@ -731,6 +733,19 @@ data:
   service: electricity  # or gas or water, electricity when left out
 response_variable: bill
 ```
+
+## Automation triggers
+
+In the automation editor, choose **Utility Tariffs** and one of these triggers. Nothing is set up
+first:
+
+- **Cheapest time of the day started** and **ended**
+- **Most expensive time of the day started** and **ended**
+
+Set the **Length**, such as 3 hours to charge a car (1 hour if you leave it). The day runs from
+midnight to midnight, so each trigger runs at most once a day. The action can use `trigger.start`,
+`trigger.end` and `trigger.price` (the average price of the stretch). For gas, water or your own
+utility, choose the **Service**.
 
 ## Cheapest hours blueprints
 

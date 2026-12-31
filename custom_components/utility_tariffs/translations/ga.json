@@ -219,6 +219,8 @@
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
           "conditions": "An rud atá agat nó a dhéanann tú",
+          "contract_ends_on": "Críochnaíonn an conradh ar",
+          "contract_reminder_days": "Cuir i gcuimhne dom é an méid seo laethanta roimhe",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí ina dtosaíonn bille",
           "history_start": "Tús na staire"
@@ -235,6 +237,8 @@
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
           "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
+          "contract_ends_on": "An lá deireanach de do chonradh leis an soláthraí seo, má tá ceann ann. Taispeánann braiteoir é agus cuireann deisiúchán i gcuimhne duit é roimhe.",
+          "contract_reminder_days": "1 go 180. Cuir san áireamh an fógra a iarrann do sholáthraí. 30 má fhágtar folamh é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ailínithe le billí do sholáthraí. Mar shampla 2 le bille dhá mhí a thosaíonn i bhFeabhra.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite."
@@ -253,6 +257,8 @@
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
           "conditions": "An rud atá agat nó a dhéanann tú",
+          "contract_ends_on": "Críochnaíonn an conradh ar",
+          "contract_reminder_days": "Cuir i gcuimhne dom é an méid seo laethanta roimhe",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille",
           "typical_amount": "Typical use",
@@ -268,6 +274,8 @@
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
           "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
+          "contract_ends_on": "An lá deireanach de do chonradh leis an soláthraí seo, má tá ceann ann. Taispeánann braiteoir é agus cuireann deisiúchán i gcuimhne duit é roimhe.",
+          "contract_reminder_days": "1 go 180. Cuir san áireamh an fógra a iarrann do sholáthraí. 30 má fhágtar folamh é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "typical_amount": "Roghnach. Úsáidtear é le haghaidh bille measta nuair nach bhfuil méadar ann. In kWh, mar atá ar do bhille.",
@@ -284,6 +292,8 @@
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
           "conditions": "An rud atá agat nó a dhéanann tú",
+          "contract_ends_on": "Críochnaíonn an conradh ar",
+          "contract_reminder_days": "Cuir i gcuimhne dom é an méid seo laethanta roimhe",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille",
           "typical_amount": "Typical use",
@@ -296,6 +306,8 @@
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
           "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
+          "contract_ends_on": "An lá deireanach de do chonradh leis an soláthraí seo, má tá ceann ann. Taispeánann braiteoir é agus cuireann deisiúchán i gcuimhne duit é roimhe.",
+          "contract_reminder_days": "1 go 180. Cuir san áireamh an fógra a iarrann do sholáthraí. 30 má fhágtar folamh é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -562,6 +574,9 @@
       },
       "valid_to": {
         "name": "Praghsanna bailí go dtí"
+      },
+      "contract_end": {
+        "name": "Deireadh an chonartha"
       },
       "last_priced_day": {
         "name": "An lá deireanach le praghas"
@@ -1283,6 +1298,8 @@
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
           "conditions": "An rud atá agat nó a dhéanann tú",
+          "contract_ends_on": "Críochnaíonn an conradh ar",
+          "contract_reminder_days": "Cuir i gcuimhne dom é an méid seo laethanta roimhe",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille",
           "bill_days": "Laethanta in aon bhille amháin",
@@ -1293,6 +1310,8 @@
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
           "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
+          "contract_ends_on": "An lá deireanach de do chonradh leis an soláthraí seo, má tá ceann ann. Taispeánann braiteoir é agus cuireann deisiúchán i gcuimhne duit é roimhe.",
+          "contract_reminder_days": "1 go 180. Cuir san áireamh an fógra a iarrann do sholáthraí. 30 má fhágtar folamh é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "bill_days": "Ach amháin má chomhaireann do sholáthraí laethanta, mar shampla bille gach 28 lá. Glacann sé áit lá na míosa agus na míonna thuas. Fág folamh le haghaidh billí de réir míonna.",
@@ -1531,6 +1550,8 @@
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
           "conditions": "An rud atá agat nó a dhéanann tú",
+          "contract_ends_on": "Críochnaíonn an conradh ar",
+          "contract_reminder_days": "Cuir i gcuimhne dom é an méid seo laethanta roimhe",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille",
           "history_start": "Tús na staire"
@@ -1547,6 +1568,8 @@
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
           "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
+          "contract_ends_on": "An lá deireanach de do chonradh leis an soláthraí seo, má tá ceann ann. Taispeánann braiteoir é agus cuireann deisiúchán i gcuimhne duit é roimhe.",
+          "contract_reminder_days": "1 go 180. Cuir san áireamh an fógra a iarrann do sholáthraí. 30 má fhágtar folamh é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite."
@@ -1565,6 +1588,8 @@
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
           "conditions": "An rud atá agat nó a dhéanann tú",
+          "contract_ends_on": "Críochnaíonn an conradh ar",
+          "contract_reminder_days": "Cuir i gcuimhne dom é an méid seo laethanta roimhe",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille",
           "typical_amount": "Typical use",
@@ -1580,6 +1605,8 @@
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
           "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
+          "contract_ends_on": "An lá deireanach de do chonradh leis an soláthraí seo, má tá ceann ann. Taispeánann braiteoir é agus cuireann deisiúchán i gcuimhne duit é roimhe.",
+          "contract_reminder_days": "1 go 180. Cuir san áireamh an fógra a iarrann do sholáthraí. 30 má fhágtar folamh é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "typical_amount": "Roghnach. Úsáidtear é le haghaidh bille measta nuair nach bhfuil méadar ann. In kWh, mar atá ar do bhille.",
@@ -1596,6 +1623,8 @@
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
           "conditions": "An rud atá agat nó a dhéanann tú",
+          "contract_ends_on": "Críochnaíonn an conradh ar",
+          "contract_reminder_days": "Cuir i gcuimhne dom é an méid seo laethanta roimhe",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille",
           "typical_amount": "Typical use",
@@ -1608,6 +1637,8 @@
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
           "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
+          "contract_ends_on": "An lá deireanach de do chonradh leis an soláthraí seo, má tá ceann ann. Taispeánann braiteoir é agus cuireann deisiúchán i gcuimhne duit é roimhe.",
+          "contract_reminder_days": "1 go 180. Cuir san áireamh an fógra a iarrann do sholáthraí. 30 má fhágtar folamh é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1621,6 +1652,8 @@
           "bill_start_day": "Lá den mhí a thosaíonn bille",
           "signed_up_on": "Chláraigh mé ar",
           "conditions": "An rud atá agat nó a dhéanann tú",
+          "contract_ends_on": "Críochnaíonn an conradh ar",
+          "contract_reminder_days": "Cuir i gcuimhne dom é an méid seo laethanta roimhe",
           "bill_months": "Míonna in aon bhille amháin",
           "bill_start_month": "Mí inar thosaíonn bille",
           "bill_days": "Laethanta in aon bhille amháin",
@@ -1631,6 +1664,8 @@
           "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
           "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
           "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
+          "contract_ends_on": "An lá deireanach de do chonradh leis an soláthraí seo, má tá ceann ann. Taispeánann braiteoir é agus cuireann deisiúchán i gcuimhne duit é roimhe.",
+          "contract_reminder_days": "1 go 180. Cuir san áireamh an fógra a iarrann do sholáthraí. 30 má fhágtar folamh é.",
           "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
           "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
           "bill_days": "Ach amháin má chomhaireann do sholáthraí laethanta, mar shampla bille gach 28 lá. Glacann sé áit lá na míosa agus na míonna thuas. Fág folamh le haghaidh billí de réir míonna.",
@@ -2444,6 +2479,14 @@
       "title": "Tá lascaine ag teacht chun deiridh",
       "description": "Críochnaíonn an lascaine ar {tariff} ar {date}. Is é {price} an praghas ansin. Seiceáil an gcosnódh plean eile níos lú."
     },
+    "contract_ending": {
+      "title": "Tá do chonradh ag teacht chun deiridh",
+      "description": "Críochnaíonn do chonradh le haghaidh {tariff} ar {date}. Seiceáil cad a ghearrfaidh do sholáthraí ina dhiaidh, cá mhéad fógra atá de dhíth, agus an gcosnódh plean eile níos lú. Nuair a bheidh athnuachan nó athrú déanta agat, athraigh an dáta faoi Cumraigh."
+    },
+    "contract_ended": {
+      "title": "Tá deireadh le do chonradh",
+      "description": "Chríochnaigh do chonradh le haghaidh {tariff} ar {date}, mar sin d'fhéadfadh do phraghsanna a bheith athraithe. Má rinne tú athnuachan nó athrú, roghnaigh an plean atá agat anois agus athraigh nó glan an dáta faoi Cumraigh."
+    },
     "meter_reused": {
       "title": "Úsáideann dhá mhéadar fuinnimh an braiteoir céanna",
       "description": "Roghnaíodh {entity} do níos mó ná méadar fuinnimh amháin ar {tariff}, mar sin tá an bille agus an coigilteas mícheart. Oscail Cumraigh, ansin Méadair fuinnimh (agus Ceallra), agus tabhair a braiteoir féin do gach méadar. Caithfidh méadar an tí iomláin an fuinneamh ar fad a d'úsáid an teach a chomhaireamh, solas na gréine agus an ceallra san áireamh, ní hamháin an méid a tháinig ón eangach."
@@ -2678,6 +2721,80 @@
       "abort": {
         "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
+      }
+    }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Thosaigh an t-am is saoire den lá",
+      "description": "Ritheann sé nuair a thosaíonn an tréimhse is saoire inniu, de réir phraghsanna do phlean. Níl aon rud le socrú.",
+      "fields": {
+        "duration": {
+          "name": "Fad",
+          "description": "Cé chomh fada is atá an tréimhse, mar shampla 3 uair chun carr a luchtú."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid."
+        },
+        "utility": {
+          "name": "Ainm an tsoláthair",
+          "description": "Cé acu de do sholáthairtí féin, de réir ainm. Ní gá é ach má tá níos mó ná ceann amháin agat."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Chríochnaigh an t-am is saoire den lá",
+      "description": "Ritheann sé nuair a chríochnaíonn an tréimhse is saoire inniu.",
+      "fields": {
+        "duration": {
+          "name": "Fad",
+          "description": "Cé chomh fada is atá an tréimhse, mar shampla 3 uair chun carr a luchtú."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid."
+        },
+        "utility": {
+          "name": "Ainm an tsoláthair",
+          "description": "Cé acu de do sholáthairtí féin, de réir ainm. Ní gá é ach má tá níos mó ná ceann amháin agat."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Thosaigh an t-am is daoire den lá",
+      "description": "Ritheann sé nuair a thosaíonn an tréimhse is daoire inniu.",
+      "fields": {
+        "duration": {
+          "name": "Fad",
+          "description": "Cé chomh fada is atá an tréimhse, mar shampla 3 uair chun carr a luchtú."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid."
+        },
+        "utility": {
+          "name": "Ainm an tsoláthair",
+          "description": "Cé acu de do sholáthairtí féin, de réir ainm. Ní gá é ach má tá níos mó ná ceann amháin agat."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Chríochnaigh an t-am is daoire den lá",
+      "description": "Ritheann sé nuair a chríochnaíonn an tréimhse is daoire inniu.",
+      "fields": {
+        "duration": {
+          "name": "Fad",
+          "description": "Cé chomh fada is atá an tréimhse, mar shampla 3 uair chun carr a luchtú."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid."
+        },
+        "utility": {
+          "name": "Ainm an tsoláthair",
+          "description": "Cé acu de do sholáthairtí féin, de réir ainm. Ní gá é ach má tá níos mó ná ceann amháin agat."
+        }
       }
     }
   }

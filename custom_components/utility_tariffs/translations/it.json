@@ -219,6 +219,8 @@
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
           "conditions": "Cosa ha o fa",
+          "contract_ends_on": "Il contratto termina il",
+          "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
           "history_start": "Inizio dello storico"
@@ -235,6 +237,8 @@
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
           "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
+          "contract_ends_on": "L'ultimo giorno del suo contratto con questo fornitore, se ne ha uno. Un sensore lo mostra e una riparazione glielo ricorda prima.",
+          "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno."
@@ -253,6 +257,8 @@
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
           "conditions": "Cosa ha o fa",
+          "contract_ends_on": "Il contratto termina il",
+          "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
           "typical_amount": "Typical use",
@@ -268,6 +274,8 @@
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
           "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
+          "contract_ends_on": "L'ultimo giorno del suo contratto con questo fornitore, se ne ha uno. Un sensore lo mostra e una riparazione glielo ricorda prima.",
+          "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore. In kWh, come sulla bolletta.",
@@ -284,6 +292,8 @@
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
           "conditions": "Cosa ha o fa",
+          "contract_ends_on": "Il contratto termina il",
+          "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
           "typical_amount": "Typical use",
@@ -296,6 +306,8 @@
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
           "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
+          "contract_ends_on": "L'ultimo giorno del suo contratto con questo fornitore, se ne ha uno. Un sensore lo mostra e una riparazione glielo ricorda prima.",
+          "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -562,6 +574,9 @@
       },
       "valid_to": {
         "name": "Prezzi validi fino al"
+      },
+      "contract_end": {
+        "name": "Fine del contratto"
       },
       "last_priced_day": {
         "name": "Ultimo giorno con prezzo"
@@ -1283,6 +1298,8 @@
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
           "conditions": "Cosa ha o fa",
+          "contract_ends_on": "Il contratto termina il",
+          "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
           "bill_days": "Giorni in una bolletta",
@@ -1293,6 +1310,8 @@
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
           "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
+          "contract_ends_on": "L'ultimo giorno del suo contratto con questo fornitore, se ne ha uno. Un sensore lo mostra e una riparazione glielo ricorda prima.",
+          "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "bill_days": "Solo se il tuo fornitore conta i giorni, per esempio una bolletta ogni 28 giorni. Sostituisce il giorno del mese e i mesi qui sopra. Lascia vuoto per bollette a mesi.",
@@ -1531,6 +1550,8 @@
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
           "conditions": "Cosa ha o fa",
+          "contract_ends_on": "Il contratto termina il",
+          "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
           "history_start": "Inizio dello storico"
@@ -1547,6 +1568,8 @@
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
           "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
+          "contract_ends_on": "L'ultimo giorno del suo contratto con questo fornitore, se ne ha uno. Un sensore lo mostra e una riparazione glielo ricorda prima.",
+          "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "history_start": "Facoltativo. Il primo giorno da riempire con le statistiche dei tuoi contatori quando inizia l'offerta. Lascia vuoto per l'ultimo anno."
@@ -1565,6 +1588,8 @@
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
           "conditions": "Cosa ha o fa",
+          "contract_ends_on": "Il contratto termina il",
+          "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
           "typical_amount": "Typical use",
@@ -1580,6 +1605,8 @@
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
           "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
+          "contract_ends_on": "L'ultimo giorno del suo contratto con questo fornitore, se ne ha uno. Un sensore lo mostra e una riparazione glielo ricorda prima.",
+          "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore. In kWh, come sulla bolletta.",
@@ -1596,6 +1623,8 @@
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
           "conditions": "Cosa ha o fa",
+          "contract_ends_on": "Il contratto termina il",
+          "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
           "typical_amount": "Typical use",
@@ -1608,6 +1637,8 @@
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
           "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
+          "contract_ends_on": "L'ultimo giorno del suo contratto con questo fornitore, se ne ha uno. Un sensore lo mostra e una riparazione glielo ricorda prima.",
+          "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1621,6 +1652,8 @@
           "bill_start_day": "Giorno del mese in cui inizia una bolletta",
           "signed_up_on": "Attivato il",
           "conditions": "Cosa ha o fa",
+          "contract_ends_on": "Il contratto termina il",
+          "contract_reminder_days": "Ricordamelo questi giorni prima",
           "bill_months": "Mesi in una bolletta",
           "bill_start_month": "Un mese in cui inizia una bolletta",
           "bill_days": "Giorni in una bolletta",
@@ -1631,6 +1664,8 @@
           "bill_start_day": "Da 1 a 28. Lascia vuoto per seguire la tariffa.",
           "signed_up_on": "Il giorno in cui ha attivato questa tariffa. Uno sconto a durata fissa termina dopo quel tempo. Lasci vuoto se non ha uno sconto del genere.",
           "conditions": "Scelga ciò che la riguarda. Uno sconto che ne richiede una, come il pagamento con addebito diretto, vale solo se la sceglie.",
+          "contract_ends_on": "L'ultimo giorno del suo contratto con questo fornitore, se ne ha uno. Un sensore lo mostra e una riparazione glielo ricorda prima.",
+          "contract_reminder_days": "Da 1 a 180. Tenga conto del preavviso chiesto dal fornitore. 30 se lasciato vuoto.",
           "bill_months": "1, 2, 3, 4, 6 o 12. Lascia vuoto per seguire la tariffa.",
           "bill_start_month": "Solo per bollette più lunghe di un mese, così da coincidere con quelle del tuo fornitore. Ad esempio 2 per una bolletta di due mesi che inizia a febbraio.",
           "bill_days": "Solo se il tuo fornitore conta i giorni, per esempio una bolletta ogni 28 giorni. Sostituisce il giorno del mese e i mesi qui sopra. Lascia vuoto per bollette a mesi.",
@@ -2444,6 +2479,14 @@
       "title": "Uno sconto sta per terminare",
       "description": "Lo sconto su {tariff} termina il {date}. Il prezzo sarà poi {price}. Verifichi se un'altra tariffa costerebbe meno."
     },
+    "contract_ending": {
+      "title": "Il suo contratto sta per terminare",
+      "description": "Il suo contratto per {tariff} termina il {date}. Verifichi quanto chiederà poi il fornitore, il preavviso richiesto e se un'altra tariffa costerebbe meno. Dopo un rinnovo o un cambio, modifichi la data in Configura."
+    },
+    "contract_ended": {
+      "title": "Il suo contratto è terminato",
+      "description": "Il suo contratto per {tariff} è terminato il {date}, quindi i prezzi potrebbero essere cambiati. Se ha rinnovato o cambiato, scelga la tariffa che ha ora e modifichi o cancelli la data in Configura."
+    },
     "meter_reused": {
       "title": "Due contatori di energia usano lo stesso sensore",
       "description": "{entity} è scelto per più di un contatore di energia su {tariff}, quindi la bolletta e i risparmi risultano sbagliati. Apri Configura, poi Contatori di energia (e Batteria), e dai a ogni contatore il suo sensore. Il contatore di tutta la casa deve contare tutta l'energia usata dalla casa, compresi solare e batteria, non solo quella arrivata dalla rete."
@@ -2678,6 +2721,80 @@
       "abort": {
         "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
+      }
+    }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Inizia la fascia più economica del giorno",
+      "description": "Si attiva quando inizia il periodo più economico di oggi, secondo i prezzi del tuo piano. Nulla da configurare.",
+      "fields": {
+        "duration": {
+          "name": "Durata",
+          "description": "Quanto dura il periodo, per esempio 3 ore per ricaricare un’auto."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare."
+        },
+        "utility": {
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture, per nome. Serve solo se ne hai più di una."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Finisce la fascia più economica del giorno",
+      "description": "Si attiva quando finisce il periodo più economico di oggi.",
+      "fields": {
+        "duration": {
+          "name": "Durata",
+          "description": "Quanto dura il periodo, per esempio 3 ore per ricaricare un’auto."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare."
+        },
+        "utility": {
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture, per nome. Serve solo se ne hai più di una."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Inizia la fascia più cara del giorno",
+      "description": "Si attiva quando inizia il periodo più caro di oggi.",
+      "fields": {
+        "duration": {
+          "name": "Durata",
+          "description": "Quanto dura il periodo, per esempio 3 ore per ricaricare un’auto."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare."
+        },
+        "utility": {
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture, per nome. Serve solo se ne hai più di una."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Finisce la fascia più cara del giorno",
+      "description": "Si attiva quando finisce il periodo più caro di oggi.",
+      "fields": {
+        "duration": {
+          "name": "Durata",
+          "description": "Quanto dura il periodo, per esempio 3 ore per ricaricare un’auto."
+        },
+        "service": {
+          "name": "Servizio",
+          "description": "Quale tariffa usare."
+        },
+        "utility": {
+          "name": "Nome della fornitura",
+          "description": "Quale delle tue forniture, per nome. Serve solo se ne hai più di una."
+        }
       }
     }
   }

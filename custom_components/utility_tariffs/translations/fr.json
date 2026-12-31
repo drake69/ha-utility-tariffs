@@ -219,6 +219,8 @@
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
           "conditions": "Ce que vous avez ou faites",
+          "contract_ends_on": "Le contrat se termine le",
+          "contract_reminder_days": "Me le rappeler ce nombre de jours avant",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
           "history_start": "Début de l'historique"
@@ -235,6 +237,8 @@
           "bill_start_day": "De 1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
           "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
+          "contract_ends_on": "Le dernier jour de votre contrat avec ce fournisseur, s'il en a un. Un capteur l'affiche et une réparation vous le rappelle avant.",
+          "contract_reminder_days": "De 1 à 180. Tenez compte du préavis demandé par votre fournisseur. 30 si le champ est vide.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles coïncident avec celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques de vos compteurs au démarrage de l'offre. Laissez vide pour la dernière année."
@@ -253,6 +257,8 @@
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
           "conditions": "Ce que vous avez ou faites",
+          "contract_ends_on": "Le contrat se termine le",
+          "contract_reminder_days": "Me le rappeler ce nombre de jours avant",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
           "typical_amount": "Typical use",
@@ -268,6 +274,8 @@
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
           "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
+          "contract_ends_on": "Le dernier jour de votre contrat avec ce fournisseur, s'il en a un. Un capteur l'affiche et une réparation vous le rappelle avant.",
+          "contract_reminder_days": "De 1 à 180. Tenez compte du préavis demandé par votre fournisseur. 30 si le champ est vide.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "typical_amount": "Facultatif. Sert à une facture estimée quand il n'y a pas de compteur. En kWh, comme sur votre facture.",
@@ -284,6 +292,8 @@
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
           "conditions": "Ce que vous avez ou faites",
+          "contract_ends_on": "Le contrat se termine le",
+          "contract_reminder_days": "Me le rappeler ce nombre de jours avant",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
           "typical_amount": "Typical use",
@@ -296,6 +306,8 @@
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
           "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
+          "contract_ends_on": "Le dernier jour de votre contrat avec ce fournisseur, s'il en a un. Un capteur l'affiche et une réparation vous le rappelle avant.",
+          "contract_reminder_days": "De 1 à 180. Tenez compte du préavis demandé par votre fournisseur. 30 si le champ est vide.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -562,6 +574,9 @@
       },
       "valid_to": {
         "name": "Prix valables jusqu'au"
+      },
+      "contract_end": {
+        "name": "Fin du contrat"
       },
       "last_priced_day": {
         "name": "Dernier jour tarifé"
@@ -1283,6 +1298,8 @@
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
           "conditions": "Ce que vous avez ou faites",
+          "contract_ends_on": "Le contrat se termine le",
+          "contract_reminder_days": "Me le rappeler ce nombre de jours avant",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
           "bill_days": "Jours par facture",
@@ -1293,6 +1310,8 @@
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
           "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
+          "contract_ends_on": "Le dernier jour de votre contrat avec ce fournisseur, s'il en a un. Un capteur l'affiche et une réparation vous le rappelle avant.",
+          "contract_reminder_days": "De 1 à 180. Tenez compte du préavis demandé par votre fournisseur. 30 si le champ est vide.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "bill_days": "Seulement si votre fournisseur compte en jours, par exemple une facture tous les 28 jours. Remplace le jour du mois et les mois ci-dessus. Laissez vide pour des factures au mois.",
@@ -1531,6 +1550,8 @@
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
           "conditions": "Ce que vous avez ou faites",
+          "contract_ends_on": "Le contrat se termine le",
+          "contract_reminder_days": "Me le rappeler ce nombre de jours avant",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
           "history_start": "Début de l'historique"
@@ -1547,6 +1568,8 @@
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
           "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
+          "contract_ends_on": "Le dernier jour de votre contrat avec ce fournisseur, s'il en a un. Un capteur l'affiche et une réparation vous le rappelle avant.",
+          "contract_reminder_days": "De 1 à 180. Tenez compte du préavis demandé par votre fournisseur. 30 si le champ est vide.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques de vos compteurs au démarrage de l'offre. Laissez vide pour la dernière année."
@@ -1565,6 +1588,8 @@
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
           "conditions": "Ce que vous avez ou faites",
+          "contract_ends_on": "Le contrat se termine le",
+          "contract_reminder_days": "Me le rappeler ce nombre de jours avant",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
           "typical_amount": "Typical use",
@@ -1580,6 +1605,8 @@
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
           "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
+          "contract_ends_on": "Le dernier jour de votre contrat avec ce fournisseur, s'il en a un. Un capteur l'affiche et une réparation vous le rappelle avant.",
+          "contract_reminder_days": "De 1 à 180. Tenez compte du préavis demandé par votre fournisseur. 30 si le champ est vide.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "typical_amount": "Facultatif. Sert à une facture estimée quand il n'y a pas de compteur. En kWh, comme sur votre facture.",
@@ -1596,6 +1623,8 @@
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
           "conditions": "Ce que vous avez ou faites",
+          "contract_ends_on": "Le contrat se termine le",
+          "contract_reminder_days": "Me le rappeler ce nombre de jours avant",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
           "typical_amount": "Typical use",
@@ -1608,6 +1637,8 @@
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
           "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
+          "contract_ends_on": "Le dernier jour de votre contrat avec ce fournisseur, s'il en a un. Un capteur l'affiche et une réparation vous le rappelle avant.",
+          "contract_reminder_days": "De 1 à 180. Tenez compte du préavis demandé par votre fournisseur. 30 si le champ est vide.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
@@ -1621,6 +1652,8 @@
           "bill_start_day": "Jour du mois où commence une facture",
           "signed_up_on": "Inscrit le",
           "conditions": "Ce que vous avez ou faites",
+          "contract_ends_on": "Le contrat se termine le",
+          "contract_reminder_days": "Me le rappeler ce nombre de jours avant",
           "bill_months": "Mois par facture",
           "bill_start_month": "Un mois où commence une facture",
           "bill_days": "Jours par facture",
@@ -1631,6 +1664,8 @@
           "bill_start_day": "1 à 28. Laissez vide pour suivre le tarif.",
           "signed_up_on": "Le jour où vous avez souscrit ce tarif. Une remise d'une durée fixe se termine après ce délai. Laissez vide si vous n'avez pas de telle remise.",
           "conditions": "Choisissez ce qui vous concerne. Une remise qui en exige un, comme le paiement par prélèvement, ne compte que si vous le choisissez.",
+          "contract_ends_on": "Le dernier jour de votre contrat avec ce fournisseur, s'il en a un. Un capteur l'affiche et une réparation vous le rappelle avant.",
+          "contract_reminder_days": "De 1 à 180. Tenez compte du préavis demandé par votre fournisseur. 30 si le champ est vide.",
           "bill_months": "1, 2, 3, 4, 6 ou 12. Laissez vide pour suivre le tarif.",
           "bill_start_month": "Uniquement pour les factures de plus d'un mois, afin qu'elles correspondent à celles de votre fournisseur. Par exemple 2 pour une facture de deux mois commençant en février.",
           "bill_days": "Seulement si votre fournisseur compte en jours, par exemple une facture tous les 28 jours. Remplace le jour du mois et les mois ci-dessus. Laissez vide pour des factures au mois.",
@@ -2444,6 +2479,14 @@
       "title": "Une remise va se terminer",
       "description": "La remise sur {tariff} se termine le {date}. Le prix sera alors de {price}. Vérifiez si un autre tarif coûterait moins cher."
     },
+    "contract_ending": {
+      "title": "Votre contrat va se terminer",
+      "description": "Votre contrat pour {tariff} se termine le {date}. Vérifiez ce que votre fournisseur facturera ensuite, le préavis demandé et si un autre tarif coûterait moins cher. Après un renouvellement ou un changement, modifiez la date dans Configurer."
+    },
+    "contract_ended": {
+      "title": "Votre contrat est terminé",
+      "description": "Votre contrat pour {tariff} s'est terminé le {date}, vos prix ont donc pu changer. Si vous avez renouvelé ou changé, choisissez votre offre actuelle et modifiez ou effacez la date dans Configurer."
+    },
     "meter_reused": {
       "title": "Deux compteurs d'énergie utilisent le même capteur",
       "description": "{entity} est choisi pour plus d'un compteur d'énergie sur {tariff}, donc la facture et les économies sont faussées. Ouvrez Configurer, puis Compteurs d'énergie (et Batterie), et donnez à chaque compteur son propre capteur. Le compteur de toute la maison doit compter toute l'énergie utilisée par la maison, y compris le solaire et la batterie, pas seulement ce qui vient du réseau."
@@ -2678,6 +2721,80 @@
       "abort": {
         "cannot_estimate": "A bill cannot be estimated from a typical use: {reason}",
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
+      }
+    }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Début de la période la moins chère du jour",
+      "description": "S’exécute quand commence la période la moins chère d’aujourd’hui, d’après les prix de votre offre. Rien à configurer.",
+      "fields": {
+        "duration": {
+          "name": "Durée",
+          "description": "La durée de la période, par exemple 3 heures pour charger une voiture."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Le tarif à utiliser."
+        },
+        "utility": {
+          "name": "Nom du service",
+          "description": "Lequel de vos propres services, par son nom. Nécessaire seulement si vous en avez plusieurs."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Fin de la période la moins chère du jour",
+      "description": "S’exécute quand se termine la période la moins chère d’aujourd’hui.",
+      "fields": {
+        "duration": {
+          "name": "Durée",
+          "description": "La durée de la période, par exemple 3 heures pour charger une voiture."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Le tarif à utiliser."
+        },
+        "utility": {
+          "name": "Nom du service",
+          "description": "Lequel de vos propres services, par son nom. Nécessaire seulement si vous en avez plusieurs."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Début de la période la plus chère du jour",
+      "description": "S’exécute quand commence la période la plus chère d’aujourd’hui.",
+      "fields": {
+        "duration": {
+          "name": "Durée",
+          "description": "La durée de la période, par exemple 3 heures pour charger une voiture."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Le tarif à utiliser."
+        },
+        "utility": {
+          "name": "Nom du service",
+          "description": "Lequel de vos propres services, par son nom. Nécessaire seulement si vous en avez plusieurs."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Fin de la période la plus chère du jour",
+      "description": "S’exécute quand se termine la période la plus chère d’aujourd’hui.",
+      "fields": {
+        "duration": {
+          "name": "Durée",
+          "description": "La durée de la période, par exemple 3 heures pour charger une voiture."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Le tarif à utiliser."
+        },
+        "utility": {
+          "name": "Nom du service",
+          "description": "Lequel de vos propres services, par son nom. Nécessaire seulement si vous en avez plusieurs."
+        }
       }
     }
   }
