@@ -24,6 +24,8 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 
 **Fixes**
 
+- **Ready for Home Assistant 2027.1.** It keeps the settings of the Energy dashboard in a new form. Without this update, on 2027.1 your meters are no longer suggested, your devices and water devices disappear from the costs, and a device you add or **Use my plan's costs** is not saved. Your Energy dashboard itself is not affected.
+- A battery that counts its energy for each direction, such as from solar and to the home, is no longer offered as a device.
 - A device whose plug or switch said off while it drew power showed "Off · 327 W". The power now decides whether it is on. A washing machine that waits with its plug on says "Standby".
 - An amount under **What your devices could save** no longer breaks over two lines on a phone.
 

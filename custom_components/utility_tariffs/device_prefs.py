@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.helpers.storage import Store
@@ -25,16 +25,15 @@ from .const import (
 )
 from .cost_statistics import statistic_id
 from .device_groups import Grouping, inside_of, suggested
+from .energy_prefs import GRID, energy_prefs, is_kind
 from .meter import KWH_PER_UNIT
 
 if TYPE_CHECKING:
-    from homeassistant.components.energy.data import EnergyManager
     from homeassistant.core import HomeAssistant
 
     from .coordinator import TariffCoordinator
 
 _VERSION = 1
-_LIST = "device_consumption"
 _COUNTING = (SensorStateClass.TOTAL, SensorStateClass.TOTAL_INCREASING)
 # What a grid connection's cost can come from: the statistic, or the price it is worked out from.
 _COSTS = {
@@ -71,16 +70,9 @@ class DeviceList:
         self._hass = hass
         self._store: Store[dict[str, Any]] = Store(hass, _VERSION, f"{DOMAIN}.devices")
 
-    async def _manager(self) -> EnergyManager:
-        # Imported here so the tariff sensors work in a home without the energy integration.
-        from homeassistant.components.energy.data import async_get_manager  # noqa: PLC0415
-
-        return await async_get_manager(self._hass)
-
     async def _rows(self) -> list[dict[str, Any]]:
         """The Energy dashboard's rows, copied so that nothing changes before it is saved."""
-        saved: Any = (await self._manager()).data or {}
-        return [dict(row) for row in saved.get(_LIST, [])]
+        return (await energy_prefs(self._hass)).devices()
 
     async def looks(self) -> dict[str, dict[str, Any]]:
         """What someone chose to show with each device, by its sensor (`device_looks`)."""
@@ -136,10 +128,11 @@ class DeviceList:
 
     async def _found(self, meters: Sequence[str]) -> list[str]:
         """The sensors that count energy and are not in the list, without the home's *meters*."""
-        saved: Any = (await self._manager()).data or {}
-        taken = {row["stat_consumption"] for row in saved.get(_LIST, [])} | set(meters)
-        for source in saved.get("energy_sources", []):
-            taken |= {source.get("stat_energy_from"), source.get("stat_energy_to")}
+        saved = await energy_prefs(self._hass)
+        taken = {row["stat_consumption"] for row in saved.devices()} | set(meters)
+        for source in saved.sources():
+            # A battery can have a meter for each direction, such as `stat_energy_from_solar`.
+            taken |= {meter for key, meter in source.items() if key.startswith("stat_energy_")}
         homes = Grouping(self._hass)
         return [
             state.entity_id
@@ -245,7 +238,7 @@ class DeviceList:
         await self._save(rows)
 
     async def _save(self, rows: list[dict[str, Any]]) -> None:
-        await (await self._manager()).async_update(cast(Any, {_LIST: rows}))
+        await (await energy_prefs(self._hass)).save_devices(rows)
 
     async def hide(self, sensor: str, *, hidden: bool) -> None:
         held = await self._kept("hidden")
@@ -261,8 +254,7 @@ class DeviceList:
 
         None when it has no grid connection on the meter this tariff follows.
         """
-        saved: Any = (await self._manager()).data or {}
-        source = _grid_of(saved.get("energy_sources", []), coordinator)
+        source = _grid_of((await energy_prefs(self._hass)).sources(), coordinator)
         if source is None:
             return None
         ours = _ours(source, coordinator)
@@ -284,9 +276,8 @@ class DeviceList:
 
     async def use_our_costs(self, coordinator: TariffCoordinator, *, replace: bool) -> None:
         """Have the Energy dashboard read this plan's cost and compensation statistics."""
-        manager = await self._manager()
-        saved: Any = manager.data or {}
-        sources = [dict(source) for source in saved.get("energy_sources", [])]
+        saved = await energy_prefs(self._hass)
+        sources = saved.sources()
         source = _grid_of(sources, coordinator)
         if source is None:
             raise UnknownDevice("The Energy dashboard has no grid connection on this meter")
@@ -296,7 +287,7 @@ class DeviceList:
         for _meter, statistic, entity, number in _COSTS.values():
             if statistic in ours:
                 source.update({statistic: ours[statistic], entity: None, number: None})
-        await manager.async_update(cast(Any, {"energy_sources": sources}))
+        await saved.save_sources(sources)
 
 
 def _where(group: dict[str, Any], left_out: set[str]) -> str:
@@ -315,7 +306,7 @@ def _grid_of(
     if not meter or coordinator.cost_stats is None:
         return None
     return next(
-        (s for s in sources if s.get("type") == "grid" and s.get("stat_energy_from") == meter), None
+        (s for s in sources if is_kind(s, GRID) and s.get("stat_energy_from") == meter), None
     )
 
 

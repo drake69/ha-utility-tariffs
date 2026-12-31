@@ -14,6 +14,7 @@ from .const import (
     SERVICE_GAS,
     SERVICE_WATER,
 )
+from .energy_prefs import BATTERY, GRID, energy_prefs, is_kind
 from .history_meter import is_history, statistic_unit
 from .units import GAS_VOLUME_UNITS
 
@@ -24,13 +25,12 @@ async def energy_dashboard_meters(hass: HomeAssistant) -> dict[str, str]:
     Empty when the dashboard is not set up. The first meter of each kind is taken. The whole
     home's use is not stored there, so it is never suggested.
     """
-    sources = await _sources(hass)
     found: dict[str, str] = {}
-    for source in sources:
-        if source.get("type") == "grid":
+    for source in (await energy_prefs(hass)).sources():
+        if is_kind(source, GRID):
             _first(found, CONF_IMPORT_ENERGY, source, ("flow_from", "stat_energy_from"))
             _first(found, CONF_EXPORT_ENERGY, source, ("flow_to", "stat_energy_to"))
-        elif source.get("type") == "battery":
+        elif is_kind(source, BATTERY):
             found.setdefault(CONF_BATTERY_DISCHARGE_ENERGY, source.get("stat_energy_from", ""))
             found.setdefault(CONF_BATTERY_CHARGE_ENERGY, source.get("stat_energy_to", ""))
     return {key: value for key, value in found.items() if value}
@@ -45,23 +45,14 @@ _UNITS = {
 
 async def one_meter_dashboard_meter(hass: HomeAssistant, service: str) -> dict[str, str]:
     """The Energy dashboard's gas or water meter, when it counts in a unit the bill reads."""
-    for source in await _sources(hass):
-        entity = source.get("stat_energy_from", "") if source.get("type") == service else ""
+    for source in (await energy_prefs(hass)).sources():
+        entity = source.get("stat_energy_from", "") if is_kind(source, service) else ""
         if is_history(entity) and await statistic_unit(hass, entity) in _UNITS[service]:
             return {CONF_IMPORT_ENERGY: entity}
         state = hass.states.get(entity) if entity else None
         if state is not None and state.attributes.get("unit_of_measurement") in _UNITS[service]:
             return {CONF_IMPORT_ENERGY: entity}
     return {}
-
-
-async def _sources(hass: HomeAssistant) -> list[dict[str, Any]]:
-    # Imported here so the tariff sensors work in a home without the energy integration.
-    from homeassistant.components.energy.data import async_get_manager  # noqa: PLC0415
-
-    manager = await async_get_manager(hass)
-    saved: Any = manager.data or {}
-    return list(saved.get("energy_sources", []))
 
 
 def _first(
