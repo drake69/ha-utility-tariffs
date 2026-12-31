@@ -551,6 +551,12 @@
       "peak_demand": {
         "name": "Højeste effekt i denne regningsperiode"
       },
+      "peak_demand_today": {
+        "name": "Højeste effekt i dag"
+      },
+      "peak_demand_month": {
+        "name": "Højeste effekt i denne måned"
+      },
       "valid_from": {
         "name": "Priser gælder fra"
       },
@@ -760,6 +766,9 @@
       },
       "gas_import_price": {
         "name": "Gaspris"
+      },
+      "gas_price_per_m3": {
+        "name": "Gaspris pr. m³"
       },
       "gas_import_band": {
         "name": "Gas-takstniveau"
@@ -1096,6 +1105,7 @@
           "export_history": "Eksporteret energi, fra en historik uden sensor",
           "history_start": "Start på historikken",
           "max_meter_kw": "Største stigning, en måler kan vise (kW)",
+          "peak_meter_entity": "Månedens højeste effekt målt af måleren",
           "backfill_now": "Udfyld historik nu"
         },
         "data_description": {
@@ -1106,6 +1116,7 @@
           "export_history": "Kun hvis dit forsyningsselskab giver det, du har solgt, i sin egen historik.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "max_meter_kw": "Valgfrit. Den højeste effekt, dit hjem kan trække. En måleraflæsning, der stiger hurtigere end dette, udelades af regningen. Lad feltet stå tomt for 100 kW.",
+          "peak_meter_entity": "Valgfrit. En sensor fra din smarte måler med månedens hidtil højeste kvartersværdi, i kW eller W. Netselskabet afregner efter det tal, og det kan være højere end de halve timer, der registreres her. Vælg ikke en sensor for den aktuelle effekt. En sensor, der er kendt for at give tallet, udfyldes for dig.",
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren."
         }
       },

@@ -25,6 +25,7 @@ with a line saying what is set now. Open a page, change it and you come back to 
 | Cost of the solar system, cost of the battery, and the day each was installed | Optional. For the [payback date](features.md#when-solar-and-a-battery-pay-for-themselves). A cost needs its day and a day needs its cost |
 | Connected load (kW) | Only for a tariff that charges per kW of connected (sanctioned) load, as some in India do. Find it on your bill or supply agreement. Without it that tariff shows prices but no bill, and its bill service reports that the load is missing |
 | Largest rise a meter can show (kW) | The most power your home could draw, default 100. A meter reading that rises faster than this is left out of the bill and raises a repair issue. A meter reset, or a meter that comes back after being unavailable, is left out without a repair |
+| Monthly peak measured by the meter | Optional, and only on a plan that charges for the average of several months' peaks. A power sensor of your meter with its highest quarter hour of the month so far. See [Peak demand](features.md#charges-on-the-average-of-12-months) |
 | Start of history | Optional. The first day to fill from your meters' hourly statistics when the plan starts. Leave empty for the last year. Saving the options runs the fill again |
 | Day of the month a bill starts, months in one bill, a month a bill starts in | Line the bill up with your supplier's. Empty follows the tariff |
 | Days in one bill, first day of one of those bills | Only for a supplier that counts days, such as a bill every 28 days. See [bill dates](#bill-dates) |
@@ -225,7 +226,7 @@ A home cannot choose its water supplier, so water has no plan ranking or saving 
 
 ## A gas meter that counts volume
 
-Gas prices are shown per kWh, also where your supplier charges by volume or per MJ. If your gas meter counts m³, ft³ or CCF, choose it on the Gas
+Gas prices are shown per kWh, also where your supplier charges by volume or per MJ. With the energy in 1 m³ filled in, the **Gas price per m³** sensor gives the price of a cubic metre too. If your gas meter counts m³, ft³ or CCF, choose it on the Gas
 meter page and say how much energy is in 1 m³ of gas. There are two ways, so use the one your bill gives:
 
 - **Energy in 1 m³ of gas**, in kWh. Divide the kWh on a bill by the m³ it charged for, for example 1100 kWh for 100 m³ is 11.

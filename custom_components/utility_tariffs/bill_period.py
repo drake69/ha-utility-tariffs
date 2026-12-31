@@ -66,8 +66,11 @@ def period_rules(options: Mapping[str, Any], is_holiday: Callable[[date], bool])
 
 
 def plan_rules(options: Mapping[str, Any], data: TariffData) -> PeriodRules:
-    """The saved bill dates, with the plan's holidays and the published prices held for it."""
-    return replace(period_rules(options, data.is_holiday), series=data.series)
+    """The saved bill dates, with the plan's holidays, the published prices held for it and the
+    monthly peaks the meter measured."""
+    return replace(
+        period_rules(options, data.is_holiday), series=data.series, month_peaks=data.month_peaks
+    )
 
 
 def bill_bounds(definition: TariffDefinition, rules: PeriodRules, day: date) -> tuple[date, date]:

@@ -23,6 +23,7 @@ from .const import (
     CONF_IMPORT_ENERGY,
     CONF_MAX_METER_KW,
     CONF_MOVED_TO,
+    CONF_PEAK_METER,
     DOMAIN,
     FUEL_TITLES,
     METER_TARGETS,
@@ -42,6 +43,7 @@ from .fuel import Fuel
 from .gas_energy import gas_energy
 from .helper.service_access import async_prepare
 from .migrate import async_merge_entries
+from .peak_meter import PeakMeter
 from .plan_memory import counted_since
 from .plan_ranker import PlanRanker
 from .services import async_register_services
@@ -144,12 +146,13 @@ async def _async_start_accounting(
     # Gas counted in m3 keeps its own history, so it is never mixed with kWh.
     key = f"{fuel.store_key}{_M3_HISTORY}" if _gas_by_volume(fuel, unit) else fuel.store_key
     store = EnergyStore(hass, key, coordinator.data.definition.timezone)
+    max_rise = float(fuel.options.get(CONF_MAX_METER_KW, MAX_RISE_PER_HOUR[unit]))
     accountant = EnergyAccountant(
         hass,
         store,
         MeterSetup(
             meters,
-            float(fuel.options.get(CONF_MAX_METER_KW, MAX_RISE_PER_HOUR[unit])),
+            max_rise,
             _history_start(fuel),
             counted_since(coordinator.data.past_plans, unit),
             unit,
@@ -164,6 +167,9 @@ async def _async_start_accounting(
     entry.async_on_unload(accountant.clear_issue)
     coordinator.accountant = accountant
     _async_keep_slot_length(entry, coordinator, store)
+    if peak_entity := fuel.options.get(CONF_PEAK_METER):
+        coordinator.peak_meter = PeakMeter(coordinator, store, peak_entity, max_rise)
+        entry.async_on_unload(coordinator.peak_meter.async_start())
     if fuel.service != SERVICE_CUSTOM:  # no store plans, and no Energy dashboard costs
         _async_keep_comparisons(hass, entry, coordinator)
     entry.async_create_background_task(
@@ -223,6 +229,8 @@ def _history_start(fuel: Fuel) -> date | None:
 async def _async_backfill(coordinator: TariffCoordinator, accountant: EnergyAccountant) -> None:
     """Fill the history from the statistics, then price the plans again over what it now holds."""
     try:
+        if coordinator.peak_meter is not None:
+            await coordinator.peak_meter.async_fill()
         await async_fill_history(coordinator, accountant)
     except (OSError, ValueError, KeyError, TypeError) as err:
         _LOGGER.warning("The meter history could not be filled: %s", err)
