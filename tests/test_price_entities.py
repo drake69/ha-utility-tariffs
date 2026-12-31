@@ -268,7 +268,7 @@ async def test_the_forecast_runs_from_now_in_the_evcc_shape(
     assert forecast[0] == {
         "start": "2026-11-14T12:00:00+00:00", "end": "2026-11-14T23:00:00+00:00", "value": 0.3,
     }
-    assert forecast[-1]["end"] == "2026-11-16T12:00:00+00:00"
+    assert forecast[-1]["end"] == "2026-11-21T12:00:00+00:00"  # a week of a fixed plan
 
 
 async def test_other_sensors_carry_no_day_lists(

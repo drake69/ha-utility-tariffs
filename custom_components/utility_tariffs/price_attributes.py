@@ -12,7 +12,7 @@ from .units import price_unit
 if TYPE_CHECKING:
     from .coordinator import TariffData
 
-FORECAST_HOURS = 48
+FORECAST_HOURS = 168  # a week, where the plan's prices are known that far
 Flow = Literal["import", "export"]
 
 
