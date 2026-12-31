@@ -490,6 +490,19 @@ and says what it draws while it runs, from 100 W. This works live and as you pla
 - A car shows how full it is. One that is not plugged in is faint.
 - All heating adds up to one figure. A heater measured inside another one is not counted twice.
 
+### Live power in the picture
+
+The labels always add up: what the grid, solar and the battery give is what the devices with a label
+and the rest of the home use. While no device has a label, the home shows all of its use. Where they come from depends
+on Home Assistant's Energy settings (**Settings > Dashboards > Energy**):
+
+- **With a power sensor on every source there**, the picture reads those sensors, so every figure is
+  of this moment. Add one under **Power** to the grid, to each solar source and to each battery.
+- **Without them**, power is worked out from the energy meters. A meter that counts in steps of
+  0.1 kWh can be some minutes late, so a load that just started or stopped takes a while to show.
+
+The bill never reads a power sensor.
+
 ### When to run a device
 
 An opened device can carry advice, and **What your devices could save** on **Your home** lists every

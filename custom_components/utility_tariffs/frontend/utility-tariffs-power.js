@@ -14,7 +14,7 @@ const COLOURS = { solar: "#ffc857", battery: "#4fdcc0", grid: "#c9bbf3", line: "
 const FLOWS = ["import", "export", "battery_charge", "battery_discharge", "house"];
 
 Object.assign(WORDS.en, {
-  pill_grid: "Grid", pill_to_grid: "To grid", pill_solar: "Solar", pill_home: "Home", pill_battery: "Battery", pill_charging: "Charging", pill_charger: "Car charger", pill_water: "Hot water", pill_heating: "Heating",
+  pill_grid: "Grid", pill_to_grid: "To grid", pill_solar: "Solar", pill_home: "Home", pill_rest: "Rest of home", pill_battery: "Battery", pill_charging: "Charging", pill_giving: "Discharging", pill_charger: "Car charger", pill_water: "Hot water", pill_heating: "Heating",
   at_costing: "{name} at {time} was costing you", at_earning: "{name} at {time} was earning you",
   run_grid_fills: "The grid is filling your battery", run_solar_fills: "Solar is running your home and filling your battery",
   run_solar: "Solar is running your home", run_battery: "Your battery is running your home", run_grid: "The grid is running your home", run_quiet: "Your home is quiet",
@@ -214,8 +214,7 @@ function drawnAt(hass, day, at, drawn) {
   for (const one of drawn) {
     const kw = drawnPower(hass, day, at, one), part = parts[one.part] ??= { kw: null, own: 0, cars: [] };
     if (kw !== null) part.kw = (part.kw ?? 0) + kw;
-    // Counted against the meters: only a power of the same moment, and not one inside another.
-    if (!one.within && (at !== null || wattsOf(hass, one.look.shows.power) !== null)) part.own += kw ?? 0;
+    if (!one.within) part.own += kw ?? 0; // what is measured inside another is in that one's power already
     if (one.part === "charger") part.cars.push(...carsAt(hass, day, at, one, (kw ?? 0) >= WORKS));
   }
   return parts;
@@ -248,52 +247,89 @@ function runs({ grid, battery, home, solar }) {
 
 /* The story of the tile with the power of every part of the home in it. With today's record a moment
    in the past tells its own power, cost and level. Without one it stays the story of its hour. */
-function moment(st, hass, day, drawn = []) {
+function moment(st, hass, day, drawn = [], sensors = null) {
   if (!st.electricity) return st;
   const parts = drawnAt(hass, day, st.at, st.at !== null && !day ? [] : drawn);
-  return { ...powered(st, hass, day, parts), parts };
+  return { ...powered(st, hass, day, parts, sensors), parts };
 }
 
 /* The home uses at least what its devices draw. A device tells its power at once and a meter over
    some minutes, so for a while after a car starts the meters fall short. What is missing came from
    the grid, as nothing else follows the use. */
-function atLeast(power, devices) {
+function atLeast(power, devices, base = 0) {
   const { grid, battery, home, solar } = power;
   if (home === null || grid === null || !(devices > 0)) return power;
   const comesIn = grid - (battery ?? 0) + (solar ?? 0), short = devices - comesIn;
-  return { ...power, home: Math.max(home, devices), grid: short > LEAST ? grid + short : grid };
+  if (short <= LEAST) return { ...power, home: Math.max(home, devices) };
+  return { ...power, home: devices + base, grid: grid + short + base }; // the rest of the home still uses what is always on
 }
 
-/* What the devices with a power of their own draw together, in kW. */
-const drawnTogether = (parts) => Object.values(parts).reduce((all, part) => all + part.own, 0);
+/* A power as `watts` writes it, so that figures added up by a reader give the one shown. */
+const asShown = (kw) => (Math.abs(kw) < 0.995 ? Math.round(kw * 100) / 100 : Math.round(kw * 10) / 10);
+
+/* What comes in goes somewhere: the home uses what the grid, solar and the battery give together. Its
+   own meter runs some minutes behind the others or before them, so it only tells solar from the rest.
+   A battery with no meter for what fills it hides part of the sum, and the home's meter then stands. */
+function addUp(power, whole = true) {
+  const shown = Object.fromEntries(Object.entries(power).map(([part, kw]) => [part, kw === null ? null : asShown(kw)])), { grid, battery, home, solar } = shown;
+  const comesIn = asShown((grid ?? 0) - (battery ?? 0) + (solar ?? 0));
+  return home === null || grid === null || !whole || comesIn < 0 ? shown : { ...shown, home: comesIn };
+}
+
+/* Whether what fills the battery is measured wherever what it gives is. */
+const whole = (flows) => flows.battery_discharge === undefined || flows.battery_charge !== undefined;
+
+/* The power of the home from the power sensors of the Energy dashboard, which all tell the same moment.
+   Null unless every one of them has a value. There a battery that gives counts up, here one that fills. */
+function sensed(hass, sensors) {
+  if (!sensors) return null;
+  const sum = (ids) => ids.map((id) => wattsOf(hass, id)).reduce((all, one) => (all === null || one === null ? null : all + one / 1000), 0);
+  const grid = sum(sensors.grid), gives = sum(sensors.battery), sun = sum(sensors.solar);
+  if (grid === null || gives === null || sun === null) return null;
+  const solar = Math.max(sun, 0);
+  return { grid, battery: sensors.battery.length ? -gives : null, solar: sensors.solar.length ? solar : null, home: Math.max(grid + gives + solar, 0) };
+}
+
+/* What the devices drawn use together, in kW, as their labels say it. */
+const drawnTogether = (parts) => Object.values(parts).reduce((all, part) => all + asShown(part.own), 0);
+
+/* What the home uses all day, in kW, from its last weeks. Nothing while that is not known. */
+const alwaysOn = (hass, tile) => (num(hass.states[tile.entities.unit_cost]?.attributes?.always_on_w) ?? 0) / 1000;
+
+/* What the home uses beside the devices with a label of their own, so that all labels add up. */
+const restOf = (home, parts) => Math.max(asShown(home - Object.values(parts).filter(running).reduce((all, part) => all + asShown(part.own), 0)), 0);
 
 /* The newest five minutes recorded, for a part of the home whose meter shows no power yet: after a
    restart it takes some minutes. */
 const lately = (tile, day) => (day && Date.now() - day.stops.at(-1) < 3 * STEP ? Object.fromEntries(Object.entries(flowsAt(day, day.stops.at(-1))).filter(([flow]) => tile.meters[flow])) : {});
 
-/* The live story once the devices show more than the meters do, so that its words match the picture. */
+/* The live story once the picture knows more than the meters do, so that its words match it. */
 function caughtUp(st, net) {
   const { voice } = st, buy = settled(net), sell = settled(-net), say = (key, values) => voice.say(key, values);
-  if (!buy || st.price === null) return { ...st, buy, sell };
-  const rate = buy * st.price;
-  return { ...st, buy, sell, rate, lead: say(rate < -0.005 ? "earning" : "costing", { name: st.name }), big: voice.money(Math.abs(rate)), unit: say("an_hour"),
-    flow: { ...st.flow, long: say("buying", { kw: voice.kw(buy), price: voice.price(st.price) }), short: say("buying_short", { kw: voice.kw(buy) }), d: "M8 3v10M3.5 8.5 8 13l4.5-4.5", colour: rate < 0 ? COLOURS.battery : COLOURS.cost } };
+  if (st.price === null) return { ...st, buy, sell };
+  const rate = buy * st.price - sell * (st.sold ?? 0), still = Math.abs(rate) < 0.005;
+  return { ...st, buy, sell, rate, lead: say(rate < -0.005 ? "earning" : "costing", { name: st.name }), big: still ? say("nothing") : voice.money(Math.abs(rate)), unit: say(still ? "right_now" : "an_hour"),
+    flow: buy ? { long: say("buying", { kw: voice.kw(buy), price: voice.price(st.price) }), short: say("buying_short", { kw: voice.kw(buy) }), d: "M8 3v10M3.5 8.5 8 13l4.5-4.5", colour: rate < 0 ? COLOURS.battery : COLOURS.cost }
+      : sell ? { long: say("selling", { kw: voice.kw(sell), price: voice.price(st.sold ?? 0) }), short: say("selling_short", { kw: voice.kw(sell) }), d: "M8 13V3M3.5 7.5 8 3l4.5 4.5", colour: COLOURS.battery }
+        : { long: say("idle"), short: say("idle"), d: "M3 8h10", colour: "#dcebf2" } };
 }
 
-function live(st, day, up, parts) {
+function live(st, hass, day, up, parts, now) {
   const flows = { ...lately(st.tile, day), ...st.tile.powers }, net = st.waiting ? (flows.import ?? 0) - (flows.export ?? 0) : st.buy - st.sell;
-  const metered = { ...balance(flows, up), grid: flows.import === undefined && !net ? null : net }, power = atLeast(metered, drawnTogether(parts));
+  const metered = now ?? { ...balance(flows, up), grid: flows.import === undefined && !net ? null : net }, power = addUp(atLeast(metered, drawnTogether(parts), now ? 0 : alwaysOn(hass, st.tile)), Boolean(now) || whole(flows));
   if (Object.values(power).every((kw) => kw === null)) return { ...st, power: null };
-  const told = power.grid === metered.grid || st.waiting ? st : caughtUp(st, power.grid), house = power.home === null ? {} : { house: power.home };
-  return { ...told, tile: { ...st.tile, powers: { ...flows, ...house } }, power, runs: st.waiting ? undefined : runs(power) };
+  const idle = st.waiting && !now, told = idle || (Math.abs(power.grid - net) < LEAST && !st.waiting) ? st : caughtUp(st, power.grid);
+  const house = power.home === null ? {} : { house: power.home }, battery = now?.battery == null ? {} : { battery_charge: Math.max(power.battery, 0), battery_discharge: Math.max(-power.battery, 0) };
+  const drawn = now ? { waiting: false, solar: st.solar || power.solar !== null, battery: st.battery || power.battery !== null } : {};
+  return { ...told, ...drawn, tile: { ...st.tile, powers: { ...flows, ...house, ...battery } }, power, runs: idle ? undefined : runs(power) };
 }
 
-function powered(st, hass, day, parts) {
+function powered(st, hass, day, parts, sensors) {
   const { voice } = st, sun = sunHours(hass, voice, st.now), light = lightAt(sun, st.hod), up = !sun.known || isUp(sun, st.hod);
   if (!st.known) return { ...st, light, power: null };
-  if (st.at === null) return { ...live(st, day, up, parts), light };
+  if (st.at === null) return { ...live(st, hass, day, up, parts, sensed(hass, sensors)), light };
   if (!day) return { ...st, light, power: null, charge: null };
-  const power = atLeast(balance(flowsAt(day, st.at), up), drawnTogether(parts)), net = power.grid, buy = settled(net), sell = settled(-net), sold = st.slot?.x ?? 0;
+  const flows = flowsAt(day, st.at), power = addUp(atLeast(balance(flows, up), drawnTogether(parts)), whole(flows)), net = power.grid, buy = settled(net), sell = settled(-net), sold = st.slot?.x ?? 0;
   const told = { ...st, light, power, runs: runs(power), buy, sell, sold, charge: levelAt(day, st.at), spent: spentBy(st, day, st.at) };
   const say = (key, values) => voice.say(key, values);
   if (st.price === null) return { ...told, until: "", flow: { long: "", d: "", colour: "" }, lead: say(buy ? "buying_grid" : sell ? "selling_grid" : "idle"), big: voice.kw(buy || sell), unit: "" }; // its price is not published yet
@@ -378,15 +414,15 @@ function partPills({ charger, water, heating }, say, phone) {
 /* The home at the moment of the story. A part the home has no meter for is left out. */
 function powerPicture(st, phone) {
   const { voice, power, charge, parts = {} } = st, say = (key) => voice.say(key), day = st.light === "day", k = phone ? 1.25 : 1, low = phone ? 254 : 248;
-  const { grid = null, solar = null, battery = null, home = null } = power ?? {}, fills = battery !== null && battery >= LEAST;
+  const { grid = null, solar = null, battery = null, home = null } = power ?? {}, fills = battery !== null && battery >= LEAST, gives = battery !== null && battery <= -LEAST;
   const land = day ? ["#4f8a6b", "#3c7256"] : ["#12243f", "#0d1a30"];
   const sky = phone && running(parts.water) && running(parts.heating) ? 24 : 42; // clear of their two labels
-  const cell = `${say(fills ? "pill_charging" : "pill_battery")}${charge === null ? "" : ` ${Math.round(charge)}%`}`;
+  const cell = `${say(fills ? "pill_charging" : gives ? "pill_giving" : "pill_battery")}${charge === null ? "" : ` ${Math.round(charge)}%`}`, wide = Math.min(Math.max(96, cell.length * 6.6 + 12), 122);
   const pills = [
     grid !== null && [62, low, say(grid <= -LEAST ? "pill_to_grid" : "pill_grid"), grid, COLOURS.grid],
     st.solar && solar !== null && [305, phone ? 36 : 40, say("pill_solar"), solar, COLOURS.solar],
-    home !== null && [phone ? 291 : 305, low, say("pill_home"), home, COLOURS.home],
-    st.battery && battery !== null && [phone ? 446 : 420, low, cell, battery, COLOURS.battery],
+    home !== null && [phone ? 291 : 305, low, say(Object.values(parts).some(running) ? "pill_rest" : "pill_home"), restOf(home, parts), COLOURS.home],
+    st.battery && battery !== null && [phone ? 506 - wide * 0.625 : 420, low, cell, battery, COLOURS.battery, k, wide],
   ].filter(Boolean).concat(partPills(parts, say, phone));
   const said = pills.map(([, , label, kw]) => `${label} ${watts(voice, kw)}`).join(", ");
   return `<svg class="home${st.old ? " old" : ""}" viewBox="0 0 510 ${phone ? 280 : 270}" preserveAspectRatio="xMaxYMax meet" ${said ? `role="img" aria-label="${esc(said)}"` : 'aria-hidden="true"'}>${st.light === "night" ? STARS + moonDrawn(sky) : day ? `<circle cx="440" cy="${sky}" r="22" fill="#ffe28a"/>` : ""}

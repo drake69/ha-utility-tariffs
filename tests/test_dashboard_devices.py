@@ -43,7 +43,7 @@ const of = (state, unit, more = {}) => ({ state: String(state), attributes: { ..
 const states = {
   "s.charge": of(7.2, "kW"), "s.none": of(0, "W"), "s.idle": of(1.4, "W"), "s.desk": of(85, "W"), "s.gone": of("unavailable", "W"), "s.status": of("charging"), "s.waiting": of("awaiting_start"),
   "s.water": of(52, "°C"), "s.set": of(60, "°C"), "s.fridge": of(4, "°C"), "s.freezer": of(-18, "°C"), "s.hot": of(120, "°F"),
-  "s.wash": of("cottons"), "s.rests": of("idle"), "s.warm": of(327, "W"), "s.left": of(95, "min"), "s.over": of(0, "min"), "s.ends": of(new Date(Date.now() + 25 * 60000).toISOString()),
+  "s.wash": of("cottons"), "s.few": of(6.6, "W"), "s.rests": of("idle"), "s.warm": of(327, "W"), "s.left": of(95, "min"), "s.over": of(0, "min"), "s.ends": of(new Date(Date.now() + 25 * 60000).toISOString()),
   "climate.hall": of("heat", null, { hvac_action: "heating", current_temperature: 20.5, temperature: 21 }),
   "s.blue": of(71, "%"), "s.red": of(64, "%"), "b.on": of("on"), "b.off": of("off"),
 };
@@ -58,7 +58,7 @@ const live = {
   plugged: say("charger", { power: "s.none" }, [waiting]), waiting: say("charger", { status: "s.waiting", power: "s.none" }), empty: say("charger", { power: "s.none" }), unread: say("charger", {}, [blue]),
   water: say("water", { power: "s.none", temperature: "s.water", target: "s.set" }), fridge: say("fridge", { temperature: "s.fridge", freezer: "s.freezer", power: "s.desk" }),
   washer: say("washer", { status: "s.wash", left: "s.left", power: "s.desk" }), ends: say("dish", { left: "s.ends" }), over: say("dish", { left: "s.over", power: "s.none" }),
-  heat: say("heat", { status: "climate.hall", temperature: "climate.hall", target: "climate.hall" }), standby: say("tv", { power: "s.idle" }), desk: say("desk", { power: "s.desk" }), gone: say("desk", { power: "s.gone" }),
+  heat: say("heat", { status: "climate.hall", temperature: "climate.hall", target: "climate.hall" }), standby: say("tv", { power: "s.idle" }), desk: say("desk", { power: "s.desk" }), gone: say("desk", { power: "s.gone" }), router: say("net", { power: "s.few" }), airing: say("vent", { status: "b.on", power: "s.few" }), stopped: say("fan", { status: "b.off", power: "s.few" }), nothing_much: say("net", { power: "s.idle" }),
   against: say("vent", { status: "b.off", power: "s.warm" }), socket: say("washer", { status: "b.on", power: "s.idle" }), late: say("dish", { status: "s.rests", power: "s.warm" }), switched: say("light", { status: "b.on" }), resting: say("fridge", { power: "s.none" }),
   car: plain(carNow(hass, voice, blue).words), away: plain(carNow(hass, voice, red).words), level: plain(carNow(hass, voice, car("s.red", "Red")).words),
 };
@@ -208,6 +208,10 @@ def test_each_kind_says_what_matters_for_it(told: dict[str, Any]) -> None:
     assert live["over"] == [False, "Off"]
     assert live["heat"] == [True, "Heating · 20.5 °C · set to 21 °C"]
     assert live["standby"] == [False, "Standby · 1 W"]
+    assert live["router"] == [True, "On · 7 W"]  # a router at work draws a few watts
+    assert live["airing"][0] is True and "7 W" in live["airing"][1]
+    assert live["stopped"][0] is False
+    assert live["nothing_much"] == [False, "Standby · 1 W"]
     assert live["desk"] == [True, "On · 85 W"]
     assert live["nothing"] is None
     assert live["gone"] is None

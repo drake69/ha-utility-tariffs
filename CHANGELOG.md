@@ -3,6 +3,21 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b8
+
+**Added**
+
+- **Live power from your power sensors.** When the grid, solar and battery each have a power sensor in Home Assistant's Energy settings, the picture of your home reads those. All figures are then of the same moment, also right after a restart. There is nothing to set here.
+
+**Fixes**
+
+- **The power figures in the picture add up.** Without power sensors, each energy meter shows its power some minutes late, so the grid and the battery could give more than the home used. The home now shows what the grid, solar and the battery give together.
+- **The car and the heaters are taken off the home's figure.** While the picture labels a charger, hot water or heating, the home's label is **Rest of home**, so nothing is counted twice when you add the labels up.
+- Routers, servers, switches, ventilation, fans and lights that work on a few watts say **On**, not **Standby**.
+- The battery in the picture now says **Discharging** while it gives power. It said so only while it charged.
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+
 ## 1.12.0b7
 
 This beta says what your next year is likely to cost and whether your monthly payment covers it, gives price planners a week of prices and adds ready-made automation triggers. Tell us if something does not look right.

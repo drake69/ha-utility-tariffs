@@ -7,9 +7,11 @@ import { WORDS, HOUR, esc, num, r1, chart } from "./utility-tariffs-tile.js";
 
 const RUNNING = 10; // W. Under this a device is resting, whatever its plug still draws
 const STANDBY = 0.5; // W
+const WORKING = 2; // W. What a small device that works draws at least
 const LONG = 50; // km or miles driven before a cost for a hundred says anything
 const UNSURE = 0.1; // of what a charger used: with more in no car we know, a cost for a hundred would be too low
 const NAMED = new Set(["washer", "dryer", "dish", "cook", "tv", "heat", "cool", "fan", "vent", "light", "other"]); // their status is worth its own words
+const STEADY = new Set(["net", "vent", "light", "fan", "other"]); // they work on a few watts, so any draw means that they are on
 const HEATED = new Set(["water", "pool", "tub"]);
 const ACTIVE = /^(on|open|playing|run|running|in_use|active|heat(ing)?|cool(ing)?|dry(ing)?|preheating|defrosting|fan|cleaning|wash(ing)?|rins(e|ing)|spin(ning)?|charging)$/i;
 const RESTING = /^(off|idle|standby|stand_by|sleep(ing)?|inactive|stopped|not_running|ready|finished|complete(d)?|end(ed)?)$/i;
@@ -112,7 +114,7 @@ function chargerNow(hass, voice, look, on, status) {
 /* Whether a device is running and what to say of it, or null when nothing here tells. */
 function liveOf(hass, voice, look) {
   const { kind, shows } = look, watts = wattsOf(hass, shows.power), status = statusOf(hass, shows.status);
-  const on = watts !== null ? watts >= RUNNING : status?.on ?? false, told = watts !== null || status !== null;
+  const on = watts !== null ? watts >= (STEADY.has(kind) && (!status || status.on) ? WORKING : RUNNING) : status?.on ?? false, told = watts !== null || status !== null;
   const drawn = watts !== null && watts >= STANDBY ? powerWords(voice, watts) : null;
   if (kind === "charger") return told ? { on, words: joined([chargerNow(hass, voice, look, on, status), on && drawn]) } : null;
   const warm = warmth(hass, voice, shows.temperature), target = warmth(hass, voice, shows.target, true), cold = warmth(hass, voice, shows.freezer);
