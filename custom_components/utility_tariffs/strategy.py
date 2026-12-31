@@ -55,6 +55,8 @@ DEVICES_PATH = f"/{DOMAIN}/utility-tariffs-devices.js"
 DEVICES_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-devices.js"
 USES_PATH = f"/{DOMAIN}/utility-tariffs-uses.js"
 USES_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-uses.js"
+SOLAR_PATH = f"/{DOMAIN}/utility-tariffs-solar.js"
+SOLAR_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-solar.js"
 BOARD_PATH = f"/{DOMAIN}/utility-tariffs-dashboard.js"
 BOARD_FILE = Path(__file__).parent / "frontend" / "utility-tariffs-dashboard.js"
 WORDS_PATH = f"/{DOMAIN}/words"
@@ -107,6 +109,7 @@ def _served() -> list[tuple[str, Path, str]]:
         (POWER_PATH, POWER_FILE, "power_script"),
         (DEVICES_PATH, DEVICES_FILE, "devices_script"),
         (USES_PATH, USES_FILE, "uses_script"),
+        (SOLAR_PATH, SOLAR_FILE, "solar_script"),
         (BOARD_PATH, BOARD_FILE, "dashboard_script"),
         *words,
     ]

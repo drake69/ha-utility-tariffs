@@ -1000,6 +1000,62 @@
       },
       "day_class_forecast": {
         "name": "Prognose for dagtype"
+      },
+      "export_band": {
+        "name": "Eksportprisgruppe"
+      },
+      "next_export_price": {
+        "name": "Næste eksportpris"
+      },
+      "best_export_start": {
+        "name": "Start på bedste eksporttid"
+      },
+      "best_export_end": {
+        "name": "Slut på bedste eksporttid"
+      },
+      "network_band": {
+        "name": "Netselskabets prisgruppe"
+      },
+      "supply_band": {
+        "name": "Elleverandørens prisgruppe"
+      },
+      "network_import_price": {
+        "name": "Netselskabets importpris"
+      },
+      "supply_import_price": {
+        "name": "Elleverandørens importpris"
+      },
+      "solar_surplus_left_today": {
+        "name": "Soloverskud tilbage i dag"
+      },
+      "solar_surplus_tomorrow": {
+        "name": "Soloverskud i morgen"
+      },
+      "solar_surplus_now": {
+        "name": "Forventet soloverskud nu"
+      },
+      "solar_surplus_start": {
+        "name": "Start på soloverskud"
+      },
+      "solar_surplus_end": {
+        "name": "Slut på soloverskud"
+      },
+      "solar_surplus_level": {
+        "name": "Niveau for soloverskud",
+        "state": {
+          "none": "Intet",
+          "low": "Lavt",
+          "high": "Højt"
+        }
+      },
+      "solar_surplus_advice": {
+        "name": "Råd om soloverskud",
+        "state": {
+          "use_now": "Brug det nu",
+          "use_later": "Brug det senere",
+          "sell": "Sælg det",
+          "none": "Intet overskud"
+        }
       }
     },
     "binary_sensor": {
@@ -1026,6 +1082,12 @@
       },
       "price_spike": {
         "name": "Prisspids"
+      },
+      "best_export_active": {
+        "name": "Bedste eksporttid er i gang"
+      },
+      "solar_surplus_active": {
+        "name": "Soloverskud ventes"
       }
     },
     "number": {
@@ -2036,6 +2098,24 @@
           "description": "Hvilken af dine egne forsyninger, ved dens navn."
         }
       }
+    },
+    "get_solar_surplus": {
+      "name": "Hent soloverskud",
+      "description": "Returnerer den solenergi, der ventes at være til overs resten af i dag og i morgen, pr. halve time, og om den bør bruges eller sælges. Angiv energi og varighed for at få det bedste tidspunkt at køre noget på.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Den tarif, der skal læses."
+        },
+        "energy": {
+          "name": "Energi",
+          "description": "Hvor meget energi det bruger, i kWh."
+        },
+        "duration": {
+          "name": "Varighed",
+          "description": "Hvor længe det kører."
+        }
+      }
     }
   },
   "selector": {
@@ -2229,6 +2309,9 @@
     },
     "bill_end_not_saved": {
       "message": "Der er ikke gemt en regning med den sidste dag."
+    },
+    "no_solar_forecast": {
+      "message": "Ingen solprognose fundet. Vælg en til dine solpaneler i indstillingerne for energidashboardet, og angiv en importmåler i indstillingerne."
     }
   },
   "issues": {
@@ -2247,6 +2330,10 @@
     "meter_reused": {
       "title": "To energimålere bruger den samme sensor",
       "description": "{entity} er valgt til mere end én energimåler på {tariff}, så regningen og besparelserne bliver forkerte. Åbn Konfigurer, derefter Energimålere (og Batteri), og giv hver måler sin egen sensor. Måleren for hele hjemmet skal tælle al den energi, hjemmet har brugt, også fra solceller og batteri, ikke kun det, der kom fra nettet."
+    },
+    "standing_charge_twice": {
+      "title": "Energidashboardet tæller måske dit abonnement to gange",
+      "description": "Energidashboardet bruger importomkostningen for {tariff}, som allerede indeholder din plans abonnement. Det har også sin egen faste omkostning: {costs}. Hvis det er abonnementet, så fjern den under Indstillinger, Dashboards, Energi, ellers tælles det to gange. Hvis det er et gebyr, din plan ikke indeholder, kan du ignorere denne besked."
     },
     "home_meter_lags": {
       "title": "Måleren for hele hjemmet tæller mindre end importmåleren",

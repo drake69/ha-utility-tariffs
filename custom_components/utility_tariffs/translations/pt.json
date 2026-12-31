@@ -1000,6 +1000,62 @@
       },
       "day_class_forecast": {
         "name": "Previsão do tipo de dia"
+      },
+      "export_band": {
+        "name": "Escalão de exportação"
+      },
+      "next_export_price": {
+        "name": "Próximo preço de exportação"
+      },
+      "best_export_start": {
+        "name": "Início da melhor hora para exportar"
+      },
+      "best_export_end": {
+        "name": "Fim da melhor hora para exportar"
+      },
+      "network_band": {
+        "name": "Escalão da rede"
+      },
+      "supply_band": {
+        "name": "Escalão do comercializador"
+      },
+      "network_import_price": {
+        "name": "Preço de importação da rede"
+      },
+      "supply_import_price": {
+        "name": "Preço de importação do comercializador"
+      },
+      "solar_surplus_left_today": {
+        "name": "Excedente solar restante hoje"
+      },
+      "solar_surplus_tomorrow": {
+        "name": "Excedente solar amanhã"
+      },
+      "solar_surplus_now": {
+        "name": "Excedente solar previsto agora"
+      },
+      "solar_surplus_start": {
+        "name": "Início do excedente solar"
+      },
+      "solar_surplus_end": {
+        "name": "Fim do excedente solar"
+      },
+      "solar_surplus_level": {
+        "name": "Nível do excedente solar",
+        "state": {
+          "none": "Nenhum",
+          "low": "Baixo",
+          "high": "Alto"
+        }
+      },
+      "solar_surplus_advice": {
+        "name": "Conselho sobre o excedente solar",
+        "state": {
+          "use_now": "Usar agora",
+          "use_later": "Usar mais tarde",
+          "sell": "Vender",
+          "none": "Sem excedente"
+        }
       }
     },
     "binary_sensor": {
@@ -1026,6 +1082,12 @@
       },
       "price_spike": {
         "name": "Pico de preço"
+      },
+      "best_export_active": {
+        "name": "Melhor hora para exportar ativa"
+      },
+      "solar_surplus_active": {
+        "name": "Excedente solar previsto"
       }
     },
     "number": {
@@ -2036,6 +2098,24 @@
           "description": "Qual dos seus serviços próprios, pelo nome."
         }
       }
+    },
+    "get_solar_surplus": {
+      "name": "Obter excedente solar",
+      "description": "Devolve a energia solar que se prevê sobrar no resto de hoje e amanhã, por meia hora, e se convém usá-la ou vendê-la. Indique uma energia e uma duração para obter a melhor hora para ligar algo.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarifário",
+          "description": "A entrada do tarifário a ler."
+        },
+        "energy": {
+          "name": "Energia",
+          "description": "Quanta energia usa, em kWh."
+        },
+        "duration": {
+          "name": "Duração",
+          "description": "Quanto tempo funciona."
+        }
+      }
     }
   },
   "selector": {
@@ -2229,6 +2309,9 @@
     },
     "bill_end_not_saved": {
       "message": "Não há nenhuma fatura guardada com esse último dia."
+    },
+    "no_solar_forecast": {
+      "message": "Não foi encontrada nenhuma previsão solar. Escolha uma para os seus painéis nas definições do painel Energia e defina um contador de importação nas opções."
     }
   },
   "issues": {
@@ -2247,6 +2330,10 @@
     "meter_reused": {
       "title": "Dois contadores de energia usam o mesmo sensor",
       "description": "{entity} está escolhido para mais de um contador de energia em {tariff}, por isso a fatura e a poupança ficam erradas. Abra Configurar, depois Contadores de energia (e Bateria), e dê a cada contador o seu próprio sensor. O contador de toda a casa deve contar toda a energia usada pela casa, incluindo solar e bateria, e não só o que veio da rede."
+    },
+    "standing_charge_twice": {
+      "title": "O painel Energia pode contar o termo fixo duas vezes",
+      "description": "O painel Energia usa o custo de importação de {tariff}, que já inclui o termo fixo do seu plano. Tem também um custo fixo próprio: {costs}. Se for o termo fixo, remova-o em Definições, Painéis, Energia, ou será contado duas vezes. Se for um encargo que o seu plano não inclui, ignore este aviso."
     },
     "home_meter_lags": {
       "title": "O contador de toda a casa conta menos do que o de importação",

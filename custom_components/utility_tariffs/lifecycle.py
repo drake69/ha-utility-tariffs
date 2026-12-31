@@ -28,6 +28,7 @@ from .const import (
     FUEL_TITLES,
     METER_TARGETS,
     SERVICE_CUSTOM,
+    SERVICE_ELECTRICITY,
     SERVICE_FILES_URL,
     SERVICE_GAS,
     SERVICE_URL,
@@ -38,6 +39,7 @@ from .coordinator import Coordinators, TariffConfigEntry, TariffCoordinator
 from .cost_statistics import CostStatistics
 from .device_prefs import DeviceList
 from .energy_store import EnergyStore
+from .fixed_cost_check import async_check_fixed_costs, async_watch_fixed_costs
 from .fuel import Fuel
 from .gas_energy import gas_energy
 from .helper.service_access import async_prepare
@@ -46,6 +48,7 @@ from .peak_meter import PeakMeter
 from .plan_memory import counted_since
 from .plan_ranker import PlanRanker
 from .services import async_register_services
+from .solar_forecast import solar_of
 from .strategy import async_register_strategy, async_remove_resource
 from .units import MAX_RISE_PER_HOUR
 from .use_setup import SetupStore
@@ -65,6 +68,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     async_register_services(hass)
     await async_merge_entries(hass)
     await async_register_strategy(hass)
+    await async_watch_fixed_costs(hass)
     return True
 
 
@@ -90,6 +94,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: TariffConfigEntry) -> bo
         coordinators[subentry_id] = coordinator
         await _async_start_accounting(hass, entry, coordinator)
     entry.runtime_data = coordinators
+    await async_check_fixed_costs(hass, list(coordinators.values()))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_fuels_changed))
     return True
@@ -165,6 +170,8 @@ async def _async_start_accounting(
     if peak_entity := fuel.options.get(CONF_PEAK_METER):
         coordinator.peak_meter = PeakMeter(coordinator, store, peak_entity, max_rise)
         entry.async_on_unload(coordinator.peak_meter.async_start())
+    if fuel.service == SERVICE_ELECTRICITY:
+        entry.async_on_unload(solar_of(coordinator).async_start())
     if fuel.service != SERVICE_CUSTOM:  # no store plans, and no Energy dashboard costs
         _async_keep_comparisons(hass, entry, coordinator)
     entry.async_create_background_task(

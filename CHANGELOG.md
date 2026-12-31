@@ -13,7 +13,7 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 
 **Added**
 
-- **Whole bills in Flanders.** Choose your region, your Fluvius area and your supplier's plan. The price and the bill are the two together.
+- **Whole bills in Flanders.** Choose your region, your Fluvius area and your supplier's plan. The price and the bill are the two together. A supplier's plan gets its green-power contribution and excise duty when the store next reads its price card, and is a little low until then.
 - **Peak demand today** and **Peak demand this month**, on a plan that charges for your highest power. Each says how much energy the peak took and when it was.
 - **Your meter's own monthly peak.** On a plan that averages the peaks of several months, choose the sensor of your smart meter that gives it, on the Energy meters page. The bill then uses the quarter hours your network bills. The sensor of DSMR Smart Meter and of HomeWizard is filled in for you.
 - **Gas price per m³**, on a gas plan priced per kWh, once the energy in 1 m³ of gas is filled in on the Gas meter page.
@@ -24,11 +24,17 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 - **Ways to use less heat.** A boiler that sends its water out hotter than it needs to, a home that takes more than the weather explains, and whether the boiler or an electric heater is cheaper for a hot water tank. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#what-used-your-water-gas-or-oil).
 
 - **Your charger, cars, hot water and heating in the picture** at the top of the electricity dashboard, live and as you play back the day. The charger shows which car is charging and how full each one is. An immersion or other electric water heater, and heat pumps and electric heaters, light up while they run and say what they draw. They come from the devices you chose. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#devices-in-the-picture).
+- **A notice when a standing charge is counted twice.** Home Assistant 2027.1 has fixed costs in the energy settings. Our import cost already has your standing charge in it, so a repair asks you to check a fixed cost for the same energy.
+- **Solar to spare.** Choose a solar forecast for your panels on the Energy dashboard, and a card shows what they will have to spare today and tomorrow, after what you usually use and what the battery takes. It says whether to use it now, use it later or sell it, from your own prices. **Best time to run something** counts the sun too. There are sensors for automations, and the action `get_solar_surplus` gives the best time for a load of any size. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#solar-to-spare).
+- **When selling pays most.** On a plan with export prices by time of day, new sensors give the export band now, the next export price, and the best time to sell. They are off on a plan with one export price.
+- **Each plan of a pair by itself.** A home on a network plan and a supply plan has the band and the price of each, beside the two added.
 - **Two new kinds of device**: ventilation that is always on, and an internet box, network or server. Neither is told to switch off at the plug.
 
 **Fixes**
 
 - The capacity charge in Flanders was worked out on the peak of the month alone. It is now the average of the last 12 months, each at least 2.5 kW, as the network bills it. The peak demand warning's `extra_cost` counts what a peak adds to later bills too, and `extra_cost_this_bill` is this bill's part.
+- **Ready for Home Assistant 2027.1.** It keeps the settings of the Energy dashboard in a new form. Without this update, on 2027.1 your meters are no longer suggested, your devices and water devices disappear from the costs, and a device you add or **Use my plan's costs** is not saved. Your Energy dashboard itself is not affected.
+- A battery that counts its energy for each direction, such as from solar and to the home, is no longer offered as a device.
 - A device whose plug or switch said off while it drew power showed "Off · 327 W". The power now decides whether it is on. A washing machine that waits with its plug on says "Standby".
 - An amount under **What your devices could save** no longer breaks over two lines on a phone.
 

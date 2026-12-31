@@ -1000,6 +1000,62 @@
       },
       "day_class_forecast": {
         "name": "Previsione del tipo di giorno"
+      },
+      "export_band": {
+        "name": "Fascia di immissione"
+      },
+      "next_export_price": {
+        "name": "Prossimo prezzo di immissione"
+      },
+      "best_export_start": {
+        "name": "Inizio del momento migliore per immettere"
+      },
+      "best_export_end": {
+        "name": "Fine del momento migliore per immettere"
+      },
+      "network_band": {
+        "name": "Fascia della rete"
+      },
+      "supply_band": {
+        "name": "Fascia del fornitore"
+      },
+      "network_import_price": {
+        "name": "Prezzo di prelievo della rete"
+      },
+      "supply_import_price": {
+        "name": "Prezzo di prelievo del fornitore"
+      },
+      "solar_surplus_left_today": {
+        "name": "Eccedenza solare rimasta oggi"
+      },
+      "solar_surplus_tomorrow": {
+        "name": "Eccedenza solare domani"
+      },
+      "solar_surplus_now": {
+        "name": "Eccedenza solare prevista ora"
+      },
+      "solar_surplus_start": {
+        "name": "Inizio dell'eccedenza solare"
+      },
+      "solar_surplus_end": {
+        "name": "Fine dell'eccedenza solare"
+      },
+      "solar_surplus_level": {
+        "name": "Livello dell'eccedenza solare",
+        "state": {
+          "none": "Nessuna",
+          "low": "Basso",
+          "high": "Alto"
+        }
+      },
+      "solar_surplus_advice": {
+        "name": "Consiglio sull'eccedenza solare",
+        "state": {
+          "use_now": "Usala ora",
+          "use_later": "Usala più tardi",
+          "sell": "Vendila",
+          "none": "Nessuna eccedenza"
+        }
       }
     },
     "binary_sensor": {
@@ -1026,6 +1082,12 @@
       },
       "price_spike": {
         "name": "Picco di prezzo"
+      },
+      "best_export_active": {
+        "name": "Momento migliore per immettere attivo"
+      },
+      "solar_surplus_active": {
+        "name": "Eccedenza solare prevista"
       }
     },
     "number": {
@@ -2036,6 +2098,24 @@
           "description": "Quale delle tue forniture, per nome."
         }
       }
+    },
+    "get_solar_surplus": {
+      "name": "Ottieni l'eccedenza solare",
+      "description": "Restituisce l'energia solare che dovrebbe avanzare per il resto di oggi e domani, per mezz'ora, e se conviene usarla o venderla. Indica un'energia e una durata per avere il momento migliore per far funzionare qualcosa.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariffa",
+          "description": "La tariffa da leggere."
+        },
+        "energy": {
+          "name": "Energia",
+          "description": "Quanta energia consuma, in kWh."
+        },
+        "duration": {
+          "name": "Durata",
+          "description": "Per quanto tempo funziona."
+        }
+      }
     }
   },
   "selector": {
@@ -2229,6 +2309,9 @@
     },
     "bill_end_not_saved": {
       "message": "Nessuna bolletta è salvata con quell'ultimo giorno."
+    },
+    "no_solar_forecast": {
+      "message": "Nessuna previsione solare trovata. Scegline una per i tuoi pannelli nelle impostazioni della plancia Energia e imposta un contatore di prelievo nelle opzioni."
     }
   },
   "issues": {
@@ -2247,6 +2330,10 @@
     "meter_reused": {
       "title": "Due contatori di energia usano lo stesso sensore",
       "description": "{entity} è scelto per più di un contatore di energia su {tariff}, quindi la bolletta e i risparmi risultano sbagliati. Apri Configura, poi Contatori di energia (e Batteria), e dai a ogni contatore il suo sensore. Il contatore di tutta la casa deve contare tutta l'energia usata dalla casa, compresi solare e batteria, non solo quella arrivata dalla rete."
+    },
+    "standing_charge_twice": {
+      "title": "La dashboard Energia potrebbe contare due volte la quota fissa",
+      "description": "La dashboard Energia usa il costo di importazione di {tariff}, che comprende già la quota fissa della tua offerta. Ha anche un costo fisso proprio: {costs}. Se è la quota fissa, rimuovilo in Impostazioni, Dashboard, Energia, altrimenti viene contata due volte. Se è un costo che la tua offerta non comprende, ignora questo avviso."
     },
     "home_meter_lags": {
       "title": "Il contatore di tutta la casa conta meno di quello di prelievo",

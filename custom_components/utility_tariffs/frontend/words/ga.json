@@ -583,5 +583,17 @@
   "pill_water": "Uisce te",
   "pill_heating": "Téamh",
   "kind_vent": "Aeráil a bhíonn ar siúl i gcónaí",
-  "kind_net": "Ródaire, líonra nó freastalaí"
+  "kind_net": "Ródaire, líonra nó freastalaí",
+  "solar_title": "Grian le spáráil",
+  "solar_left": "Fágtha inniu",
+  "solar_tomorrow": "Amárach",
+  "solar_use_now": "Tá fuinneamh gréine le spáráil agat anois. Sábhálann gach kWh a úsáideann tú {gain} i gcomparáid leis an uair is saoire le ceannach.",
+  "solar_use_later": "Is mó atá le spáráil ó {start} go {end}. Sábhálann gach kWh a úsáideann tú ansin {gain} i gcomparáid leis an uair is saoire le ceannach.",
+  "solar_sell": "Íocann díol ar a laghad an méid a chosnaíonn an uair is saoire. Díol a bhfuil le spáráil, agus rith rudaí san uair is saoire.",
+  "solar_none": "Níltear ag súil le fuinneamh gréine le spáráil inniu ná amárach.",
+  "solar_waiting": "Aimsíodh an réamhaisnéis ghréine. Taispeánfar anseo a bhfuil le spáráil nuair a bheidh trí lá iomlána de d’úsáid taifeadta.",
+  "solar_bar": "{from} go {to}: {kwh} le spáráil",
+  "solar_note": "Is iad na barraí éadroma a bhfuil súil go ndéanfaidh na painéil, agus na barraí geala a bhfuil le spáráil. Meastachán, ón réamhaisnéis ar do dheais Fuinnimh agus ón méid a úsáideann tú de ghnáth. Líontar ceallra ar dtús.",
+  "job_solar": ", {kwh} ón ngrian",
+  "best_note_solar": "Coigilteas i gcomparáid le tosú anois. Áirítear an ghrian ag an méid a d’íocfaí as í a dhíol."
 }

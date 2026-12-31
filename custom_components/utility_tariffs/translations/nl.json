@@ -1000,6 +1000,62 @@
       },
       "day_class_forecast": {
         "name": "Dagtypeverwachting"
+      },
+      "export_band": {
+        "name": "Teruglevertariefband"
+      },
+      "next_export_price": {
+        "name": "Volgende terugleverprijs"
+      },
+      "best_export_start": {
+        "name": "Begin beste terugleveruur"
+      },
+      "best_export_end": {
+        "name": "Einde beste terugleveruur"
+      },
+      "network_band": {
+        "name": "Tariefband netbeheerder"
+      },
+      "supply_band": {
+        "name": "Tariefband leverancier"
+      },
+      "network_import_price": {
+        "name": "Afnameprijs netbeheerder"
+      },
+      "supply_import_price": {
+        "name": "Afnameprijs leverancier"
+      },
+      "solar_surplus_left_today": {
+        "name": "Zonneoverschot resterend vandaag"
+      },
+      "solar_surplus_tomorrow": {
+        "name": "Zonneoverschot morgen"
+      },
+      "solar_surplus_now": {
+        "name": "Verwacht zonneoverschot nu"
+      },
+      "solar_surplus_start": {
+        "name": "Begin zonneoverschot"
+      },
+      "solar_surplus_end": {
+        "name": "Einde zonneoverschot"
+      },
+      "solar_surplus_level": {
+        "name": "Niveau zonneoverschot",
+        "state": {
+          "none": "Geen",
+          "low": "Laag",
+          "high": "Hoog"
+        }
+      },
+      "solar_surplus_advice": {
+        "name": "Advies zonneoverschot",
+        "state": {
+          "use_now": "Nu gebruiken",
+          "use_later": "Later gebruiken",
+          "sell": "Verkopen",
+          "none": "Geen overschot"
+        }
       }
     },
     "binary_sensor": {
@@ -1026,6 +1082,12 @@
       },
       "price_spike": {
         "name": "Prijspiek"
+      },
+      "best_export_active": {
+        "name": "Beste terugleveruur actief"
+      },
+      "solar_surplus_active": {
+        "name": "Zonneoverschot verwacht"
       }
     },
     "number": {
@@ -2036,6 +2098,24 @@
           "description": "Welke van je eigen voorzieningen, op naam."
         }
       }
+    },
+    "get_solar_surplus": {
+      "name": "Zonneoverschot opvragen",
+      "description": "Geeft de zonne-energie die de rest van vandaag en morgen naar verwachting over is, per half uur, en of je die beter gebruikt of verkoopt. Geef een energie en een duur op voor de beste tijd om iets te laten draaien.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarief",
+          "description": "Het tarief dat wordt gelezen."
+        },
+        "energy": {
+          "name": "Energie",
+          "description": "Hoeveel energie het verbruikt, in kWh."
+        },
+        "duration": {
+          "name": "Duur",
+          "description": "Hoe lang het draait."
+        }
+      }
     }
   },
   "selector": {
@@ -2229,6 +2309,9 @@
     },
     "bill_end_not_saved": {
       "message": "Er is geen rekening opgeslagen met die laatste dag."
+    },
+    "no_solar_forecast": {
+      "message": "Geen zonneverwachting gevonden. Kies er een voor je panelen in de instellingen van het Energie-dashboard en stel in de opties een afnamemeter in."
     }
   },
   "issues": {
@@ -2247,6 +2330,10 @@
     "meter_reused": {
       "title": "Twee energiemeters gebruiken dezelfde sensor",
       "description": "{entity} is gekozen voor meer dan één energiemeter op {tariff}, dus de rekening en de besparing kloppen niet. Open Configureren, dan Energiemeters (en Batterij), en geef elke meter een eigen sensor. De meter voor het hele huis moet alle energie tellen die het huis heeft gebruikt, ook van zon en batterij, niet alleen wat van het net kwam."
+    },
+    "standing_charge_twice": {
+      "title": "Het energiedashboard telt je vaste kosten misschien dubbel",
+      "description": "Het energiedashboard gebruikt de afnamekosten van {tariff}, waar de vaste kosten van je contract al in zitten. Het heeft ook eigen vaste kosten: {costs}. Zijn dat de vaste kosten van je contract, verwijder ze dan onder Instellingen, Dashboards, Energie, anders tellen ze dubbel. Zijn het kosten die niet in je contract zitten, negeer deze melding dan."
     },
     "home_meter_lags": {
       "title": "De meter voor het hele huis telt minder dan de afnamemeter",

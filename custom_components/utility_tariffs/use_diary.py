@@ -31,6 +31,7 @@ from .device_diary import prices_ahead
 from .device_groups import Grouping
 from .device_prices import DayPricer
 from .device_types import guess, plain
+from .energy_prefs import WATER, energy_prefs
 from .history_meter import is_history
 from .past_bills import Home
 from .units import shown_unit
@@ -194,12 +195,9 @@ def _total(slots: Iterable[Slot]) -> Part:
     return whole
 
 
-async def _water_devices(hass: HomeAssistant) -> list[Mapping[str, Any]]:
+async def _water_devices(hass: HomeAssistant) -> list[dict[str, Any]]:
     """The water devices of the Energy dashboard."""
-    from homeassistant.components.energy.data import async_get_manager  # noqa: PLC0415
-
-    saved: Mapping[str, Any] = (await async_get_manager(hass)).data or {}
-    return list(saved.get("device_consumption_water", []))
+    return (await energy_prefs(hass)).devices(WATER)
 
 
 def _icon(name: str) -> str:
