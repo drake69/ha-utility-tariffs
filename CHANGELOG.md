@@ -10,7 +10,7 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 **Upgrading**
 
 - Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
-- This version needs tariff library 0.24.0. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more.
+- This version needs tariff library 0.25.0. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more.
 
 **Added**
 
