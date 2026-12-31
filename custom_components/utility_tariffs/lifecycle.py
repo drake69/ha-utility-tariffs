@@ -27,6 +27,7 @@ from .const import (
     FUEL_TITLES,
     METER_TARGETS,
     SERVICE_CUSTOM,
+    SERVICE_ELECTRICITY,
     SERVICE_FILES_URL,
     SERVICE_GAS,
     SERVICE_URL,
@@ -45,6 +46,7 @@ from .migrate import async_merge_entries
 from .plan_memory import counted_since
 from .plan_ranker import PlanRanker
 from .services import async_register_services
+from .solar_forecast import solar_of
 from .strategy import async_register_strategy, async_remove_resource
 from .units import MAX_RISE_PER_HOUR
 from .use_setup import SetupStore
@@ -162,6 +164,8 @@ async def _async_start_accounting(
     entry.async_on_unload(store.save_on_stop())
     entry.async_on_unload(accountant.clear_issue)
     coordinator.accountant = accountant
+    if fuel.service == SERVICE_ELECTRICITY:
+        entry.async_on_unload(solar_of(coordinator).async_start())
     if fuel.service != SERVICE_CUSTOM:  # no store plans, and no Energy dashboard costs
         _async_keep_comparisons(hass, entry, coordinator)
     entry.async_create_background_task(

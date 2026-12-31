@@ -991,6 +991,62 @@
       },
       "day_class_forecast": {
         "name": "Previsión del tipo de día"
+      },
+      "export_band": {
+        "name": "Tramo de exportación"
+      },
+      "next_export_price": {
+        "name": "Próximo precio de exportación"
+      },
+      "best_export_start": {
+        "name": "Inicio de la mejor hora para exportar"
+      },
+      "best_export_end": {
+        "name": "Fin de la mejor hora para exportar"
+      },
+      "network_band": {
+        "name": "Tramo de la red"
+      },
+      "supply_band": {
+        "name": "Tramo de la comercializadora"
+      },
+      "network_import_price": {
+        "name": "Precio de importación de la red"
+      },
+      "supply_import_price": {
+        "name": "Precio de importación de la comercializadora"
+      },
+      "solar_surplus_left_today": {
+        "name": "Excedente solar restante hoy"
+      },
+      "solar_surplus_tomorrow": {
+        "name": "Excedente solar mañana"
+      },
+      "solar_surplus_now": {
+        "name": "Excedente solar previsto ahora"
+      },
+      "solar_surplus_start": {
+        "name": "Inicio del excedente solar"
+      },
+      "solar_surplus_end": {
+        "name": "Fin del excedente solar"
+      },
+      "solar_surplus_level": {
+        "name": "Nivel del excedente solar",
+        "state": {
+          "none": "Ninguno",
+          "low": "Bajo",
+          "high": "Alto"
+        }
+      },
+      "solar_surplus_advice": {
+        "name": "Consejo sobre el excedente solar",
+        "state": {
+          "use_now": "Usarlo ahora",
+          "use_later": "Usarlo más tarde",
+          "sell": "Venderlo",
+          "none": "Sin excedente"
+        }
       }
     },
     "binary_sensor": {
@@ -1017,6 +1073,12 @@
       },
       "price_spike": {
         "name": "Pico de precio"
+      },
+      "best_export_active": {
+        "name": "Mejor hora para exportar activa"
+      },
+      "solar_surplus_active": {
+        "name": "Excedente solar previsto"
       }
     },
     "number": {
@@ -2025,6 +2087,24 @@
           "description": "Cuál de tus suministros propios, por su nombre."
         }
       }
+    },
+    "get_solar_surplus": {
+      "name": "Obtener el excedente solar",
+      "description": "Devuelve la energía solar que se prevé que sobre en lo que queda de hoy y mañana, por media hora, y si conviene usarla o venderla. Indica una energía y una duración para saber la mejor hora para poner algo en marcha.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarifa",
+          "description": "La tarifa que se lee."
+        },
+        "energy": {
+          "name": "Energía",
+          "description": "Cuánta energía consume, en kWh."
+        },
+        "duration": {
+          "name": "Duración",
+          "description": "Cuánto tiempo funciona."
+        }
+      }
     }
   },
   "selector": {
@@ -2218,6 +2298,9 @@
     },
     "bill_end_not_saved": {
       "message": "No hay ninguna factura guardada con ese último día."
+    },
+    "no_solar_forecast": {
+      "message": "No se encontró ninguna previsión solar. Elige una para tus paneles en los ajustes del panel Energía e indica un contador de importación en las opciones."
     }
   },
   "issues": {

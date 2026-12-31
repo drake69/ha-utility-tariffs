@@ -583,5 +583,17 @@
   "pill_water": "Ciepła woda",
   "pill_heating": "Ogrzewanie",
   "kind_vent": "Wentylacja działająca cały czas",
-  "kind_net": "Router, sieć lub serwer"
+  "kind_net": "Router, sieć lub serwer",
+  "solar_title": "Nadwyżka ze słońca",
+  "solar_left": "Do końca dnia",
+  "solar_tomorrow": "Jutro",
+  "solar_use_now": "Masz teraz nadwyżkę ze słońca. Każda zużyta kWh oszczędza {gain} w porównaniu z najtańszą godziną zakupu.",
+  "solar_use_later": "Najwięcej nadwyżki od {start} do {end}. Każda kWh zużyta wtedy oszczędza {gain} w porównaniu z najtańszą godziną zakupu.",
+  "solar_sell": "Sprzedaż daje co najmniej tyle, ile kosztuje najtańsza godzina. Sprzedaj nadwyżkę, a urządzenia uruchamiaj w najtańszej godzinie.",
+  "solar_none": "Dziś ani jutro nie przewiduje się nadwyżki ze słońca.",
+  "solar_waiting": "Prognoza słoneczna została znaleziona. Nadwyżka pojawi się tu, gdy zapisane będą trzy pełne dni zużycia.",
+  "solar_bar": "{from} do {to}: {kwh} nadwyżki",
+  "solar_note": "Blade słupki to spodziewana produkcja paneli, wyraziste to nadwyżka. Szacunek na podstawie prognozy z panelu Energia i zwykłego zużycia. Najpierw ładuje się magazyn energii.",
+  "job_solar": ", {kwh} ze słońca",
+  "best_note_solar": "Oszczędność w porównaniu z uruchomieniem teraz. Słońce liczy się po cenie sprzedaży."
 }

@@ -69,3 +69,17 @@ def cheaper_periods(data: TariffData, now: datetime) -> int | None:
         if s.import_price < price
     )
     return round(seconds / 1800)
+
+
+def next_export_change(data: TariffData, now: datetime) -> PriceSlot | None:
+    """The first slot after *now* that pays a different price for what is sold."""
+    current = data.slot_at(now)
+    return next((
+        slot for slot in data.slots
+        if slot.start > now and (current is None or slot.export_price != current.export_price)
+    ), None)
+
+
+def export_moves(data: TariffData) -> bool:
+    """Whether what is sold is paid differently at different times."""
+    return len({slot.export_price for slot in data.slots}) > 1

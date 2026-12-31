@@ -991,6 +991,62 @@
       },
       "day_class_forecast": {
         "name": "Day class forecast"
+      },
+      "export_band": {
+        "name": "Export rate band"
+      },
+      "next_export_price": {
+        "name": "Next export price"
+      },
+      "best_export_start": {
+        "name": "Best export start"
+      },
+      "best_export_end": {
+        "name": "Best export end"
+      },
+      "network_band": {
+        "name": "Network rate band"
+      },
+      "supply_band": {
+        "name": "Supplier rate band"
+      },
+      "network_import_price": {
+        "name": "Network import price"
+      },
+      "supply_import_price": {
+        "name": "Supplier import price"
+      },
+      "solar_surplus_left_today": {
+        "name": "Solar surplus left today"
+      },
+      "solar_surplus_tomorrow": {
+        "name": "Solar surplus tomorrow"
+      },
+      "solar_surplus_now": {
+        "name": "Solar surplus expected now"
+      },
+      "solar_surplus_start": {
+        "name": "Solar surplus start"
+      },
+      "solar_surplus_end": {
+        "name": "Solar surplus end"
+      },
+      "solar_surplus_level": {
+        "name": "Solar surplus level",
+        "state": {
+          "none": "None",
+          "low": "Low",
+          "high": "High"
+        }
+      },
+      "solar_surplus_advice": {
+        "name": "Solar surplus advice",
+        "state": {
+          "use_now": "Use it now",
+          "use_later": "Use it later",
+          "sell": "Sell it",
+          "none": "None to spare"
+        }
       }
     },
     "binary_sensor": {
@@ -1017,6 +1073,12 @@
       },
       "price_spike": {
         "name": "Price spike"
+      },
+      "best_export_active": {
+        "name": "Best export time active"
+      },
+      "solar_surplus_active": {
+        "name": "Solar surplus expected"
       }
     },
     "number": {
@@ -2025,6 +2087,24 @@
           "description": "Which of your own utilities, by its name."
         }
       }
+    },
+    "get_solar_surplus": {
+      "name": "Get solar surplus",
+      "description": "Returns the solar energy expected to be to spare for the rest of today and tomorrow, by half hour, and whether to use it or sell it. Give an energy and a duration to get the best time to run something.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tariff",
+          "description": "The tariff entry to read."
+        },
+        "energy": {
+          "name": "Energy",
+          "description": "How much energy it uses, in kWh."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "How long it runs."
+        }
+      }
     }
   },
   "selector": {
@@ -2218,6 +2298,9 @@
     },
     "bill_end_not_saved": {
       "message": "No bill is saved with that last day."
+    },
+    "no_solar_forecast": {
+      "message": "No solar forecast was found. Choose one on your solar panels in the settings of the Energy dashboard, and set an import meter in the options."
     }
   },
   "issues": {

@@ -583,5 +583,17 @@
   "pill_water": "Warmwasser",
   "pill_heating": "Heizung",
   "kind_vent": "Lüftung, die immer läuft",
-  "kind_net": "Router, Netzwerk oder Server"
+  "kind_net": "Router, Netzwerk oder Server",
+  "solar_title": "Solar übrig",
+  "solar_left": "Heute noch",
+  "solar_tomorrow": "Morgen",
+  "solar_use_now": "Sie haben jetzt Solarstrom übrig. Jede kWh, die Sie nutzen, spart {gain} gegenüber der günstigsten Stunde zum Kaufen.",
+  "solar_use_later": "Am meisten übrig von {start} bis {end}. Jede kWh, die Sie dann nutzen, spart {gain} gegenüber der günstigsten Stunde zum Kaufen.",
+  "solar_sell": "Verkaufen bringt mindestens so viel, wie die günstigste Stunde kostet. Verkaufen Sie den Überschuss und lassen Sie Geräte in der günstigsten Stunde laufen.",
+  "solar_none": "Heute und morgen wird kein Solarüberschuss erwartet.",
+  "solar_waiting": "Die Solarprognose ist gefunden. Der Überschuss steht hier, sobald drei ganze Tage Ihres Verbrauchs erfasst sind.",
+  "solar_bar": "{from} bis {to}: {kwh} übrig",
+  "solar_note": "Blasse Balken zeigen die erwartete Erzeugung, kräftige den Überschuss. Eine Schätzung aus der Prognose Ihres Energie-Dashboards und Ihrem üblichen Verbrauch. Ein Speicher wird zuerst gefüllt.",
+  "job_solar": ", {kwh} vom Dach",
+  "best_note_solar": "Ersparnis gegenüber einem Start jetzt. Solar zählt mit dem, was der Verkauf brächte."
 }

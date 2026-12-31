@@ -34,6 +34,7 @@ from .cost_statistics import statistic_id
 from .dashboard import TABS
 from .forecast import percents_of, window_points
 from .priced import cost_window_now, saving_window_now
+from .solar_answer import job_times, solar_answer
 from .units import UNIT_ICONS, price_unit
 from .windows import end_of_tomorrow
 
@@ -166,6 +167,12 @@ def best_times(data: TariffData, now: datetime) -> list[dict[str, Any]]:
     return rows
 
 
+def _best_times(coordinator: TariffCoordinator, now: datetime) -> list[dict[str, Any]]:
+    """The best starts, counting solar energy to spare at what selling it would pay."""
+    with_solar = job_times(coordinator, JOBS)
+    return best_times(coordinator.data, now) if with_solar is None else with_solar
+
+
 def live_of(coordinator: TariffCoordinator) -> bool:
     """Whether today's energy is known as it is used. True too when there is no meter at all."""
     return coordinator.accountant is None or coordinator.accountant.live
@@ -237,7 +244,8 @@ def tile_of(hass: HomeAssistant, coordinator: TariffCoordinator) -> dict[str, An
         "powers": powers(coordinator),
         "late": not live_of(coordinator),  # the meter is read from a history that comes later
         "cost_today": _cost_today(coordinator),
-        "best_times": best_times(data, now) if electricity else [],
+        "best_times": _best_times(coordinator, now) if electricity else [],
+        "solar": solar_answer(coordinator),
         "saved_today": _saved_today(coordinator),
         "cheaper": _cheaper(coordinator),
     }

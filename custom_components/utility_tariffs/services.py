@@ -38,6 +38,9 @@ from .const import (
 )
 from .manual import HOLIDAY_RULES, WEEKDAYS, RateChangeError, changes_of, rates_in_force
 from .rate_changes import async_remove, async_set, check_custom
+from .solar_answer import place, placed_row, solar_answer
+from .solar_sensor import outlook_of
+from .solar_surplus import Job
 from .units import price_unit
 from .usage_import import UsageError, parse_usage, usage_totals
 from .windows import end_of_tomorrow
@@ -53,6 +56,7 @@ SERVICE_CHECK_BILL = "check_bill"
 SERVICE_SET_BILL_END = "set_bill_end"
 SERVICE_REMOVE_BILL_END = "remove_bill_end"
 SERVICE_GET_PRICES = "get_prices"
+SERVICE_GET_SOLAR_SURPLUS = "get_solar_surplus"
 SERVICE_BILL_SUMMARY = "bill_summary"
 SERVICE_BACKFILL = "backfill"
 SERVICE_IMPORT_USAGE = "import_usage"
@@ -96,6 +100,16 @@ FIND_CHEAPEST_SLOTS_SCHEMA: Any = vol.Schema(
         vol.Optional("power_kw", default=1.0): vol.All(vol.Coerce(float), vol.Range(min=0.001)),
         vol.Optional("earliest_start"): cv.datetime,
         vol.Optional("latest_end"): cv.datetime,
+    }
+)
+
+SOLAR_SURPLUS_SCHEMA: Any = vol.Schema(
+    {
+        vol.Required(ATTR_ENTRY): cv.string,
+        vol.Inclusive("energy", "job"): vol.All(vol.Coerce(float), vol.Range(min=0.01, max=1000)),
+        vol.Inclusive("duration", "job"): vol.All(
+            cv.time_period, vol.Range(min=timedelta(minutes=1), max=timedelta(hours=24))
+        ),
     }
 )
 
@@ -412,6 +426,19 @@ async def _remove_bill_end(call: ServiceCall) -> None:
         raise ServiceValidationError(translation_domain=DOMAIN, translation_key=err.key) from err
 
 
+async def _get_solar_surplus(call: ServiceCall) -> ServiceResponse:
+    """The solar energy to spare, and when to run something of a given size."""
+    coordinator = _coordinator(call, SERVICE_ELECTRICITY)
+    answer = solar_answer(coordinator)
+    if answer is None:
+        raise ServiceValidationError(translation_domain=DOMAIN, translation_key="no_solar_forecast")
+    outlook = outlook_of(coordinator)
+    if "energy" not in call.data or outlook is None:
+        return answer
+    placed = place(coordinator, outlook, Job(call.data["energy"], call.data["duration"]))
+    return {**answer, "best_time": None if placed is None else placed_row(placed)}
+
+
 async def _get_prices(call: ServiceCall) -> ServiceResponse:
     """The held prices that overlap the range, cut to it. Defaults to the next 24 hours."""
     data = _coordinator(call).data
@@ -643,6 +670,13 @@ def async_register_services(hass: HomeAssistant) -> None:
         SERVICE_GET_PRICES,
         _get_prices,
         schema=GET_PRICES_SCHEMA,
+        supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_GET_SOLAR_SURPLUS,
+        _get_solar_surplus,
+        schema=SOLAR_SURPLUS_SCHEMA,
         supports_response=SupportsResponse.ONLY,
     )
     hass.services.async_register(

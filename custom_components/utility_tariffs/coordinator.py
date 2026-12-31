@@ -106,6 +106,7 @@ class SupplyPlan:
     period_revisions: tuple[Revision, ...] = ()  # in force this bill period, if several
     priced_on: date | None = None  # set when the prices ran out and these are the last ones
     history: tuple[Revision, ...] = ()  # each set of prices the store holds for the last years
+    slots: tuple[PriceSlot, ...] = ()  # its own prices, before the network's are added
 
 
 @dataclass(frozen=True)
@@ -134,6 +135,7 @@ class TariffData:
     whole_bill: bool | None = None
     # The published prices of each series the plans of the recorded days read, to price the bills
     series: Mapping[str, Sequence[PriceSeries]] = field(default_factory=dict)
+    network_slots: tuple[PriceSlot, ...] = ()  # of a pair, the network plan's own prices
 
     @property
     def paired(self) -> bool:
@@ -163,7 +165,6 @@ class TariffData:
             ):
                 return slot
         return None
-
 
     def previous_change(self, moment: datetime) -> PriceSlot | None:
         """The last slot before *moment* whose import price differs from the one in force."""
@@ -471,6 +472,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             slots = await self.hass.async_add_executor_job(
                 price_timeline, revisions, start, end, runs, no_holidays
             )
+        network = slots
         pair, slots = await self._with_supply(today, (start, end), is_holiday, slots)
         classes = await self._day_classes(definition, is_holiday, today)
         return TariffData(
@@ -486,6 +488,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             min(filter(None, (priced_on, pair.priced_on if pair else None)), default=None),
             whole_bill=country.whole_bill,
             series=runs,
+            network_slots=network if pair else (),
         )
 
     async def _day_classes(
@@ -572,6 +575,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             SupplyPlan(
                 definition, tuple(revisions), period, priced_on,
                 await self.reader.history(definition, today, (), keys),
+                supply,
             ),
             merge_slots(slots, supply),
         )
