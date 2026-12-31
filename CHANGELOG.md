@@ -17,9 +17,11 @@ This beta gives homes in Flanders a whole bill, with the capacity charge worked 
 - **Peak demand today** and **Peak demand this month**, on a plan that charges for your highest power. Each says how much energy the peak took and when it was.
 - **Your meter's own monthly peak.** On a plan that averages the peaks of several months, choose the sensor of your smart meter that gives it, on the Energy meters page. The bill then uses the quarter hours your network bills. The sensor of DSMR Smart Meter and of HomeWizard is filled in for you.
 - **Gas price per m³**, on a gas plan priced per kWh, once the energy in 1 m³ of gas is filled in on the Gas meter page.
+- **Bills by the quarter hour.** On a plan whose price changes every quarter hour, as day-ahead prices in most of Europe do, your use is now kept and billed by the quarter hour. Until now each half hour took the average of its two prices. It starts by itself, and the use recorded before it stays as it was.
 
 **Fixes**
 
+- **The price on a plan that follows a price feed was too low** when the plan also charges its own rate, energy tax or network charge for each kWh, as Irish and Dutch dynamic plans do. The price sensor, the forecast, the tile and the costs of your devices now hold the whole price. Your bill already did.
 - The capacity charge in Flanders was worked out on the peak of the month alone. It is now the average of the last 12 months, each at least 2.5 kW, as the network bills it. The peak demand warning's `extra_cost` counts what a peak adds to later bills too, and `extra_cost_this_bill` is this bill's part.
 
 The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.

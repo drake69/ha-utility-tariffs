@@ -60,6 +60,9 @@ to come.
 ### The bill on a half-hourly price feed
 
 A plan on a price feed, such as Agile Octopus, is billed at the published price of each half hour.
+Where the prices change every quarter hour, as day-ahead prices in most of Europe do, your use is
+kept by the quarter hour too and each is billed at its own price. This starts by itself. Days recorded
+before it, and days filled from statistics, are spread evenly over their quarter hours.
 Energy used in a half hour whose price is not published yet is left out of the total, never guessed:
 
 - **Bill so far** has `complete`, which is false while a half hour waits for its price, and
@@ -107,8 +110,8 @@ It is 0 when the peak is already set.
 
 - The import meter must update every minute or so. With a meter that reports every half hour or
   hour, the warning sees only energy already counted and can come too late.
-- An interval is a half hour, or an hour where the plan says so. A network that measures quarter
-  hours can count a peak a little higher than the one shown, unless you give your meter's own peak.
+- An interval is what the plan says: a quarter hour, a half hour or an hour. Use recorded before this
+  was kept by the quarter hour gives half hours, and those smooth a short peak.
 - The charge is not in the import price, or in the cheapest window.
 
 ### Charges on the average of 12 months

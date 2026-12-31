@@ -28,6 +28,7 @@ from .entity import TariffEntity
 from .plan_memory import name_on
 from .priced import last_bill_now, projection_now, revised_bill_now, tier_now
 from .projection import projected_total, with_projection
+from .slot_length import half_hours_of
 from .tier import tier_attributes
 from .units import shown_unit
 
@@ -128,7 +129,7 @@ class BillSensor(TariffEntity, SensorEntity):
             "plans": self._plans(bill),
             "switch_saving": self._switch_saving(bill),
             **self._read_to(),
-            **waiting_attributes(self.coordinator.data, len(bill.unpriced)),
+            **waiting_attributes(self.coordinator.data, half_hours_of(bill.unpriced)),
             **tier_attributes(tier_now(self.coordinator)),
         }
 

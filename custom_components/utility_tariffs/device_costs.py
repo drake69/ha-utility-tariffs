@@ -105,17 +105,17 @@ class Cell:
     hour: datetime  # the top of the hour, UTC
     local_hour: int
     home: Use = field(default_factory=Use)
-    slots: int = 0
+    seconds: int = 0
     prices: list[float] = field(default_factory=list)
 
     @property
     def share(self) -> float:
         """The part of the hour the cell covers."""
-        return self.slots * SLOT_SECONDS / 3600
+        return self.seconds / 3600
 
     @property
     def price(self) -> float:
-        """The average price of the cell's half hours, for a home with no meter of its own."""
+        """The average price of the cell's slots, for a home with no meter of its own."""
         return sum(self.prices) / len(self.prices) if self.prices else 0.0
 
 
@@ -133,9 +133,10 @@ class HomeDay:
 
 @dataclass
 class _Slot:
-    """One half hour, split by where the home's energy came from."""
+    """One slot of the day, split by where the home's energy came from."""
 
     at: datetime
+    seconds: int
     price: float
     without: float
     dear: bool
@@ -182,6 +183,7 @@ def _distinct(prices: Sequence[float | None]) -> list[float]:
 
 def _slots(day: SlotDay, prices: DayPrices, kit: Kit) -> Iterator[_Slot]:
     flows, begin = day.flows, day.start.astimezone(timezone.utc)
+    length = timedelta(seconds=day.slot_seconds)
     levels = _distinct(prices.paid)
     middle = sum(levels) / len(levels) if levels else 0.0
     house = _house(day)
@@ -195,7 +197,7 @@ def _slots(day: SlotDay, prices: DayPrices, kit: Kit) -> Iterator[_Slot]:
         left = bought - grid
         into = left if kit.battery and not kit.charge_meter else min(left, put)
         yield _Slot(
-            begin + _SLOT * index, price, price if without is None else without,
+            begin + length * index, day.slot_seconds, price, price if without is None else without,
             price > middle + _EVEN, used - battery - grid, battery, grid, left - into,
             into, max(put - into, 0.0), out - battery,
         )
@@ -246,7 +248,7 @@ def _book(found: HomeDay, cell: Cell, slot: _Slot, pool: Pool) -> None:
     cell.home.book(BATTERY, slot.battery, used)
     cell.home.book(GRID_DEAR if slot.dear else GRID_CHEAP, grid, grid * slot.price)
     cell.home.without += (slot.solar + slot.battery + grid) * slot.without
-    cell.slots += 1
+    cell.seconds += slot.seconds
     cell.prices.append(slot.price)
     found.grid += grid * slot.price + into
     found.stored += pool.cost - before
