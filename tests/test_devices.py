@@ -528,7 +528,7 @@ async def test_the_picture_draws_the_chargers_and_heaters_that_are_counted(
     show_sensor(hass, "sensor.tank", "Immersion")
     show_sensor(hass, "sensor.wallbox", "Wallbox")
     show_sensor(hass, OVEN, "Oven")
-    assert await pictured(hass) == []
+    assert await pictured(hass) == []  # none is in the list yet
     await list_devices(
         hass, {"stat_consumption": "sensor.heat_pump"},
         {"stat_consumption": HEATER, "included_in_stat": "sensor.heat_pump"},
@@ -542,5 +542,7 @@ async def test_the_picture_draws_the_chargers_and_heaters_that_are_counted(
     assert found == {
         "sensor.heat_pump": "heating", "sensor.tank": "water", "sensor.wallbox": "charger",
     }
+    # The tank's power is part of the heat pump's, so the two are not added up.
+    assert {row["id"] for row in await pictured(hass) if row["within"]} == {"sensor.tank"}
     await DeviceList(hass).hide("sensor.tank", hidden=True)
     assert "sensor.tank" not in {row["id"] for row in await pictured(hass)}

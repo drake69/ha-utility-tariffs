@@ -102,6 +102,9 @@ async def test_a_meter_gives_the_power_and_what_today_has_cost(
     book_import(accountant, 2.0, 9)  # 2 kWh at the day price of 0.30
     set_meter(hass, METER, 100.5)
     await pass_minute(hass, freezer)
+    assert (await _tile(hass))["powers"] == {}  # one step does not say how long it took
+    set_meter(hass, METER, 101.0)
+    await pass_minute(hass, freezer)
 
     tile = await _tile(hass)
 
