@@ -308,9 +308,11 @@ async def test_configure_does_not_fill_without_the_import_meter(
 ) -> None:
     freezer.move_to(NOON)
     entry = await setup_fuel(hass)
+    from tests.options_support import open_page
+
     flow = hass.config_entries.options
     menu = await flow.async_init(entry.entry_id)
-    await flow.async_configure(menu["flow_id"], {"next_step_id": "meters"})
+    await open_page(hass, menu["flow_id"], "meters")
 
     page = await flow.async_configure(menu["flow_id"], {"backfill_now": True})
 

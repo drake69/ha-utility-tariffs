@@ -1151,40 +1151,39 @@
         "title": "Cumraigh",
         "description": "{saved}Roghnaigh leathanach le hathrú. Sábháiltear gach athrú nuair a fhilleann tú ar an scáileán seo. Roghnaigh **Déanta** nuair a bheidh críoch leat.",
         "menu_options": {
-          "tariff_electricity": "Taraif leictreachais",
-          "tariff_gas": "Taraif gháis",
-          "tariff_water": "Taraif uisce",
-          "meters": "Méadair fuinnimh",
-          "meters_gas": "Méadar gáis",
-          "meters_water": "Méadar uisce",
-          "battery": "Baitéar",
-          "payback": "Aisíoc",
-          "store": "Stór taraifí",
+          "tariff_electricity": "Leictreachas",
+          "tariff_gas": "Gás",
+          "tariff_water": "Uisce",
+          "add_electricity": "+ Cuir leictreachas leis",
+          "add_gas": "+ Cuir gás leis",
+          "add_water": "+ Cuir uisce leis",
+          "store": "Faigh na praghsanna is déanaí",
           "done": "Déanta"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Dún Cumraigh. Tá gach rud a thaispeántar anseo sábháilte cheana."
         }
       },
       "tariff": {
         "title": "Taraif",
-        "description": "Á leanúint anois: {tariff_summary}. Billí: {bills_summary}. Fuinneoga: {windows_summary}. Má roghnaíonn tú plean difriúil, coimeádtar do bhraiteoirí, a n-ainmneacha agus a stair.",
         "menu_options": {
-          "manual_edit": "Cuir mo rátaí in eagar",
-          "country": "Roghnaigh plean difriúil",
+          "plan_menu": "Plean",
           "bills": "Billí",
-          "windows": "Fuinneoga saora agus daora",
-          "init": "Ar ais",
-          "export": "Praghas díola (taraif easpórtála)"
+          "meters_menu": "Méadair",
+          "meters_gas": "Méadar gáis",
+          "meters_water": "Méadar uisce",
+          "init": "Ar ais"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}"
         }
       },
       "meters": {
@@ -1733,6 +1732,35 @@
         "data_description": {
           "switch_day": "Inniu nó roimhe.",
           "correction": "Cas air chun na rátaí nua a úsáid gach lá, na cinn níos luaithe san áireamh. Déantar neamhaird den dáta ansin."
+        }
+      },
+      "plan_menu": {
+        "title": "Plean",
+        "description": "Má roghnaíonn tú plean difriúil, coimeádtar do bhraiteoirí, a n-ainmneacha agus a stair.",
+        "menu_options": {
+          "manual_edit": "Cuir mo rátaí in eagar",
+          "country": "Roghnaigh plean difriúil",
+          "export": "Praghas díola (taraif easpórtála)",
+          "windows": "Fuinneoga saora agus daora",
+          "tariff": "Ar ais"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Méadair",
+        "menu_options": {
+          "meters": "Méadair fuinnimh",
+          "battery": "Baitéar",
+          "payback": "Aisíoc",
+          "tariff": "Ar ais"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
         }
       }
     },

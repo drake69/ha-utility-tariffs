@@ -205,7 +205,7 @@ last bills and the savings all work that way.
 
 Your network bills the quarter hours your meter measures. If your meter publishes its peak of the
 month so far, choose that sensor under **Monthly peak measured by the meter** on the Energy meters
-page in Configure. The page shows it only on such a plan. The sensor of DSMR Smart Meter and of
+page in Configure, under **Electricity > Meters**. The page shows it only on such a plan. The sensor of DSMR Smart Meter and of
 HomeWizard is filled in for you. The bill then uses the meter's peak where it is higher than the
 recorded one, and earlier months are read from the sensor's statistics where it keeps them. Choose
 the peak of the month, not the power now, or the bill comes out too high.
@@ -264,7 +264,7 @@ without the saving is zero.
 ### When solar and a battery pay for themselves
 
 Type what the solar system and the battery cost, and the day each was installed, under
-**Configure > Payback**. A sensor for each then gives the day it is forecast to have paid for itself:
+**Configure > Electricity > Meters > Payback**. A sensor for each then gives the day it is forecast to have paid for itself:
 "Solar pays for itself" and "Battery pays for itself". If you paid one price for both, split it.
 
 - It takes the saving of the last 365 whole days, at the prices of the plan you follow now, and

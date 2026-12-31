@@ -36,7 +36,7 @@ revision is kept for the record, and nothing is priced against it again.
 
 Your **Import price** and **Export price** sensors keep long-term statistics, and the Energy
 dashboard reads them. After a correction, the hours saved from the first corrected day came from the
-wrong file. What the integration does is your choice, under **Tariff store** in the options:
+wrong file. What the integration does is your choice, under **Get the latest prices** in Configure:
 
 | Choice | What happens |
 | --- | --- |

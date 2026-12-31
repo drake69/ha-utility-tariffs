@@ -1151,40 +1151,39 @@
         "title": "Configureren",
         "description": "{saved}Kies een pagina om te wijzigen. Elke wijziging wordt opgeslagen als je terugkeert naar dit scherm. Kies **Klaar** als je klaar bent.",
         "menu_options": {
-          "tariff_electricity": "Stroomtarief",
-          "tariff_gas": "Gastarief",
-          "tariff_water": "Watertarief",
-          "meters": "Energiemeters",
-          "meters_gas": "Gasmeter",
-          "meters_water": "Watermeter",
-          "battery": "Batterij",
-          "payback": "Terugverdientijd",
-          "store": "Tarievenarchief",
+          "tariff_electricity": "Elektriciteit",
+          "tariff_gas": "Gas",
+          "tariff_water": "Water",
+          "add_electricity": "+ Elektriciteit toevoegen",
+          "add_gas": "+ Gas toevoegen",
+          "add_water": "+ Water toevoegen",
+          "store": "Nieuwste prijzen ophalen",
           "done": "Klaar"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Sluit Configureren. Alles wat hier staat, is al opgeslagen."
         }
       },
       "tariff": {
         "title": "Tarief",
-        "description": "Nu gevolgd: {tariff_summary}. Rekeningen: {bills_summary}. Vensters: {windows_summary}. Als je een ander contract kiest, blijven je sensoren, hun namen en hun geschiedenis behouden.",
         "menu_options": {
-          "manual_edit": "Mijn tarieven bewerken",
-          "country": "Kies een ander contract",
+          "plan_menu": "Contract",
           "bills": "Rekeningen",
-          "windows": "Goedkope en dure vensters",
-          "init": "Terug",
-          "export": "Verkoopprijs (terugleveringstarief)"
+          "meters_menu": "Meters",
+          "meters_gas": "Gasmeter",
+          "meters_water": "Watermeter",
+          "init": "Terug"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}"
         }
       },
       "meters": {
@@ -1733,6 +1732,35 @@
         "data_description": {
           "switch_day": "Vandaag of eerder.",
           "correction": "Zet aan om de nieuwe tarieven voor alle dagen te gebruiken, ook eerdere. De datum wordt dan genegeerd."
+        }
+      },
+      "plan_menu": {
+        "title": "Contract",
+        "description": "Als je een ander contract kiest, blijven je sensoren, hun namen en hun geschiedenis behouden.",
+        "menu_options": {
+          "manual_edit": "Mijn tarieven bewerken",
+          "country": "Kies een ander contract",
+          "export": "Verkoopprijs (terugleveringstarief)",
+          "windows": "Goedkope en dure vensters",
+          "tariff": "Terug"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Meters",
+        "menu_options": {
+          "meters": "Energiemeters",
+          "battery": "Batterij",
+          "payback": "Terugverdientijd",
+          "tariff": "Terug"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
         }
       }
     },

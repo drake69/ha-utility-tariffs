@@ -1151,40 +1151,39 @@
         "title": "Configurar",
         "description": "{saved}Escolha uma página para alterar. Cada alteração é guardada quando volta a este ecrã. Escolha **Concluído** quando terminar.",
         "menu_options": {
-          "tariff_electricity": "Tarifário de eletricidade",
-          "tariff_gas": "Tarifário de gás",
-          "tariff_water": "Tarifário de água",
-          "meters": "Contadores de energia",
-          "meters_gas": "Contador de gás",
-          "meters_water": "Contador de água",
-          "battery": "Bateria",
-          "payback": "Retorno do investimento",
-          "store": "Repositório de tarifários",
+          "tariff_electricity": "Eletricidade",
+          "tariff_gas": "Gás",
+          "tariff_water": "Água",
+          "add_electricity": "+ Adicionar eletricidade",
+          "add_gas": "+ Adicionar gás",
+          "add_water": "+ Adicionar água",
+          "store": "Obter os preços mais recentes",
           "done": "Concluído"
         },
         "menu_option_descriptions": {
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
-          "meters": "{meters_summary}",
-          "meters_gas": "{meters_gas_summary}",
-          "meters_water": "{meters_water_summary}",
-          "battery": "{battery_summary}",
-          "payback": "{payback_summary}",
           "store": "{store_summary}",
           "done": "Fechar Configurar. Tudo o que é mostrado aqui já está guardado."
         }
       },
       "tariff": {
         "title": "Tarifário",
-        "description": "Seguido agora: {tariff_summary}. Faturas: {bills_summary}. Janelas: {windows_summary}. Escolher outro plano mantém os seus sensores, os seus nomes e o seu histórico.",
         "menu_options": {
-          "manual_edit": "Editar os meus preços",
-          "country": "Escolher outro plano",
+          "plan_menu": "Tarifário",
           "bills": "Faturas",
-          "windows": "Janelas baratas e caras",
-          "init": "Voltar",
-          "export": "Preço de venda (tarifa de exportação)"
+          "meters_menu": "Contadores",
+          "meters_gas": "Contador de gás",
+          "meters_water": "Contador de água",
+          "init": "Voltar"
+        },
+        "menu_option_descriptions": {
+          "plan_menu": "{tariff_summary}",
+          "bills": "{bills_summary}",
+          "meters_menu": "{meters_summary}",
+          "meters_gas": "{meters_summary}",
+          "meters_water": "{meters_summary}"
         }
       },
       "meters": {
@@ -1733,6 +1732,35 @@
         "data_description": {
           "switch_day": "Hoje ou antes.",
           "correction": "Ative para usar os novos preços em todos os dias, incluindo os anteriores. A data é então ignorada."
+        }
+      },
+      "plan_menu": {
+        "title": "Tarifário",
+        "description": "Escolher outro plano mantém os seus sensores, os seus nomes e o seu histórico.",
+        "menu_options": {
+          "manual_edit": "Editar os meus preços",
+          "country": "Escolher outro plano",
+          "export": "Preço de venda (tarifa de exportação)",
+          "windows": "Janelas baratas e caras",
+          "tariff": "Voltar"
+        },
+        "menu_option_descriptions": {
+          "country": "{tariff_summary}",
+          "windows": "{windows_summary}"
+        }
+      },
+      "meters_menu": {
+        "title": "Contadores",
+        "menu_options": {
+          "meters": "Contadores de energia",
+          "battery": "Bateria",
+          "payback": "Retorno do investimento",
+          "tariff": "Voltar"
+        },
+        "menu_option_descriptions": {
+          "meters": "{meters_summary}",
+          "battery": "{battery_summary}",
+          "payback": "{payback_summary}"
         }
       }
     },

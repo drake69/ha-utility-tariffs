@@ -83,7 +83,7 @@ async def test_an_export_price_can_be_changed_and_removed_and_survives_an_edit(
     async def step(answer: dict[str, Any]) -> Any:
         return await hass.config_entries.options.async_configure(flow_id, answer)
 
-    for name in ("tariff_electricity", "manual_edit"):
+    for name in ("tariff_electricity", "plan_menu", "manual_edit"):
         await step({"next_step_id": name})
     await step(dict(BASE))
     await step({"next_step_id": "manual_export"})

@@ -5,7 +5,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.12.0b9
 
-This beta gives you a way back in settings and keeps the dashboard's settings for administrators. Tell us if something does not look right.
+This beta makes the settings simpler, gives you a way back in them and keeps the dashboard's settings for administrators. Tell us if something does not look right.
 
 **Upgrading**
 
@@ -13,8 +13,9 @@ This beta gives you a way back in settings and keeps the dashboard's settings fo
 
 **Changed**
 
+- **Simpler settings.** Configure now opens on a row for each tariff you follow, with a row to add each of the others. Every tariff opens the same three choices: **Plan**, **Bills** and **Meters**. Battery and payback are under the electricity meters, and the selling price and the cheap and dear windows are under the plan. Nothing was removed and no setting changes.
+- **Back where you came from.** In Configure, a page's button now reads **Save and go back**. Each page returns to the menu it was opened from, not the first page, and every menu has a **Back** row. The price changes menu of your own utility has a **Back** row.
 - **Settings on the dashboard are for administrators.** Someone who is not an administrator sees every figure, but no longer the choice of how many bills the plans are compared over, the list of meters still to choose, or the note that asks for a meter. The other settings were hidden already.
-- **Back where you came from.** In Configure, a page's button now reads **Save and go back**. Bills, cheap and dear windows and selling price return to the tariff page they were opened from, not the first page. The price changes menu of your own utility has a **Back** row.
 
 **Fixes**
 

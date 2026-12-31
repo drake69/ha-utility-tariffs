@@ -17,7 +17,7 @@ from custom_components.utility_tariffs.const import (
     DOMAIN,
 )
 from custom_components.utility_tariffs.meter import quantity_of
-from tests.options_support import open_menu
+from tests.options_support import open_menu, open_page
 from tests.support.fuel import GAS, NOON, options_of, setup_fuel
 from tests.support.manual import BASE, flow_step
 from tests.support.meters import METER, pass_minute, set_meter
@@ -65,9 +65,7 @@ async def test_the_gas_meter_page_asks_for_the_factor_of_a_volume_meter(
     set_meter(hass, METER, 100.0, M3)
     entry = await setup_fuel(hass, GAS)
     menu = await open_menu(hass, entry.entry_id)
-    result = await hass.config_entries.options.async_configure(
-        menu["flow_id"], {"next_step_id": "meters_gas"}
-    )
+    result = await open_page(hass, menu["flow_id"], "meters_gas")
 
     refused = await hass.config_entries.options.async_configure(
         result["flow_id"], {CONF_IMPORT_ENERGY: METER}

@@ -110,7 +110,8 @@ async def test_the_selling_price_is_picked_in_configure_and_priced(
 
     menu = await open_menu(hass, entry.entry_id)
     flow, step = hass.config_entries.options, menu["flow_id"]
-    page = await flow.async_configure(step, {"next_step_id": "tariff_electricity"})
+    await flow.async_configure(step, {"next_step_id": "tariff_electricity"})
+    page = await flow.async_configure(step, {"next_step_id": "plan_menu"})
     assert "export" in page["menu_options"]
     form = await flow.async_configure(step, {"next_step_id": "export"})
     assert form["type"] == FlowResultType.FORM

@@ -27,7 +27,7 @@ from custom_components.utility_tariffs.gas_energy import (
     gas_energy,
     with_figure,
 )
-from tests.options_support import open_menu
+from tests.options_support import open_menu, open_page
 from tests.support.fuel import GAS, NOON, coordinator_of, options_of, setup_fuel
 from tests.support.meters import METER, pass_minute, set_meter
 
@@ -184,9 +184,7 @@ async def test_saved_use_is_counted_again_once_from_the_day_of_a_new_figure(
 
 async def _meters_page(hass: HomeAssistant, entry: Any) -> Any:
     menu = await open_menu(hass, entry.entry_id)
-    return await hass.config_entries.options.async_configure(
-        menu["flow_id"], {"next_step_id": "meters_gas"}
-    )
+    return await open_page(hass, menu["flow_id"], "meters_gas")
 
 
 async def _save(hass: HomeAssistant, page: Any, typed: dict[str, Any]) -> Any:

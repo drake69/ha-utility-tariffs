@@ -19,7 +19,7 @@ from custom_components.utility_tariffs.const import (
     DOMAIN,
 )
 from custom_components.utility_tariffs.typed_unit import as_saved, as_typed
-from tests.options_support import open_menu
+from tests.options_support import open_menu, open_page
 from tests.support.fuel import NOON, options_of, subentry_of
 from tests.support.manual import BASE, flow_step
 from tests.support.meters import METER, set_meter
@@ -102,8 +102,7 @@ async def test_rates_typed_per_mj_are_edited_per_mj(
     menu = await open_menu(hass, entry.entry_id)
     flow = hass.config_entries.options
 
-    form = await flow.async_configure(menu["flow_id"], {"next_step_id": "tariff_gas"})
-    form = await flow.async_configure(form["flow_id"], {"next_step_id": "manual_edit"})
+    form = await open_page(hass, menu["flow_id"], "manual_edit", "gas")
 
     field = _price_field(form)
     assert field.default() == 0.0385

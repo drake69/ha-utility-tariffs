@@ -93,5 +93,6 @@ flowchart TD
 
 | You want to change | Use |
 | --- | --- |
-| Plan, supplier, area or your own rates | Configure, Tariff (or Reconfigure) |
-| Meters, battery, bill dates, window length, the other fuel | Configure, on the page for that topic |
+| Plan, supplier, area or your own rates | Configure, the tariff, then Plan (or Reconfigure) |
+| Meters, battery, bill dates, window length | Configure, the tariff, then Meters, Bills or Plan |
+| Another service | Configure, its **Add** row on the first page |
