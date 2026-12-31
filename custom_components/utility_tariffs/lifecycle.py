@@ -48,6 +48,7 @@ from .peak_meter import PeakMeter
 from .plan_memory import counted_since
 from .plan_ranker import PlanRanker
 from .services import async_register_services
+from .slot_length import use_slot_seconds
 from .solar_forecast import solar_of
 from .strategy import async_register_strategy, async_remove_resource
 from .units import MAX_RISE_PER_HOUR
@@ -169,6 +170,7 @@ async def _async_start_accounting(
     coordinator.accountant = accountant
     if fuel.service == SERVICE_ELECTRICITY:
         entry.async_on_unload(solar_of(coordinator).async_start())
+    _async_keep_slot_length(entry, coordinator, store)
     if peak_entity := fuel.options.get(CONF_PEAK_METER):
         coordinator.peak_meter = PeakMeter(coordinator, store, peak_entity, max_rise)
         entry.async_on_unload(coordinator.peak_meter.async_start())
@@ -179,6 +181,20 @@ async def _async_start_accounting(
     )
     if not accountant.live:
         entry.async_on_unload(_async_follow_history(hass, entry, coordinator, accountant))
+
+
+@callback
+def _async_keep_slot_length(
+    entry: TariffConfigEntry, coordinator: TariffCoordinator, store: EnergyStore
+) -> None:
+    """Keep the use as finely as the plan is billed, also when its prices start to change faster."""
+
+    @callback
+    def look() -> None:
+        store.history.slot_seconds = use_slot_seconds(coordinator.data)
+
+    look()
+    entry.async_on_unload(coordinator.async_add_listener(look))
 
 
 def _async_keep_comparisons(

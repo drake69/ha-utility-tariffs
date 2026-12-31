@@ -152,15 +152,18 @@ class Filler:
 
     def _writable(self, day: date, index: int) -> bool:
         held = self._history.get(day)
-        return held is None or held.seconds[index] <= 0 or index in self._marks.get(day, ())
+        if held is None or index in self._marks.get(day, ()):
+            return True
+        return not any(held.seconds[at] > 0 for at in _parts(held, index))
 
     def _write(self, day: date, index: int, slot: _Slot) -> None:
         held = self._day(day, index)
         for series, (group, name) in self._targets.items():
             values = getattr(held, group).setdefault(name, [0.0] * held.slot_count)
             read = slot.covered.get(series, 0) >= _COMPLETE
-            values[index] = slot.kwh.get(series, 0.0) if read else 0.0
-        held.seconds[index] = float(SLOT_SECONDS)
+            _put(values, _parts(held, index), slot.kwh.get(series, 0.0) if read else 0.0)
+        for at in _parts(held, index):
+            held.seconds[at] = float(held.slot_seconds)
         self._marks.setdefault(day, set()).add(index)
 
     def _add_unbooked(self, day: date, index: int, slot: _Slot) -> bool:
@@ -171,7 +174,8 @@ class Filler:
             kwh = slot.kwh.get(series, 0.0)
             if slot.covered.get(series, 0) >= _COMPLETE and kwh > 0:
                 group, name = self._targets[series]
-                getattr(held, group).setdefault(name, [0.0] * held.slot_count)[index] = kwh
+                values = getattr(held, group).setdefault(name, [0.0] * held.slot_count)
+                _put(values, _parts(held, index), kwh)
                 wrote = True
         return wrote
 
@@ -196,6 +200,20 @@ class Filler:
         if held is None:
             raise ValueError(f"no history day for {day}")
         return held
+
+
+def _parts(day: SlotDay, index: int) -> range:
+    """The slots of *day* in its half hour *index*: one, or two in a day kept by the quarter hour.
+
+    What is read from elsewhere, and the marks of it, always count in half hours."""
+    count = SLOT_SECONDS // day.slot_seconds
+    return range(index * count, (index + 1) * count)
+
+
+def _put(values: list[float], parts: range, kwh: float) -> None:
+    """Write *kwh* evenly over *parts*."""
+    for at in parts:
+        values[at] = kwh / len(parts)
 
 
 async def async_read_hours(

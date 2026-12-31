@@ -28,10 +28,11 @@ def day_prices(day: date) -> list[str]:
     return ["0.10"] * 12 + ["0.25"] * 20 + ["0.40"] * 6 + ["0.25"] * 10 + extra
 
 
-def day_file(day: date) -> bytes:
+def day_file(day: date, minutes: int = 30, listed: list[str] | None = None) -> bytes:
     return prices.dumps_day({
         "schema": 1, "feed": "octopus-agile", "area": "all", "date": day.isoformat(),
-        "timezone": "Europe/Dublin", "interval_minutes": 30, "prices": day_prices(day)}).encode()
+        "timezone": "Europe/Dublin", "interval_minutes": minutes,
+        "prices": listed or day_prices(day)}).encode()
 
 
 class Feed:
@@ -49,8 +50,12 @@ class Feed:
         access = PriceStoreAccess(hass, AsyncPriceStore(async_reader(read), AsyncMemoryCache()))
         monkeypatch.setattr(coordinator, "price_access", lambda _hass, _service="electricity": access)
 
-    def publish(self, first: date, last: date) -> None:
+    def publish(
+        self, first: date, last: date, minutes: int = 30, listed: list[str] | None = None
+    ) -> None:
         day = first
         while day <= last:
-            self.days[prices.day_path("IE", "octopus-agile", "all", day)] = day_file(day)
+            self.days[prices.day_path("IE", "octopus-agile", "all", day)] = day_file(
+                day, minutes, listed
+            )
             day += timedelta(days=1)

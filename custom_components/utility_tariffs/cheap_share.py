@@ -9,10 +9,7 @@ share is 0, which is a figure and not an unknown.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import timedelta, timezone
 from typing import TYPE_CHECKING
-
-from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping, Sequence
@@ -69,12 +66,10 @@ def cheap_share(
     """The imported energy of *days* that fell in a cheap band, and all of it."""
     cheap_kwh = total_kwh = 0.0
     for day in days:
-        start = day.start.astimezone(timezone.utc)
         for index, kwh in enumerate(day.flows["import"]):
             if not kwh:
                 continue
-            slot_start = start + timedelta(seconds=index * SLOT_SECONDS)
             total_kwh += kwh
-            if band_of(slot_start) in cheap:
+            if band_of(day.slot_start(index)) in cheap:
                 cheap_kwh += kwh
     return CheapShare(cheap_kwh, total_kwh)

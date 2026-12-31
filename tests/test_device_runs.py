@@ -89,7 +89,7 @@ def test_a_run_in_an_hour_with_no_price_is_left_out() -> None:
 def _cell(hour: int, kwh: float, cost: float, slots: int = 2) -> Cell:
     home = Use()
     home.book("grid_dear", kwh, cost)
-    return Cell(START + timedelta(hours=hour), hour, home, slots, [0.3] * slots)
+    return Cell(START + timedelta(hours=hour), hour, home, slots * 1800, [0.3] * slots)
 
 
 def test_an_hour_costs_every_device_the_homes_own_mix() -> None:
