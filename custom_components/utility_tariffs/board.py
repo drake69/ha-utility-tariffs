@@ -30,6 +30,7 @@ from .const import (
     SERVICE_ELECTRICITY,
 )
 from .device_looks import pictured
+from .live_power import live_power
 from .meter_candidates import candidates
 from .past_bills import SOLD, Home, day_rows, kinds_of, past_bill_days, past_bills, sold_in
 from .plan_search import summary
@@ -207,6 +208,7 @@ async def board_of(
         "budget": budget_row(coordinator) if home else None,
         "unset": _unset(hass, coordinator),
         "drawn": await pictured(hass) if coordinator.service == SERVICE_ELECTRICITY else [],
+        "power_sensors": await live_power(hass, coordinator),
     }
 
 

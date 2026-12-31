@@ -142,6 +142,7 @@ const boards = {
 
 /* The devices the picture of the home draws. */
 const drawnOf = (tile) => boards.held[tile.key]?.drawn ?? [];
+const powerSensorsOf = (tile) => boards.held[tile.key]?.power_sensors ?? null;
 
 /* The last day of a bill: `preview`, `save` or `remove`. A saved change moves every bill after it. */
 async function billEnd(hass, key, what, asked) {
@@ -348,7 +349,7 @@ function priceCard(view, full) {
     const low = ahead.reduce((a, b) => (a === null || b.p < a.p ? b : a), null);
     if (low) rows.push([view.say("lowest_ahead", { day: view.say(voice.local(low.s).day === voice.local(st.now).day ? "today" : "tomorrow").toLowerCase(), time: voice.clock(low.s) }), view.tile.dynamic ? "" : low.band, voice.price(low.p)]);
   }
-  const live = !full && st.known && st.electricity && st.at === null ? sourcesBar(st) : "";
+  const live = !full && st.known && st.electricity && st.at === null ? `<div class="running">${sourcesBar(st)}</div>` : "";
   return card(view.say("price_title"), `${live}${priceChart(st, true)}${rowsOf(rows)}`, { aside: view.say("per_unit", { unit: st.per }), ...(full ? {} : { more: view.say("see_prices"), page: "prices" }) });
 }
 
@@ -1104,7 +1105,7 @@ class TariffDashboard extends HTMLElement {
     const ids = tile ? [...Object.values(tile.entities), tile.battery_soc, this.select()] : [];
     const moved = (list) => list.some((id) => id && before.states[id] !== hass.states[id]);
     if (!before || before.themes?.darkMode !== hass.themes?.darkMode || moved(ids)) this.redraw();
-    if (before && tile && this.at === null && moved(followed(new Map(drawnOf(tile).map((one) => [one.id, one.look]))))) this.repaint();
+    if (before && tile && this.at === null && moved([...followed(new Map(drawnOf(tile).map((one) => [one.id, one.look]))), ...Object.values(powerSensorsOf(tile) ?? {}).flat()])) this.repaint();
     if (before && tile && this.shadowRoot && this.looks && moved(followed(this.looks))) relive(this.shadowRoot, this.looks, hass, new Voice(hass, tile));
   }
 
@@ -1493,8 +1494,10 @@ class TariffDashboard extends HTMLElement {
   repaint() {
     const tile = this.tile(), seen = this.shadowRoot?.querySelector(".view");
     if (!seen || !this.shown || tile.service !== "electricity") return;
-    const hass = this._hass, day = record.of(tile, new Voice(hass, tile)), st = moment(story(tile, hass, null), hass, day, drawnOf(tile));
+    const hass = this._hass, day = record.of(tile, new Voice(hass, tile)), st = moment(story(tile, hass, null), hass, day, drawnOf(tile), powerSensorsOf(tile));
     seen.innerHTML = banner(new View(this, tile, st), ...this.shown).top;
+    const running = this.shadowRoot.querySelector(".running");
+    if (running) running.innerHTML = sourcesBar(st); // the same power in words
   }
 
   /* Change the picture and its figures, and leave the slider in the hand that holds it. */
@@ -1521,7 +1524,7 @@ class TariffDashboard extends HTMLElement {
     const back = this.read.keep();
     const day = record.of(tile, new Voice(hass, tile));
     if (day && this.at !== null && this.at < day.first) { this.stop(); this.at = null; } // midnight passed
-    const st = moment(story(tile, hass, this.at), hass, day, drawnOf(tile)), view = new View(this, tile, st), phone = (this.width || 1200) < 700;
+    const st = moment(story(tile, hass, this.at), hass, day, drawnOf(tile), powerSensorsOf(tile)), view = new View(this, tile, st), phone = (this.width || 1200) < 700;
     const pages = !st.electricity ? [] : st.metered ? PAGES : ["overview", "prices"], page = pages.includes(this.page) ? this.page : "overview";
     const stops = page === "overview" && st.known && st.electricity && !st.tile.late && st.hours.some((v) => v !== null) ? momentsOf(hass, day) : [], shown = [page, phone ? this.width || 390 : Math.min((this.width || 1200) - 48, 1152), stops.length], top = banner(view, ...shown);
     this.shown = shown;

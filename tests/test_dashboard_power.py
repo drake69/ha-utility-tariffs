@@ -6,6 +6,7 @@ The script's own functions run under node with made-up meters. What is drawn is 
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from collections.abc import Callable
@@ -132,6 +133,27 @@ const unread = { "sensor.rate": { state: "unknown", attributes: {} } };
 out.agree = {
   short: lines(null, powered([7.2, 0, 0]), drawn), within: lines(null, powered([0, 900, 800]), [{ ...drawn[1], within: true }, drawn[2]]),
   waiting: lines(null, { ...powered([7.2, 0, 0]), ...unread }, drawn, { powers: {} }, fresh), late: lines(null, unread, [], { powers: {} }, { ...fresh, stops: fresh.stops.map((at) => at - HOUR) }),
+};
+// The Energy dashboard's power sensors: a battery that gives counts up there.
+const sensors = { grid: ["w.grid"], solar: ["w.sun"], battery: ["w.cell"] }, watt = (v) => ({ state: String(v), attributes: { unit_of_measurement: "W" } });
+const sense = (grid, sun, cell, over = {}, more = {}) => {
+  const here = { ...hass, states: { ...states, "w.grid": watt(grid), "w.sun": watt(sun), "w.cell": watt(cell), ...over } }, st = moment(story({ ...tile, ...more }, here, null), here, full, [], sensors);
+  return { power: st.power && round(st.power), flow: st.flow.long, big: st.big, waiting: Boolean(st.waiting), powers: round(st.tile.powers), said: powerPicture(st, true).match(/aria-label="([^"]*)"/)[1] };
+};
+out.sensed = { giving: sense(720, 0, 1180), filling: sense(3040, 0, -1120), selling: sense(-1500, 2600, -600), started: sense(720, 0, 1180, unread, { powers: {} }), gone: sense("unavailable", 0, 1180) };
+// The grid's meter still shows a load that has stopped. The battery gives 1.2 kW and the home's meter says 1.9.
+const lag = (powers, more = {}) => lines(null, { "sensor.rate": { state: "0.6", attributes: { import_power_kw: powers.import, export_power_kw: powers.export } } }, [], { powers, ...more });
+out.lagging = { gives: lag({ import: 3.04, export: 0, house: 1.9, battery_charge: 0, battery_discharge: 1.24 }), blind: lag({ import: 3, export: 0, house: 1.9, battery_discharge: 0 }, { meters: { ...tile.meters, battery_charge: undefined } }) };
+const summed = (h, over, list, more = {}, using = null) => {
+  const here = { ...hass, states: { ...states, ...over } };
+  return powerPicture(moment(story({ ...tile, ...more }, here, h === null ? null : first + h * HOUR), here, full, list, using), true).match(/aria-label="([^"]*)"/)[1];
+};
+const basis = { entities: { ...tile.entities, unit_cost: "sensor.unit" } }, unit = { "sensor.unit": { state: "0.2", attributes: { always_on_w: 600 } } }, charger = [drawn[0]];
+out.sums = {
+  car: summed(null, powered([7.24, 0, 0]), charger), all: summed(null, powered([7.24, 2940, 380]), drawn),
+  lagging: summed(null, { ...powered([6.7, 0, 0]), ...unit }, charger, { ...basis, powers: { import: 1, export: 0, house: 1, battery_charge: 0, battery_discharge: 0 }, entities: { ...basis.entities, cost_rate: undefined } }),
+  sensors: summed(null, { ...powered([6.7, 0, 0]), ...unit, "w.grid": watt(8630), "w.sun": watt(0), "w.cell": watt(0) }, charger, basis, sensors),
+  at4: summed(4.5, {}, drawn), at12: summed(12.5, {}, drawn), at8: summed(8, {}, drawn),
 };
 const single = [one("ev", "charger", { power: "p.ev" }, [{ id: "blue.soc", name: "A very long name for a car", charging: null, plugged: null }])];
 out.devices = {
@@ -370,21 +392,87 @@ def test_the_replay_shows_what_ran_and_which_car_was_charging(told: dict[str, An
 def test_the_home_never_uses_less_than_its_devices_draw(told: dict[str, Any]) -> None:
     short, within = told["agree"]["short"], told["agree"]["within"]
 
-    # 7.2 for the car and 3 into the battery: what the meters do not show yet came from the grid.
-    assert short["power"]["home"] == 7.2
-    assert short["power"]["grid"] == 10.2 - short["power"]["solar"]
+    # 7.2 for the car, 0.5 for a heater and 3 into the battery: the rest came from the grid.
+    assert short["power"]["home"] == 7.7
+    assert short["power"]["grid"] == pytest.approx(10.7 - short["power"]["solar"])
     assert short["flow"].startswith(f"Buying {short['power']['grid']:.1f} kW")
-    assert short["tile"] == 7.2
+    assert short["tile"] == 7.7
     # A tank measured inside the heat pump is not added to it: 0.8 kW is less than the home's 1.
     assert within["power"]["home"] == 1
+
+
+@pytest.mark.parametrize("case", ["car", "all", "lagging", "sensors", "at4", "at12", "at8"])
+def test_the_labels_add_up(told: dict[str, Any], case: str) -> None:
+    given = used = 0.0
+    for name, amount, unit in re.findall(r"([A-Za-z ]+?)(?: \d+%)? ([\d.]+) (k?W)", told["sums"][case]):
+        kw = float(amount) / (1 if unit == "kW" else 1000)
+        if name.strip() in ("Grid", "Solar", "Discharging"):
+            given += kw
+        else:
+            used += kw
+
+    assert used > 0
+    assert given == pytest.approx(used, abs=0.001)
+
+
+def test_the_home_shows_what_the_labelled_devices_leave(told: dict[str, Any]) -> None:
+    assert "Rest of home 1.9 kW" in told["sums"]["sensors"]
+    assert "Blue 6.7 kW" in told["sums"]["sensors"]
+    # The meters have not seen the car yet. What is always on still runs.
+    assert "Rest of home 600 W" in told["sums"]["lagging"]
+
+
+@pytest.mark.parametrize(
+    ("case", "power", "said"),
+    [
+        ("giving", {"grid": 0.72, "battery": -1.2, "home": 1.9, "solar": 0},
+         "Grid 720 W, Solar 0 W, Home 1.9 kW, Discharging 62% 1.2 kW"),
+        ("filling", {"grid": 3, "battery": 1.1, "home": 1.9, "solar": 0},
+         "Grid 3.0 kW, Solar 0 W, Home 1.9 kW, Charging 62% 1.1 kW"),
+        ("selling", {"grid": -1.5, "battery": 0.6, "home": 0.5, "solar": 2.6},
+         "To grid 1.5 kW, Solar 2.6 kW, Home 500 W, Charging 62% 600 W"),
+    ],
+)
+def test_power_sensors_tell_the_power_of_the_same_moment(
+    told: dict[str, Any], case: str, power: dict[str, float], said: str
+) -> None:
+    assert told["sensed"][case]["power"] == power
+    assert told["sensed"][case]["said"] == said
+
+
+def test_the_words_follow_the_power_sensors(told: dict[str, Any]) -> None:
+    giving, selling = told["sensed"]["giving"], told["sensed"]["selling"]
+
+    assert giving["flow"] == "Buying 0.7 kW at \u20ac0.300 per kWh"
+    assert giving["big"] == "\u20ac0.22"
+    assert giving["powers"]["battery_discharge"] == 1.2
+    assert selling["flow"] == "Selling 1.5 kW at \u20ac0.100 per kWh"
+    assert selling["big"] == "\u20ac0.15"
+
+
+def test_power_sensors_need_no_time_after_a_restart(told: dict[str, Any]) -> None:
+    assert told["sensed"]["started"]["waiting"] is False
+    assert told["sensed"]["started"]["power"]["home"] == 1.9
+
+
+def test_the_meters_are_read_when_a_power_sensor_says_nothing(told: dict[str, Any]) -> None:
+    assert told["sensed"]["gone"]["power"] == {"grid": 2, "battery": 3, "home": 1, "solar": 2}
+
+
+def test_the_figures_add_up_when_one_meter_lags(told: dict[str, Any]) -> None:
+    gives, blind = told["lagging"]["gives"]["power"], told["lagging"]["blind"]["power"]
+
+    assert gives == {"grid": 3, "battery": -1.2, "home": 4.2, "solar": 0}
+    # What fills this battery has no meter, so the sum says nothing of the home.
+    assert blind["home"] == 1.9
 
 
 def test_the_labels_stay_while_the_meters_start(told: dict[str, Any]) -> None:
     waiting, late = told["agree"]["waiting"], told["agree"]["late"]
 
     assert waiting["waiting"] is True
-    assert waiting["power"]["home"] == 7.2
-    for label in ("Grid", "Home", "Solar", "Battery"):
+    assert waiting["power"]["home"] == 7.7
+    for label in ("Grid", "Rest of home", "Solar", "Battery"):
         assert label in waiting["picture"]
     assert late["power"] is None  # an hour old says nothing of now
 
