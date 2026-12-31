@@ -3,9 +3,9 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## 1.12.0b5
+## 1.12.0b6
 
-This beta says what your water, gas and heating oil went on, how long the oil tank lasts, and how to use less. Tell us if heating and hot water are split wrong, if your boiler was not found, or if advice makes no sense for your home.
+This beta gives homes in Flanders a whole bill, with the capacity charge worked out as the network does. Tell us if your peaks or your bill differ from what your network or your meter says.
 
 **Upgrading**
 
@@ -17,6 +17,23 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 - **Peak demand today** and **Peak demand this month**, on a plan that charges for your highest power. Each says how much energy the peak took and when it was.
 - **Your meter's own monthly peak.** On a plan that averages the peaks of several months, choose the sensor of your smart meter that gives it, on the Energy meters page. The bill then uses the quarter hours your network bills. The sensor of DSMR Smart Meter and of HomeWizard is filled in for you.
 - **Gas price per m³**, on a gas plan priced per kWh, once the energy in 1 m³ of gas is filled in on the Gas meter page.
+
+**Fixes**
+
+- The capacity charge in Flanders was worked out on the peak of the month alone. It is now the average of the last 12 months, each at least 2.5 kW, as the network bills it. The peak demand warning's `extra_cost` counts what a peak adds to later bills too, and `extra_cost_this_bill` is this bill's part.
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+
+## 1.12.0b5
+
+This beta says what your water, gas and heating oil went on, how long the oil tank lasts, and how to use less. Tell us if heating and hot water are split wrong, if your boiler was not found, or if advice makes no sense for your home.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Added**
+
 - **What used your water.** Water devices of the Energy dashboard, such as a shower or a garden tap with its own meter, show what they took and cost over the last 10 days, and how much each time. The rest of the home has its own line.
 - **Water that never stops at night.** When water runs in every hour of three nights in a row, the page says how much, and what it costs a month.
 - **Heating and hot water apart**, for gas, heating oil, LPG and heat counted in kWh. One meter counts them all, so its use is split by when your boiler was doing each. The boiler is found by itself when its entities say what they are, and an administrator can choose them under **Set up your boiler**.
@@ -32,7 +49,6 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 
 **Fixes**
 
-- The capacity charge in Flanders was worked out on the peak of the month alone. It is now the average of the last 12 months, each at least 2.5 kW, as the network bills it. The peak demand warning's `extra_cost` counts what a peak adds to later bills too, and `extra_cost_this_bill` is this bill's part.
 - **Ready for Home Assistant 2027.1.** It keeps the settings of the Energy dashboard in a new form. Without this update, on 2027.1 your meters are no longer suggested, your devices and water devices disappear from the costs, and a device you add or **Use my plan's costs** is not saved. Your Energy dashboard itself is not affected.
 - A battery that counts its energy for each direction, such as from solar and to the home, is no longer offered as a device.
 - A device whose plug or switch said off while it drew power showed "Off · 327 W". The power now decides whether it is on. A washing machine that waits with its plug on says "Standby".
