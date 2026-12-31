@@ -551,6 +551,12 @@
       "peak_demand": {
         "name": "Buaic-éileamh sa tréimhse bhille seo"
       },
+      "peak_demand_today": {
+        "name": "Buaic-éileamh inniu"
+      },
+      "peak_demand_month": {
+        "name": "Buaic-éileamh an mhí seo"
+      },
       "valid_from": {
         "name": "Praghsanna bailí ó"
       },
@@ -760,6 +766,9 @@
       },
       "gas_import_price": {
         "name": "Praghas gáis"
+      },
+      "gas_price_per_m3": {
+        "name": "Praghas gáis in aghaidh an m³"
       },
       "gas_import_band": {
         "name": "Banda ráta gháis"
@@ -1079,6 +1088,9 @@
       },
       "solar_surplus_active": {
         "name": "Barrachas gréine á thuar"
+      },
+      "price_window_active": {
+        "name": "Uaireanta ar phraghas speisialta"
       }
     },
     "number": {
@@ -1158,6 +1170,7 @@
           "export_history": "Fuinneamh easpórtáilte, ó stair gan bhraiteoir",
           "history_start": "Tús na staire",
           "max_meter_kw": "An t-ardú is mó a fhéadann méadar a thaispeáint (kW)",
+          "peak_meter_entity": "Buaic na míosa de réir an mhéadair",
           "backfill_now": "Líon an stair anois"
         },
         "data_description": {
@@ -1168,6 +1181,7 @@
           "export_history": "Ach amháin má thugann do sholáthraí an méid a dhíol tú i stair dá chuid féin.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "max_meter_kw": "Roghnach. An chumhacht is mó a d'fhéadfadh do theach a tharraingt. Fágtar léamh méadair a ardaíonn níos tapúla ná seo ar lár den bhille. Fág folamh le haghaidh 100 kW.",
+          "peak_meter_entity": "Roghnach. Braiteoir de do mhéadar cliste a thugann an chumhacht cheathrú uaire is airde den mhí go dtí seo, in kW nó W. Gearrann an líonra ort de réir an fhigiúir sin, agus féadann sé a bheith níos airde ná na leathuaireanta a thaifeadtar anseo. Ná roghnaigh braiteoir na cumhachta atá á tarraingt anois. Líontar isteach duit braiteoir atá ar eolas a thugann é.",
           "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin."
         }
       },
@@ -1884,6 +1898,88 @@
         }
       }
     },
+    "set_price_window": {
+      "name": "Socraigh uaireanta ar phraghas eile",
+      "description": "Deir sé cé na huaireanta a ghearrann do sholáthraí praghas eile seachas praghas do phlean: saor in aisce, níos saoire nó níos daoire. Leanann na praghsanna, na huaireanta is saoire, na costais agus an bille é. Cuirtear tréimhse leis an tús céanna in ionad na sean-tréimhse.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taraif",
+          "description": "An taraif le cuardach."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Tús",
+          "description": "Cathain a thosaíonn sé, ar an uair nó ar an leathuair."
+        },
+        "end": {
+          "name": "Deireadh",
+          "description": "Cathain a chríochnaíonn sé, ar an uair nó ar an leathuair."
+        },
+        "name": {
+          "name": "Ainm",
+          "description": "An t-ainm ar an mbille agus ar an ráta. Roghnach."
+        },
+        "percent_off": {
+          "name": "Céatadán lascaine",
+          "description": "An méid a bhaintear de phraghas kWh. Ciallaíonn 100, nó gan aon rud a líonadh, saor in aisce."
+        },
+        "price": {
+          "name": "Praghas",
+          "description": "An costas ar kWh sna huaireanta seo, gach rud san áireamh, in ionad céatadáin."
+        },
+        "covers": {
+          "name": "An méid a chlúdaítear",
+          "description": "Praghas iomlán kWh, nó táille fuinnimh do sholáthraí amháin, nuair a íocann tú táillí líonra agus cánacha fós."
+        }
+      }
+    },
+    "remove_price_window": {
+      "name": "Bain uaireanta ar phraghas eile",
+      "description": "Déanann sé dearmad ar uaireanta a shocraigh tú, agus cosnaíonn siad arís an méid a deir do phlean.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taraif",
+          "description": "An taraif le cuardach."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Tús",
+          "description": "Tús na n-uaireanta le dearmad a dhéanamh orthu."
+        }
+      }
+    },
+    "get_price_windows": {
+      "name": "Faigh uaireanta ar phraghas eile",
+      "description": "Liostaíonn sé na huaireanta a shocraigh tú, idir uaireanta caite agus uaireanta le teacht.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taraif",
+          "description": "An taraif le cuardach."
+        },
+        "service": {
+          "name": "Seirbhís",
+          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
     "get_prices": {
       "name": "Faigh praghsanna",
       "description": "Tugann sé praghas allmhairithe agus easpórtála gach tréimhse ama i raon ar ais, thar gach athbhreithniú atá sa stór. I gcás taraife ar fhotha praghsanna stopann sé san áit a bhfoilsítear na praghsanna, agus deir sé amhlaidh.",
@@ -2143,6 +2239,12 @@
         "custom": "Your own utility"
       }
     },
+    "price_window_covers": {
+      "options": {
+        "all": "An praghas iomlán",
+        "energy": "An táille fuinnimh amháin"
+      }
+    },
     "weekday": {
       "options": {
         "mon": "Luan",
@@ -2201,6 +2303,8 @@
         "summary_last_bill": "Bheadh an bille deireanach ba shaoire ar {plan}, {saving} níos lú.",
         "year_yours": "Thar an dá mhí dhéag atá romhainn, lascainí san áireamh, is é do phlean an ceann is saoire.",
         "year_other": "Thar an dá mhí dhéag atá romhainn, lascainí san áireamh, bheadh gnáthbhille ba shaoire ar {plan}, {saving} níos lú.",
+        "free_hours": "Uaireanta saor in aisce",
+        "special_hours": "Praghas speisialta",
         "after_yours": "Nuair a thiocfaidh deireadh leis na lascainí, is é do phlean an ceann is saoire.",
         "after_other": "Nuair a thiocfaidh deireadh leis na lascainí, is é {plan} an ceann is saoire."
       }
@@ -2298,6 +2402,21 @@
     },
     "bill_end_not_saved": {
       "message": "Níl aon bhille sábháilte leis an lá deireanach sin."
+    },
+    "price_window_overlap": {
+      "message": "Tá forluí idir na huaireanta seo agus uaireanta eile a shocraigh tú. Bain iad sin ar dtús."
+    },
+    "price_window_half_hours": {
+      "message": "Úsáid tús agus deireadh ar an uair nó ar an leathuair."
+    },
+    "price_window_name": {
+      "message": "Tá ráta leis an ainm sin i do phlean. Roghnaigh ainm eile."
+    },
+    "price_window_not_saved": {
+      "message": "Níl aon uaireanta sábháilte leis an tús sin."
+    },
+    "price_window_energy_price": {
+      "message": "Baineann praghas socraithe leis an kWh iomlán. Fág an praghas ar lár, nó lig dó gach rud a chlúdach."
     },
     "no_solar_forecast": {
       "message": "Níor aimsíodh aon réamhaisnéis ghréine. Roghnaigh ceann do do phainéil i socruithe na deaise Fuinnimh, agus socraigh méadar allmhairithe sna roghanna."

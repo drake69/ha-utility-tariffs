@@ -551,6 +551,12 @@
       "peak_demand": {
         "name": "Szczytowy pobór mocy w tym okresie rozliczeniowym"
       },
+      "peak_demand_today": {
+        "name": "Szczytowy pobór mocy dzisiaj"
+      },
+      "peak_demand_month": {
+        "name": "Szczytowy pobór mocy w tym miesiącu"
+      },
       "valid_from": {
         "name": "Ceny obowiązują od"
       },
@@ -760,6 +766,9 @@
       },
       "gas_import_price": {
         "name": "Cena gazu"
+      },
+      "gas_price_per_m3": {
+        "name": "Cena gazu za m³"
       },
       "gas_import_band": {
         "name": "Przedział stawki gazu"
@@ -1079,6 +1088,9 @@
       },
       "solar_surplus_active": {
         "name": "Spodziewana nadwyżka ze słońca"
+      },
+      "price_window_active": {
+        "name": "Godziny ze specjalną ceną"
       }
     },
     "number": {
@@ -1158,6 +1170,7 @@
           "export_history": "Energia oddana, z historii bez czujnika",
           "history_start": "Początek historii",
           "max_meter_kw": "Największy wzrost, jaki może pokazać licznik (kW)",
+          "peak_meter_entity": "Miesięczny szczyt zmierzony przez licznik",
           "backfill_now": "Uzupełnij historię teraz"
         },
         "data_description": {
@@ -1168,6 +1181,7 @@
           "export_history": "Tylko jeśli dostawca podaje sprzedaną energię w osobnej historii.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "max_meter_kw": "Opcjonalnie. Największa moc, jaką dom może pobierać. Odczyt licznika rosnący szybciej jest pomijany w rachunku. Zostaw puste, aby przyjąć 100 kW.",
+          "peak_meter_entity": "Opcjonalnie. Czujnik inteligentnego licznika z najwyższą mocą piętnastominutową w tym miesiącu, w kW lub W. Operator sieci rozlicza tę wartość i może być ona wyższa niż zapisane tutaj półgodziny. Nie wybieraj czujnika bieżącej mocy. Czujnik, o którym wiadomo, że ją podaje, jest wpisywany za Ciebie.",
           "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru."
         }
       },
@@ -1884,6 +1898,88 @@
         }
       }
     },
+    "set_price_window": {
+      "name": "Ustaw godziny z inną ceną",
+      "description": "Określa godziny, w których sprzedawca pobiera inną cenę niż w taryfie: za darmo, taniej lub drożej. Ceny, najtańsze godziny, koszty i rachunek to uwzględniają. Okres z tym samym początkiem zostaje zastąpiony.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Początek",
+          "description": "Kiedy się zaczyna, o pełnej godzinie lub o wpół do."
+        },
+        "end": {
+          "name": "Koniec",
+          "description": "Kiedy się kończy, o pełnej godzinie lub o wpół do."
+        },
+        "name": {
+          "name": "Nazwa",
+          "description": "Nazwa na rachunku i jako strefa. Opcjonalnie."
+        },
+        "percent_off": {
+          "name": "Procent zniżki",
+          "description": "Ile odejmuje się od ceny kWh. 100 lub brak wartości oznacza za darmo."
+        },
+        "price": {
+          "name": "Cena",
+          "description": "Ile kosztuje kWh w tych godzinach, ze wszystkim, zamiast procentu."
+        },
+        "covers": {
+          "name": "Co obejmuje",
+          "description": "Całą cenę kWh albo tylko cenę energii sprzedawcy, gdy nadal płacisz za sieć i podatki."
+        }
+      }
+    },
+    "remove_price_window": {
+      "name": "Usuń godziny z inną ceną",
+      "description": "Zapomina podane godziny, więc znowu kosztują tyle, ile mówi taryfa.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Początek",
+          "description": "Początek godzin do zapomnienia."
+        }
+      }
+    },
+    "get_price_windows": {
+      "name": "Pobierz godziny z inną ceną",
+      "description": "Pokazuje podane godziny, minione i przyszłe.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Taryfa",
+          "description": "Taryfa do przeszukania."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
     "get_prices": {
       "name": "Pobierz ceny",
       "description": "Zwraca cenę importu i eksportu każdego odcinka czasu w zakresie, we wszystkich wersjach, jakie zawiera magazyn. Dla taryfy opartej na kanale cen kończy się tam, gdzie ceny są publikowane, i informuje o tym.",
@@ -2143,6 +2239,12 @@
         "custom": "Your own utility"
       }
     },
+    "price_window_covers": {
+      "options": {
+        "all": "Cała cena",
+        "energy": "Tylko cena energii"
+      }
+    },
     "weekday": {
       "options": {
         "mon": "Poniedziałek",
@@ -2201,6 +2303,8 @@
         "summary_last_bill": "Ostatni rachunek byłby najniższy w planie {plan}, o {saving} niższy.",
         "year_yours": "W ciągu najbliższych dwunastu miesięcy, łącznie z rabatami, Twój plan jest najtańszy.",
         "year_other": "W ciągu najbliższych dwunastu miesięcy, łącznie z rabatami, typowy rachunek byłby najniższy w planie {plan}, o {saving} niższy.",
+        "free_hours": "Darmowe godziny",
+        "special_hours": "Cena specjalna",
         "after_yours": "Gdy rabaty się skończą, Twój plan będzie najtańszy.",
         "after_other": "Gdy rabaty się skończą, najtańszy będzie plan {plan}."
       }
@@ -2298,6 +2402,21 @@
     },
     "bill_end_not_saved": {
       "message": "Nie ma zapisanego rachunku z takim ostatnim dniem."
+    },
+    "price_window_overlap": {
+      "message": "Te godziny nakładają się na inne podane. Najpierw usuń tamte."
+    },
+    "price_window_half_hours": {
+      "message": "Podaj początek i koniec o pełnej godzinie lub o wpół do."
+    },
+    "price_window_name": {
+      "message": "Twoja taryfa ma strefę o tej nazwie. Wybierz inną nazwę."
+    },
+    "price_window_not_saved": {
+      "message": "Nie ma zapisanych godzin z takim początkiem."
+    },
+    "price_window_energy_price": {
+      "message": "Stała cena dotyczy całej kWh. Pomiń cenę albo niech obejmuje wszystko."
     },
     "no_solar_forecast": {
       "message": "Nie znaleziono prognozy słonecznej. Wybierz ją dla swoich paneli w ustawieniach panelu Energia i ustaw licznik importu w opcjach."

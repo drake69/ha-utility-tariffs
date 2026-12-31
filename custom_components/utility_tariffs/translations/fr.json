@@ -551,6 +551,12 @@
       "peak_demand": {
         "name": "Pointe de puissance de cette période de facturation"
       },
+      "peak_demand_today": {
+        "name": "Pointe de puissance aujourd'hui"
+      },
+      "peak_demand_month": {
+        "name": "Pointe de puissance ce mois-ci"
+      },
       "valid_from": {
         "name": "Prix valables à partir du"
       },
@@ -760,6 +766,9 @@
       },
       "gas_import_price": {
         "name": "Prix du gaz"
+      },
+      "gas_price_per_m3": {
+        "name": "Prix du gaz par m³"
       },
       "gas_import_band": {
         "name": "Tranche tarifaire du gaz"
@@ -1079,6 +1088,9 @@
       },
       "solar_surplus_active": {
         "name": "Surplus solaire attendu"
+      },
+      "price_window_active": {
+        "name": "Heures à prix spécial"
       }
     },
     "number": {
@@ -1158,6 +1170,7 @@
           "export_history": "Énergie revendue, d'après un historique sans capteur",
           "history_start": "Début de l'historique",
           "max_meter_kw": "Plus forte hausse qu'un compteur peut afficher (kW)",
+          "peak_meter_entity": "Pointe mensuelle mesurée par le compteur",
           "backfill_now": "Remplir l'historique maintenant"
         },
         "data_description": {
@@ -1168,6 +1181,7 @@
           "export_history": "Seulement si votre fournisseur donne l'énergie vendue dans un historique à part.",
           "history_start": "Facultatif. Le premier jour à remplir à partir des statistiques de vos compteurs au démarrage de l'offre. Laissez vide pour la dernière année.",
           "max_meter_kw": "Facultatif. La puissance maximale que votre logement pourrait appeler. Un relevé qui augmente plus vite que cela est écarté de la facture. Laissez vide pour 100 kW.",
+          "peak_meter_entity": "Facultatif. Un capteur de votre compteur intelligent donnant la plus forte puissance quart-horaire du mois en cours, en kW ou en W. Votre gestionnaire de réseau facture ce chiffre, qui peut dépasser les demi-heures enregistrées ici. Ne choisissez pas un capteur de la puissance instantanée. Un capteur connu pour donner ce chiffre est rempli pour vous.",
           "backfill_now": "Lit les statistiques de vos compteurs et remplit les demi-heures pour lesquelles rien n'a été enregistré, depuis le début de l'historique ou sinon la dernière année. Cela se fait à l'enregistrement. Nécessite le compteur d'achat."
         }
       },
@@ -1884,6 +1898,88 @@
         }
       }
     },
+    "set_price_window": {
+      "name": "Indiquer des heures à un autre prix",
+      "description": "Indique des heures où votre fournisseur applique un autre prix que votre contrat : gratuit, moins cher ou plus cher. Les prix, les heures les moins chères, les coûts et la facture en tiennent compte. Une période qui a le même début est remplacée.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Le tarif à explorer."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Quel tarif utiliser : électricité, gaz ou eau. Électricité si omis."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Début",
+          "description": "Quand cela commence, à l'heure pile ou à la demie."
+        },
+        "end": {
+          "name": "Fin",
+          "description": "Quand cela se termine, à l'heure pile ou à la demie."
+        },
+        "name": {
+          "name": "Nom",
+          "description": "Le nom sur la facture et comme plage tarifaire. Facultatif."
+        },
+        "percent_off": {
+          "name": "Pourcentage de réduction",
+          "description": "Ce qui est déduit du prix d'un kWh. 100, ou rien, veut dire gratuit."
+        },
+        "price": {
+          "name": "Prix",
+          "description": "Ce que coûte un kWh pendant ces heures, tout compris, à la place d'un pourcentage."
+        },
+        "covers": {
+          "name": "Ce que cela couvre",
+          "description": "Le prix entier d'un kWh, ou seulement l'énergie de votre fournisseur, quand vous payez toujours le réseau et les taxes."
+        }
+      }
+    },
+    "remove_price_window": {
+      "name": "Retirer des heures à un autre prix",
+      "description": "Oublie des heures indiquées, qui coûtent de nouveau ce que dit votre contrat.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Le tarif à explorer."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Quel tarif utiliser : électricité, gaz ou eau. Électricité si omis."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        },
+        "start": {
+          "name": "Début",
+          "description": "Le début des heures à oublier."
+        }
+      }
+    },
+    "get_price_windows": {
+      "name": "Lire les heures à un autre prix",
+      "description": "Liste les heures indiquées, passées et à venir.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Tarif",
+          "description": "Le tarif à explorer."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Quel tarif utiliser : électricité, gaz ou eau. Électricité si omis."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
     "get_prices": {
       "name": "Obtenir les prix",
       "description": "Renvoie le prix d'achat et de rachat de chaque période dans une plage, sur toutes les révisions que contient la base. Pour un tarif sur un flux de prix, elle s'arrête là où les prix sont publiés, et le signale.",
@@ -2143,6 +2239,12 @@
         "custom": "Your own utility"
       }
     },
+    "price_window_covers": {
+      "options": {
+        "all": "Le prix entier",
+        "energy": "L'énergie seulement"
+      }
+    },
     "weekday": {
       "options": {
         "mon": "Lundi",
@@ -2201,6 +2303,8 @@
         "summary_last_bill": "La dernière facture aurait été la moins chère avec {plan}, {saving} de moins.",
         "year_yours": "Sur les douze prochains mois, remises comprises, votre offre est la moins chère.",
         "year_other": "Sur les douze prochains mois, remises comprises, une facture type serait la moins chère avec {plan}, {saving} de moins.",
+        "free_hours": "Heures gratuites",
+        "special_hours": "Prix spécial",
         "after_yours": "Une fois les remises terminées, votre offre est la moins chère.",
         "after_other": "Une fois les remises terminées, {plan} est la moins chère."
       }
@@ -2298,6 +2402,21 @@
     },
     "bill_end_not_saved": {
       "message": "Aucune facture n'est enregistrée avec ce dernier jour."
+    },
+    "price_window_overlap": {
+      "message": "Ces heures en chevauchent d'autres déjà indiquées. Retirez d'abord celles-ci."
+    },
+    "price_window_half_hours": {
+      "message": "Choisissez un début et une fin à l'heure pile ou à la demie."
+    },
+    "price_window_name": {
+      "message": "Votre contrat a une plage tarifaire de ce nom. Choisissez un autre nom."
+    },
+    "price_window_not_saved": {
+      "message": "Aucune heure n'est enregistrée avec ce début."
+    },
+    "price_window_energy_price": {
+      "message": "Un prix fixe vaut pour le kWh entier. Retirez le prix, ou laissez-le tout couvrir."
     },
     "no_solar_forecast": {
       "message": "Aucune prévision solaire trouvée. Choisissez-en une pour vos panneaux dans les réglages du tableau de bord Énergie, et indiquez un compteur d'achat dans les options."

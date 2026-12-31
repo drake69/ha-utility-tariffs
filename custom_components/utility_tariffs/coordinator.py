@@ -16,7 +16,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta
 from functools import cached_property
 from typing import TYPE_CHECKING, Any, Literal
@@ -38,7 +38,6 @@ from utility_tariffs_lib.tariff import (
     marginal_prices,
     no_holidays,
     price_stats,
-    price_timeline,
 )
 from utility_tariffs_lib.tariffstore import StoreError
 
@@ -51,6 +50,8 @@ from .const import (
     CONF_PROVIDER,
     CONF_TARIFF,
     DOMAIN,
+    PART_NETWORK,
+    PART_SUPPLY,
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
 )
@@ -69,15 +70,19 @@ from .plan_memory import PastPlan
 from .plan_reader import FEED_PAST_DAYS, STORE_ERRORS, PlanReader, feed_names
 from .plan_repairs import FEED_HORIZON_DAYS, PRICES_LATE_HOUR, PlanRepairs
 from .price_rebuild import PriceRebuilder, revisions_since
+from .price_windows import Timeline, timeline_over, windowed, windows_of
 from .store import price_access, store_access
 
 if TYPE_CHECKING:
+    from decimal import Decimal
+
     from homeassistant.config_entries import ConfigEntry
     from homeassistant.core import HomeAssistant
 
     from .accountant import EnergyAccountant
     from .cost_statistics import CostStatistics
     from .helper.store_access import PriceStoreAccess, TariffStoreAccess
+    from .peak_meter import PeakMeter
     from .plan_ranker import PlanRanker
 
 _LOGGER = logging.getLogger(__name__)
@@ -135,7 +140,10 @@ class TariffData:
     whole_bill: bool | None = None
     # The published prices of each series the plans of the recorded days read, to price the bills
     series: Mapping[str, Sequence[PriceSeries]] = field(default_factory=dict)
+    # The peak of each month by its first day, in kW, where the meter's own is followed
+    month_peaks: Mapping[date, Decimal] = field(default_factory=dict)
     network_slots: tuple[PriceSlot, ...] = ()  # of a pair, the network plan's own prices
+    part: str = ""  # which plan of a pair this is, once a pair is priced plan by plan
 
     @property
     def paired(self) -> bool:
@@ -212,6 +220,8 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         self._prices = prices if prices is not None else price_access(hass)
         # Set at start-up when the user has chosen an energy meter. None means no bill is kept.
         self.accountant: EnergyAccountant | None = None
+        self.peak_meter: PeakMeter | None = None  # set when the meter's own peak is followed
+        self._month_peaks: dict[date, Decimal] = {}
         # Set with the accountant: the ranking of every store plan over the last whole bill.
         self.ranker: PlanRanker | None = None
         # Set with the accountant: the cost the Energy dashboard reads, written as statistics.
@@ -228,6 +238,13 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
         self._once: dict[str, Any] = {}
         # What is worked out bit by bit and kept while the fuel is loaded, by name.
         self._held: dict[str, Any] = {}
+
+    def set_month_peaks(self, peaks: Mapping[date, Decimal]) -> None:
+        """Price the bills with these monthly peaks from now on. The data is a new object, so a
+        cost kept for a day is worked out again."""
+        self._month_peaks = dict(peaks)
+        if self.data is not None:
+            self.data = replace(self.data, month_peaks=self._month_peaks)
 
     def once[T](self, name: str, work: Callable[[], T]) -> T:
         """What *work* gives, worked out once until the listeners are next told to update."""
@@ -464,14 +481,10 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
                                  past_plans, today)
         start, end = self._range(definition, today, feed=bool(names))
         try:
-            slots = await self.hass.async_add_executor_job(
-                price_timeline, revisions, start, end, runs, is_holiday
-            )
+            slots = await self._priced(revisions, timeline_over((start, end), runs, is_holiday))
         except StoreError:  # a year the store holds no holidays for
             holidays_known = False
-            slots = await self.hass.async_add_executor_job(
-                price_timeline, revisions, start, end, runs, no_holidays
-            )
+            slots = await self._priced(revisions, timeline_over((start, end), runs, no_holidays))
         network = slots
         pair, slots = await self._with_supply(today, (start, end), is_holiday, slots)
         classes = await self._day_classes(definition, is_holiday, today)
@@ -488,8 +501,17 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             min(filter(None, (priced_on, pair.priced_on if pair else None)), default=None),
             whole_bill=country.whole_bill,
             series=runs,
+            month_peaks=self._month_peaks,
             network_slots=network if pair else (),
         )
+
+    async def _priced(
+        self, revisions: Sequence[Revision], timeline: Timeline, part: str = "",
+    ) -> tuple[PriceSlot, ...]:
+        """The prices of one plan, with the hours its supplier announced at another price."""
+        paired = self.reader.supply_keys() is not None
+        windows = windows_of(self.fuel.options, part or (PART_NETWORK if paired else ""))
+        return await self.hass.async_add_executor_job(windowed, timeline, revisions, windows)
 
     async def _day_classes(
         self, definition: TariffDefinition, calendar: Callable[[date], bool], today: date
@@ -567,9 +589,7 @@ class TariffCoordinator(DataUpdateCoordinator[TariffData]):
             return None, slots
         definition, priced_on = await self.reader.definition_on(keys, today)
         revisions = [Revision(today, definition), *await self.reader.later_revisions(today, keys)]
-        supply = await self.hass.async_add_executor_job(
-            price_timeline, revisions, span[0], span[1], {}, is_holiday
-        )
+        supply = await self._priced(revisions, timeline_over(span, {}, is_holiday), PART_SUPPLY)
         period = await self._period_revisions(definition, is_holiday, today, keys)
         return (
             SupplyPlan(

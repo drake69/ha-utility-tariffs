@@ -28,6 +28,7 @@ from .coordinator import TariffData
 from .discounts import with_discounts
 from .in_force import views_of
 from .plan_memory import plans_between
+from .slot_length import half_hours_of
 
 WHOLE_BILL = 0.95  # the share of the bill's time the history must hold to be a match
 SLOTS_A_DAY = 48
@@ -74,7 +75,7 @@ def _coverage(bills: Sequence[RangeBill]) -> float:
     """The share of the time that was recorded and has a price."""
     days = sum(bill.span.days for bill in bills)
     seen = sum(bill.coverage * bill.span.days for bill in bills)
-    waiting = sum(len(piece.unpriced) for bill in bills for piece in bill.pieces)
+    waiting = sum(half_hours_of(piece.unpriced) for bill in bills for piece in bill.pieces)
     return max(0.0, seen - waiting / SLOTS_A_DAY) / days
 
 

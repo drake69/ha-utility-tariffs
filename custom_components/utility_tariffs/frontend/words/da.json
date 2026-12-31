@@ -595,5 +595,12 @@
   "solar_bar": "{from} til {to}: {kwh} til overs",
   "solar_note": "Lyse søjler er alt, panelerne ventes at lave, klare søjler er det, der er til overs. Et skøn ud fra prognosen på dit energidashboard og dit sædvanlige forbrug. Et batteri fyldes først.",
   "job_solar": ", {kwh} fra solen",
-  "best_note_solar": "Besparelse i forhold til at starte nu. Sol tæller med det, salg ville give."
+  "best_note_solar": "Besparelse i forhold til at starte nu. Sol tæller med det, salg ville give.",
+  "offers_title": "Timer med en anden pris",
+  "offers_now": "Nu, indtil {end}",
+  "offers_span": "{start} til {end}",
+  "offers_free": "Gratis",
+  "offers_off": "{percent} rabat",
+  "offers_energy": "{terms}, kun på energien",
+  "offers_note": "Angivet med handlingen Angiv timer med en anden pris. Priserne, udgifterne og regningen tager dem med."
 }

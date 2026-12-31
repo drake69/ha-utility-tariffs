@@ -24,6 +24,7 @@ from .const import (
     CONF_CONNECTED_LOAD,
     LOAD_NAME,
 )
+from .price_windows import windows_mark, windows_of
 
 if TYPE_CHECKING:
     from .coordinator import TariffData
@@ -40,9 +41,9 @@ def bill_starts(options: Mapping[str, Any]) -> tuple[date, ...]:
 
 
 def dates_mark(options: Mapping[str, Any]) -> tuple[Any, ...]:
-    """What the bill dates rest on, to tell when a bill priced before has other days now."""
+    """What the settings say of a bill, to tell when one priced before is out of date."""
     keys = (CONF_BILL_START_DAY, CONF_BILL_MONTHS, CONF_BILL_START_MONTH, CONF_BILL_DAYS)
-    return (*(options.get(key) for key in keys), bill_starts(options))
+    return (*(options.get(key) for key in keys), bill_starts(options), windows_mark(options))
 
 
 def period_rules(options: Mapping[str, Any], is_holiday: Callable[[date], bool]) -> PeriodRules:
@@ -66,8 +67,12 @@ def period_rules(options: Mapping[str, Any], is_holiday: Callable[[date], bool])
 
 
 def plan_rules(options: Mapping[str, Any], data: TariffData) -> PeriodRules:
-    """The saved bill dates, with the plan's holidays and the published prices held for it."""
-    return replace(period_rules(options, data.is_holiday), series=data.series)
+    """The saved bill dates, with the plan's holidays, the published prices held for it, the
+    monthly peaks the meter measured and the hours its supplier announced at another price."""
+    return replace(
+        period_rules(options, data.is_holiday), series=data.series,
+        month_peaks=data.month_peaks, one_offs=windows_of(options, data.part),
+    )
 
 
 def bill_bounds(definition: TariffDefinition, rules: PeriodRules, day: date) -> tuple[date, date]:

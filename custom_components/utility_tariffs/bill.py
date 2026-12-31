@@ -25,9 +25,16 @@ from utility_tariffs_lib.tariff import (
 )
 
 from .bill_period import bill_starts, plan_rules
-from .const import CONF_BILL_MONTHS, CONF_BILL_START_DAY, CONF_BILL_START_MONTH
+from .const import (
+    CONF_BILL_MONTHS,
+    CONF_BILL_START_DAY,
+    CONF_BILL_START_MONTH,
+    PART_NETWORK,
+    PART_SUPPLY,
+)
 from .coordinator import TariffData
 from .plan_memory import plans_between
+from .slot_length import half_hours_of
 
 # A price is a difference of two bills, so it is exact only to about a millionth.
 PRICE_PLACES = 6
@@ -40,7 +47,7 @@ MAX_WAITING = 48
 
 def is_priced(bill: PeriodBill | RevisedBill) -> bool:
     """Whether enough of a bill has a price for its total to be worth showing."""
-    return len(bill.unpriced) <= MAX_WAITING
+    return half_hours_of(bill.unpriced) <= MAX_WAITING
 
 
 def waiting_attributes(data: TariffData, waiting: int) -> dict[str, Any]:
@@ -55,12 +62,12 @@ def supply_view(data: TariffData) -> TariffData:
     return replace(
         data, definition=pair.definition, revisions=pair.revisions,
         period_revisions=pair.period_revisions, past_plans=(), pair=None, own_revisions=(),
-        history=pair.history,
+        history=pair.history, part=PART_SUPPLY,
     )
 
 
 def network_view(data: TariffData) -> TariffData:
-    return replace(data, pair=None)
+    return replace(data, pair=None, part=PART_NETWORK)
 
 
 def in_step(data: TariffData, options: Mapping[str, Any]) -> dict[str, Any]:

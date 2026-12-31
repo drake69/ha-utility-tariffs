@@ -94,6 +94,9 @@ MIN_BILL_DAYS = 20
 MAX_BILL_DAYS = 366
 CONF_BILL_FROM = "bill_from"  # the first day of any one of those bills, to count from
 CONF_BILL_ENDS = "bill_ends"  # the last days read from real bills, each with its total if given
+CONF_PRICE_WINDOWS = "price_windows"  # hours a supplier announced at another price
+PART_NETWORK = "network"  # which plan of a pair a `TariffData` stands for
+PART_SUPPLY = "supply"
 CONF_BILL_START_MONTH = "bill_start_month"  # a month a bill starts in, so two-month bills line up
 BILL_MONTHS = (1, 2, 3, 4, 6, 12)  # the lengths that divide a year
 MAX_BILL_START_DAY = 28
@@ -126,6 +129,7 @@ MIN_HIGH_PERCENTILE = 51
 CONF_PEAK_LIMIT = "peak_limit_kw"  # a peak up to this raises no warning
 DEFAULT_PEAK_LIMIT = 0
 MAX_PEAK_LIMIT = 100
+CONF_PEAK_METER = "peak_meter_entity"  # the meter's own peak of the month so far
 
 # What one price of own gas or water rates is for, "kWh" or "m3".
 CONF_QUANTITY_UNIT = "quantity_unit"

@@ -75,6 +75,7 @@ def _house(day: SlotDay) -> list[float] | None:
 
 def slots_of(day: SlotDay, rates: Rates) -> list[Slot]:
     """Each half hour of *day* with its price."""
+    day = day.by_slots_of(SLOT_SECONDS)
     begin = day.start.astimezone(timezone.utc)
     house = _house(day) or [0.0] * day.slot_count
     out = day.flows["battery_discharge"]

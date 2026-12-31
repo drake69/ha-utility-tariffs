@@ -22,6 +22,7 @@ if TYPE_CHECKING:
 
 SLOT = timedelta(minutes=30)
 HALF_HOURS = 48
+_SLOT_SECONDS = 1800  # the days may be kept by the quarter hour
 LEAST_KWH = 0.1  # in a half hour, or 200 W: less than this is not worth moving anything for
 LEAST_DAYS = 3  # of recorded use, before anything is said of what the home usually uses
 _WHOLE_DAY = 0.9  # the share of a day that must be recorded for it to count
@@ -104,7 +105,8 @@ def usual_use(days: Sequence[SlotDay], made: Mapping[date, Sequence[float]] | No
     With a meter for the whole home it is that meter's. *made* is what the panels made in each half
     hour, for a home with no such meter: its use is then what was bought and made, less what was
     sold and what went into the battery. None with too few days recorded."""
-    known = [(day, found) for day in days if day.coverage >= _WHOLE_DAY
+    halves = [day.by_slots_of(_SLOT_SECONDS) for day in days]
+    known = [(day, found) for day in halves if day.coverage >= _WHOLE_DAY
              if (found := _used(day, made)) is not None]
     if len(known) < LEAST_DAYS:
         return None
@@ -128,7 +130,8 @@ def usual_charge(days: Sequence[SlotDay], capacity: float) -> Callable[[datetime
     """The average energy in the battery as each half hour of the clock begins, over *days*."""
     seen: dict[int, list[float]] = defaultdict(list)
     for day in days:
-        for index, percent in enumerate(day.soc_pct):  # as each half hour ends
+        # as each half hour ends
+        for index, percent in enumerate(day.by_slots_of(_SLOT_SECONDS).soc_pct):
             if percent is not None:
                 end = day.start.astimezone(timezone.utc) + SLOT * (index + 1)
                 seen[_clock(end.astimezone(day.tz))].append(percent)

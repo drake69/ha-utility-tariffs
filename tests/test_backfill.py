@@ -21,6 +21,7 @@ from pytest_homeassistant_custom_component.components.recorder.common import (
     async_wait_recording_done,
 )
 from utility_tariffs_lib.tariff import SlotEnergy, SlotHistory
+from utility_tariffs_lib.tariff.slots import local_midnight
 
 from custom_components.utility_tariffs.backfill import (
     Filler,
@@ -64,6 +65,24 @@ def _fill(
     marks = {} if marks is None else marks
     filler = Filler(history, marks, METER_TARGETS, CONF_IMPORT_ENERGY)
     return marks, filler.fill(slot_totals(hours, DUBLIN, 100.0)).slots
+
+
+def test_a_day_kept_by_the_quarter_hour_is_filled_by_the_half_hour() -> None:
+    history = SlotHistory(DUBLIN)
+    history.slot_seconds = 900
+    live = local_midnight(DAY, DUBLIN) + timedelta(hours=6, minutes=45)
+    history.record(SlotEnergy(flows={"import": 0.3}), live, live + timedelta(minutes=15))
+
+    marks, slots = _fill(history, {CONF_IMPORT_ENERGY: _hours(2.0)})
+
+    day = history.get(DAY)
+    assert day is not None
+    assert (slots, marks) == (1, {DAY: {12}})  # what was booked live in the second is left alone
+    assert day.flows["import"][24:28] == [0.5, 0.5, 0.0, 0.3]
+    assert day.seconds[24:28] == [900.0, 900.0, 0.0, 900.0]
+
+    _fill(history, {CONF_IMPORT_ENERGY: _hours(4.0)}, marks)
+    assert day.flows["import"][24:26] == [1.0, 1.0]  # filled again, not added
 
 
 def test_an_hour_is_spread_over_its_two_half_hours() -> None:

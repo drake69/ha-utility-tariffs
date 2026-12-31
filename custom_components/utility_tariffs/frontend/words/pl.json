@@ -595,5 +595,12 @@
   "solar_bar": "{from} do {to}: {kwh} nadwyżki",
   "solar_note": "Blade słupki to spodziewana produkcja paneli, wyraziste to nadwyżka. Szacunek na podstawie prognozy z panelu Energia i zwykłego zużycia. Najpierw ładuje się magazyn energii.",
   "job_solar": ", {kwh} ze słońca",
-  "best_note_solar": "Oszczędność w porównaniu z uruchomieniem teraz. Słońce liczy się po cenie sprzedaży."
+  "best_note_solar": "Oszczędność w porównaniu z uruchomieniem teraz. Słońce liczy się po cenie sprzedaży.",
+  "offers_title": "Godziny z inną ceną",
+  "offers_now": "Teraz, do {end}",
+  "offers_span": "{start} do {end}",
+  "offers_free": "Za darmo",
+  "offers_off": "{percent} zniżki",
+  "offers_energy": "{terms}, tylko na energię",
+  "offers_note": "Podane akcją Ustaw godziny z inną ceną. Ceny, koszty i rachunek je uwzględniają."
 }

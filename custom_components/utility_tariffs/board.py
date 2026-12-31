@@ -34,6 +34,7 @@ from .past_bills import SOLD, Home, day_rows, kinds_of, past_bill_days, past_bil
 from .plan_search import summary
 from .priced import projection_now, projection_without_now, revised_bill_now, saving_now
 from .projection import Projection
+from .slot_length import half_hours_of
 from .tile import METERS
 
 if TYPE_CHECKING:
@@ -145,7 +146,7 @@ def _this_bill(coordinator: TariffCoordinator, home: Home, book: BillBook) -> di
     sold = sold_in(lines, kinds_of(pieces_of(bill)))
     return {
         "days": days,
-        "waiting": len(bill.unpriced),
+        "waiting": half_hours_of(bill.unpriced),
         "sold": round(sold, 2),
         "sold_heading": None if ahead is None else round(sold + ahead, 2),
         "without_heading": _without_heading(coordinator),

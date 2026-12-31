@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import logging
 from datetime import date, datetime, timedelta, tzinfo
+from decimal import Decimal, InvalidOperation
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
@@ -34,6 +35,7 @@ _VERSION = 1
 _SAVE_DELAY_SECONDS = 15
 _SET_ASIDE = "other_zone_days"
 _GAS = "gas_figures"
+_PEAKS = "month_peaks"
 
 
 def storage_key(entry_id: str) -> str:
@@ -54,6 +56,9 @@ class EnergyStore:
         self._set_aside: list[dict[str, Any]] = []
         # The energy in a cubic metre the history was counted with, for a gas meter by volume.
         self.gas: GasEnergy | None = None
+        # The peak of each month as the meter measured it, in kW, and the sensor it was read from.
+        self.month_peaks: dict[date, Decimal] = {}
+        self.peak_meter: str | None = None
         self._loaded = False
         self._saved_slot: tuple[object, int] | None = None
 
@@ -74,6 +79,7 @@ class EnergyStore:
     def _restore(self, data: dict[str, Any]) -> None:
         """Read what this time zone can of the saved days and set the rest aside."""
         self.gas = GasEnergy.from_storage(data.get(_GAS))
+        self.peak_meter, self.month_peaks = _peaks_from(data.get(_PEAKS))
         # The set aside days come first, so a day of the zone in use wins its date.
         saved = [*data.get(_SET_ASIDE, []), *_with_marks(data)]
         readable = [day for day in saved if _reads(day, self._tz)]
@@ -165,6 +171,9 @@ class EnergyStore:
             payload[_SET_ASIDE] = kept
         if self.gas is not None:
             payload[_GAS] = self.gas.to_storage()
+        if self.month_peaks:
+            kw = {month.isoformat(): str(peak) for month, peak in self.month_peaks.items()}
+            payload[_PEAKS] = {"meter": self.peak_meter, "kw": kw}
         return payload
 
 
@@ -203,3 +212,16 @@ def _marks_from(stored: Any) -> dict[date, set[int]]:
         except (ValueError, TypeError):
             continue
     return marks
+
+
+def _peaks_from(stored: Any) -> tuple[str | None, dict[date, Decimal]]:
+    """The sensor and the saved peak of each month. Anything unreadable is dropped."""
+    if not isinstance(stored, dict) or not isinstance(stored.get("kw"), dict):
+        return None, {}
+    peaks: dict[date, Decimal] = {}
+    for month, kw in stored["kw"].items():
+        try:
+            peaks[date.fromisoformat(month)] = Decimal(kw)
+        except (ValueError, TypeError, InvalidOperation):
+            continue
+    return stored.get("meter"), peaks

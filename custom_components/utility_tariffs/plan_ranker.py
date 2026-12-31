@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING, Any
 
@@ -195,7 +195,9 @@ class PlanRanker:
             [Candidate(CURRENT, "Your plan", definition), *others],
             plans,
             # Every plan is priced over the household's bills, never those of its own start day.
-            with_dates_of(definition, period_rules(options, data.is_holiday)),
+            with_dates_of(definition, replace(
+                period_rules(options, data.is_holiday), month_peaks=data.month_peaks,
+            )),
             (found.other_area + found.unreadable, found.other_kind),
         )
 
@@ -217,7 +219,10 @@ class PlanRanker:
         if coordinator.accountant is None:
             return None
         history, is_holiday = coordinator.accountant.store.history, coordinator.data.is_holiday
-        usage = Usage(history, spans, is_holiday, compared.rules.load_kw)
+        usage = Usage(
+            history, spans, is_holiday, compared.rules.load_kw,
+            month_peaks=compared.rules.month_peaks,
+        )
         results = await coordinator.hass.async_add_executor_job(
             _search, usage, compared.candidates, compared.plans
         )

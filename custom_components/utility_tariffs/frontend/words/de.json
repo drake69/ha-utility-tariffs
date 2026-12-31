@@ -595,5 +595,12 @@
   "solar_bar": "{from} bis {to}: {kwh} übrig",
   "solar_note": "Blasse Balken zeigen die erwartete Erzeugung, kräftige den Überschuss. Eine Schätzung aus der Prognose Ihres Energie-Dashboards und Ihrem üblichen Verbrauch. Ein Speicher wird zuerst gefüllt.",
   "job_solar": ", {kwh} vom Dach",
-  "best_note_solar": "Ersparnis gegenüber einem Start jetzt. Solar zählt mit dem, was der Verkauf brächte."
+  "best_note_solar": "Ersparnis gegenüber einem Start jetzt. Solar zählt mit dem, was der Verkauf brächte.",
+  "offers_title": "Stunden mit anderem Preis",
+  "offers_now": "Jetzt, bis {end}",
+  "offers_span": "{start} bis {end}",
+  "offers_free": "Kostenlos",
+  "offers_off": "{percent} Rabatt",
+  "offers_energy": "{terms}, nur auf die Energie",
+  "offers_note": "Festgelegt mit der Aktion Stunden mit anderem Preis festlegen. Preise, Kosten und Rechnung berücksichtigen sie."
 }

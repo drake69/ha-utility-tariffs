@@ -34,7 +34,83 @@ Every feature below that uses energy needs an import meter set in the
 - Fill history from a supplier's usage download or some bills, for the time before your meter was
   set: call `utility_tariffs.import_usage` with a CSV of `start,end,kwh` rows. Half hours your
   meter booked live are never touched.
+- Tell it about free, cheaper or dearer hours your supplier announced: call
+  `utility_tariffs.set_price_window` (see [Free hours and other offers](#free-hours-and-other-offers)).
 - Find out whether another plan would have cost less with **Cheapest plan saving**.
+
+## Free hours and other offers
+
+Some suppliers announce hours at another price than the plan says: free energy on a sunny afternoon,
+half price on a Sunday, or a dearer hour when the grid is short. The store holds plans, not
+announcements, so you or an automation state them with the action `utility_tariffs.set_price_window`:
+
+```yaml
+action: utility_tariffs.set_price_window
+data:
+  config_entry_id: YOUR_ENTRY_ID
+  start: "2027-06-12 13:00:00"
+  end: "2027-06-12 16:00:00"
+  name: Happy hours
+```
+
+You can also fill it in by hand under **Developer tools**, **Actions**. The hours are free unless you
+give one of these:
+
+- `percent_off`: how much comes off the price of a kWh, such as `50` for half price.
+- `price`: what a kWh costs in those hours, everything included. A price above the plan's makes them
+  dearer.
+
+Set `covers` to `energy` when only your supplier's energy charge is free and you still pay the
+network charges and taxes. Read the offer to know which it is. For a plan stored or typed with one
+price for everything, the two are the same, because the parts are not known.
+
+**What follows the offer:** the price and band sensors, the price chart, the cheapest hours and the
+cheapest-hours blueprints, the best times, the bill, the cost of each hour and of each device. The bill
+shows it as a line of its own, with what it took off. A charge for your highest power is not
+changed: a free hour can still set the peak of the month.
+
+**A network plan and a supply plan:** the offer comes from your supplier. With `covers: energy` the
+network price stays. A set `price` is for both together, and a percentage comes off each.
+
+State an offer before or after it happened. Hours gone by change the bill and the costs at once. The
+history of the price sensors keeps what they showed then: `utility_tariffs.rebuild_prices` puts it
+right. Hours start and end on the hour or the half hour, and two offers cannot overlap. One with the same
+start is replaced, so an automation may state it twice. `remove_price_window` forgets one, and
+`get_price_windows` lists them. They are not used when [plans are compared](#cheaper-plans), because
+another supplier would not have made the offer.
+
+This automation states free hours for every Sunday, on the day before:
+
+```yaml
+triggers:
+  - trigger: time
+    at: "12:00:00"
+    weekday: sat
+actions:
+  - action: utility_tariffs.set_price_window
+    data:
+      config_entry_id: YOUR_ENTRY_ID
+      start: "{{ today_at('11:00') + timedelta(days=1) }}"
+      end: "{{ today_at('17:00') + timedelta(days=1) }}"
+      name: Free Sunday
+```
+
+This one takes them from a calendar you keep the offers in, a day before each starts:
+
+```yaml
+triggers:
+  - trigger: calendar
+    event: start
+    offset: "-24:00:00"
+    entity_id: calendar.free_hours
+actions:
+  - action: utility_tariffs.set_price_window
+    data:
+      config_entry_id: YOUR_ENTRY_ID
+      start: "{{ trigger.calendar_event.start }}"
+      end: "{{ trigger.calendar_event.end }}"
+      name: "{{ trigger.calendar_event.summary }}"
+```
 
 ## Bill so far
 
@@ -60,6 +136,9 @@ to come.
 ### The bill on a half-hourly price feed
 
 A plan on a price feed, such as Agile Octopus, is billed at the published price of each half hour.
+Where the prices change every quarter hour, as day-ahead prices in most of Europe do, your use is
+kept by the quarter hour too and each is billed at its own price. This starts by itself. Days recorded
+before it, and days filled from statistics, are spread evenly over their quarter hours.
 Energy used in a half hour whose price is not published yet is left out of the total, never guessed:
 
 - **Bill so far** has `complete`, which is false while a half hour waits for its price, and
@@ -87,16 +166,19 @@ Energy used in a half hour whose price is not published yet is left out of the t
 
 Some plans charge for the highest power you draw in a bill period, as well as for the energy. One
 busy half hour, with the oven, a heater and a car charging together, then costs money for the whole
-month. On such a plan, with an import meter set, you get three entities:
+month. On such a plan, with an import meter set, you get these entities:
 
 - **Peak demand warning** is on while the interval in progress is heading for a peak that raises
   the bill. It joins the energy used since the interval began with the power you are drawing now.
 - **Peak demand this bill period** is the power the charge is set by so far.
+- **Peak demand today** and **Peak demand this month** are the highest power drawn today and since
+  the first of the month. Their attributes say how much energy it took, and when it started and
+  ended.
 - **Peak demand limit** is a peak you accept. At the start of a bill period no peak is set, so on a
   plan that charges for every kW almost any use raises the bill. Set the limit to a peak you
   normally cannot avoid, for example 4 kW, and the warning stays off up to it.
 
-`extra_cost` on the warning is what the interval adds to the bill if the power stays as it is,
+`extra_cost` on the warning is what the interval adds to your bills if the power stays as it is,
 taxes included, compared with drawing nothing. It comes from the same calculation as the bill. So
 a charge with a minimum gives no warning below it, and a charge that goes up in steps gives none
 until a step is crossed. `stay_under_kw` is the power that avoids it for the rest of the interval.
@@ -104,11 +186,30 @@ It is 0 when the peak is already set.
 
 - The import meter must update every minute or so. With a meter that reports every half hour or
   hour, the warning sees only energy already counted and can come too late.
-- An interval is a half hour, or an hour where the plan says so. A network that measures quarter
-  hours can count a peak a little higher than the one shown.
-- Some networks charge for the average of several peaks where the tariff store holds one peak. The
-  cost shown is then higher than the real one.
+- An interval is what the plan says: a quarter hour, a half hour or an hour. Use recorded before this
+  was kept by the quarter hour gives half hours, and those smooth a short peak.
 - The charge is not in the import price, or in the cheapest window.
+
+### Charges on the average of 12 months
+
+The capacity tariff in Flanders does not charge for the peak of one month alone. It averages the
+highest peak of each of the last 12 months, and each month counts at least 2.5 kW. The bill, the
+last bills and the savings all work that way.
+
+- One high peak costs a little on every bill for a year. `extra_cost` is all of it at today's price,
+  and `extra_cost_this_bill` is the part on this bill.
+- **Peak demand this bill period** shows the average, and `peaks_kw` the peak of each month behind it.
+- A month with no history is left out of the average, so the first year can differ from your bill.
+
+Your network bills the quarter hours your meter measures. If your meter publishes its peak of the
+month so far, choose that sensor under **Monthly peak measured by the meter** on the Energy meters
+page in Configure. The page shows it only on such a plan. The sensor of DSMR Smart Meter and of
+HomeWizard is filled in for you. The bill then uses the meter's peak where it is higher than the
+recorded one, and earlier months are read from the sensor's statistics where it keeps them. Choose
+the peak of the month, not the power now, or the bill comes out too high.
+
+In Flanders, pick your region, then your Fluvius area and then your supplier's plan. The bill is the
+two together.
 
 To be told, import the peak demand blueprint with **Settings > Automations & scenes > Blueprints >
 Import blueprint**: `https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/peak_demand.yaml`.

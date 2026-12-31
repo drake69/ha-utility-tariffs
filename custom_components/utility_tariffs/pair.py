@@ -11,6 +11,8 @@ from dataclasses import replace
 from datetime import datetime
 from typing import TYPE_CHECKING
 
+from utility_tariffs_lib.tariff import ONE_OFF
+
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
@@ -24,9 +26,10 @@ def merge_slots(network: Sequence[PriceSlot], supply: Sequence[PriceSlot]) -> tu
 
     A stretch only one plan prices is left out, so a missing price is never shown as half a bill.
     The band is the network band, and the two names when the supply plan has more than one band
-    over the range, so a band still says which rate applies.
+    over the range, so a band still says which rate applies. In a window of another price it is
+    the window's name.
     """
-    supply_bands = {slot.import_band for slot in supply}
+    supply_bands = {slot.import_band for slot in supply if slot.source != ONE_OFF}
     merged: list[PriceSlot] = []
     index = 0
     for left in network:
@@ -43,12 +46,20 @@ def _join(left: PriceSlot, right: PriceSlot, *, many: bool) -> PriceSlot:
     start, end = max(left.start, right.start), min(left.end, right.end)
     band = f"{left.import_band}{BAND_JOIN}{right.import_band}" if many else left.import_band
     export = f"{left.export_band}{BAND_JOIN}{right.export_band}" if many else right.export_band
+    if ONE_OFF in (left.source, right.source):
+        band = right.import_band if right.source == ONE_OFF else left.import_band
     return replace(
         left, start=start, end=end, import_band=band, export_band=export,
         import_price=left.import_price + right.import_price,
         export_price=left.export_price + right.export_price,
-        source="published" if "published" in (left.source, right.source) else left.source,
+        source=_source(left, right),
     )
+
+
+def _source(left: PriceSlot, right: PriceSlot) -> str:
+    """Where the price comes from: the rarer of the two sources says the most."""
+    return next((s for s in (ONE_OFF, "published") if s in (left.source, right.source)),
+                left.source)
 
 
 def _joined(slots: Sequence[PriceSlot]) -> tuple[PriceSlot, ...]:

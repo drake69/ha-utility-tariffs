@@ -20,7 +20,6 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util import dt as dt_util
 from utility_tariffs_lib.tariff import SlotEnergy
-from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 from utility_tariffs_lib.tariff.slots import local_midnight
 
 from .backfill import (
@@ -174,7 +173,7 @@ class EnergyAccountant:
             held = [index for index, seconds in enumerate(day.seconds) if seconds > 0]
             if held:
                 midnight = local_midnight(day.day, tz).astimezone(timezone.utc)
-                return midnight + timedelta(seconds=(held[-1] + 1) * SLOT_SECONDS)
+                return midnight + timedelta(seconds=(held[-1] + 1) * day.slot_seconds)
         return None
 
     def sample(self, now: datetime) -> None:
