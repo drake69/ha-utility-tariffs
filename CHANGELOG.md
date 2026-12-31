@@ -3,6 +3,16 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b9
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Fixes**
+
+- **Charts fit a tablet.** On a tablet, one chart could fill the screen. Two cards now sit side by side, as on a computer, and a chart no longer grows past a readable size. Phones and computers look the same as before.
+
 ## 1.12.0b8
 
 **Upgrading**

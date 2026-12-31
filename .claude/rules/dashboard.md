@@ -49,7 +49,9 @@ Never set `noEditor`: a dashboard added from Community dashboards then has no wa
   field you do not set. News from Home Assistant must not redraw the card under someone typing (`redraw`).
 - Text from Home Assistant goes through `esc`. No wildlife in a picture.
 - To test the replay, give a throwaway Home Assistant a day of `StatisticsShortTerm` rows and level states.
-- Look at a change at 390 and 1280 wide, in both themes, and at German, Polish and Irish on a phone.
+- A chart is 400 units wide and its text grows with its card, so a wide card makes it huge. `READ_CSS` stops it at
+  560px, and the cards go two by two from a card 800 wide (`sizeOf`).
+- Look at a change at 390, 820 (a tablet) and 1280 wide, in both themes, and at German, Polish and Irish on a phone.
 
 ## The classic look
 
