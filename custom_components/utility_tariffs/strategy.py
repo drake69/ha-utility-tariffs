@@ -32,6 +32,7 @@ from homeassistant.loader import async_get_integration
 
 from .bill_date_commands import register_commands as register_bill_date_commands
 from .board import register_commands as register_board_commands
+from .budget_commands import register_commands as register_budget_commands
 from .const import DOMAIN
 from .dashboard import build_dashboard
 from .device_commands import register_commands as register_device_commands
@@ -87,6 +88,7 @@ async def async_register_strategy(hass: HomeAssistant) -> None:
     register_device_commands(hass)
     register_use_commands(hass)
     register_year_commands(hass)
+    register_budget_commands(hass)
     if getattr(hass, "http", None) is None:
         return
     try:

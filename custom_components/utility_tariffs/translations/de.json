@@ -1081,6 +1081,9 @@
       },
       "suggested_payment": {
         "name": "Empfohlener monatlicher Abschlag"
+      },
+      "budget_left": {
+        "name": "Restbudget dieser Rechnung"
       }
     },
     "binary_sensor": {

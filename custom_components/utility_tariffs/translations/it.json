@@ -1081,6 +1081,9 @@
       },
       "suggested_payment": {
         "name": "Rata mensile consigliata"
+      },
+      "budget_left": {
+        "name": "Budget rimasto per questa bolletta"
       }
     },
     "binary_sensor": {

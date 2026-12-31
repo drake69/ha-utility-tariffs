@@ -406,8 +406,10 @@
   "pill_to_grid": "Para a rede",
   "pill_solar": "Solar",
   "pill_home": "Casa",
+  "pill_rest": "Resto da casa",
   "pill_battery": "Bateria",
   "pill_charging": "Carga",
+  "pill_giving": "Descarga",
   "at_costing": "{name} custava-lhe às {time}",
   "at_earning": "{name} rendia-lhe às {time}",
   "run_grid_fills": "A rede está a carregar a bateria",
@@ -645,5 +647,14 @@
   "offers_free": "Grátis",
   "offers_off": "{percent} de desconto",
   "offers_energy": "{terms}, só na energia",
-  "offers_note": "Indicadas com a ação Indicar horas a outro preço. Os preços, os custos e a fatura têm-nas em conta."
+  "offers_note": "Indicadas com a ação Indicar horas a outro preço. Os preços, os custos e a fatura têm-nas em conta.",
+  "budget_title": "Orçamento por fatura",
+  "budget_set": "Definir um orçamento por fatura",
+  "budget_change": "Alterar o orçamento",
+  "budget_amount": "Valor",
+  "budget_stop": "Deixar de usar orçamento",
+  "budget_over": "Já ultrapassou em {amount}.",
+  "budget_heading_over": "A caminho de ultrapassar em {amount} o seu orçamento de {budget}.",
+  "budget_within": "A caminho de ficar {amount} abaixo do seu orçamento de {budget}.",
+  "budget_left": "Para já restam {amount} do seu orçamento de {budget}."
 }
