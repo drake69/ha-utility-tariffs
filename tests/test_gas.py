@@ -122,6 +122,10 @@ async def test_the_gas_options_ask_only_for_gas_things(
         )
     assert "connected_load_kw" not in {str(key) for key in page["data_schema"].schema}
     page = await hass.config_entries.options.async_configure(page["flow_id"], {})
+    assert page["step_id"] == "tariff"
+    page = await hass.config_entries.options.async_configure(
+        page["flow_id"], {"next_step_id": "init"}
+    )
     saved = await hass.config_entries.options.async_configure(
         page["flow_id"], {"next_step_id": "done"}
     )

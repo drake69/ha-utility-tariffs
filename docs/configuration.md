@@ -6,7 +6,7 @@ The last page of setup asks for the meters and bill dates below, with the meters
 dashboard suggested. Leave it empty to show prices only. The same fields are in the options.
 
 Open the integration, choose the three dots, then **Configure**. Configure is a list of pages, each
-with a line saying what is set now. Open a page, change it and you come back to the list. Coming back saves the change and reloads the integration once. Choose **Done** to close Configure.
+with a line saying what is set now. Open a page, change it and choose **Save and go back** to return to where you opened it from. Coming back saves the change and reloads the integration once. Choose **Done** to close Configure.
 
 | Page | What is on it |
 | --- | --- |

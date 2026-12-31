@@ -409,7 +409,8 @@
         "description": "Baineann gach athrú praghais óna lá go dtí an chéad cheann eile. Coinníonn billí na praghsanna a bhí i bhfeidhm gach lá.\n\n{summary}",
         "menu_options": {
           "rate_add": "Cuir athrú praghais leis",
-          "rate_pick": "Cuir athrú praghais in eagar"
+          "rate_pick": "Cuir athrú praghais in eagar",
+          "reconfigure": "Ar ais"
         }
       },
       "rate_add": {
@@ -1210,7 +1211,8 @@
           "max_meter_kw": "Roghnach. An chumhacht is mó a d'fhéadfadh do theach a tharraingt. Fágtar léamh méadair a ardaíonn níos tapúla ná seo ar lár den bhille. Fág folamh le haghaidh 100 kW.",
           "peak_meter_entity": "Roghnach. Braiteoir de do mhéadar cliste a thugann an chumhacht cheathrú uaire is airde den mhí go dtí seo, in kW nó W. Gearrann an líonra ort de réir an fhigiúir sin, agus féadann sé a bheith níos airde ná na leathuaireanta a thaifeadtar anseo. Ná roghnaigh braiteoir na cumhachta atá á tarraingt anois. Líontar isteach duit braiteoir atá ar eolas a thugann é.",
           "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin."
-        }
+        },
+        "submit": "Sábháil agus téigh siar"
       },
       "meters_gas": {
         "title": "Méadar gáis",
@@ -1238,7 +1240,8 @@
           "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin.",
           "typical_amount": "Roghnach. Úsáidtear é le haghaidh bille measta nuair nach bhfuil méadar ann. In kWh, mar atá ar do bhille.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Sábháil agus téigh siar"
       },
       "meters_water": {
         "title": "Méadar uisce",
@@ -1258,7 +1261,8 @@
           "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Sábháil agus téigh siar"
       },
       "battery": {
         "title": "Baitéar",
@@ -1276,7 +1280,8 @@
           "battery_soc_entity": "Roghnach. Le méid an bhaitéir, luacháiltear an fuinneamh atá sa bhaitéir.",
           "battery_capacity_kwh": "Roghnach. Méid inúsáidte an bhaitéir.",
           "battery_wear_per_kwh": "Roghnach. An costas caithimh ar gach kWh a bhaintear den bhaitéir, in airgeadra na taraife."
-        }
+        },
+        "submit": "Sábháil agus téigh siar"
       },
       "payback": {
         "title": "An costas a bhí ar an ngrian agus ar an gceallra",
@@ -1292,7 +1297,8 @@
           "solar_installed_on": "An lá a thosaigh an córas gréine ag obair.",
           "battery_cost": "An méid a d'íoc tú tar éis aon deontais, in airgeadra an taraife.",
           "battery_installed_on": "An lá a thosaigh an ceallra ag obair."
-        }
+        },
+        "submit": "Sábháil agus téigh siar"
       },
       "bills": {
         "title": "Billí",
@@ -1320,7 +1326,8 @@
           "bill_days": "Ach amháin má chomhaireann do sholáthraí laethanta, mar shampla bille gach 28 lá. Glacann sé áit lá na míosa agus na míonna thuas. Fág folamh le haghaidh billí de réir míonna.",
           "bill_from": "Déanfaidh bille ar bith cúis. Comhairtear na cinn eile uaidh, roimhe agus ina dhiaidh.",
           "connected_load_kw": "Do taraif a ghearrann in aghaidh an kW ualaigh nasctha (údaraithe) amháin. Gheobhaidh tú é ar do bhille nó ar do chomhaontú soláthair. Gan é, ní thaispeánann an taraif sin aon bhille."
-        }
+        },
+        "submit": "Sábháil agus téigh siar"
       },
       "windows": {
         "title": "Fuinneoga saora agus daora",
@@ -1329,7 +1336,8 @@
           "window_minutes": "Fad na fuinneoige (nóiméad)",
           "cheap_rule": "Cé na leathuaireanta a chomhaireamh mar shaor"
         },
-        "data_description": {}
+        "data_description": {},
+        "submit": "Sábháil agus téigh siar"
       },
       "store": {
         "title": "Stór taraifí",
@@ -1343,7 +1351,8 @@
           "refresh_now": "Léann sé innéacs an stóir agus do phlean arís nuair a shábhálann tú, in ionad fanacht go dtí anocht. Úsáid é tar éis don stór athrú a fhoilsiú.",
           "clear_cache": "Scriosann sé na cóipeanna sábháilte den taraif agus dá praghsanna, agus ansin léann sé arís iad ón stór taraifí. Úsáid é má tá cuma mhícheart ar phraghsanna. Caithfidh an stór taraifí a bheith inrochtana.",
           "corrections": "Cuireann ceartú athbhreithniú a d'fhoilsigh an stór taraifí go mícheart ina áit. Scríobhann Uathoibríoch na praghsanna ba chóir a bheith ag do bhraiteoirí praghais ó shin thar a stair shábháilte, ionas go leanfaidh cairteacha agus an deais Fuinnimh. Ardaíonn Fiafraigh deisiú agus fanann sé go rithfidh tú Atógáil praghsanna. Fágann Choíche an stair shábháilte mar atá sí."
-        }
+        },
+        "submit": "Sábháil agus téigh siar"
       },
       "country": {
         "title": "Roghnaigh tír",
@@ -1685,7 +1694,8 @@
         },
         "data_description": {
           "export_started_on": "Níl sé ag teastáil ach nuair a athraíonn an praghas le haois an chonartha. Gan é, úsáidtear an chéad phraghas."
-        }
+        },
+        "submit": "Sábháil agus téigh siar"
       },
       "manual_pick": {
         "title": "Athraigh ráta ama",
@@ -2622,7 +2632,8 @@
           "description": "Baineann gach athrú praghais óna lá go dtí an chéad cheann eile. Coinníonn billí na praghsanna a bhí i bhfeidhm gach lá.\n\n{summary}",
           "menu_options": {
             "rate_add": "Cuir athrú praghais leis",
-            "rate_pick": "Cuir athrú praghais in eagar"
+            "rate_pick": "Cuir athrú praghais in eagar",
+            "reconfigure": "Ar ais"
           }
         },
         "rate_add": {

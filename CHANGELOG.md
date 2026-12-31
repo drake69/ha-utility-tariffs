@@ -5,9 +5,16 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.12.0b9
 
+This beta gives you a way back in settings and keeps the dashboard's settings for administrators. Tell us if something does not look right.
+
 **Upgrading**
 
 - Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Changed**
+
+- **Settings on the dashboard are for administrators.** Someone who is not an administrator sees every figure, but no longer the choice of how many bills the plans are compared over, the list of meters still to choose, or the note that asks for a meter. The other settings were hidden already.
+- **Back where you came from.** In Configure, a page's button now reads **Save and go back**. Bills, cheap and dear windows and selling price return to the tariff page they were opened from, not the first page. The price changes menu of your own utility has a **Back** row.
 
 **Fixes**
 

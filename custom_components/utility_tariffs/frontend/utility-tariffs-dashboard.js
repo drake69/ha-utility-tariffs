@@ -910,7 +910,7 @@ function rangeButtons(view) {
   const found = view.board.comparison, most = found.year, held = found.ranges.map((range) => range.bills);
   const shown = [...new Set([...RANGES.filter((n) => n <= most), ...held])].sort((a, b) => a - b);
   const label = (n) => (n === 1 ? view.say("over_1") : n === found.year ? view.say("over_year") : view.say("over_n", { n }));
-  return `<div role="group" aria-label="${view.text("compare_over")}" class="overs">${shown.map((n) => `<button type="button" data-do="over" data-v="${n}" aria-pressed="${n === found.over}" ${held.includes(n) && found.select ? "" : "disabled"}>${esc(label(n))}</button>`).join("")}</div>`;
+  return `<div role="group" aria-label="${view.text("compare_over")}" class="overs">${shown.map((n) => `<button type="button" data-do="over" data-v="${n}" aria-pressed="${n === found.over}" ${held.includes(n) && found.select && isAdmin(view) ? "" : "disabled"}>${esc(label(n))}</button>`).join("")}</div>`;
 }
 
 function rangeNote(view) {
@@ -957,7 +957,7 @@ function waysCard(view) {
 /* The meters not chosen yet, folded away, with the sensors that may fit each. */
 function unsetCard(view) {
   const unset = view.board?.unset ?? [];
-  if (!unset.length) return "";
+  if (!unset.length || !isAdmin(view)) return ""; // choosing a meter is a setting
   const rows = unset.map((row) => `<li>${view.text(`unset_${row.meter}`)} <span class="soft">${row.candidates.length ? view.text("unset_fits", { sensors: row.candidates.join(", ") }) : view.text("unset_none")}</span></li>`).join("");
   return `<details class="card fold" data-key="unset"><summary>${view.text("unset_title")}</summary><p class="note">${view.text("unset_intro")}</p><ul>${rows}</ul><button type="button" class="more" data-do="settings"><span>${view.text("open_settings")}</span>${CHEVRON}</button></details>`;
 }
@@ -1484,8 +1484,9 @@ class TariffDashboard extends HTMLElement {
   /* The one thing to do, or nothing. */
   needs(view) {
     const line = (text, what, page = "") => `<button type="button" class="needs" data-do="${what}" data-v="${page}">${ICONS.warn}<span><b>${view.text("needs")}</b> ${esc(text)}</span>${CHEVRON}</button>`;
-    if (view.st.old) return line(view.say("needs_old"), "repairs");
-    if (!view.st.metered) return line(view.say("needs_meter"), "settings");
+    const admin = isAdmin(view); // repairs and settings open only for an admin
+    if (admin && view.st.old) return line(view.say("needs_old"), "repairs");
+    if (admin && !view.st.metered) return line(view.say("needs_meter"), "settings");
     return dateAsk(view, "page") || (view.tile.cheaper ? line(cheaperText(view.st), "page", "plan") : "");
   }
 

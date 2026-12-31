@@ -380,8 +380,15 @@ const budgets = Object.fromEntries(Object.keys(WORDS).map((language) => {
   delete boards.held.e.budget;
   return [language, { ...none, ...set }];
 }));
+const needsOf = (user) => {
+  const one = { ...tile, powers: null }, hass = { locale: { language: "en", time_format: "24" }, config: { time_zone: "UTC" }, states, user };
+  return plain(TariffDashboard.prototype.needs(new View({ _hass: hass, config: {}, bill: null, dev: freshDevices() }, one, story(one, hass))));
+};
+const settings = Object.fromEntries([["admin", {}], ["visitor", visitor]].map(([who, user]) => [who, {
+  plan: drawn("en", "plan", user).raw, home: drawn("en", "home", user).body, needs: needsOf({ is_admin: who === "admin" }),
+}]));
 const sizes = [390, 699, 700, 799, 800, 890, 943, 944, 1240].map((width) => sizeOf(width));
-console.log(JSON.stringify({ sizes, budgets, year: yearRun, waits, dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
+console.log(JSON.stringify({ settings, sizes, budgets, year: yearRun, waits, dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
 """
 
 
@@ -787,3 +794,18 @@ def test_a_budget_shows_only_once_set(card_run: dict[str, Any]) -> None:
     assert said in shown["bills"] and "Change your budget" in shown["bills"]
     assert said in shown["overview"]
     assert 'value="9&quot;&gt;&lt;b&gt;"' in shown["form"]
+
+
+def test_only_an_administrator_gets_the_controls_that_change_a_setting(
+    card_run: dict[str, Any],
+) -> None:
+    admin, visitor = card_run["settings"]["admin"], card_run["settings"]["visitor"]
+    ranges = re.compile(r'<button type="button" data-do="over"[^>]*>')
+
+    assert any("disabled" not in button for button in ranges.findall(admin["plan"]))
+    assert ranges.findall(visitor["plan"])  # the range is still shown
+    assert all("disabled" in button for button in ranges.findall(visitor["plan"]))
+    assert "More you can turn on" in admin["home"]
+    assert "More you can turn on" not in visitor["home"]
+    assert "Add your meter to see what you spend" in admin["needs"]
+    assert visitor["needs"].strip() == ""

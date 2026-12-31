@@ -409,7 +409,8 @@
         "description": "Cada cambio de precio se aplica desde su día hasta el siguiente. Las facturas conservan los precios vigentes cada día.\n\n{summary}",
         "menu_options": {
           "rate_add": "Añadir un cambio de precio",
-          "rate_pick": "Editar un cambio de precio"
+          "rate_pick": "Editar un cambio de precio",
+          "reconfigure": "Atrás"
         }
       },
       "rate_add": {
@@ -1210,7 +1211,8 @@
           "max_meter_kw": "Opcional. La máxima potencia que podría consumir tu vivienda. Una lectura del contador que suba más rápido que esto se deja fuera de la factura. Déjalo vacío para 100 kW.",
           "peak_meter_entity": "Opcional. Un sensor de tu contador inteligente con la mayor potencia cuartohoraria del mes hasta ahora, en kW o W. Tu distribuidora factura esa cifra, y puede ser mayor que las medias horas registradas aquí. No elijas un sensor de la potencia actual. Si se conoce un sensor que la da, se rellena por ti.",
           "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación."
-        }
+        },
+        "submit": "Guardar y volver"
       },
       "meters_gas": {
         "title": "Contador de gas",
@@ -1238,7 +1240,8 @@
           "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación.",
           "typical_amount": "Opcional. Se usa para una factura estimada cuando no hay contador. En kWh, como en tu factura.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Guardar y volver"
       },
       "meters_water": {
         "title": "Contador de agua",
@@ -1258,7 +1261,8 @@
           "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Guardar y volver"
       },
       "battery": {
         "title": "Batería",
@@ -1276,7 +1280,8 @@
           "battery_soc_entity": "Opcional. Con el tamaño de la batería, valora la energía que almacena.",
           "battery_capacity_kwh": "Opcional. Tamaño útil de la batería.",
           "battery_wear_per_kwh": "Opcional. Lo que cuesta en desgaste cada kWh extraído de la batería, en la moneda de la tarifa."
-        }
+        },
+        "submit": "Guardar y volver"
       },
       "payback": {
         "title": "Lo que costaron la solar y la batería",
@@ -1292,7 +1297,8 @@
           "solar_installed_on": "El día en que la solar empezó a funcionar.",
           "battery_cost": "Lo que pagaste después de cualquier ayuda, en la moneda de la tarifa.",
           "battery_installed_on": "El día en que la batería empezó a funcionar."
-        }
+        },
+        "submit": "Guardar y volver"
       },
       "bills": {
         "title": "Facturas",
@@ -1320,7 +1326,8 @@
           "bill_days": "Solo si tu compañía cuenta días, por ejemplo una factura cada 28 días. Sustituye al día del mes y a los meses de arriba. Déjalo vacío si las facturas van por meses.",
           "bill_from": "Vale cualquier factura. Las demás se cuentan desde ella, hacia atrás y hacia delante.",
           "connected_load_kw": "Solo para una tarifa que cobra por kW de potencia contratada (autorizada). La encuentras en tu factura o en el contrato de suministro. Sin ella, esa tarifa no muestra factura."
-        }
+        },
+        "submit": "Guardar y volver"
       },
       "windows": {
         "title": "Franjas baratas y caras",
@@ -1329,7 +1336,8 @@
           "window_minutes": "Duración de la franja (minutos)",
           "cheap_rule": "Qué medias horas cuentan como baratas"
         },
-        "data_description": {}
+        "data_description": {},
+        "submit": "Guardar y volver"
       },
       "store": {
         "title": "Repositorio de tarifas",
@@ -1343,7 +1351,8 @@
           "refresh_now": "Vuelve a leer el índice del repositorio y tu plan al guardar, en lugar de esperar a esta noche. Úsalo después de que el repositorio publique un cambio.",
           "clear_cache": "Borra las copias guardadas de la tarifa y sus precios y luego las vuelve a leer del repositorio. Úsalo si los precios parecen erróneos. Necesita que el repositorio sea accesible.",
           "corrections": "Una corrección sustituye una revisión que el repositorio publicó por error. «Automático» escribe los precios que tus sensores de precio deberían haber tenido desde entonces sobre su historial guardado, de modo que los gráficos y el panel de Energía se actualicen. «Preguntar» crea una reparación y espera a que ejecutes Recalcular precios. «Nunca» deja el historial guardado como está."
-        }
+        },
+        "submit": "Guardar y volver"
       },
       "country": {
         "title": "Elige un país",
@@ -1685,7 +1694,8 @@
         },
         "data_description": {
           "export_started_on": "Solo hace falta si el precio cambia con la antigüedad del contrato. Sin fecha se usa el primer precio."
-        }
+        },
+        "submit": "Guardar y volver"
       },
       "manual_pick": {
         "title": "Cambiar un precio por horas",
@@ -2622,7 +2632,8 @@
           "description": "Cada cambio de precio se aplica desde su día hasta el siguiente. Las facturas conservan los precios vigentes cada día.\n\n{summary}",
           "menu_options": {
             "rate_add": "Añadir un cambio de precio",
-            "rate_pick": "Editar un cambio de precio"
+            "rate_pick": "Editar un cambio de precio",
+            "reconfigure": "Atrás"
           }
         },
         "rate_add": {

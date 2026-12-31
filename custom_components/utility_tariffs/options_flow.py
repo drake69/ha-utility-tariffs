@@ -164,6 +164,8 @@ _BILL_KEYS = (
     CONF_CONTRACT_REMINDER_DAYS,
 )
 _WINDOW_KEYS = (CONF_WINDOW_MINUTES, CONF_CHEAP_RULE)
+# Pages opened from a tariff page. Saving one goes back there.
+_TARIFF_PAGES = ("bills", "windows", "export")
 
 
 @dataclass
@@ -256,6 +258,7 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         self._refresh = False
         self._clear = False
         self._backfill: set[str] = set()  # fuels whose history is filled when saved
+        self._saved_on_the_way = False  # saved going back to a tariff page, not yet said
 
     # -- what each fuel is and what would change -------------------------------------------------
 
@@ -343,7 +346,8 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
             pages.append("meters_water")
         if self._has_store():
             pages.append("store")
-        saved = await self._apply() if self._dirty() else False
+        saved = await self._apply() if self._dirty() else self._saved_on_the_way
+        self._saved_on_the_way = False
         pages.append("done")
         return self.async_show_menu(
             step_id="init",
@@ -528,7 +532,11 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
             return self.async_show_form(step_id=step_id, data_schema=_schema(fields))
         changes = self._changes.setdefault(self._service, {})
         changes.update({key: _clean(key, user_input.get(key)) for key in keys})
-        return await self.async_step_init()
+        if step_id not in _TARIFF_PAGES:
+            return await self.async_step_init()
+        if self._dirty():  # the first page is not passed on the way, so save here
+            self._saved_on_the_way = await self._apply()
+        return await self.async_step_tariff()
 
     async def async_step_meters(
         self, user_input: dict[str, Any] | None = None
