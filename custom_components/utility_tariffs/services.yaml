@@ -291,7 +291,7 @@ set_price_window:
         number:
           min: 0
           max: 1000
-          step: 0.0001
+          step: any
           mode: box
     covers:
       default: all
