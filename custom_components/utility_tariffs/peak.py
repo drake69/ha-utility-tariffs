@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
@@ -24,7 +24,7 @@ from utility_tariffs_lib.tariff import (
 from utility_tariffs_lib.tariff.definition_parse import averaged_demands
 
 from .bill import in_step
-from .bill_period import plan_rules
+from .bill_period import bill_bounds, plan_rules
 from .const import CONF_IMPORT_ENERGY, CONF_PEAK_LIMIT, DEFAULT_PEAK_LIMIT, SERVICE_ELECTRICITY
 
 if TYPE_CHECKING:
@@ -128,6 +128,13 @@ def highest_this_month(coordinator: TariffCoordinator) -> PeakInterval | None:
     )
 
 
+def highest_this_bill(coordinator: TariffCoordinator) -> PeakInterval | None:
+    data, options, today = coordinator.data, coordinator.fuel.options, _today(coordinator)
+    dates = options if data.pair is None else in_step(data, options)
+    first, _next = bill_bounds(data.definition, plan_rules(dates, data), today)
+    return coordinator.once(f"peak bill {today}", lambda: _highest(coordinator, first))
+
+
 def measured_this_month(coordinator: TariffCoordinator) -> Decimal | None:
     """The peak of this month by the meter's own count, None when it gives none."""
     return coordinator.data.month_peaks.get(_today(coordinator).replace(day=1))
@@ -143,7 +150,7 @@ def _highest(coordinator: TariffCoordinator, first: date) -> PeakInterval | None
     if coordinator.accountant is None:
         return None
     data = coordinator.data
-    days = coordinator.accountant.store.history.between(first, first + timedelta(days=31))
+    days = coordinator.accountant.store.history.between(first, _today(coordinator))
     found = [
         interval
         for plan in _plans(data)
