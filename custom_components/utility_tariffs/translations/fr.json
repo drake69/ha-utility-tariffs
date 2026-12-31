@@ -2671,5 +2671,79 @@
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
       }
     }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Début de la période la moins chère du jour",
+      "description": "S’exécute quand commence la période la moins chère d’aujourd’hui, d’après les prix de votre offre. Rien à configurer.",
+      "fields": {
+        "duration": {
+          "name": "Durée",
+          "description": "La durée de la période, par exemple 3 heures pour charger une voiture."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Le tarif à utiliser."
+        },
+        "utility": {
+          "name": "Nom du service",
+          "description": "Lequel de vos propres services, par son nom. Nécessaire seulement si vous en avez plusieurs."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Fin de la période la moins chère du jour",
+      "description": "S’exécute quand se termine la période la moins chère d’aujourd’hui.",
+      "fields": {
+        "duration": {
+          "name": "Durée",
+          "description": "La durée de la période, par exemple 3 heures pour charger une voiture."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Le tarif à utiliser."
+        },
+        "utility": {
+          "name": "Nom du service",
+          "description": "Lequel de vos propres services, par son nom. Nécessaire seulement si vous en avez plusieurs."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Début de la période la plus chère du jour",
+      "description": "S’exécute quand commence la période la plus chère d’aujourd’hui.",
+      "fields": {
+        "duration": {
+          "name": "Durée",
+          "description": "La durée de la période, par exemple 3 heures pour charger une voiture."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Le tarif à utiliser."
+        },
+        "utility": {
+          "name": "Nom du service",
+          "description": "Lequel de vos propres services, par son nom. Nécessaire seulement si vous en avez plusieurs."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Fin de la période la plus chère du jour",
+      "description": "S’exécute quand se termine la période la plus chère d’aujourd’hui.",
+      "fields": {
+        "duration": {
+          "name": "Durée",
+          "description": "La durée de la période, par exemple 3 heures pour charger une voiture."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Le tarif à utiliser."
+        },
+        "utility": {
+          "name": "Nom du service",
+          "description": "Lequel de vos propres services, par son nom. Nécessaire seulement si vous en avez plusieurs."
+        }
+      }
+    }
   }
 }

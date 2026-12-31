@@ -2671,5 +2671,79 @@
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
       }
     }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Cheapest time of the day started",
+      "description": "Runs when the cheapest stretch of today starts, from the prices of your plan. Nothing to set up.",
+      "fields": {
+        "duration": {
+          "name": "Length",
+          "description": "How long the stretch is, such as 3 hours for a car charge."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Cheapest time of the day ended",
+      "description": "Runs when the cheapest stretch of today ends.",
+      "fields": {
+        "duration": {
+          "name": "Length",
+          "description": "How long the stretch is, such as 3 hours for a car charge."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Most expensive time of the day started",
+      "description": "Runs when the most expensive stretch of today starts.",
+      "fields": {
+        "duration": {
+          "name": "Length",
+          "description": "How long the stretch is, such as 3 hours for a car charge."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Most expensive time of the day ended",
+      "description": "Runs when the most expensive stretch of today ends.",
+      "fields": {
+        "duration": {
+          "name": "Length",
+          "description": "How long the stretch is, such as 3 hours for a car charge."
+        },
+        "service": {
+          "name": "Service",
+          "description": "Which tariff to use."
+        },
+        "utility": {
+          "name": "Utility name",
+          "description": "Which of your own utilities, by its name. Needed only when you have more than one."
+        }
+      }
+    }
   }
 }
