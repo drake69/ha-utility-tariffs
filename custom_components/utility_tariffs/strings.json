@@ -409,7 +409,8 @@
         "description": "Each price change applies from its day until the next one. Bills keep the prices in force on each day.\n\n{summary}",
         "menu_options": {
           "rate_add": "Add a price change",
-          "rate_pick": "Edit a price change"
+          "rate_pick": "Edit a price change",
+          "reconfigure": "Back"
         }
       },
       "rate_add": {
@@ -1207,7 +1208,8 @@
           "max_meter_kw": "Optional. The most power your home could draw. A meter reading that rises faster than this is left out of the bill. Leave empty for 100 kW.",
           "peak_meter_entity": "Optional. A sensor of your smart meter with the highest quarter-hour power of the month so far, in kW or W. Your network bills that figure, and it can be higher than the half hours recorded here. Do not choose a sensor of the power now. A sensor that is known to give it is filled in for you.",
           "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter."
-        }
+        },
+        "submit": "Save and go back"
       },
       "meters_gas": {
         "title": "Gas meter",
@@ -1235,7 +1237,8 @@
           "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter. In kWh, as your bill shows it.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Save and go back"
       },
       "meters_water": {
         "title": "Water meter",
@@ -1255,7 +1258,8 @@
           "backfill_now": "Reads your meters' statistics and fills the half hours nothing was booked for, from the start of history or else the last year. It happens when you save. Needs the import meter.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Save and go back"
       },
       "battery": {
         "title": "Battery",
@@ -1273,7 +1277,8 @@
           "battery_soc_entity": "Optional. With the battery size, values the energy the battery holds.",
           "battery_capacity_kwh": "Optional. Usable size of the battery.",
           "battery_wear_per_kwh": "Optional. What each kWh taken out of the battery costs in wear, in the tariff's currency."
-        }
+        },
+        "submit": "Save and go back"
       },
       "payback": {
         "title": "What solar and the battery cost",
@@ -1289,7 +1294,8 @@
           "solar_installed_on": "The day solar started to work.",
           "battery_cost": "What you paid after any grant, in the tariff's currency.",
           "battery_installed_on": "The day the battery started to work."
-        }
+        },
+        "submit": "Save and go back"
       },
       "bills": {
         "title": "Bills",
@@ -1317,7 +1323,8 @@
           "bill_days": "Only when your supplier counts days, such as a bill every 28 days. It replaces the day of the month and the months above. Leave empty for bills by the month.",
           "bill_from": "Any one bill will do. The others are counted from it, before and after.",
           "connected_load_kw": "Only for a tariff that charges per kW of connected (sanctioned) load. Find it on your bill or supply agreement. Without it, that tariff shows no bill."
-        }
+        },
+        "submit": "Save and go back"
       },
       "windows": {
         "title": "Cheap and dear windows",
@@ -1326,7 +1333,8 @@
           "window_minutes": "Window length (minutes)",
           "cheap_rule": "Which half hours count as cheap"
         },
-        "data_description": {}
+        "data_description": {},
+        "submit": "Save and go back"
       },
       "store": {
         "title": "Tariff store",
@@ -1340,7 +1348,8 @@
           "refresh_now": "Reads the store's index and your plan again when you save, instead of waiting for tonight. Use it after the store has published a change.",
           "clear_cache": "Deletes the saved copies of the tariff and its prices, then reads them again from the store. Use it if prices look wrong. It needs the store to be reachable.",
           "corrections": "A correction replaces a revision the store published wrongly. Automatic writes the prices your price sensors should have had since then over their saved history, so charts and the Energy dashboard follow. Ask raises a repair and waits for you to run Rebuild prices. Never leaves the saved history as it is."
-        }
+        },
+        "submit": "Save and go back"
       },
       "country": {
         "title": "Choose a country",
@@ -1682,7 +1691,8 @@
         },
         "data_description": {
           "export_started_on": "Only needed where the price changes with the age of the contract. Without it, the first price is used."
-        }
+        },
+        "submit": "Save and go back"
       },
       "manual_pick": {
         "title": "Change a timed rate",
@@ -2619,7 +2629,8 @@
           "description": "Each price change applies from its day until the next one. Bills keep the prices in force on each day.\n\n{summary}",
           "menu_options": {
             "rate_add": "Add a price change",
-            "rate_pick": "Edit a price change"
+            "rate_pick": "Edit a price change",
+            "reconfigure": "Back"
           }
         },
         "rate_add": {

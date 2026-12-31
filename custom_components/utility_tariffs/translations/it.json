@@ -409,7 +409,8 @@
         "description": "Ogni variazione di prezzo vale dal suo giorno fino alla successiva. Le bollette mantengono i prezzi in vigore ogni giorno.\n\n{summary}",
         "menu_options": {
           "rate_add": "Aggiungi una variazione di prezzo",
-          "rate_pick": "Modifica una variazione di prezzo"
+          "rate_pick": "Modifica una variazione di prezzo",
+          "reconfigure": "Indietro"
         }
       },
       "rate_add": {
@@ -1207,7 +1208,8 @@
           "max_meter_kw": "Facoltativo. La massima potenza che la tua casa potrebbe assorbire. Una lettura del contatore che sale più in fretta di così viene esclusa dalla bolletta. Lascia vuoto per 100 kW.",
           "peak_meter_entity": "Facoltativo. Un sensore del tuo contatore intelligente con la potenza quartoraria più alta del mese finora, in kW o W. Il gestore di rete fattura quel valore, che può essere più alto delle mezz'ore registrate qui. Non scegliere un sensore della potenza attuale. Un sensore noto per fornirlo viene inserito per te.",
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "meters_gas": {
         "title": "Contatore del gas",
@@ -1235,7 +1237,8 @@
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
           "typical_amount": "Facoltativo. Serve per una bolletta stimata quando non c'è un contatore. In kWh, come sulla bolletta.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "meters_water": {
         "title": "Contatore dell'acqua",
@@ -1255,7 +1258,8 @@
           "backfill_now": "Legge le statistiche dei tuoi contatori e riempie le mezz'ore per cui non è stato registrato nulla, dall'inizio dello storico o altrimenti dall'ultimo anno. Avviene al salvataggio. Richiede il contatore di prelievo.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "battery": {
         "title": "Batteria",
@@ -1273,7 +1277,8 @@
           "battery_soc_entity": "Facoltativo. Con la capacità della batteria, valorizza l'energia che contiene.",
           "battery_capacity_kwh": "Facoltativo. Capacità utilizzabile della batteria.",
           "battery_wear_per_kwh": "Facoltativo. Quanto costa in usura ogni kWh prelevato dalla batteria, nella valuta della tariffa."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "payback": {
         "title": "Quanto sono costati il solare e la batteria",
@@ -1289,7 +1294,8 @@
           "solar_installed_on": "Il giorno in cui il solare ha iniziato a funzionare.",
           "battery_cost": "Quanto hai pagato al netto di eventuali contributi, nella valuta della tariffa.",
           "battery_installed_on": "Il giorno in cui la batteria ha iniziato a funzionare."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "bills": {
         "title": "Bollette",
@@ -1317,7 +1323,8 @@
           "bill_days": "Solo se il tuo fornitore conta i giorni, per esempio una bolletta ogni 28 giorni. Sostituisce il giorno del mese e i mesi qui sopra. Lascia vuoto per bollette a mesi.",
           "bill_from": "Va bene una bolletta qualsiasi. Le altre si contano da quella, prima e dopo.",
           "connected_load_kw": "Solo per una tariffa che si paga per kW di potenza impegnata (autorizzata). La trovi in bolletta o nel contratto di fornitura. Senza, quella tariffa non mostra alcuna bolletta."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "windows": {
         "title": "Finestre economiche e care",
@@ -1326,7 +1333,8 @@
           "window_minutes": "Durata della finestra (minuti)",
           "cheap_rule": "Quali mezz'ore contano come economiche"
         },
-        "data_description": {}
+        "data_description": {},
+        "submit": "Salva e torna indietro"
       },
       "store": {
         "title": "Archivio delle tariffe",
@@ -1340,7 +1348,8 @@
           "refresh_now": "Rilegge l'indice dell'archivio e la tua offerta al salvataggio, invece di aspettare stanotte. Usalo dopo che l'archivio ha pubblicato una modifica.",
           "clear_cache": "Elimina le copie salvate della tariffa e dei suoi prezzi, poi le rilegge dall'archivio. Usalo se i prezzi sembrano sbagliati. L'archivio deve essere raggiungibile.",
           "corrections": "Una correzione sostituisce una revisione che l'archivio ha pubblicato per errore. «Automatico» scrive i prezzi che i tuoi sensori di prezzo avrebbero dovuto avere da allora sul loro storico salvato, così i grafici e la dashboard Energia si aggiornano. «Chiedi» crea una riparazione e attende che tu esegua Ricalcola prezzi. «Mai» lascia lo storico salvato com'è."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "country": {
         "title": "Scegli un paese",
@@ -1682,7 +1691,8 @@
         },
         "data_description": {
           "export_started_on": "Serve solo se il prezzo cambia con l'età del contratto. Senza data si usa il primo prezzo."
-        }
+        },
+        "submit": "Salva e torna indietro"
       },
       "manual_pick": {
         "title": "Modifica una tariffa oraria",
@@ -2619,7 +2629,8 @@
           "description": "Ogni variazione di prezzo vale dal suo giorno fino alla successiva. Le bollette mantengono i prezzi in vigore ogni giorno.\n\n{summary}",
           "menu_options": {
             "rate_add": "Aggiungi una variazione di prezzo",
-            "rate_pick": "Modifica una variazione di prezzo"
+            "rate_pick": "Modifica una variazione di prezzo",
+            "reconfigure": "Indietro"
           }
         },
         "rate_add": {

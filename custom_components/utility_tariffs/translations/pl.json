@@ -409,7 +409,8 @@
         "description": "Każda zmiana ceny obowiązuje od swojego dnia do następnej. Rachunki zachowują ceny obowiązujące w każdym dniu.\n\n{summary}",
         "menu_options": {
           "rate_add": "Dodaj zmianę ceny",
-          "rate_pick": "Edytuj zmianę ceny"
+          "rate_pick": "Edytuj zmianę ceny",
+          "reconfigure": "Wstecz"
         }
       },
       "rate_add": {
@@ -1207,7 +1208,8 @@
           "max_meter_kw": "Opcjonalnie. Największa moc, jaką dom może pobierać. Odczyt licznika rosnący szybciej jest pomijany w rachunku. Zostaw puste, aby przyjąć 100 kW.",
           "peak_meter_entity": "Opcjonalnie. Czujnik inteligentnego licznika z najwyższą mocą piętnastominutową w tym miesiącu, w kW lub W. Operator sieci rozlicza tę wartość i może być ona wyższa niż zapisane tutaj półgodziny. Nie wybieraj czujnika bieżącej mocy. Czujnik, o którym wiadomo, że ją podaje, jest wpisywany za Ciebie.",
           "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru."
-        }
+        },
+        "submit": "Zapisz i wróć"
       },
       "meters_gas": {
         "title": "Licznik gazu",
@@ -1235,7 +1237,8 @@
           "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru.",
           "typical_amount": "Opcjonalnie. Służy do szacowanego rachunku, gdy nie ma licznika. W kWh, tak jak na rachunku.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Zapisz i wróć"
       },
       "meters_water": {
         "title": "Wodomierz",
@@ -1255,7 +1258,8 @@
           "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru.",
           "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
           "typical_per": "The span the typical use is for."
-        }
+        },
+        "submit": "Zapisz i wróć"
       },
       "battery": {
         "title": "Akumulator",
@@ -1273,7 +1277,8 @@
           "battery_soc_entity": "Opcjonalnie. Razem z pojemnością akumulatora wycenia energię w nim zgromadzoną.",
           "battery_capacity_kwh": "Opcjonalnie. Użyteczna pojemność akumulatora.",
           "battery_wear_per_kwh": "Opcjonalnie. Koszt zużycia akumulatora na każdą kWh z niego pobraną, w walucie taryfy."
-        }
+        },
+        "submit": "Zapisz i wróć"
       },
       "payback": {
         "title": "Ile kosztowały fotowoltaika i bateria",
@@ -1289,7 +1294,8 @@
           "solar_installed_on": "Dzień, w którym fotowoltaika zaczęła działać.",
           "battery_cost": "Kwota zapłacona po odliczeniu dotacji, w walucie taryfy.",
           "battery_installed_on": "Dzień, w którym bateria zaczęła działać."
-        }
+        },
+        "submit": "Zapisz i wróć"
       },
       "bills": {
         "title": "Rachunki",
@@ -1317,7 +1323,8 @@
           "bill_days": "Tylko gdy dostawca liczy dni, na przykład rachunek co 28 dni. Zastępuje dzień miesiąca i liczbę miesięcy powyżej. Zostaw puste przy rachunkach miesięcznych.",
           "bill_from": "Wystarczy dowolny rachunek. Pozostałe są liczone od niego, wstecz i do przodu.",
           "connected_load_kw": "Tylko dla taryfy, która nalicza opłatę za kW mocy przyłączeniowej (umownej). Znajdziesz ją na rachunku lub w umowie. Bez niej ta taryfa nie pokaże rachunku."
-        }
+        },
+        "submit": "Zapisz i wróć"
       },
       "windows": {
         "title": "Tanie i drogie okna",
@@ -1326,7 +1333,8 @@
           "window_minutes": "Długość okna (minuty)",
           "cheap_rule": "Które półgodziny uznawać za tanie"
         },
-        "data_description": {}
+        "data_description": {},
+        "submit": "Zapisz i wróć"
       },
       "store": {
         "title": "Magazyn taryf",
@@ -1340,7 +1348,8 @@
           "refresh_now": "Po zapisaniu odczytuje indeks magazynu i Twój plan ponownie, zamiast czekać do nocy. Użyj po opublikowaniu zmiany w magazynie.",
           "clear_cache": "Usuwa zapisane kopie taryfy i jej cen, a następnie odczytuje je ponownie z magazynu. Użyj, jeśli ceny wyglądają źle. Wymaga dostępu do magazynu.",
           "corrections": "Poprawka zastępuje wersję opublikowaną przez magazyn błędnie. Automatycznie zapisuje ceny, które powinny mieć Twoje czujniki cen od tamtej pory, nad ich zapisaną historią, aby wykresy i panel Energia je odzwierciedlały. Zapytaj mnie najpierw zgłasza naprawę i czeka, aż uruchomisz Odbuduj ceny. Zostaw zapisane ceny bez zmian nie rusza zapisanej historii."
-        }
+        },
+        "submit": "Zapisz i wróć"
       },
       "country": {
         "title": "Wybierz kraj",
@@ -1682,7 +1691,8 @@
         },
         "data_description": {
           "export_started_on": "Potrzebne tylko, gdy cena zmienia się z wiekiem umowy. Bez daty stosowana jest pierwsza cena."
-        }
+        },
+        "submit": "Zapisz i wróć"
       },
       "manual_pick": {
         "title": "Zmień stawkę godzinową",
@@ -2619,7 +2629,8 @@
           "description": "Każda zmiana ceny obowiązuje od swojego dnia do następnej. Rachunki zachowują ceny obowiązujące w każdym dniu.\n\n{summary}",
           "menu_options": {
             "rate_add": "Dodaj zmianę ceny",
-            "rate_pick": "Edytuj zmianę ceny"
+            "rate_pick": "Edytuj zmianę ceny",
+            "reconfigure": "Wstecz"
           }
         },
         "rate_add": {

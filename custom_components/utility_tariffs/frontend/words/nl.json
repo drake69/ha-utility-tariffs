@@ -528,6 +528,7 @@
   "dates_total": "Totaal van de rekening, als u het wilt vergelijken",
   "dates_save": "Opslaan",
   "dates_back": "Terug naar de schatting",
+  "go_back": "Terug",
   "dates_preview": "{span}, {n} dagen. Volgens uw meter is het {amount}.",
   "dates_part": "{span}, {n} dagen. Uw meter heeft er maar {share} van geregistreerd, dus er is geen totaal om te vergelijken.",
   "billed_more": "Uw rekening is {amount} hoger dan uw meter aangeeft ({percent}).",

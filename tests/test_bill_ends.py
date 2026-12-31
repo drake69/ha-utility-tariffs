@@ -271,6 +271,8 @@ async def test_bills_counted_in_days_are_set_in_configure(
     menu = await flow.async_configure(
         page["flow_id"], {"bill_days": 28, "bill_from": "2026-10-09"}
     )
+    assert menu["step_id"] == "tariff"  # saved, and back where Bills was opened from
+    menu = await flow.async_configure(menu["flow_id"], {"next_step_id": "init"})
     await hass.async_block_till_done()
     assert options_of(entry) == {"bill_days": 28, "bill_from": "2026-10-09"}
     assert menu["description_placeholders"]["electricity_summary"].endswith(

@@ -528,6 +528,7 @@
   "dates_total": "Total de la facture, si vous voulez le comparer",
   "dates_save": "Enregistrer",
   "dates_back": "Revenir à l’estimation",
+  "go_back": "Retour",
   "dates_preview": "{span}, {n} jours. D’après votre compteur, cela fait {amount}.",
   "dates_part": "{span}, {n} jours. Votre compteur n’en a enregistré que {share}, il n’y a donc pas de total à comparer.",
   "billed_more": "Votre facture dépasse de {amount} ce qu’indique votre compteur ({percent}).",

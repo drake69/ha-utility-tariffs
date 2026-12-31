@@ -528,6 +528,7 @@
   "dates_total": "Rechnungsbetrag, wenn Sie ihn vergleichen möchten",
   "dates_save": "Speichern",
   "dates_back": "Zurück zur Schätzung",
+  "go_back": "Zurück",
   "dates_preview": "{span}, {n} Tage. Laut Ihrem Zähler sind es {amount}.",
   "dates_part": "{span}, {n} Tage. Ihr Zähler hat nur {share} davon erfasst, daher gibt es keinen Betrag zum Vergleichen.",
   "billed_more": "Ihre Rechnung ist {amount} höher, als Ihr Zähler ergibt ({percent}).",

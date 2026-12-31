@@ -528,6 +528,7 @@
   "dates_total": "Totale della bolletta, se vuoi confrontarlo",
   "dates_save": "Salva",
   "dates_back": "Torna alla stima",
+  "go_back": "Indietro",
   "dates_preview": "{span}, {n} giorni. Secondo il tuo contatore sono {amount}.",
   "dates_part": "{span}, {n} giorni. Il tuo contatore ne ha registrato solo il {share}, quindi non c’è un totale da confrontare.",
   "billed_more": "La tua bolletta è {amount} in più di quanto risulta dal contatore ({percent}).",

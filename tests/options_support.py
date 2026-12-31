@@ -33,8 +33,8 @@ async def fill_bills(
     result = await flow.async_configure(flow_id, {"next_step_id": "bills"})
     assert result["step_id"] == "bills"
     result = await flow.async_configure(flow_id, user_input)
-    assert result["step_id"] == "init"
-    return result
+    assert result["step_id"] == "tariff"  # saved, and back where the page was opened from
+    return await flow.async_configure(flow_id, {"next_step_id": "init"})
 
 
 async def fill_windows(
@@ -46,8 +46,8 @@ async def fill_windows(
     result = await flow.async_configure(flow_id, {"next_step_id": "windows"})
     assert result["step_id"] == "windows"
     result = await flow.async_configure(flow_id, user_input)
-    assert result["step_id"] == "init"
-    return result
+    assert result["step_id"] == "tariff"  # saved, and back where the page was opened from
+    return await flow.async_configure(flow_id, {"next_step_id": "init"})
 
 
 async def configure(

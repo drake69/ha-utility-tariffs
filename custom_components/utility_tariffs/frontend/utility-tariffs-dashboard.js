@@ -94,7 +94,7 @@ Object.assign(WORDS.en, {
   dev_costs: "Costs in the Energy dashboard", dev_costs_note: "Have the Energy dashboard show your plan’s costs for the grid too.", dev_costs_use: "Use my plan’s costs", dev_costs_ours: "The Energy dashboard uses your plan’s costs.", dev_costs_ask: "This replaces the cost chosen there now: {what}.", dev_replace: "Replace", dev_not_saved: "That was not saved. Try again.",
   dates_title: "Your bill dates", dates_note: "A bill can end a few days early or late. When yours comes, give its last day here and every figure follows it. The other bills stay estimated.",
   dates_estimated: "Estimated", dates_confirmed: "From your bill", dates_running: "Running now, estimated", dates_last: "Last day of this bill", dates_total: "Total on the bill, if you want to compare it",
-  dates_save: "Save", dates_back: "Go back to the estimate", dates_preview: "{span}, {n} days. Your meter makes it {amount}.", dates_part: "{span}, {n} days. Your meter recorded only {share} of it, so there is no total to compare.",
+  dates_save: "Save", dates_back: "Go back to the estimate", go_back: "Back", dates_preview: "{span}, {n} days. Your meter makes it {amount}.", dates_part: "{span}, {n} days. Your meter recorded only {share} of it, so there is no total to compare.",
   billed_more: "Your bill is {amount} more than your meter makes it ({percent}).", billed_less: "Your bill is {amount} less than your meter makes it ({percent}).", billed_same: "Your bill matches your meter.",
   dates_ask: "Has your bill come? It was due to end on {day}. Check its last day.", dates_future: "That day has not come yet. Choose today or an earlier day.", dates_outside: "That day belongs to another bill. Choose a day within this one.",
   look: "Look", look_new: "New look", look_new_note: "One card for each tariff, with its pages in a row of buttons.",
@@ -1039,6 +1039,7 @@ details summary{min-height:44px;display:flex;align-items:center;gap:8px;font-wei
 .solid{flex:none;min-height:44px;padding:0 18px;border:1px solid transparent;border-radius:10px;background:var(--primary-text-color,#16202b);color:var(--utt-card);font-weight:600}.phone .solid,.phone .pick .plainb{padding:0 13px}.phone .pick{flex-wrap:wrap}.phone .pick>span:first-child{flex:1 1 130px}.phone .pick .ends{margin-left:auto}
 .tick{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:4px 0;cursor:pointer}.tick .soft{display:block;font-size:14px;line-height:19px;overflow-wrap:anywhere}.asking .tick input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--utt-bar)}
 .named{display:flex;flex-direction:column;gap:4px}.named.in{margin-left:34px}.named label,.asking>label:not(.tick){font-size:15px;color:var(--utt-soft)}
+.goback{display:flex;align-items:center;gap:6px;align-self:flex-start}
 .plainb,.two button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--utt-line);border-radius:10px;background:transparent;font-weight:600}.two .yes{border-color:transparent;background:var(--primary-text-color,#16202b);color:var(--utt-card)}.two{display:flex;flex-wrap:wrap;gap:8px}
 .preview{display:flex;flex-direction:column;gap:6px;min-height:46px}.asking input,.asking select{width:100%;font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--utt-line);border-radius:10px;background:var(--utt-card);color:inherit}
 .plain{padding:40px 24px;text-align:center;color:var(--utt-soft)}
@@ -1131,9 +1132,11 @@ class TariffDashboard extends HTMLElement {
       this.shadowRoot.querySelector("#ranks")?.closest(".card").scrollIntoView({ block: "start", behavior: "smooth" });
       return;
     }
+    const from = this.page;
     Object.assign(this, { page, at: null, bill: null });
     const base = `${location.pathname}${location.search}`;
-    history.pushState(history.state, "", page === this.config.page ? base : `${base}#${page}`);
+    // The page left is kept in the entry, so the Back button knows there is one to go back to.
+    if (page !== from) history.pushState({ ...history.state, uttFrom: from }, "", page === this.config.page ? base : `${base}#${page}`);
     this.draw();
     this.scrollIntoView({ block: "start" });
   }
@@ -1144,6 +1147,7 @@ class TariffDashboard extends HTMLElement {
     const { do: what, v, to } = button.dataset;
     if (what !== "bill") this.read.clear();
     if (what === "page") this.open(v);
+    if (what === "goback") history.back();
     if (what === "settings") go(SETTINGS);
     if (what === "repairs") go(REPAIRS);
     if (what === "bill") { this.bill = v || null; this.draw(); }
@@ -1487,8 +1491,9 @@ class TariffDashboard extends HTMLElement {
     }
     const replay = stops.length ? `<div class="replay"><button type="button" data-do="play" aria-label="${view.text(this.playing ? "pause" : "replay")}"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor"><path d="${this.playing ? "M6 4h4v14H6zM13 4h4v14h-4z" : "M6 3l12 8-12 8z"}"/></svg></button><span>${esc(st.voice.clock(day ? stops[0] : stops[0] - HOUR))}</span><input type="range" data-do="slide" min="0" max="${stops.length}" step="1" value="${index}" aria-label="${view.text("replay")}" aria-valuetext="${esc(`${st.voice.clock(st.shown)}, ${st.big} ${st.unit}`)}"><span class="clock">${esc(clock)}</span></div>` : "";
     const nav = pages.length > 1 ? `<nav aria-label="${view.text("pages")}">${pages.map((key) => `<button type="button" data-do="page" data-v="${key}" ${key === page ? 'aria-current="page"' : ""}>${pageIcon(key)}<span>${view.text(phone && key === "home" ? "page_home_short" : `page_${key}`)}</span></button>`).join("")}</nav>` : "";
+    const goBack = globalThis.history?.state?.uttFrom ? `<button type="button" class="plainb goback" data-do="goback">${BACK}<span>${view.text("go_back")}</span></button>` : "";
     const held = root.activeElement, mark = held?.id ? `#${CSS_.escape(held.id)}` : held?.dataset.do ? `[data-do="${held.dataset.do}"]${held.dataset.v === undefined ? "" : `[data-v="${CSS_.escape(held.dataset.v)}"]`}` : held?.matches?.("summary") ? `[data-key="${held.parentElement.dataset.key}"] > summary` : null;
-    root.innerHTML = `<style>${CSS}${POWER_CSS}${SOLAR_CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="${top.h === null ? "" : `height:${top.h}px`}">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${nav}<div class="pages body">${body}</div></div></div></div>`;
+    root.innerHTML = `<style>${CSS}${POWER_CSS}${SOLAR_CSS}</style><div class="${phone ? "phone" : ""}"><div class="wrap"><div class="banner"><div class="view" style="${top.h === null ? "" : `height:${top.h}px`}">${top.top}</div>${top.foot ? `<div class="foot"><div class="stats">${top.stats}</div>${replay}</div>` : ""}</div><div class="body">${goBack}${nav}<div class="pages body">${body}</div></div></div></div>`;
     this.unfold();
     if (mark) root.querySelector(mark)?.focus({ preventScroll: true });
     back();

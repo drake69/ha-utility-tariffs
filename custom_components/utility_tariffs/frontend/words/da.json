@@ -528,6 +528,7 @@
   "dates_total": "Regningens samlede beløb, hvis du vil sammenligne",
   "dates_save": "Gem",
   "dates_back": "Tilbage til anslået",
+  "go_back": "Tilbage",
   "dates_preview": "{span}, {n} dage. Ifølge din måler er det {amount}.",
   "dates_part": "{span}, {n} dage. Din måler har kun registreret {share} af den, så der er intet beløb at sammenligne med.",
   "billed_more": "Din regning er {amount} højere, end din måler viser ({percent}).",

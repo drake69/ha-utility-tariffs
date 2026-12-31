@@ -528,6 +528,7 @@
   "dates_total": "Total da fatura, se o quiser comparar",
   "dates_save": "Guardar",
   "dates_back": "Voltar à estimativa",
+  "go_back": "Voltar",
   "dates_preview": "{span}, {n} dias. Segundo o seu contador são {amount}.",
   "dates_part": "{span}, {n} dias. O seu contador só registou {share}, por isso não há um total para comparar.",
   "billed_more": "A sua fatura é {amount} mais do que indica o contador ({percent}).",
