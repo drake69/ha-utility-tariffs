@@ -1071,6 +1071,15 @@
           "sell": "Verkaufen",
           "none": "Kein Überschuss"
         }
+      },
+      "year_forecast": {
+        "name": "Jahresprognose"
+      },
+      "payment_balance": {
+        "name": "Stand des Abschlagskontos"
+      },
+      "suggested_payment": {
+        "name": "Empfohlener monatlicher Abschlag"
       }
     },
     "binary_sensor": {

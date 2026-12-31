@@ -1071,6 +1071,15 @@
           "sell": "Vender",
           "none": "Sem excedente"
         }
+      },
+      "year_forecast": {
+        "name": "Previsão do ano"
+      },
+      "payment_balance": {
+        "name": "Saldo das mensalidades"
+      },
+      "suggested_payment": {
+        "name": "Mensalidade sugerida"
       }
     },
     "binary_sensor": {

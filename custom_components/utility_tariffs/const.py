@@ -94,6 +94,7 @@ MIN_BILL_DAYS = 20
 MAX_BILL_DAYS = 366
 CONF_BILL_FROM = "bill_from"  # the first day of any one of those bills, to count from
 CONF_BILL_ENDS = "bill_ends"  # the last days read from real bills, each with its total if given
+CONF_PAYMENT = "payment"  # the fixed amount paid each month and when it is settled (`payment.py`)
 CONF_PRICE_WINDOWS = "price_windows"  # hours a supplier announced at another price
 PART_NETWORK = "network"  # which plan of a pair a `TariffData` stands for
 PART_SUPPLY = "supply"

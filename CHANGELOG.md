@@ -5,7 +5,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.12.0b7
 
-This beta gives price planners a week of prices and adds ready-made automation triggers. Tell us if something does not look right.
+This beta says what your next year is likely to cost and whether your monthly payment covers it, gives price planners a week of prices and adds ready-made automation triggers. Tell us if something does not look right.
 
 **Upgrading**
 
@@ -18,6 +18,8 @@ This beta gives price planners a week of prices and adds ready-made automation t
 - **Prices for HAEO.** The **Import price** and **Export price** sensors have a `currency` attribute, so HAEO should read their price lists directly. Tell us if it does not.
 - **Automation triggers for the cheapest and dearest time of the day.** Choose **Utility Tariffs** in the automation editor and set how long the stretch is. There is nothing else to set up.
 - **Why a bill changed.** An earlier bill on the Bills page now says what moved it from the one before: a longer or shorter bill, more or less use a day, the price of each kWh, standing charges, your highest power and what selling paid. The amounts add up to the difference. There is nothing to set up.
+- **Your year ahead.** The Bills page says what the next 12 months are likely to cost, from what you used on the same days last year, with a low and a high. With no year of history it uses your last four weeks and says so.
+- **Does your fixed monthly payment cover it?** Give the amount, the day it is taken and the day your supplier settles. The dashboard says whether it is about right, what would cover it, and what you will owe or be owed on that day. Nothing changes until you set one. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#the-year-ahead).
 - **A reminder before your contract ends.** Type in the day under **Contract ends on**, on the page with the bill dates. A sensor shows it, a repair reminds you 30 days before or as many as you choose, and another says so once it has passed. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#when-your-contract-ends).
 
 The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.

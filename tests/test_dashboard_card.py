@@ -29,6 +29,7 @@ from custom_components.utility_tariffs.strategy import (
     WORD_LANGUAGES,
     WORDS_FOLDER,
     WORDS_PATH,
+    YEAR_FILE,
 )
 from tests.support.fuel import DATA, GAS, NOON, WATER, coordinator_of, setup_fuel
 from tests.support.meters import METER, set_meter
@@ -131,6 +132,7 @@ globalThis.HTMLElement = class {};
 const [, , tileFile, boardFile, words] = process.argv;
 const { WORDS, story, store, nearest, scale } = await import(tileFile);
 const { DRAW, View, bannerWords, boards, devices, freshDates, freshDevices, DashboardEditor, TariffDashboard } = await import(boardFile);
+const { freshPay } = await import("./utility-tariffs-year.js");
 const fs = await import("node:fs");
 const english = { ...WORDS.en };
 for (const file of fs.readdirSync(words)) WORDS[file.split(".")[0]] = JSON.parse(fs.readFileSync(`${words}/${file}`, "utf8"));
@@ -330,7 +332,46 @@ await dating.changed({ target: { dataset: { bill: "amount" }, value: "105" } });
 dating.dateClicked("datesave", "");
 await settle(); await settle();
 const datesRun = { shown: datesShown, wrote: wrote.filter((one) => one.type.includes("bill_end")), refusedAs, bill: dating.bill, open: dating.dates.end };
-console.log(JSON.stringify({ waits, dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
+const forecast = { low: 1184.2, likely: 1480.4, high: 1776.5, from: "2026-11-12", to: "2027-11-11", method: "last_year", change_percent: 4, repeats_prices: false };
+const payment = { amount: 90, pay_day: 5, settles: "2027-05-31", opened: "2026-11-01", opening: -20.5 };
+const account = { paid: 90, spent: 60, balance: 9.5, at_settlement: { low: -400, likely: -210.4, high: 40 }, suggested: 121.2, settling: false, verdict: "short", recorded: 1 };
+const yearly = (language, found, { pay = {}, ...more } = {}) => {
+  devices.told["e year"] = { asked: Date.now(), found: { today: "2026-11-12", reason: null, forecast, payment: null, account: null, ...found } };
+  return drawn(language, "bills", { card: { pay: { ...freshPay(), ...pay } }, ...more });
+};
+const visitor = { user: { user: { is_admin: false } } };
+const yearShown = Object.fromEntries(Object.keys(WORDS).map((language) => [language, {
+  plain: yearly(language, {}), visitor: yearly(language, {}, visitor), part: yearly(language, { forecast: { ...forecast, method: "part_of_last_year" } }),
+  feed: yearly(language, { forecast: { ...forecast, method: "recent_days", repeats_prices: true } }), days: yearly(language, { forecast: null, reason: "days" }), prices: yearly(language, { forecast: null, reason: "prices" }),
+  load: yearly(language, { forecast: null, reason: "load" }), short: yearly(language, { payment, account }), gaps: yearly(language, { payment, account: { ...account, verdict: "over", recorded: 0.6 } }),
+  right: yearly(language, { payment, account: { ...account, verdict: "on_track" } }, visitor), settling: yearly(language, { payment, account: { ...account, settling: true } }),
+  form: yearly(language, { payment, account }, { pay: { open: true, amount: '9"><b>', failed: "payment_settles" } }), fresh: yearly(language, {}, { pay: { open: true, failed: "missing" } }), broken: yearly(language, {}, { pay: { open: true, failed: "x", busy: true } }),
+}]));
+yearly("en", { payment, account });
+const paid = [], paying = new TariffDashboard();
+store.tiles = [tile];
+Object.assign(paying, { config: { tariff: "e", page: "bills" }, page: "bills", draw() {}, shadowRoot: { querySelector: () => null } });
+paying._hass = { ...dating._hass, callWS: async (message) => { if (message.type.includes("payment")) paid.push(message); if (message.settles === "2030-01-01") throw Object.assign(new Error("no"), { code: "payment_settles" }); if (message.type.endsWith("tiles")) return { tiles: [tile] }; return message.type.endsWith("board") ? boards.held.e : { today: "2026-11-12", forecast, payment, account }; } };
+paying.payClicked("payopen");
+const opensWith = { ...paying.pay };
+let redrawn = 0;
+paying.draw = () => { redrawn += 1; };
+paying.redraw();
+const heldWhileOpen = redrawn === 0;
+const typePay = (name, value) => paying.changed({ target: { dataset: { pay: name }, value } });
+const faults = [];
+await typePay("amount", "");
+paying.payClicked("paysave"); await settle(); faults.push(paying.pay.failed);
+await typePay("amount", "120"); await typePay("settles", "2030-01-01");
+paying.payClicked("paysave"); await settle(); faults.push(paying.pay.failed);
+await typePay("settles", "2027-06-30"); await typePay("balance", "-12.5");
+paying.payClicked("paysave"); await settle(); faults.push(paying.pay.failed);
+const closed = !paying.pay.open;
+paying.payClicked("payopen"); paying.payClicked("payopen");
+const closedAgain = !paying.pay.open;
+paying.payClicked("paystop"); await settle();
+const yearRun = { shown: yearShown, paid, opensWith, heldWhileOpen, faults, closed: closed && closedAgain };
+console.log(JSON.stringify({ year: yearRun, waits, dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
 """
 
 
@@ -341,7 +382,7 @@ def card_run(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         pytest.skip("node is not installed")
     folder = tmp_path_factory.mktemp("card")
     (folder / "package.json").write_text('{"type": "module"}', encoding="utf-8")
-    for file in (TILE_FILE, POWER_FILE, DEVICES_FILE, SOLAR_FILE, USES_FILE, BOARD_FILE):
+    for file in (TILE_FILE, POWER_FILE, DEVICES_FILE, SOLAR_FILE, USES_FILE, YEAR_FILE, BOARD_FILE):
         shutil.copy(file, folder / file.name)
     harness = folder / "run.js"
     harness.write_text(HARNESS, encoding="utf-8")
@@ -440,6 +481,63 @@ def test_a_last_day_is_previewed_as_typed_and_saved_once(card_run: dict[str, Any
     ]
     assert run["refusedAs"] == "bill_end_future"
     assert (run["bill"], run["open"]) == ("2026-11-02", None)  # still on the bill, with its new day
+
+
+def test_the_year_ahead_is_drawn_whole_in_every_language(card_run: dict[str, Any]) -> None:
+    for language, states in card_run["year"]["shown"].items():
+        for name, drawn in states.items():
+            for fault in (r"undefined", r"NaN", r"\bnull\b", r"\[object", r'9"><b>'):
+                assert not re.search(fault, drawn["raw"]), (language, name, fault)
+            assert not GAP.search(drawn["body"]), (language, name)
+
+
+def test_the_year_ahead_says_what_it_rests_on(card_run: dict[str, Any]) -> None:
+    shown = {name: drawn["body"] for name, drawn in card_run["year"]["shown"]["en"].items()}
+
+    plain = shown["plain"]
+    assert "Your year ahead €1,480 over the next 12 months Likely between €1,184 and" in plain
+    assert "the same days last year" in plain and "Check a fixed monthly payment" in plain
+    assert "Your monthly payment" not in plain
+    assert "Check a fixed monthly payment" not in shown["visitor"]
+    assert "Based partly on last year" in shown["part"]
+    assert "cannot see winter or summer coming" in shown["feed"]
+    assert "those of the last four weeks are repeated" in shown["feed"]
+    assert "once a week of energy is recorded" in shown["days"]
+    assert "once the published prices are read" in shown["prices"]
+    assert "Your year ahead" not in shown["load"]
+
+
+def test_a_payment_is_answered_first_and_then_explained(card_run: dict[str, Any]) -> None:
+    shown = {name: drawn["body"] for name, drawn in card_run["year"]["shown"]["en"].items()}
+
+    assert (
+        "Your monthly payment €90.00 a month is too little. About €122 would cover it. "
+        "Balance now €9.50 in credit Expected on May 31 €210 owed from €400 owed to €40 in credit "
+        "Counted from Nov 1, starting at €20.50 owed."
+    ) in shown["short"]
+    assert "more than you need" in shown["gaps"] and "Only 60% of the days" in shown["gaps"]
+    assert "about right" in shown["right"] and "Change your payment" not in shown["right"]
+    assert "settled on May 31. For the year after, about €122 a month fits." in shown["settling"]
+    assert "Choose a day in the next 12 months." in shown["form"]
+    assert "Stop checking" in shown["form"] and "Stop checking" not in shown["fresh"]
+    assert "Fill in the amount" in shown["fresh"]
+    assert "That was not saved. Try again." in shown["broken"]
+
+
+def test_a_payment_is_saved_once_it_is_whole(card_run: dict[str, Any]) -> None:
+    run = card_run["year"]
+
+    opened = run["opensWith"]
+    assert (opened["amount"], opened["day"], opened["settles"]) == (90, 5, "2027-05-31")
+    assert opened["balance"] == ""  # left empty, the count goes on
+    assert run["heldWhileOpen"] and run["closed"]
+    assert run["faults"] == ["missing", "payment_settles", None]
+    saved = {"type": "utility_tariffs/payment_save", "key": "e", "amount": 120, "pay_day": 5}
+    assert run["paid"] == [
+        {**saved, "settles": "2030-01-01"},
+        {**saved, "settles": "2027-06-30", "balance": -12.5},
+        {"type": "utility_tariffs/payment_remove", "key": "e"},
+    ]
 
 
 def test_devices_are_listed_by_cost_and_add_up_to_the_bill(card_run: dict[str, Any]) -> None:

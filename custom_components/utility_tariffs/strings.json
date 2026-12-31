@@ -1071,6 +1071,15 @@
           "sell": "Sell it",
           "none": "None to spare"
         }
+      },
+      "year_forecast": {
+        "name": "Year forecast"
+      },
+      "payment_balance": {
+        "name": "Payment account balance"
+      },
+      "suggested_payment": {
+        "name": "Suggested monthly payment"
       }
     },
     "binary_sensor": {

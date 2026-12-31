@@ -1071,6 +1071,15 @@
           "sell": "Díol é",
           "none": "Gan aon bharrachas"
         }
+      },
+      "year_forecast": {
+        "name": "Réamhaisnéis na bliana"
+      },
+      "payment_balance": {
+        "name": "Iarmhéid na n-íocaíochtaí"
+      },
+      "suggested_payment": {
+        "name": "Íocaíocht mhíosúil mholta"
       }
     },
     "binary_sensor": {

@@ -280,6 +280,47 @@ Type what the solar system and the battery cost, and the day each was installed,
   them the whole saving counts as solar, as the two cannot be told apart.
 - It is worked out once a day, and again when the plan is read again.
 
+## The year ahead
+
+Open **Bills** on the dashboard. **Your year ahead** says what the next 12 months are likely to cost,
+between which two amounts, and what that rests on. It needs an import meter and a week of history.
+
+- With last year recorded, each day ahead is the same weekday a year before, moved up or down by how
+  your last four weeks compare with the same weeks last year. Your plan prices it, with the price
+  changes already published and the standing charge.
+- With only part of last year recorded, the other days repeat your last four weeks. With none of it,
+  all of them do. The card then says that it cannot see winter or summer coming.
+- On a price feed nobody knows next year's prices, so those of the last four weeks are repeated.
+- The range covers what use alone does, about four times in five. A new price, a new car or a new
+  heat pump is not in it. It is wide for a home that sells solar energy, because buying more and
+  selling less both raise the bill.
+
+It is worked out once a day, when you open the page.
+
+### Does your monthly payment cover it?
+
+![The year ahead and a monthly payment that is more than needed](images/year-ahead.png)
+
+Many suppliers take the same amount every month and settle the difference once a year. Tap **Check
+a fixed monthly payment** and give the amount, the day it is taken and the day your supplier next
+settles. The balance on your last bill is optional, with a minus in front when you owe.
+
+The card says first whether the payment is about right, too little or more than you need, and what
+would cover it. Below that is the balance now and the balance expected on the day of settling. Once
+two payments or fewer are left before that day, it suggests an amount for the year after instead.
+
+- The count starts with the first day of the bill you are in. When a bill comes, give its balance and
+  it starts again from there.
+- When the amount changes, type the new one. The payments before that day stay at the old one.
+- After the day of settling, the account starts again at zero and is settled a year later.
+- A payment is for one tariff. When one payment covers electricity and gas, enter each part under its
+  own tariff.
+- When days are missing from the history, the card says how many were recorded, because the use of a
+  missing day is not counted.
+- Only an administrator can set, change or stop it. An install that sets no payment has nothing new.
+
+The figures are in three sensors, for a warning of your own (see [the entities](entities.md)).
+
 ### The bill line by line, and day by day
 
 The bill and savings sensors hold the detail as attributes, so a card needs no template engine

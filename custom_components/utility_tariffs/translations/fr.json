@@ -1071,6 +1071,15 @@
           "sell": "À vendre",
           "none": "Aucun surplus"
         }
+      },
+      "year_forecast": {
+        "name": "Prévision sur l’année"
+      },
+      "payment_balance": {
+        "name": "Solde des mensualités"
+      },
+      "suggested_payment": {
+        "name": "Mensualité conseillée"
       }
     },
     "binary_sensor": {

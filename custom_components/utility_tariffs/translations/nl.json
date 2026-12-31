@@ -1071,6 +1071,15 @@
           "sell": "Verkopen",
           "none": "Geen overschot"
         }
+      },
+      "year_forecast": {
+        "name": "Jaarprognose"
+      },
+      "payment_balance": {
+        "name": "Saldo van je maandbedrag"
+      },
+      "suggested_payment": {
+        "name": "Aanbevolen maandbedrag"
       }
     },
     "binary_sensor": {
