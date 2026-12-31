@@ -1,6 +1,8 @@
 # Cards the built dashboard adds to a tab. The words in capitals are filled in when it is built.
 water:
   title: Water
+heating:
+  title: Heating
 gone:
   type: markdown
   content: |-

@@ -31,6 +31,7 @@ from .const import (
     SERVICE_ELECTRICITY,
     SERVICE_FILES_URL,
     SERVICE_GAS,
+    SERVICE_HEATING,
     SERVICE_URL,
     SERVICE_WATER,
     hub_identifier,
@@ -203,10 +204,11 @@ async def _async_keep_comparisons(
 ) -> None:
     """Rank the store's plans over the use, and write the Energy dashboard's costs.
 
-    Water is not ranked: a home cannot choose who supplies it.
+    Water and district heating are not ranked: a home cannot choose who supplies them.
     """
     fuel, unit = coordinator.fuel, coordinator.data.definition.unit
-    if coordinator.service != SERVICE_WATER and not _gas_by_volume(fuel, unit):
+    chosen = coordinator.service not in (SERVICE_WATER, SERVICE_HEATING)
+    if chosen and not _gas_by_volume(fuel, unit):
         coordinator.ranker = PlanRanker(coordinator)
         await coordinator.ranker.async_restore()
         coordinator.ranker.async_start()

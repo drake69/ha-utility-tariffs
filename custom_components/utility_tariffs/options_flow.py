@@ -93,6 +93,7 @@ from .const import (
     ONE_METER_SERVICES,
     SERVICE_ELECTRICITY,
     SERVICE_GAS,
+    SERVICE_HEATING,
     SERVICE_WATER,
     WINDOW_STEP_MINUTES,
 )
@@ -124,7 +125,7 @@ from .options_summary import (
 from .peak import averages_months
 from .peak_meter import known_peak_sensor
 from .plan_memory import plans_to_remember
-from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data
+from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data, heating_offered
 from .rates_day import RatesDaySteps, prices_differ
 
 _LOGGER = logging.getLogger(__name__)
@@ -335,12 +336,16 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
     ) -> ConfigFlowResult:
         self._service = SERVICE_ELECTRICITY
         pages = ["tariff_electricity", "tariff_gas", "tariff_water"]
+        if self._sub(SERVICE_HEATING) or (self._has_store() and await heating_offered(self.hass)):
+            pages.append("tariff_heating")
         if self._sub(SERVICE_ELECTRICITY):
             pages += ["meters", "battery", "payback"]
         if self._sub(SERVICE_GAS):
             pages.append("meters_gas")
         if self._sub(SERVICE_WATER):
             pages.append("meters_water")
+        if self._sub(SERVICE_HEATING):
+            pages.append("meters_heating")
         if self._has_store():
             pages.append("store")
         saved = await self._apply() if self._dirty() else False
@@ -354,6 +359,8 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
                 "gas_summary": self._tariff_line(SERVICE_GAS),
                 "water_summary": self._tariff_line(SERVICE_WATER),
                 "meters_water_summary": self._meters_line(SERVICE_WATER),
+                "heating_summary": self._tariff_line(SERVICE_HEATING),
+                "meters_heating_summary": self._meters_line(SERVICE_HEATING),
                 "meters_summary": self._meters_line(SERVICE_ELECTRICITY),
                 "meters_gas_summary": self._meters_line(SERVICE_GAS),
                 "battery_summary": battery_line(self._options_of(SERVICE_ELECTRICITY)),
@@ -389,6 +396,11 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         return await self._tariff_of(SERVICE_WATER)
+
+    async def async_step_tariff_heating(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._tariff_of(SERVICE_HEATING)
 
     async def _tariff_of(self, service: str) -> ConfigFlowResult:
         """Choose the plan of one fuel, with the setup pages. A fuel not followed yet is added."""
@@ -592,6 +604,11 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
     ) -> ConfigFlowResult:
         return await self._one_meter_page(SERVICE_WATER, user_input)
 
+    async def async_step_meters_heating(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._one_meter_page(SERVICE_HEATING, user_input)
+
     async def _one_meter_page(
         self, service: str, user_input: dict[str, Any] | None
     ) -> ConfigFlowResult:
@@ -732,6 +749,11 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
         return await self._new_options_page(user_input)
 
     async def async_step_new_options_water(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        return await self._new_options_page(user_input)
+
+    async def async_step_new_options_heating(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         return await self._new_options_page(user_input)

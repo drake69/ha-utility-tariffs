@@ -56,6 +56,7 @@ from .const import (
     MIN_BILL_DAYS,
     ONE_METER_SERVICES,
     SERVICE_GAS,
+    SERVICE_HEATING,
     SERVICE_WATER,
     TYPICAL_PER,
 )
@@ -85,6 +86,7 @@ _NUMBERS = {
 _ONE_METER: dict[str, tuple[str | list[str], str]] = {
     SERVICE_GAS: (["energy", "gas"], "kWh"),
     SERVICE_WATER: ("water", "m\u00b3"),
+    SERVICE_HEATING: ("energy", "kWh"),
 }
 
 
@@ -118,7 +120,7 @@ def _gas_figure_fields(options: Any, *, dated: bool) -> dict[Any, Any]:
 def _one_meter_fields(
     options: Any, service: str, priced: str = "kWh", *, dated: bool = False
 ) -> dict[Any, Any]:
-    """Gas and water have one meter, what the home used, and no battery."""
+    """Gas, water and heating have one meter, what the home used, and no battery."""
     device_class, unit = _ONE_METER[service]
     if service == SERVICE_GAS and priced == "m3":  # own rates per m3: the meter is read as it is
         device_class, unit = "gas", "m\u00b3"

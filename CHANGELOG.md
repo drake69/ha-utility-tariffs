@@ -3,6 +3,16 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b8
+
+**Added**
+
+- **District heating.** Homes in Estonia and Latvia can follow their heat network's price, with a heat meter, bills and a tab of its own. Heating is offered only where the store has plans for your country. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#district-heating). The translations were not written by native speakers, so tell us about a wrong one.
+
+**Upgrading**
+
+- Restart Home Assistant after updating. Your settings and history are kept.
+
 ## 1.12.0b7
 
 This beta says what your next year is likely to cost and whether your monthly payment covers it, gives price planners a week of prices and adds ready-made automation triggers. Tell us if something does not look right.

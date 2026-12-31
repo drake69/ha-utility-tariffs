@@ -31,6 +31,7 @@ from .const import (
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
     SERVICE_GAS,
+    SERVICE_HEATING,
     SERVICE_WATER,
 )
 from .dashboard_text import read_phrases, translated
@@ -121,16 +122,23 @@ ELECTRICITY_TAB = TabKind(
 GAS_TAB = TabKind(
     SERVICE_GAS, GAS_TEMPLATE, "gas_tariff", GAS_ENTITIES, "Gas", "gas", "mdi:fire"
 )
-# Water has one meter like a utility of your own, so it uses the same example under its own name.
+# Water and district heating have one meter like a utility of your own, so they use the same
+# example under their own names.
+HEATING_TAB = TabKind(
+    SERVICE_HEATING, CUSTOM_TEMPLATE, "custom_utility", CUSTOM_ENTITIES,
+    "Heating", "heating", "mdi:radiator",
+)
 WATER_TAB = TabKind(
     SERVICE_WATER, CUSTOM_TEMPLATE, "custom_utility", CUSTOM_ENTITIES,
     "Water", "water", "mdi:water",
 )
+# The tabs drawn from the example of a custom utility, renamed from the notes.
+NAMED_UTILITIES = (SERVICE_WATER, SERVICE_HEATING)
 CUSTOM_TAB = TabKind(
     SERVICE_CUSTOM, CUSTOM_TEMPLATE, "custom_utility", CUSTOM_ENTITIES,
     "Utility", "custom", "mdi:counter",
 )
-TABS = (ELECTRICITY_TAB, GAS_TAB, WATER_TAB, CUSTOM_TAB)  # in the order the tabs show
+TABS = (ELECTRICITY_TAB, GAS_TAB, HEATING_TAB, WATER_TAB, CUSTOM_TAB)  # in the order the tabs show
 # The card that draws a tab, and the page of it each address behind an electricity tab opens. Gas
 # has one page, so its addresses all open that.
 CARD = "custom:utility-tariffs-dashboard"
@@ -375,8 +383,8 @@ def _tab(
     texts = drawn.texts
     if drawn.cards:
         carded = _card_views(coordinator, texts[kind.template])
-        if kind.service == SERVICE_WATER:
-            carded[0].update(_water_front(kind, texts))
+        if kind.service in NAMED_UTILITIES:
+            carded[0].update(_named_front(kind, texts))
         return carded
     ids = entity_ids(hass, coordinator.fuel.key, kind)
     details = _hint_details(hass, coordinator)
@@ -384,8 +392,8 @@ def _tab(
     if kind.service == SERVICE_GAS and coordinator.data.definition.unit != "kWh":
         template = template.replace("kWh", shown_unit(coordinator.data.definition.unit))
     views: list[dict[str, Any]] = dashboard_from(template, ids, details)["views"]
-    if kind.service == SERVICE_WATER:
-        views[0].update(_water_front(kind, texts))
+    if kind.service in NAMED_UTILITIES:
+        views[0].update(_named_front(kind, texts))
     currency = coordinator.data.definition.currency
     if currency != hass.config.currency:
         note = yaml.safe_load(texts[NOTES])["currency"]
@@ -429,9 +437,10 @@ def _card_views(coordinator: TariffCoordinator, example: str) -> list[dict[str, 
     ]
 
 
-def _water_front(kind: TabKind, texts: dict[Path, str]) -> dict[str, str]:
-    """The name, icon and path of the water tab, whose example is that of a utility of your own."""
-    title = yaml.safe_load(texts[NOTES])["water"]["title"]
+def _named_front(kind: TabKind, texts: dict[Path, str]) -> dict[str, str]:
+    """The name, icon and path of the water or heating tab, whose example is that of a utility
+    of your own."""
+    title = yaml.safe_load(texts[NOTES])[kind.service]["title"]
     return {"title": title, "icon": kind.icon, "path": kind.path}
 
 
@@ -439,8 +448,8 @@ def _gone_view(kind: TabKind, texts: dict[Path, str]) -> dict[str, Any]:
     """The tab of a tariff whose plan the store no longer offers: its name and what to do."""
     front = yaml.safe_load(texts[kind.template])["views"][0]
     note = yaml.safe_load(texts[NOTES])["gone"]
-    if kind.service == SERVICE_WATER:
-        front = {**front, **_water_front(kind, texts)}
+    if kind.service in NAMED_UTILITIES:
+        front = {**front, **_named_front(kind, texts)}
     return {
         **{key: front[key] for key in ("title", "path", "icon", "type", "max_columns")},
         "sections": [_full_width(note)],

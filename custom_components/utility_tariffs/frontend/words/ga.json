@@ -2,6 +2,7 @@
   "electricity": "Leictreachas",
   "gas": "Gás",
   "water": "Uisce",
+  "heating": "Téamh",
   "costing": "Costas ar {name}",
   "earning": "Tuilleamh ó {name}",
   "cost_at": "{from} go {to}, costas",

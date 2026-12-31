@@ -314,6 +314,38 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "options_heating": {
+        "title": "Din varmemåler og din regning",
+        "description": "Begge dele er valgfrie og kan ændres senere i indstillingerne. En måler er en energisensor, for eksempel i kWh, MWh eller GJ, der kun stiger, for eksempel din varmemålers total. Uden måler ser du kun priser.",
+        "data": {
+          "import_energy_entity": "Brugt varme",
+          "import_history": "Brugt varme, fra en historik uden sensor",
+          "history_start": "Start på historikken",
+          "bill_start_day": "Dag i måneden, hvor en regning starter",
+          "signed_up_on": "Tilmeldt den",
+          "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
+          "bill_months": "Måneder pr. regning",
+          "bill_start_month": "En måned, hvor en regning starter",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Nødvendig for regningen. En energisensor, der kun stiger. Aflæses hvert minut.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
+          "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
+          "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
+          "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
+          "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
+          "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
+          "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "reconfigure": {
         "title": "Vælg en tarif",
         "description": "Hvilken tarif skal følge en anden plan?",
@@ -532,7 +564,7 @@
     "abort": {
       "cannot_connect": "Tarifdatabasen kunne ikke læses. Tjek forbindelsen, og prøv igen.",
       "no_tariffs": "Denne leverandør har ingen plan med priser, der gælder i dag.",
-      "single_instance_allowed": "Utility Tariffs er allerede sat op. Åbn Konfigurer for at tilføje gas, vand eller el eller for at skifte plan.",
+      "single_instance_allowed": "Utility Tariffs er allerede sat op. Åbn Konfigurer for at tilføje gas, vand, varme eller el eller for at skifte plan.",
       "already_configured": "Denne plan er allerede sat op.",
       "reconfigure_successful": "Planen er ændret. Sensorerne beholder deres navne og historik.",
       "no_tariff": "Der følges endnu ingen tarif.",
@@ -1080,6 +1112,60 @@
       },
       "suggested_payment": {
         "name": "Foreslået månedlig betaling"
+      },
+      "heating_import_price": {
+        "name": "Varmepris"
+      },
+      "heating_import_band": {
+        "name": "Varme-takstniveau"
+      },
+      "heating_next_import_price": {
+        "name": "Næste varmepris"
+      },
+      "heating_previous_import_price": {
+        "name": "Forrige varmepris"
+      },
+      "heating_import_price_rating": {
+        "name": "Vurdering af varmeprisen"
+      },
+      "heating_lowest_import_price_today": {
+        "name": "Laveste varmepris i dag"
+      },
+      "heating_highest_import_price_today": {
+        "name": "Højeste varmepris i dag"
+      },
+      "heating_average_import_price_today": {
+        "name": "Gennemsnitlig varmepris i dag"
+      },
+      "heating_period_import": {
+        "name": "Brugt varme i denne regningsperiode"
+      },
+      "heating_import_band_price": {
+        "name": "Varmepris: {band}"
+      },
+      "heating_lowest_import_price_tomorrow": {
+        "name": "Laveste varmepris i morgen"
+      },
+      "heating_highest_import_price_tomorrow": {
+        "name": "Højeste varmepris i morgen"
+      },
+      "heating_average_import_price_tomorrow": {
+        "name": "Gennemsnitlig varmepris i morgen"
+      },
+      "heating_lowest_price_time_today": {
+        "name": "Tidspunkt for laveste varmepris i dag"
+      },
+      "heating_lowest_price_time_tomorrow": {
+        "name": "Tidspunkt for laveste varmepris i morgen"
+      },
+      "heating_highest_price_time_today": {
+        "name": "Tidspunkt for højeste varmepris i dag"
+      },
+      "heating_highest_price_time_tomorrow": {
+        "name": "Tidspunkt for højeste varmepris i morgen"
+      },
+      "heating_import_price_percent_of_highest": {
+        "name": "Varmepris som andel af dagens højeste"
       }
     },
     "binary_sensor": {
@@ -1150,9 +1236,11 @@
           "tariff_electricity": "Eltarif",
           "tariff_gas": "Gastarif",
           "tariff_water": "Vandtarif",
+          "tariff_heating": "Varmetarif",
           "meters": "Energimålere",
           "meters_gas": "Gasmåler",
           "meters_water": "Vandmåler",
+          "meters_heating": "Varmemåler",
           "battery": "Batteri",
           "payback": "Tilbagebetaling",
           "store": "Tarifdatabase",
@@ -1162,9 +1250,11 @@
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
+          "tariff_heating": "{heating_summary}",
           "meters": "{meters_summary}",
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
+          "meters_heating": "{meters_heating_summary}",
           "battery": "{battery_summary}",
           "payback": "{payback_summary}",
           "store": "{store_summary}",
@@ -1250,6 +1340,26 @@
         },
         "data_description": {
           "import_energy_entity": "Nødvendig for regningen. En sensor i m³ eller liter, der kun stiger. Aflæses hvert minut.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
+          "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
+          "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "meters_heating": {
+        "title": "Varmemåler",
+        "description": "En måler er en energisensor, for eksempel i kWh, MWh eller GJ, der kun stiger, for eksempel din varmemålers total. Lad den stå tom for kun at vise priser.",
+        "data": {
+          "import_energy_entity": "Brugt varme",
+          "import_history": "Brugt varme, fra en historik uden sensor",
+          "history_start": "Start på historikken",
+          "backfill_now": "Udfyld historik nu",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Nødvendig for regningen. En energisensor, der kun stiger. Aflæses hvert minut.",
           "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
           "history_start": "Valgfrit. Den første dag, der fyldes op fra dine målers statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
           "backfill_now": "Læser dine måleres statistik og udfylder de halve timer, hvor intet er bogført, fra historikkens start eller ellers det seneste år. Det sker, når du gemmer. Kræver importmåleren.",
@@ -1645,6 +1755,38 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "new_options_heating": {
+        "title": "Varmemåler og regning for den nye tarif",
+        "description": "Begge dele er valgfrie og kan ændres senere.",
+        "data": {
+          "import_energy_entity": "Brugt varme",
+          "import_history": "Brugt varme, fra en historik uden sensor",
+          "history_start": "Start på historikken",
+          "bill_start_day": "Dag i måneden, hvor en regning starter",
+          "signed_up_on": "Tilmeldt den",
+          "conditions": "Hvad du har eller gør",
+          "contract_ends_on": "Kontrakten slutter den",
+          "contract_reminder_days": "Mind mig om det så mange dage før",
+          "bill_months": "Måneder pr. regning",
+          "bill_start_month": "En måned, hvor en regning starter",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Nødvendig for regningen. En energisensor, der kun stiger. Aflæses hvert minut.",
+          "import_history": "Til et forsyningsselskab, hvis integration ikke laver en sensor, f.eks. Opower. Vælg denne eller sensoren, ikke begge. Regningen er lige så forsinket som selskabets tal.",
+          "history_start": "Valgfrit. Den første dag, der fyldes op fra målerens statistik, når planen starter. Lad feltet stå tomt for det seneste år.",
+          "bill_start_day": "1 til 28. Lad feltet stå tomt for at følge tariffen.",
+          "signed_up_on": "Dagen du tilmeldte dig denne tarif. En rabat med fast varighed slutter så lang tid efter. Lad feltet stå tomt, hvis du ikke har en sådan rabat.",
+          "conditions": "Vælg det, der passer på dig. En rabat, der kræver en af dem, for eksempel betaling med betalingsservice, gælder kun, når du vælger den.",
+          "contract_ends_on": "Den sidste dag i din kontrakt med denne leverandør, hvis den har en. En sensor viser den, og en reparation minder dig om den før.",
+          "contract_reminder_days": "1 til 180. Tag højde for leverandørens opsigelsesvarsel. 30, hvis feltet er tomt.",
+          "bill_months": "1, 2, 3, 4, 6 eller 12. Lad feltet stå tomt for at følge tariffen.",
+          "bill_start_month": "Kun for regninger på mere end en måned, så de passer til din leverandørs. For eksempel 2 ved en regning på to måneder, der starter i februar.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "plan_bills": {
         "title": "Regninger for denne tarif",
         "description": "Hvornår en regning starter, og hvor længe den løber, for den plan, du lige har valgt. Det står på din leverandørs regning. Er feltet tomt, gælder tarifens egne datoer.",
@@ -1758,7 +1900,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "duration": {
           "name": "Varighed",
@@ -1800,7 +1942,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "utility": {
           "name": "Utility name",
@@ -1858,7 +2000,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "utility": {
           "name": "Utility name",
@@ -1900,7 +2042,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "utility": {
           "name": "Utility name",
@@ -1930,7 +2072,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "utility": {
           "name": "Utility name",
@@ -1952,7 +2094,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "utility": {
           "name": "Utility name",
@@ -1994,7 +2136,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "utility": {
           "name": "Utility name",
@@ -2016,7 +2158,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "utility": {
           "name": "Utility name",
@@ -2034,7 +2176,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "start": {
           "name": "Start",
@@ -2060,7 +2202,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "utility": {
           "name": "Utility name",
@@ -2078,7 +2220,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "start": {
           "name": "Første dag",
@@ -2100,7 +2242,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "utility": {
           "name": "Utility name",
@@ -2126,7 +2268,7 @@
         },
         "service": {
           "name": "Tjeneste",
-          "description": "Hvilken tarif der skal bruges: el, gas eller vand. El, hvis intet er angivet."
+          "description": "Hvilken tarif der skal bruges: el, gas, vand eller varme. El, hvis intet er angivet."
         },
         "start": {
           "name": "Første dag",
@@ -2280,6 +2422,7 @@
         "electricity": "Strøm",
         "gas": "Gas",
         "water": "Vand",
+        "heating": "Varme",
         "custom": "Your own utility"
       }
     },

@@ -2,6 +2,7 @@
   "electricity": "Elektriciteit",
   "gas": "Gas",
   "water": "Water",
+  "heating": "Warmte",
   "costing": "{name} kost u",
   "earning": "{name} levert u op",
   "cost_at": "{from} tot {to} kostte u",

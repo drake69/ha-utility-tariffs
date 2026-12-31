@@ -236,6 +236,17 @@ on.
 
 A home cannot choose its water supplier, so water has no plan ranking or saving against other plans.
 
+## District heating
+
+**Heating** is offered at setup, and **Heating tariff** in Configure, where the store holds district
+heating plans for your home's country. Elsewhere, add your heat as a utility of your own, priced per
+kWh.
+
+Pick your heat supplier and then your network. The meter is an energy sensor, such as in kWh, MWh or
+GJ, that only rises. A home cannot choose its heat network, so heating has no plan ranking.
+
+Some published prices are the most a supplier may charge, and the plan's name says so.
+
 ## A gas meter that counts volume
 
 Gas prices are shown per kWh, also where your supplier charges by volume or per MJ. With the energy in 1 m³ filled in, the **Gas price per m³** sensor gives the price of a cubic metre too. If your gas meter counts m³, ft³ or CCF, choose it on the Gas

@@ -314,6 +314,38 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "options_heating": {
+        "title": "Do mhéadar teasa agus do bhille",
+        "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí sna roghanna. Is éard is méadar ann braiteoir fuinnimh, mar shampla i kWh, MWh nó GJ, nach dtéann ach i méid, mar shampla iomlán do mhéadair teasa. Gan méadar, ní fheiceann tú ach praghsanna.",
+        "data": {
+          "import_energy_entity": "Teas a úsáideadh",
+          "import_history": "Teas a úsáideadh, ó stair gan bhraiteoir",
+          "history_start": "Tús na staire",
+          "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "signed_up_on": "Chláraigh mé ar",
+          "conditions": "An rud atá agat nó a dhéanann tú",
+          "contract_ends_on": "Críochnaíonn an conradh ar",
+          "contract_reminder_days": "Cuir i gcuimhne dom é an méid seo laethanta roimhe",
+          "bill_months": "Míonna in aon bhille amháin",
+          "bill_start_month": "Mí inar thosaíonn bille",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Riachtanach don bhille. Braiteoir fuinnimh nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
+          "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
+          "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
+          "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
+          "contract_ends_on": "An lá deireanach de do chonradh leis an soláthraí seo, má tá ceann ann. Taispeánann braiteoir é agus cuireann deisiúchán i gcuimhne duit é roimhe.",
+          "contract_reminder_days": "1 go 180. Cuir san áireamh an fógra a iarrann do sholáthraí. 30 má fhágtar folamh é.",
+          "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
+          "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "reconfigure": {
         "title": "Roghnaigh taraif",
         "description": "Cén taraif ar chóir di plean difriúil a leanúint?",
@@ -532,7 +564,7 @@
     "abort": {
       "cannot_connect": "Níorbh fhéidir an stór taraifí a léamh. Seiceáil an nasc agus bain triail eile as.",
       "no_tariffs": "Níl aon phlean ag an soláthraí seo a bhfuil praghsanna i bhfeidhm inniu aige.",
-      "single_instance_allowed": "Tá Utility Tariffs socraithe cheana. Oscail Cumraigh chun gás, uisce nó leictreachas a chur leis, nó chun plean a athrú.",
+      "single_instance_allowed": "Tá Utility Tariffs socraithe cheana. Oscail Cumraigh chun gás, uisce, téamh nó leictreachas a chur leis, nó chun plean a athrú.",
       "already_configured": "Tá an plean seo socraithe cheana.",
       "reconfigure_successful": "Athraíodh an plean. Coimeádann na braiteoirí a n-ainmneacha agus a stair.",
       "no_tariff": "Níl taraif ar bith á leanúint go fóill.",
@@ -1080,6 +1112,60 @@
       },
       "suggested_payment": {
         "name": "Íocaíocht mhíosúil mholta"
+      },
+      "heating_import_price": {
+        "name": "Praghas teasa"
+      },
+      "heating_import_band": {
+        "name": "Banda ráta teasa"
+      },
+      "heating_next_import_price": {
+        "name": "An chéad phraghas teasa eile"
+      },
+      "heating_previous_import_price": {
+        "name": "An praghas teasa roimhe seo"
+      },
+      "heating_import_price_rating": {
+        "name": "Rátáil phraghas teasa"
+      },
+      "heating_lowest_import_price_today": {
+        "name": "An praghas teasa is ísle inniu"
+      },
+      "heating_highest_import_price_today": {
+        "name": "An praghas teasa is airde inniu"
+      },
+      "heating_average_import_price_today": {
+        "name": "Meanphraghas teasa inniu"
+      },
+      "heating_period_import": {
+        "name": "Teas a úsáideadh sa tréimhse billeála seo"
+      },
+      "heating_import_band_price": {
+        "name": "Praghas teasa: {band}"
+      },
+      "heating_lowest_import_price_tomorrow": {
+        "name": "An praghas teasa is ísle amárach"
+      },
+      "heating_highest_import_price_tomorrow": {
+        "name": "An praghas teasa is airde amárach"
+      },
+      "heating_average_import_price_tomorrow": {
+        "name": "Meanphraghas teasa amárach"
+      },
+      "heating_lowest_price_time_today": {
+        "name": "Am an phraghais teasa is ísle inniu"
+      },
+      "heating_lowest_price_time_tomorrow": {
+        "name": "Am an phraghais teasa is ísle amárach"
+      },
+      "heating_highest_price_time_today": {
+        "name": "Am an phraghais teasa is airde inniu"
+      },
+      "heating_highest_price_time_tomorrow": {
+        "name": "Am an phraghais teasa is airde amárach"
+      },
+      "heating_import_price_percent_of_highest": {
+        "name": "Praghas teasa mar sciar den ceann is airde inniu"
       }
     },
     "binary_sensor": {
@@ -1150,9 +1236,11 @@
           "tariff_electricity": "Taraif leictreachais",
           "tariff_gas": "Taraif gháis",
           "tariff_water": "Taraif uisce",
+          "tariff_heating": "Taraif téimh",
           "meters": "Méadair fuinnimh",
           "meters_gas": "Méadar gáis",
           "meters_water": "Méadar uisce",
+          "meters_heating": "Méadar teasa",
           "battery": "Baitéar",
           "payback": "Aisíoc",
           "store": "Stór taraifí",
@@ -1162,9 +1250,11 @@
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
+          "tariff_heating": "{heating_summary}",
           "meters": "{meters_summary}",
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
+          "meters_heating": "{meters_heating_summary}",
           "battery": "{battery_summary}",
           "payback": "{payback_summary}",
           "store": "{store_summary}",
@@ -1250,6 +1340,26 @@
         },
         "data_description": {
           "import_energy_entity": "Riachtanach don bhille. Braiteoir i m³ nó i lítir nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
+          "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
+          "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "meters_heating": {
+        "title": "Méadar teasa",
+        "description": "Is éard is méadar ann braiteoir fuinnimh, mar shampla i kWh, MWh nó GJ, nach dtéann ach i méid, mar shampla iomlán do mhéadair teasa. Fág folamh é chun praghsanna amháin a thaispeáint.",
+        "data": {
+          "import_energy_entity": "Teas a úsáideadh",
+          "import_history": "Teas a úsáideadh, ó stair gan bhraiteoir",
+          "history_start": "Tús na staire",
+          "backfill_now": "Líon an stair anois",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Riachtanach don bhille. Braiteoir fuinnimh nach dtéann ach i méid. Léitear gach nóiméad é.",
           "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
           "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí do mhéadar nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
           "backfill_now": "Léann sé staitisticí do mhéadar agus líonann sé na leathuaireanta nár cláraíodh tada dóibh, ó thús na staire nó ón mbliain seo caite ar shlí eile. Tarlaíonn sé nuair a shábhálann tú. Teastaíonn an méadar allmhairiúcháin.",
@@ -1645,6 +1755,38 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "new_options_heating": {
+        "title": "Méadar teasa agus bille don taraif nua",
+        "description": "Tá an dá rud roghnach agus is féidir iad a athrú níos déanaí.",
+        "data": {
+          "import_energy_entity": "Teas a úsáideadh",
+          "import_history": "Teas a úsáideadh, ó stair gan bhraiteoir",
+          "history_start": "Tús na staire",
+          "bill_start_day": "Lá den mhí a thosaíonn bille",
+          "signed_up_on": "Chláraigh mé ar",
+          "conditions": "An rud atá agat nó a dhéanann tú",
+          "contract_ends_on": "Críochnaíonn an conradh ar",
+          "contract_reminder_days": "Cuir i gcuimhne dom é an méid seo laethanta roimhe",
+          "bill_months": "Míonna in aon bhille amháin",
+          "bill_start_month": "Mí inar thosaíonn bille",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Riachtanach don bhille. Braiteoir fuinnimh nach dtéann ach i méid. Léitear gach nóiméad é.",
+          "import_history": "Do sholáthraí nach ndéanann a chomhtháthú braiteoir, mar shampla Opower. Roghnaigh é seo nó an braiteoir, ní iad araon. Bíonn an bille chomh déanach le figiúirí an tsoláthraí.",
+          "history_start": "Roghnach. An chéad lá le líonadh ó staitisticí an mhéadair nuair a thosaíonn an plean. Fág folamh don bhliain seo caite.",
+          "bill_start_day": "1 go 28. Fág folamh chun an taraif a leanúint.",
+          "signed_up_on": "An lá a chláraigh tú leis an tarastiúil seo. Críochnaíonn lascaine a mhaireann tréimhse shocraithe an fhad sin ina dhiaidh. Fág folamh é mura bhfuil lascaine den sórt sin agat.",
+          "conditions": "Roghnaigh gach rud atá fíor fút. Ní chuirtear lascaine a bhfuil ceann acu ag teastáil uaithi, mar íoc trí dhochar díreach, i bhfeidhm ach nuair a roghnaíonn tú é.",
+          "contract_ends_on": "An lá deireanach de do chonradh leis an soláthraí seo, má tá ceann ann. Taispeánann braiteoir é agus cuireann deisiúchán i gcuimhne duit é roimhe.",
+          "contract_reminder_days": "1 go 180. Cuir san áireamh an fógra a iarrann do sholáthraí. 30 má fhágtar folamh é.",
+          "bill_months": "1, 2, 3, 4, 6 nó 12. Fág folamh chun an taraif a leanúint.",
+          "bill_start_month": "Do billí níos faide ná mí amháin, ionas go mbeidh siad ag teacht le billí do sholáthraí. Mar shampla, 2 le bille dhá mhí a thosaíonn i bhfeabhra.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "plan_bills": {
         "title": "Billí don taraif seo",
         "description": "Cathain a thosaíonn bille agus cé chomh fada a mhaireann sé, don phlean a roghnaigh tú díreach. Tá siad ar bhille do sholáthraí. Má fhágtar folamh é, baineann dátaí na taraife féin.",
@@ -1758,7 +1900,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "duration": {
           "name": "Fad",
@@ -1800,7 +1942,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "utility": {
           "name": "Utility name",
@@ -1858,7 +2000,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "utility": {
           "name": "Utility name",
@@ -1900,7 +2042,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "utility": {
           "name": "Utility name",
@@ -1930,7 +2072,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "utility": {
           "name": "Utility name",
@@ -1952,7 +2094,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "utility": {
           "name": "Utility name",
@@ -1994,7 +2136,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "utility": {
           "name": "Utility name",
@@ -2016,7 +2158,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "utility": {
           "name": "Utility name",
@@ -2034,7 +2176,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "start": {
           "name": "Tús",
@@ -2060,7 +2202,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "utility": {
           "name": "Utility name",
@@ -2078,7 +2220,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "start": {
           "name": "An chéad lá",
@@ -2100,7 +2242,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "utility": {
           "name": "Utility name",
@@ -2126,7 +2268,7 @@
         },
         "service": {
           "name": "Seirbhís",
-          "description": "Cén taraif atá le húsáid: leictreachas, gás nó uisce. Leictreachas mura sonraítear."
+          "description": "Cén taraif atá le húsáid: leictreachas, gás, uisce nó téamh. Leictreachas mura sonraítear."
         },
         "start": {
           "name": "An chéad lá",
@@ -2280,6 +2422,7 @@
         "electricity": "Leictreachas",
         "gas": "Gás",
         "water": "Uisce",
+        "heating": "Téamh",
         "custom": "Your own utility"
       }
     },

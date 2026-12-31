@@ -34,6 +34,7 @@ from .const import (
     DOMAIN,
     SERVICE_CUSTOM,
     SERVICE_ELECTRICITY,
+    SERVICE_HEATING,
     SERVICE_WATER,
 )
 from .coordinator import TariffConfigEntry, TariffCoordinator, TariffData
@@ -412,7 +413,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
             LastBillSensor(coordinator),
         ])
         async_setup_year_sensors(coordinator, add)
-        if coordinator.service in (SERVICE_CUSTOM, SERVICE_WATER):
+        if coordinator.service in (SERVICE_CUSTOM, SERVICE_WATER, SERVICE_HEATING):
             return  # the rest compares store plans, or reads the meter as power
         if coordinator.service == SERVICE_ELECTRICITY:
             async_setup_device_sensors(coordinator, add)

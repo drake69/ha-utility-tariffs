@@ -2,6 +2,7 @@
   "electricity": "Energia elektryczna",
   "gas": "Gaz",
   "water": "Woda",
+  "heating": "Ogrzewanie",
   "costing": "{name}: koszt",
   "earning": "{name}: zysk",
   "cost_at": "{from}–{to}: koszt",

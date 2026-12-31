@@ -2,6 +2,7 @@
   "electricity": "El",
   "gas": "Gas",
   "water": "Vand",
+  "heating": "Varme",
   "costing": "{name} koster dig",
   "earning": "{name} giver dig",
   "cost_at": "{from} til {to} kostede dig",

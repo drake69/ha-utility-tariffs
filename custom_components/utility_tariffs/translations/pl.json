@@ -314,6 +314,38 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "options_heating": {
+        "title": "Twój ciepłomierz i rachunek",
+        "description": "Oba pola są opcjonalne i można je zmienić później w opcjach. Licznik to czujnik energii, na przykład w kWh, MWh lub GJ, którego wartość tylko rośnie, na przykład suma z ciepłomierza. Bez licznika zobaczysz tylko ceny.",
+        "data": {
+          "import_energy_entity": "Zużyte ciepło",
+          "import_history": "Zużyte ciepło, z historii bez czujnika",
+          "history_start": "Początek historii",
+          "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
+          "signed_up_on": "Data podpisania umowy",
+          "conditions": "Co masz lub robisz",
+          "contract_ends_on": "Umowa kończy się",
+          "contract_reminder_days": "Przypomnij tyle dni wcześniej",
+          "bill_months": "Liczba miesięcy w jednym rachunku",
+          "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Potrzebne do rachunku. Czujnik energii, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
+          "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
+          "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
+          "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
+          "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "contract_ends_on": "Ostatni dzień umowy z tym dostawcą, jeśli jest zawarta na czas określony. Pokazuje go czujnik, a naprawa przypomina o nim wcześniej.",
+          "contract_reminder_days": "Od 1 do 180. Uwzględnij okres wypowiedzenia u dostawcy. 30, gdy pole jest puste.",
+          "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
+          "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "reconfigure": {
         "title": "Wybierz taryfę",
         "description": "Która taryfa ma przejść na inny plan?",
@@ -532,7 +564,7 @@
     "abort": {
       "cannot_connect": "Nie udało się odczytać magazynu taryf. Sprawdź połączenie i spróbuj ponownie.",
       "no_tariffs": "Ten dostawca nie ma planu z cenami obowiązującymi dzisiaj.",
-      "single_instance_allowed": "Utility Tariffs jest już skonfigurowane. Otwórz Konfiguruj, aby dodać gaz, wodę lub energię elektryczną albo zmienić plan.",
+      "single_instance_allowed": "Utility Tariffs jest już skonfigurowane. Otwórz Konfiguruj, aby dodać gaz, wodę, ogrzewanie lub energię elektryczną albo zmienić plan.",
       "already_configured": "Ten plan jest już skonfigurowany.",
       "reconfigure_successful": "Plan został zmieniony. Czujniki zachowują nazwy i historię.",
       "no_tariff": "Żadna taryfa nie jest jeszcze śledzona.",
@@ -1080,6 +1112,60 @@
       },
       "suggested_payment": {
         "name": "Sugerowana miesięczna wpłata"
+      },
+      "heating_import_price": {
+        "name": "Cena ciepła"
+      },
+      "heating_import_band": {
+        "name": "Przedział stawki ciepła"
+      },
+      "heating_next_import_price": {
+        "name": "Następna cena ciepła"
+      },
+      "heating_previous_import_price": {
+        "name": "Poprzednia cena ciepła"
+      },
+      "heating_import_price_rating": {
+        "name": "Ocena ceny ciepła"
+      },
+      "heating_lowest_import_price_today": {
+        "name": "Najniższa cena ciepła dzisiaj"
+      },
+      "heating_highest_import_price_today": {
+        "name": "Najwyższa cena ciepła dzisiaj"
+      },
+      "heating_average_import_price_today": {
+        "name": "Średnia cena ciepła dzisiaj"
+      },
+      "heating_period_import": {
+        "name": "Ciepło zużyte w tym okresie rozliczeniowym"
+      },
+      "heating_import_band_price": {
+        "name": "Cena ciepła: {band}"
+      },
+      "heating_lowest_import_price_tomorrow": {
+        "name": "Najniższa cena ciepła jutro"
+      },
+      "heating_highest_import_price_tomorrow": {
+        "name": "Najwyższa cena ciepła jutro"
+      },
+      "heating_average_import_price_tomorrow": {
+        "name": "Średnia cena ciepła jutro"
+      },
+      "heating_lowest_price_time_today": {
+        "name": "Godzina najniższej ceny ciepła dzisiaj"
+      },
+      "heating_lowest_price_time_tomorrow": {
+        "name": "Godzina najniższej ceny ciepła jutro"
+      },
+      "heating_highest_price_time_today": {
+        "name": "Godzina najwyższej ceny ciepła dzisiaj"
+      },
+      "heating_highest_price_time_tomorrow": {
+        "name": "Godzina najwyższej ceny ciepła jutro"
+      },
+      "heating_import_price_percent_of_highest": {
+        "name": "Cena ciepła jako udział dzisiejszej najwyższej"
       }
     },
     "binary_sensor": {
@@ -1150,9 +1236,11 @@
           "tariff_electricity": "Taryfa energii elektrycznej",
           "tariff_gas": "Taryfa gazowa",
           "tariff_water": "Taryfa za wodę",
+          "tariff_heating": "Taryfa za ciepło",
           "meters": "Liczniki energii",
           "meters_gas": "Licznik gazu",
           "meters_water": "Wodomierz",
+          "meters_heating": "Ciepłomierz",
           "battery": "Akumulator",
           "payback": "Zwrot kosztów",
           "store": "Magazyn taryf",
@@ -1162,9 +1250,11 @@
           "tariff_electricity": "{electricity_summary}",
           "tariff_gas": "{gas_summary}",
           "tariff_water": "{water_summary}",
+          "tariff_heating": "{heating_summary}",
           "meters": "{meters_summary}",
           "meters_gas": "{meters_gas_summary}",
           "meters_water": "{meters_water_summary}",
+          "meters_heating": "{meters_heating_summary}",
           "battery": "{battery_summary}",
           "payback": "{payback_summary}",
           "store": "{store_summary}",
@@ -1250,6 +1340,26 @@
         },
         "data_description": {
           "import_energy_entity": "Potrzebne do rachunku. Czujnik w m³ lub litrach, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
+          "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
+          "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
+      "meters_heating": {
+        "title": "Ciepłomierz",
+        "description": "Licznik to czujnik energii, na przykład w kWh, MWh lub GJ, którego wartość tylko rośnie, na przykład suma z ciepłomierza. Zostaw puste, aby zobaczyć tylko ceny.",
+        "data": {
+          "import_energy_entity": "Zużyte ciepło",
+          "import_history": "Zużyte ciepło, z historii bez czujnika",
+          "history_start": "Początek historii",
+          "backfill_now": "Uzupełnij historię teraz",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Potrzebne do rachunku. Czujnik energii, którego wartość tylko rośnie. Odczyt co minutę.",
           "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
           "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk liczników po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
           "backfill_now": "Odczytuje statystyki liczników i uzupełnia półgodziny, dla których nic nie zaksięgowano, od początku historii lub, jeśli go nie ma, z ostatniego roku. Dzieje się to po zapisaniu. Wymaga licznika poboru.",
@@ -1645,6 +1755,38 @@
           "typical_per": "The span the typical use is for."
         }
       },
+      "new_options_heating": {
+        "title": "Ciepłomierz i rachunek dla nowej taryfy",
+        "description": "Oba pola są opcjonalne i można je zmienić później.",
+        "data": {
+          "import_energy_entity": "Zużyte ciepło",
+          "import_history": "Zużyte ciepło, z historii bez czujnika",
+          "history_start": "Początek historii",
+          "bill_start_day": "Dzień miesiąca, w którym zaczyna się rachunek",
+          "signed_up_on": "Data podpisania umowy",
+          "conditions": "Co masz lub robisz",
+          "contract_ends_on": "Umowa kończy się",
+          "contract_reminder_days": "Przypomnij tyle dni wcześniej",
+          "bill_months": "Liczba miesięcy w jednym rachunku",
+          "bill_start_month": "Miesiąc, w którym zaczyna się rachunek",
+          "typical_amount": "Typical use",
+          "typical_per": "Typical use is for each"
+        },
+        "data_description": {
+          "import_energy_entity": "Potrzebne do rachunku. Czujnik energii, którego wartość tylko rośnie. Odczyt co minutę.",
+          "import_history": "Dla dostawcy, którego integracja nie tworzy czujnika, np. Opower. Wybierz to albo czujnik, nie oba. Rachunek jest tak opóźniony, jak dane dostawcy.",
+          "history_start": "Opcjonalnie. Pierwszy dzień uzupełniany ze statystyk licznika po rozpoczęciu planu. Zostaw puste, aby objąć ostatni rok.",
+          "bill_start_day": "Od 1 do 28. Zostaw puste, aby zgodnie z taryfą.",
+          "signed_up_on": "Dzień, w którym podpisano umowę na tę taryfę. Rabat obowiązujący przez określony czas kończy się po tylu miesiącach od tego dnia. Zostaw puste, jeśli nie masz takiego rabatu.",
+          "conditions": "Zaznacz wszystko, co Cię dotyczy. Rabat, który tego wymaga, na przykład płatność poleceniem zapłaty, jest liczony tylko wtedy, gdy to zaznaczysz.",
+          "contract_ends_on": "Ostatni dzień umowy z tym dostawcą, jeśli jest zawarta na czas określony. Pokazuje go czujnik, a naprawa przypomina o nim wcześniej.",
+          "contract_reminder_days": "Od 1 do 180. Uwzględnij okres wypowiedzenia u dostawcy. 30, gdy pole jest puste.",
+          "bill_months": "1, 2, 3, 4, 6 lub 12. Zostaw puste, aby zgodnie z taryfą.",
+          "bill_start_month": "Tylko dla rachunków dłuższych niż miesiąc, aby zgadzały się z rachunkami dostawcy. Na przykład 2 przy rachunku dwumiesięcznym zaczynającym się w lutym.",
+          "typical_amount": "Optional. Used for an estimated bill when there is no meter.",
+          "typical_per": "The span the typical use is for."
+        }
+      },
       "plan_bills": {
         "title": "Rachunki dla tej taryfy",
         "description": "Kiedy zaczyna się rachunek i jak długo trwa, dla właśnie wybranego planu. Te informacje są na rachunku od dostawcy. Gdy puste, obowiązują daty z taryfy.",
@@ -1758,7 +1900,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "duration": {
           "name": "Czas trwania",
@@ -1800,7 +1942,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "utility": {
           "name": "Utility name",
@@ -1858,7 +2000,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "utility": {
           "name": "Utility name",
@@ -1900,7 +2042,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "utility": {
           "name": "Utility name",
@@ -1930,7 +2072,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "utility": {
           "name": "Utility name",
@@ -1952,7 +2094,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "utility": {
           "name": "Utility name",
@@ -1994,7 +2136,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "utility": {
           "name": "Utility name",
@@ -2016,7 +2158,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "utility": {
           "name": "Utility name",
@@ -2034,7 +2176,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "start": {
           "name": "Początek",
@@ -2060,7 +2202,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "utility": {
           "name": "Utility name",
@@ -2078,7 +2220,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "start": {
           "name": "Pierwszy dzień",
@@ -2100,7 +2242,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "utility": {
           "name": "Utility name",
@@ -2126,7 +2268,7 @@
         },
         "service": {
           "name": "Usługa",
-          "description": "Której taryfy użyć: energii elektrycznej, gazu czy wody. Domyślnie energii elektrycznej."
+          "description": "Której taryfy użyć: energii elektrycznej, gazu, wody czy ogrzewania. Domyślnie energii elektrycznej."
         },
         "start": {
           "name": "Pierwszy dzień",
@@ -2280,6 +2422,7 @@
         "electricity": "Energia elektryczna",
         "gas": "Gaz",
         "water": "Woda",
+        "heating": "Ogrzewanie",
         "custom": "Your own utility"
       }
     },
