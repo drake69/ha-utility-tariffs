@@ -530,7 +530,6 @@
   "dates_total": "Iomlán an bhille, más mian leat é a chur i gcomparáid",
   "dates_save": "Sábháil",
   "dates_back": "Fill ar an meastachán",
-  "go_back": "Ar ais",
   "dates_preview": "{span}, {n} lá. De réir do mhéadair is {amount} é.",
   "dates_part": "{span}, {n} lá. Níor thaifead do mhéadar ach {share} de, mar sin níl aon iomlán le cur i gcomparáid.",
   "billed_more": "Tá do bhille {amount} níos mó ná mar a deir do mhéadar ({percent}).",
