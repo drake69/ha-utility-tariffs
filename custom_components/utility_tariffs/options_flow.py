@@ -73,6 +73,7 @@ from .const import (
     CONF_MANUAL,
     CONF_MAX_METER_KW,
     CONF_PAST_PLANS,
+    CONF_PEAK_METER,
     CONF_PRESSURE_FACTOR,
     CONF_REFRESH_NOW,
     CONF_SERVICE,
@@ -118,6 +119,8 @@ from .options_summary import (
     tariff_line,
     windows_line,
 )
+from .peak import averages_months
+from .peak_meter import known_peak_sensor
 from .plan_memory import plans_to_remember
 from .plan_steps import PLAN_KEYS, PlanSteps, _schema, entry_data
 from .rates_day import RatesDaySteps, prices_differ
@@ -529,17 +532,34 @@ class TariffOptionsFlow(PlanSteps, RatesDaySteps, OptionsFlow):
     ) -> ConfigFlowResult:
         self._service = SERVICE_ELECTRICITY
         options = self._options_of(SERVICE_ELECTRICITY)
-        keys = (*_METER_KEYS, CONF_MAX_METER_KW)
+        extra = self._peak_field(options)
+        keys = (*_METER_KEYS, CONF_MAX_METER_KW, *map(str, extra))
         if user_input is not None:
             user_input, errors = await join_history(
                 self.hass, user_input, SERVICE_ELECTRICITY, "kWh"
             )
             if errors:
-                return self._meters_again("meters", _meter_page_fields(user_input), errors)
+                fields = {**_meter_page_fields(user_input), **self._peak_field(user_input)}
+                return self._meters_again("meters", fields, errors)
             if clash := reused_meter({**options, **_answers(user_input, _METER_KEYS)}):
                 options = {**options, **_answers(user_input, keys)}
-                return self._meter_clash("meters", _meter_page_fields(options), clash)
-        return await self._meters_page("meters", _meter_page_fields(options), keys, user_input)
+                fields = {**_meter_page_fields(options), **self._peak_field(options)}
+                return self._meter_clash("meters", fields, clash)
+        fields = {**_meter_page_fields(options), **extra}
+        return await self._meters_page("meters", fields, keys, user_input)
+
+    def _peak_field(self, options: dict[str, Any]) -> dict[Any, Any]:
+        """The meter's own monthly peak, on a plan that charges for the average of months. One
+        chosen for an earlier plan stays on the page, so that it can be cleared."""
+        chosen = options.get(CONF_PEAK_METER) or self._options_of(SERVICE_ELECTRICITY).get(
+            CONF_PEAK_METER
+        )
+        if not chosen and not any(map(averages_months, self.config_entry.runtime_data.values())):
+            return {}
+        shown = {CONF_PEAK_METER: options.get(CONF_PEAK_METER) or known_peak_sensor(self.hass)}
+        return {_suggest(CONF_PEAK_METER, shown): EntitySelector(
+            EntitySelectorConfig(domain="sensor", device_class="power")
+        )}
 
     def _meters_again(
         self, step_id: str, fields: dict[Any, Any], errors: dict[str, str]

@@ -129,6 +129,7 @@ MIN_HIGH_PERCENTILE = 51
 CONF_PEAK_LIMIT = "peak_limit_kw"  # a peak up to this raises no warning
 DEFAULT_PEAK_LIMIT = 0
 MAX_PEAK_LIMIT = 100
+CONF_PEAK_METER = "peak_meter_entity"  # the meter's own peak of the month so far
 
 # What one price of own gas or water rates is for, "kWh" or "m3".
 CONF_QUANTITY_UNIT = "quantity_unit"

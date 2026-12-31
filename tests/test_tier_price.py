@@ -12,13 +12,17 @@ from homeassistant.core import HomeAssistant
 from utility_tariffs_lib.tariffstore import AsyncMemoryCache, AsyncStore, folder_reader
 
 from custom_components.utility_tariffs import coordinator, plan_steps
-from custom_components.utility_tariffs.const import CONF_BILL_START_DAY, CONF_IMPORT_ENERGY
+from custom_components.utility_tariffs.const import (
+    CONF_BILL_START_DAY,
+    CONF_IMPORT_ENERGY,
+    CONF_KWH_PER_M3,
+)
 from custom_components.utility_tariffs.diagnostics import async_get_config_entry_diagnostics
 from custom_components.utility_tariffs.helper.store_access import TariffStoreAccess
 from tests.helpers import async_reader
 from tests.support.building import build_store
 from tests.support.fixtures import flat, write_store
-from tests.support.fuel import DATA, NOON, coordinator_of, setup_fuel, state_of
+from tests.support.fuel import DATA, GAS, NOON, coordinator_of, setup_fuel, state_of
 from tests.support.meters import METER, book_import, set_meter
 
 FLAT = {**DATA, "tariff": "flat", "area": "all"}
@@ -41,8 +45,11 @@ def follow(
 ) -> Follow:
     """Follow the one plan of a store, which has a tier table unless *tiers* is false."""
 
-    async def go(options: dict[str, Any] | None = None, *, tiers: bool = True) -> Any:
-        doc = flat("0.1", **({"bill": TIERS} if tiers else {}))
+    async def go(
+        options: dict[str, Any] | None = None, *, tiers: bool = True, gas: bool = False,
+    ) -> Any:
+        fuel = {"service": "gas"} if gas else {}
+        doc = flat("0.1", **({"bill": TIERS} if tiers else {}), **fuel)
         folder = write_store(tmp_path, {"p/flat/1.json": doc})
         build_store(folder)
         store = AsyncStore(async_reader(folder_reader(folder)), AsyncMemoryCache())
@@ -50,8 +57,8 @@ def follow(
         for module in (plan_steps, coordinator):
             monkeypatch.setattr(module, "store_access", lambda _h, _s="electricity": access)
         set_meter(hass, METER, 100)
-        entry = await setup_fuel(hass, FLAT, options)
-        return coordinator_of(entry)
+        entry = await setup_fuel(hass, GAS if gas else FLAT, options)
+        return coordinator_of(entry, "gas" if gas else "electricity")
 
     freezer.move_to(NOON)
     return go
@@ -75,6 +82,16 @@ async def test_the_price_steps_up_once_the_bill_period_passes_the_limit(
     book_import(followed.accountant, 2, hour=10)
     await _refresh(hass, followed)
     assert float(state_of(hass, "import_price")) == pytest.approx(0.19)
+
+
+async def test_the_price_of_a_cubic_metre_of_gas_steps_with_it(
+    hass: HomeAssistant, follow: Follow
+) -> None:
+    followed = await follow({CONF_IMPORT_ENERGY: METER, CONF_KWH_PER_M3: 10.0}, gas=True)
+    book_import(followed.accountant, 1001, hour=9)
+    await _refresh(hass, followed)
+    state = hass.states.get("sensor.gas_tariff_gas_price_per_m3")
+    assert state is not None and float(state.state) == pytest.approx(1.9)
 
 
 async def test_energy_of_the_bill_period_before_does_not_count(

@@ -67,11 +67,11 @@ def period_rules(options: Mapping[str, Any], is_holiday: Callable[[date], bool])
 
 
 def plan_rules(options: Mapping[str, Any], data: TariffData) -> PeriodRules:
-    """The saved bill dates, with the plan's holidays, the published prices held for it and
-    the hours its supplier announced at another price."""
+    """The saved bill dates, with the plan's holidays, the published prices held for it, the
+    monthly peaks the meter measured and the hours its supplier announced at another price."""
     return replace(
         period_rules(options, data.is_holiday), series=data.series,
-        one_offs=windows_of(options, data.part),
+        month_peaks=data.month_peaks, one_offs=windows_of(options, data.part),
     )
 
 
