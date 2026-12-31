@@ -159,6 +159,7 @@ const states = {
 };
 const bill = (start, end, total, sold, without) => ({
   start, end, confirmed: false, billed: null, difference: null, difference_percent: null, days: 30, whole: true, coverage: 1, total, sold, without, kwh: 200, plan: "A plan", price_changed: false,
+  why: end > "2026-10" ? { use: -20, price: 5, days: 3, sold: -80, fixed: 1, peak: 2 } : {},
   lines: [{ line: "tier_1", paid: total + sold - 20, kind: "tiered_energy", kwh: 200, days: null }, { line: "Standing", paid: 20, kind: "per_day", kwh: null, days: 30 }, { line: "Export", paid: -sold, kind: "export_credit", kwh: 50, days: null }],
 });
 const range = (bills, cheapest) => ({
@@ -583,6 +584,11 @@ def test_the_bills_page_shows_each_line_and_what_selling_paid(card_run: dict[str
     assert "Levy" not in page["body"]  # a line that is nothing all through is left out
     assert "Bill by bill" in page["body"]
     assert "Selling paid you" in page["body"]
+
+
+def test_an_earlier_bill_says_why_it_changed_the_biggest_first(card_run: dict[str, Any]) -> None:
+    body = card_run["dates"]["shown"]["en"]["list"]["body"]
+    assert "Why it changed Selling paid you more −€80.00 You used less each day −€20.00" in body
 
 
 def test_the_plan_page_compares_over_the_range_chosen(card_run: dict[str, Any]) -> None:

@@ -50,6 +50,7 @@ Object.assign(WORDS.en, {
   bill_lead: "This bill is heading for", bill_lead_so: "This bill so far", less_than_last: "{amount} less than your last bill", more_than_last: "{amount} more than your last bill", day_of: "Day {day} of {days}", so_far_label: "So far",
   step_line: "Price step {n}", this_lines: "This bill, line by line", bill_for: "Bill for {span}", line: "Line", used_head: "Used", cost: "Cost", heading_head: "Heading for", last_head: "Last bill", bill_to_head: "Bill to {day}",
   bill_before: "The bill before", bill_next: "The next bill", days_note: "{n} days, {amount} a day.", first_held: "This is the first bill held.", more_than: "{amount} more than the bill before.", less_than: "{amount} less than the bill before.",
+  why_title: "Why it changed", why_days: "{n} days, not {was}", why_use_up: "You used more each day", why_use_down: "You used less each day", why_price_up: "Each {unit} cost more", why_price_down: "Each {unit} cost less", why_fixed: "Standing charges", why_peak: "Your highest power", why_sold_less: "Selling paid you less", why_sold_more: "Selling paid you more",
   part_note: "Only {share} of this bill was recorded, so it is less than the real bill.", changed_note: "The prices changed inside this bill, so each day is priced at the rates of that day.", plan_then: "On {plan}.",
   day_title: "This bill, day by day", day_title_old: "Day by day, {span}", day_blue: "Blue is what each day cost.", day_both: "Blue is what each day cost, green is what selling paid you, {amount} in all.", day_most: "The dearest day was {day}, {amount}.", day_ahead: "Paler days are still to come, at the pace so far.",
   day_cost: "{day}: {amount}", day_sold: ", less {amount} for selling", day_pace: " at the pace so far", day_line: "{name}, {amount} a day before selling", day_line_plain: "{name}, {amount} a day", days_read: "Reading the days of this bill", no_days: "No day of this bill was recorded.",
@@ -702,6 +703,19 @@ const waitNote = (view, count) => (count > 0 ? `<p class="note warn">${view.text
 
 const partNote = (view, bill) => (bill.whole ? "" : `<p class="note warn">${view.text("part_note", { share: `${Math.round(bill.coverage * 100)}%` })}</p>`);
 
+/* What moved the total from the bill before, the biggest first. */
+function whyRows(view, bill, before) {
+  const names = {
+    days: () => view.say("why_days", { n: bill.days, was: before.days }),
+    use: (v) => view.say(v > 0 ? "why_use_up" : "why_use_down"),
+    price: (v) => view.say(v > 0 ? "why_price_up" : "why_price_down", { unit: view.unit }),
+    fixed: () => view.say("why_fixed"), peak: () => view.say("why_peak"),
+    sold: (v) => view.say(v > 0 ? "why_sold_less" : "why_sold_more"),
+  };
+  const found = Object.entries(bill.why ?? {}).filter(([name]) => names[name]).sort(([, a], [, b]) => Math.abs(b) - Math.abs(a));
+  return found.length ? `<h3>${view.text("why_title")}</h3>${rowsOf(found.map(([name, v]) => [names[name](v), "", view.signed(v)]))}` : "";
+}
+
 function oldBillCard(view, bill) {
   const { voice } = view, before = view.bills[view.bills.indexOf(bill) - 1] ?? null, was = Object.fromEntries((before?.lines ?? []).map((line) => [line.line, line.paid]));
   const used = (line) => (line.kwh !== null ? voice.amount(line.kwh, view.unit) : line.days !== null ? view.say("days", { n: line.days }) : "");
@@ -712,7 +726,7 @@ function oldBillCard(view, bill) {
   const gap = before && before.whole && bill.whole ? bill.total - before.total : null;
   const day = `${view.say("days_note", { n: bill.days, amount: voice.money(bill.total / Math.max(bill.days, 1)) })} ${!before ? view.say("first_held") : gap === null || near(gap) ? "" : view.say(gap > 0 ? "more_than" : "less_than", { amount: voice.money(Math.abs(gap)) })}`;
   const plan = bill.plan && bill.plan !== view.tile.title ? view.note("plan_then", { plan: bill.plan }) : "";
-  return card(view.say("bill_for", { span: view.span(bill.start, bill.end) }), `<p class="note">${esc(day)}</p>${billedNote(view, bill)}${partNote(view, bill)}${waitNote(view, bill.waiting)}${table(view.say("bill_for", { span: view.span(bill.start, bill.end) }), heads, rows, [view.say("total"), voice.amount(bill.kwh, view.unit), voice.money(bill.total), before && voice.money(before.total)].filter((cell) => cell !== null))}${bill.price_changed ? view.note("changed_note") : ""}${plan}`, { aside: stepper(view) });
+  return card(view.say("bill_for", { span: view.span(bill.start, bill.end) }), `<p class="note">${esc(day)}</p>${billedNote(view, bill)}${partNote(view, bill)}${waitNote(view, bill.waiting)}${whyRows(view, bill, before)}${table(view.say("bill_for", { span: view.span(bill.start, bill.end) }), heads, rows, [view.say("total"), voice.amount(bill.kwh, view.unit), voice.money(bill.total), before && voice.money(before.total)].filter((cell) => cell !== null))}${bill.price_changed ? view.note("changed_note") : ""}${plan}`, { aside: stepper(view) });
 }
 
 /* ---- The dates of each bill ---- */
