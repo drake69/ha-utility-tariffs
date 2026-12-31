@@ -62,7 +62,7 @@ Object.assign(WORDS.en, {
   your_plan: "Your plan", cheapest_plan: "Cheapest plan", next_plan: "Next cheapest", saving: "Saving", your_plan_named: "Your plan, {plan}",
   span_1: "your last bill", span_n: "your last {n} bills", over_1: "Last bill", over_n: "{n} bills", over_year: "1 year", compare_over: "Compare over", ranks_title: "Your last bill on other plans", ranks_title_n: "Your last {n} bills on other plans",
   flips: "The cheapest plan depends on how far back you look: {first} on your last bill, {last} over {n} bills. A longer range evens out summer and winter.", same_best: "The same plan is cheapest over every range held.", more_later: "Longer ranges open as more whole bills are held.", range_needs: "“Needs you” uses the range you pick here, and starts on the longest one held.",
-  ranks_note: "Past use at today’s prices, not a forecast. Check a plan’s terms before you switch.", no_ranks: "Plans are compared once a whole bill of energy is recorded.", switch_title: "What if you switched", switch_note: "{span} on {plan}, line by line.", yours_head: "Yours", other_head: "Theirs", same: "Same",
+  ranks_note: "Past use at today’s prices, not a forecast. Check a plan’s terms before you switch.", no_ranks: "Plans are compared once a whole bill of energy is recorded.", ranks_soon: "Working out what your bills would cost on every plan. It can take a few minutes, and appears here by itself.", switch_title: "What if you switched", switch_note: "{span} on {plan}, line by line.", yours_head: "Yours", other_head: "Theirs", same: "Same",
   ways_title: "Ways to pay less", ways_none: "The last {n} days show no saving to make.", ways_sum: "Together worth up to {amount} a month. From the last {n} days, at today’s prices.", a_month: "a month",
   way_battery_empty: "Keep the battery for the dear hours", way_battery_empty_note: "It ran out around {time} on {days} of {of} days, about {kwh} kWh short each time.", way_filled: "It had been full on {n} of those days.",
   way_always_on: "Trim what is always on", way_always_on_note: "The home rarely drops below {watts} W. Every {per} W less saves this much.",
@@ -111,7 +111,8 @@ const boards = {
 
   async refresh(hass, key, force = false) {
     const now = Date.now();
-    if (!force && now - (this.asked[key] ?? 0) < 290000) return;
+    const board = this.held[key], wait = board?.comparing && !board.comparison ? 20000 : 290000; // soon, while plans are compared
+    if (!force && now - (this.asked[key] ?? 0) < wait) return;
     this.asked[key] = now;
     try {
       this.held[key] = await hass.callWS({ type: "utility_tariffs/board", key });
@@ -873,7 +874,7 @@ function rangeNote(view) {
 
 function ranksCard(view) {
   const { voice } = view, range = rangeOf(view);
-  if (!range) return view.board && view.st.known && view.tile.service !== "water" && view.tile.service !== "custom" ? card(view.say("ranks_title"), view.note("no_ranks")) : "";
+  if (!range) return view.board && view.st.known && view.tile.service !== "water" && view.tile.service !== "custom" ? card(view.say("ranks_title"), view.note(view.board.comparing ? "ranks_soon" : "no_ranks")) : "";
   const { mine } = rivals(range), top = Math.max(0.01, ...range.plans.map((plan) => plan.bill));
   const rows = range.plans.map((plan) => {
     const gap = plan.bill - mine.bill, name = plan.yours ? view.say("your_plan_named", { plan: view.tile.title }) : plan.name;
