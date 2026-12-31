@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from .const import (
     CACHE_FOLDERS,
     PRICE_CACHE_FOLDER,
+    PRICE_COPY_FOLDER,
     PRICE_STORE_URL,
     SERVICE_ELECTRICITY,
     SERVICE_FILES_URL,
@@ -33,4 +34,5 @@ def store_access(hass: HomeAssistant, service: str = SERVICE_ELECTRICITY) -> Tar
 
 def price_access(hass: HomeAssistant) -> PriceStoreAccess:
     """A reader of the half-hourly prices with its cache under `.storage`. Tests replace this."""
-    return PriceStoreAccess.for_home_assistant(hass, PRICE_STORE_URL, PRICE_CACHE_FOLDER)
+    copy = f"{SERVICE_FILES_URL}/{PRICE_COPY_FOLDER}" if SERVICE_FILES_URL else ""
+    return PriceStoreAccess.for_home_assistant(hass, PRICE_STORE_URL, PRICE_CACHE_FOLDER, copy)

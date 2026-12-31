@@ -14,8 +14,10 @@ from utility_tariffs_lib.tariffstore import (
     AsyncStore,
     StoreError,
     folder_reader,
+    prices,
 )
 
+from custom_components.utility_tariffs import store
 from custom_components.utility_tariffs.helper import store_access
 from custom_components.utility_tariffs.helper.store_access import (
     PriceStoreAccess,
@@ -153,6 +155,75 @@ async def test_a_network_error_becomes_an_os_error_for_the_client() -> None:
     read = _reader(FakeHass(), "https://example.invalid/t", lambda _hass: Session())  # type: ignore[arg-type]
     with pytest.raises(OSError, match="down"):
         await read("index.json")
+
+
+class PriceHosts:
+    """A web session over two hosts. A host that is down refuses every request."""
+
+    def __init__(self, down: str) -> None:
+        self.down = down
+        self.asked: list[str] = []
+
+    def get(self, url: str, **kwargs: Any) -> Any:
+        from aiohttp import ClientConnectionError
+
+        host = url.split("/")[2]
+        self.asked.append(host)
+        if host == self.down:
+            raise ClientConnectionError(f"{host} is down")
+        day = prices.dumps_day({
+            "schema": 1, "feed": "example", "area": "all", "date": DAY.isoformat(),
+            "timezone": "Europe/Dublin", "interval_minutes": 60, "prices": ["0.2"] * 24})
+        return SimpleReply(day.encode())
+
+
+class SimpleReply:
+    def __init__(self, body: bytes) -> None:
+        self.body = body
+
+    def raise_for_status(self) -> None:
+        return None
+
+    async def read(self) -> bytes:
+        return self.body
+
+    async def __aenter__(self) -> SimpleReply:
+        return self
+
+    async def __aexit__(self, *args: object) -> None:
+        return None
+
+
+@pytest.mark.parametrize(
+    ("down", "copy", "found", "asked"),
+    [
+        ("copy.invalid", "https://copy.invalid/p", True, {"store.invalid"}),
+        ("store.invalid", "https://copy.invalid/p", True, {"store.invalid", "copy.invalid"}),
+        ("store.invalid", "", False, {"store.invalid"}),
+    ],
+)
+async def test_the_copy_of_the_prices_is_read_only_when_the_store_cannot_be(  # noqa: PLR0913
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, down: str, copy: str, found: bool,
+    asked: set[str],
+) -> None:
+    session = PriceHosts(down)
+    monkeypatch.setattr(store_access, "_home_assistant_session", lambda _hass: session)
+    access = PriceStoreAccess.for_home_assistant(
+        FakeHass(tmp_path), "https://store.invalid/p", "example_prices", copy  # type: ignore[arg-type]
+    )
+    held, missing = await access.async_days("IE", "example", "all", DAY, DAY)
+    assert (bool(held), missing == [DAY], set(session.asked)) == (found, not found, asked)
+
+
+@pytest.mark.parametrize("files_url", ["", "https://files.invalid"])
+def test_the_copy_is_on_the_files_host_and_unused_without_one(
+    monkeypatch: pytest.MonkeyPatch, files_url: str
+) -> None:
+    seen: list[tuple[Any, ...]] = []
+    monkeypatch.setattr(store, "SERVICE_FILES_URL", files_url)
+    monkeypatch.setattr(PriceStoreAccess, "for_home_assistant", lambda *args: seen.append(args))
+    store.price_access("hass")  # type: ignore[arg-type]
+    assert seen[0][-1] == (f"{files_url}/v1/prices" if files_url else "")
 
 
 async def test_the_home_assistant_access_caches_in_the_named_folder(

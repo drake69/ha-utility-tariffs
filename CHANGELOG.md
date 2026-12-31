@@ -3,6 +3,16 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b9
+
+**Upgrading**
+
+- Restart Home Assistant after updating. Your settings and history are kept.
+
+**Changed**
+
+- **Half-hourly prices have a second place to come from.** When the tariff store cannot be reached, the prices of a price-feed tariff are read from a copy on the maintained service, as your tariff already was. There is nothing to set up.
+
 ## 1.12.0b8
 
 **Upgrading**

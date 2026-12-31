@@ -34,6 +34,7 @@ from utility_tariffs_lib.tariffstore import (
     AsyncPriceStore,
     AsyncStore,
     StoreError,
+    afallback,
     session_reader,
 )
 from utility_tariffs_lib.tariffstore.core import tariffs_of
@@ -340,9 +341,18 @@ class PriceStoreAccess:
         self._folder = folder
 
     @classmethod
-    def for_home_assistant(cls, hass: HomeAssistant, base_url: str, cache_folder: str) -> Self:
+    def for_home_assistant(
+        cls, hass: HomeAssistant, base_url: str, cache_folder: str, copy_url: str = ""
+    ) -> Self:
+        """The prices at *base_url*, cached in a folder of that name under `.storage`.
+
+        *copy_url* is a second place with the same files, asked for a file the first cannot give.
+        It comes second because it is filled from the first, so it can be a little behind."""
         folder = Path(hass.config.path(".storage", cache_folder))
-        store = AsyncPriceStore(_reader(hass, base_url), AsyncFolderCache(folder))
+        read = _reader(hass, base_url)
+        if copy_url:
+            read = afallback(read, _reader(hass, copy_url))
+        store = AsyncPriceStore(read, AsyncFolderCache(folder))
         return cls(hass, store, folder)
 
     async def async_clear_cache(self) -> None:
