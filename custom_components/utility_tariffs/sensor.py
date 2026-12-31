@@ -55,7 +55,7 @@ from .last_bill_sensor import LastBillSensor
 from .manual import changes_of
 from .payback_sensor import KEYS as PAYBACK_KEYS
 from .payback_sensor import payback_sensors
-from .peak_sensor import add_peak_entity
+from .peak_sensor import add_peak_entities
 from .plan_sensor import CheapestPlanSavingSensor, PlanRankSensor
 from .price_attributes import band_price_parts, price_attributes
 from .price_figures import cheaper_periods, extreme_time, percent_of_highest
@@ -343,7 +343,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         for description in SENSORS
         if coordinator.service == SERVICE_ELECTRICITY or not _is_export(description.key)
     )
-    add_peak_entity(coordinator, add, "sensor")
+    add_peak_entities(coordinator, add, "sensor")
     add(info_sensors(coordinator))
     add(day_class_sensors(coordinator))
     add(day_class_forecast_sensors(coordinator))

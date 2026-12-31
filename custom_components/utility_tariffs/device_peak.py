@@ -14,9 +14,11 @@ from utility_tariffs_lib.tariff.defaults import SLOT_SECONDS
 from .const import CONF_IMPORT_ENERGY
 from .device_advice import Tip
 from .device_costs import Hours
-from .peak import peak_now, watches_peaks
+from .peak import averages_months, highest_this_month, peak_now, watches_peaks
 
 if TYPE_CHECKING:
+    from utility_tariffs_lib.tariff import PeakWatch, SlotHistory
+
     from .coordinator import TariffCoordinator
 
 _BIG_KWH = 0.5  # in the hour of the peak
@@ -37,12 +39,11 @@ def together_at_peak(
     if accountant is None or not coordinator.fuel.options.get(CONF_IMPORT_ENERGY) \
             or not watches_peaks(coordinator) or (now := peak_now(coordinator)) is None:
         return {}
-    watch = now.watch
-    slots = max(round((watch.interval_end - watch.interval_start) / _SLOT), 1)
-    top = float(watch.peaks_kw[0]) if watch.peaks_kw else 0.0
-    today = dt_util.now().date()
-    days = accountant.store.history.between(today - _LONGEST_BILL, today)
-    at = next((at for at, kw in _powers(days, slots) if abs(kw - top) < _CLOSE), None)
+    if averages_months(coordinator):  # its peaks are raised to a minimum, or the meter's own
+        month = highest_this_month(coordinator)
+        top, at = (float(month.kw), month.start.astimezone(timezone.utc)) if month else (0.0, None)
+    else:
+        top, at = _moment(now.watch, accountant.store.history)
     if at is None or top <= 0:
         return {}
     hour = at.replace(minute=0, second=0, microsecond=0)
@@ -55,6 +56,15 @@ def together_at_peak(
     return {big[0][1]: Tip("peak", None, {
         "kw": round(top, 1), "when": at.isoformat(), "other": big[1][1],
     })}
+
+
+def _moment(watch: PeakWatch, history: SlotHistory) -> tuple[float, datetime | None]:
+    """The highest peak of the bill and when it was drawn, None when no moment matches it."""
+    slots = max(round((watch.interval_end - watch.interval_start) / _SLOT), 1)
+    top = float(watch.peaks_kw[0]) if watch.peaks_kw else 0.0
+    today = dt_util.now().date()
+    days = history.between(today - _LONGEST_BILL, today)
+    return top, next((at for at, kw in _powers(days, slots) if abs(kw - top) < _CLOSE), None)
 
 
 def _powers(days: Iterable[SlotDay], slots: int) -> Iterator[tuple[datetime, float]]:

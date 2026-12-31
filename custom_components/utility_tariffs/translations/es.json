@@ -551,6 +551,12 @@
       "peak_demand": {
         "name": "Pico de demanda de este periodo de facturación"
       },
+      "peak_demand_today": {
+        "name": "Pico de demanda de hoy"
+      },
+      "peak_demand_month": {
+        "name": "Pico de demanda de este mes"
+      },
       "valid_from": {
         "name": "Precios válidos desde"
       },
@@ -1096,6 +1102,7 @@
           "export_history": "Energía exportada, de un historial sin sensor",
           "history_start": "Inicio del historial",
           "max_meter_kw": "Mayor subida que puede mostrar un contador (kW)",
+          "peak_meter_entity": "Pico mensual medido por el contador",
           "backfill_now": "Rellenar el historial ahora"
         },
         "data_description": {
@@ -1106,6 +1113,7 @@
           "export_history": "Solo si tu compañía da lo que has vendido en un historial propio.",
           "history_start": "Opcional. El primer día que se rellena con las estadísticas de tus contadores cuando empieza el plan. Déjalo vacío para el último año.",
           "max_meter_kw": "Opcional. La máxima potencia que podría consumir tu vivienda. Una lectura del contador que suba más rápido que esto se deja fuera de la factura. Déjalo vacío para 100 kW.",
+          "peak_meter_entity": "Opcional. Un sensor de tu contador inteligente con la mayor potencia cuartohoraria del mes hasta ahora, en kW o W. Tu distribuidora factura esa cifra, y puede ser mayor que las medias horas registradas aquí. No elijas un sensor de la potencia actual. Si se conoce un sensor que la da, se rellena por ti.",
           "backfill_now": "Lee las estadísticas de tus contadores y rellena las medias horas en las que no se registró nada, desde el inicio del historial o, si no, el último año. Ocurre al guardar. Necesita el contador de importación."
         }
       },

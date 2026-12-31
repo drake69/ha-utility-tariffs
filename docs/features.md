@@ -87,16 +87,19 @@ Energy used in a half hour whose price is not published yet is left out of the t
 
 Some plans charge for the highest power you draw in a bill period, as well as for the energy. One
 busy half hour, with the oven, a heater and a car charging together, then costs money for the whole
-month. On such a plan, with an import meter set, you get three entities:
+month. On such a plan, with an import meter set, you get these entities:
 
 - **Peak demand warning** is on while the interval in progress is heading for a peak that raises
   the bill. It joins the energy used since the interval began with the power you are drawing now.
 - **Peak demand this bill period** is the power the charge is set by so far.
+- **Peak demand today** and **Peak demand this month** are the highest power drawn today and since
+  the first of the month. Their attributes say how much energy it took, and when it started and
+  ended.
 - **Peak demand limit** is a peak you accept. At the start of a bill period no peak is set, so on a
   plan that charges for every kW almost any use raises the bill. Set the limit to a peak you
   normally cannot avoid, for example 4 kW, and the warning stays off up to it.
 
-`extra_cost` on the warning is what the interval adds to the bill if the power stays as it is,
+`extra_cost` on the warning is what the interval adds to your bills if the power stays as it is,
 taxes included, compared with drawing nothing. It comes from the same calculation as the bill. So
 a charge with a minimum gives no warning below it, and a charge that goes up in steps gives none
 until a step is crossed. `stay_under_kw` is the power that avoids it for the rest of the interval.
@@ -105,10 +108,29 @@ It is 0 when the peak is already set.
 - The import meter must update every minute or so. With a meter that reports every half hour or
   hour, the warning sees only energy already counted and can come too late.
 - An interval is a half hour, or an hour where the plan says so. A network that measures quarter
-  hours can count a peak a little higher than the one shown.
-- Some networks charge for the average of several peaks where the tariff store holds one peak. The
-  cost shown is then higher than the real one.
+  hours can count a peak a little higher than the one shown, unless you give your meter's own peak.
 - The charge is not in the import price, or in the cheapest window.
+
+### Charges on the average of 12 months
+
+The capacity tariff in Flanders does not charge for the peak of one month alone. It averages the
+highest peak of each of the last 12 months, and each month counts at least 2.5 kW. The bill, the
+last bills and the savings all work that way.
+
+- One high peak costs a little on every bill for a year. `extra_cost` is all of it at today's price,
+  and `extra_cost_this_bill` is the part on this bill.
+- **Peak demand this bill period** shows the average, and `peaks_kw` the peak of each month behind it.
+- A month with no history is left out of the average, so the first year can differ from your bill.
+
+Your network bills the quarter hours your meter measures. If your meter publishes its peak of the
+month so far, choose that sensor under **Monthly peak measured by the meter** on the Energy meters
+page in Configure. The page shows it only on such a plan. The sensor of DSMR Smart Meter and of
+HomeWizard is filled in for you. The bill then uses the meter's peak where it is higher than the
+recorded one, and earlier months are read from the sensor's statistics where it keeps them. Choose
+the peak of the month, not the power now, or the bill comes out too high.
+
+In Flanders, pick your region, then your Fluvius area and then your supplier's plan. The bill is the
+two together.
 
 To be told, import the peak demand blueprint with **Settings > Automations & scenes > Blueprints >
 Import blueprint**: `https://github.com/macuistin/ha-utility-tariffs/blob/main/blueprints/automation/utility_tariffs/peak_demand.yaml`.

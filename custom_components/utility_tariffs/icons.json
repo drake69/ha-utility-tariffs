@@ -4,6 +4,12 @@
       "peak_demand": {
         "default": "mdi:chart-bell-curve"
       },
+      "peak_demand_today": {
+        "default": "mdi:chart-bell-curve"
+      },
+      "peak_demand_month": {
+        "default": "mdi:chart-bell-curve"
+      },
       "import_price": {
         "default": "mdi:transmission-tower-import"
       },
