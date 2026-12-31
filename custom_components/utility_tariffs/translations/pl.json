@@ -2714,5 +2714,79 @@
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
       }
     }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Zaczął się najtańszy czas dnia",
+      "description": "Uruchamia się, gdy zaczyna się dzisiejszy najtańszy okres, według cen Twojej taryfy. Nic nie trzeba ustawiać.",
+      "fields": {
+        "duration": {
+          "name": "Długość",
+          "description": "Jak długi jest okres, np. 3 godziny na ładowanie samochodu."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć."
+        },
+        "utility": {
+          "name": "Nazwa mediów",
+          "description": "Które z Twoich własnych mediów, po nazwie. Potrzebne tylko, gdy masz więcej niż jedne."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Skończył się najtańszy czas dnia",
+      "description": "Uruchamia się, gdy kończy się dzisiejszy najtańszy okres.",
+      "fields": {
+        "duration": {
+          "name": "Długość",
+          "description": "Jak długi jest okres, np. 3 godziny na ładowanie samochodu."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć."
+        },
+        "utility": {
+          "name": "Nazwa mediów",
+          "description": "Które z Twoich własnych mediów, po nazwie. Potrzebne tylko, gdy masz więcej niż jedne."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Zaczął się najdroższy czas dnia",
+      "description": "Uruchamia się, gdy zaczyna się dzisiejszy najdroższy okres.",
+      "fields": {
+        "duration": {
+          "name": "Długość",
+          "description": "Jak długi jest okres, np. 3 godziny na ładowanie samochodu."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć."
+        },
+        "utility": {
+          "name": "Nazwa mediów",
+          "description": "Które z Twoich własnych mediów, po nazwie. Potrzebne tylko, gdy masz więcej niż jedne."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Skończył się najdroższy czas dnia",
+      "description": "Uruchamia się, gdy kończy się dzisiejszy najdroższy okres.",
+      "fields": {
+        "duration": {
+          "name": "Długość",
+          "description": "Jak długi jest okres, np. 3 godziny na ładowanie samochodu."
+        },
+        "service": {
+          "name": "Usługa",
+          "description": "Której taryfy użyć."
+        },
+        "utility": {
+          "name": "Nazwa mediów",
+          "description": "Które z Twoich własnych mediów, po nazwie. Potrzebne tylko, gdy masz więcej niż jedne."
+        }
+      }
+    }
   }
 }

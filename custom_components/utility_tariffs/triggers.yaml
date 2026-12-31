@@ -1,0 +1,32 @@
+.fields: &fields
+  duration:
+    required: true
+    default:
+      hours: 1
+    selector:
+      duration:
+  service:
+    required: true
+    default: electricity
+    selector:
+      select:
+        options:
+          - electricity
+          - gas
+          - water
+          - custom
+        translation_key: service
+  utility:
+    required: false
+    example: LPG tank
+    selector:
+      text:
+
+cheapest_period_started:
+  fields: *fields
+cheapest_period_ended:
+  fields: *fields
+dearest_period_started:
+  fields: *fields
+dearest_period_ended:
+  fields: *fields

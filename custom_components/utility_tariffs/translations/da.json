@@ -2714,5 +2714,79 @@
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
       }
     }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Dagens billigste tid begyndte",
+      "description": "Kører, når dagens billigste periode begynder, ud fra priserne i din aftale. Intet skal sættes op.",
+      "fields": {
+        "duration": {
+          "name": "Længde",
+          "description": "Hvor lang perioden er, f.eks. 3 timer til opladning af en bil."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der bruges."
+        },
+        "utility": {
+          "name": "Forsyningens navn",
+          "description": "Hvilken af dine egne forsyninger, efter navn. Kun nødvendigt, hvis du har flere."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Dagens billigste tid sluttede",
+      "description": "Kører, når dagens billigste periode slutter.",
+      "fields": {
+        "duration": {
+          "name": "Længde",
+          "description": "Hvor lang perioden er, f.eks. 3 timer til opladning af en bil."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der bruges."
+        },
+        "utility": {
+          "name": "Forsyningens navn",
+          "description": "Hvilken af dine egne forsyninger, efter navn. Kun nødvendigt, hvis du har flere."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Dagens dyreste tid begyndte",
+      "description": "Kører, når dagens dyreste periode begynder.",
+      "fields": {
+        "duration": {
+          "name": "Længde",
+          "description": "Hvor lang perioden er, f.eks. 3 timer til opladning af en bil."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der bruges."
+        },
+        "utility": {
+          "name": "Forsyningens navn",
+          "description": "Hvilken af dine egne forsyninger, efter navn. Kun nødvendigt, hvis du har flere."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Dagens dyreste tid sluttede",
+      "description": "Kører, når dagens dyreste periode slutter.",
+      "fields": {
+        "duration": {
+          "name": "Længde",
+          "description": "Hvor lang perioden er, f.eks. 3 timer til opladning af en bil."
+        },
+        "service": {
+          "name": "Tjeneste",
+          "description": "Hvilken tarif der bruges."
+        },
+        "utility": {
+          "name": "Forsyningens navn",
+          "description": "Hvilken af dine egne forsyninger, efter navn. Kun nødvendigt, hvis du har flere."
+        }
+      }
+    }
   }
 }

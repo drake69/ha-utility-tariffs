@@ -2714,5 +2714,79 @@
         "reconfigure_successful": "The plan was changed. The sensors keep their names and history."
       }
     }
+  },
+  "triggers": {
+    "cheapest_period_started": {
+      "name": "Günstigste Zeit des Tages beginnt",
+      "description": "Wird ausgeführt, wenn der günstigste Zeitraum von heute beginnt, nach den Preisen Ihres Tarifs. Ohne Einrichtung.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lang der Zeitraum ist, etwa 3 Stunden zum Laden eines Autos."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird."
+        },
+        "utility": {
+          "name": "Name der Versorgung",
+          "description": "Welche Ihrer eigenen Versorgungen, nach Name. Nur nötig, wenn Sie mehrere haben."
+        }
+      }
+    },
+    "cheapest_period_ended": {
+      "name": "Günstigste Zeit des Tages endet",
+      "description": "Wird ausgeführt, wenn der günstigste Zeitraum von heute endet.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lang der Zeitraum ist, etwa 3 Stunden zum Laden eines Autos."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird."
+        },
+        "utility": {
+          "name": "Name der Versorgung",
+          "description": "Welche Ihrer eigenen Versorgungen, nach Name. Nur nötig, wenn Sie mehrere haben."
+        }
+      }
+    },
+    "dearest_period_started": {
+      "name": "Teuerste Zeit des Tages beginnt",
+      "description": "Wird ausgeführt, wenn der teuerste Zeitraum von heute beginnt.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lang der Zeitraum ist, etwa 3 Stunden zum Laden eines Autos."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird."
+        },
+        "utility": {
+          "name": "Name der Versorgung",
+          "description": "Welche Ihrer eigenen Versorgungen, nach Name. Nur nötig, wenn Sie mehrere haben."
+        }
+      }
+    },
+    "dearest_period_ended": {
+      "name": "Teuerste Zeit des Tages endet",
+      "description": "Wird ausgeführt, wenn der teuerste Zeitraum von heute endet.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lang der Zeitraum ist, etwa 3 Stunden zum Laden eines Autos."
+        },
+        "service": {
+          "name": "Dienst",
+          "description": "Welcher Tarif verwendet wird."
+        },
+        "utility": {
+          "name": "Name der Versorgung",
+          "description": "Welche Ihrer eigenen Versorgungen, nach Name. Nur nötig, wenn Sie mehrere haben."
+        }
+      }
+    }
   }
 }

@@ -283,6 +283,7 @@
   "range_needs": "„Zu erledigen“ nutzt den hier gewählten Zeitraum und beginnt mit dem längsten gespeicherten.",
   "ranks_note": "Bisheriger Verbrauch zu heutigen Preisen, keine Prognose. Prüfen Sie die Bedingungen eines Tarifs, bevor Sie wechseln.",
   "no_ranks": "Tarife werden verglichen, sobald eine ganze Rechnung aufgezeichnet ist.",
+  "ranks_soon": "Es wird berechnet, was Ihre Rechnungen in jedem Tarif kosten würden. Das kann einige Minuten dauern und erscheint hier von selbst.",
   "switch_title": "Wenn Sie wechseln würden",
   "switch_note": "{span} mit {plan}, Zeile für Zeile.",
   "yours_head": "Ihrer",

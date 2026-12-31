@@ -283,6 +283,7 @@
   "range_needs": "«Por hacer» usa el periodo que elija aquí y empieza con el más largo guardado.",
   "ranks_note": "Consumo pasado a precios de hoy, no una previsión. Revise las condiciones de una tarifa antes de cambiar.",
   "no_ranks": "Las tarifas se comparan cuando haya una factura completa registrada.",
+  "ranks_soon": "Calculando lo que costarían sus facturas con cada tarifa. Puede tardar unos minutos y aparecerá aquí solo.",
   "switch_title": "Y si cambiara",
   "switch_note": "{span} con {plan}, línea a línea.",
   "yours_head": "La suya",

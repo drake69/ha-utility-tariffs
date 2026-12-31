@@ -241,6 +241,7 @@ async def test_the_price_sensor_lists_today_in_the_nordpool_shape(
     assert today[-1]["end"].isoformat() == "2026-11-15T00:00:00+00:00"
     assert {row["value"] for row in today} == {0.15, 0.3}
     assert attributes["unit"] == "EUR/kWh"
+    assert attributes["currency"] == "EUR"  # HAEO reads the lists only with it
 
 
 async def test_tomorrow_is_listed_once_its_whole_day_is_priced(
@@ -267,7 +268,7 @@ async def test_the_forecast_runs_from_now_in_the_evcc_shape(
     assert forecast[0] == {
         "start": "2026-11-14T12:00:00+00:00", "end": "2026-11-14T23:00:00+00:00", "value": 0.3,
     }
-    assert forecast[-1]["end"] == "2026-11-16T12:00:00+00:00"
+    assert forecast[-1]["end"] == "2026-11-21T12:00:00+00:00"  # a week of a fixed plan
 
 
 async def test_other_sensors_carry_no_day_lists(
