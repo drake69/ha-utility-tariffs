@@ -3,6 +3,29 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0b6
+
+This beta gives homes in Flanders a whole bill, with the capacity charge worked out as the network does. Tell us if your peaks or your bill differ from what your network or your meter says.
+
+**Upgrading**
+
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
+
+**Added**
+
+- **Whole bills in Flanders.** Choose your region, your Fluvius area and your supplier's plan. The price and the bill are the two together. A supplier's plan gets its green-power contribution and excise duty when the store next reads its price card, and is a little low until then.
+- **Peak demand today** and **Peak demand this month**, on a plan that charges for your highest power. Each says how much energy the peak took and when it was.
+- **Your meter's own monthly peak.** On a plan that averages the peaks of several months, choose the sensor of your smart meter that gives it, on the Energy meters page. The bill then uses the quarter hours your network bills. The sensor of DSMR Smart Meter and of HomeWizard is filled in for you.
+- **Gas price per m³**, on a gas plan priced per kWh, once the energy in 1 m³ of gas is filled in on the Gas meter page.
+- **Bills by the quarter hour.** On a plan whose price changes every quarter hour, as day-ahead prices in most of Europe do, your use is now kept and billed by the quarter hour. Until now each half hour took the average of its two prices. It starts by itself, and the use recorded before it stays as it was.
+
+**Fixes**
+
+- **The price on a plan that follows a price feed was too low** when the plan also charges its own rate, energy tax or network charge for each kWh, as Irish and Dutch dynamic plans do. The price sensor, the forecast, the tile and the costs of your devices now hold the whole price. Your bill already did.
+- The capacity charge in Flanders was worked out on the peak of the month alone. It is now the average of the last 12 months, each at least 2.5 kW, as the network bills it. The peak demand warning's `extra_cost` counts what a peak adds to later bills too, and `extra_cost_this_bill` is this bill's part.
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+
 ## 1.12.0b5
 
 This beta says what your water, gas and heating oil went on, how long the oil tank lasts, and how to use less. Tell us if heating and hot water are split wrong, if your boiler was not found, or if advice makes no sense for your home.
@@ -13,10 +36,6 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 
 **Added**
 
-- **Whole bills in Flanders.** Choose your region, your Fluvius area and your supplier's plan. The price and the bill are the two together.
-- **Peak demand today** and **Peak demand this month**, on a plan that charges for your highest power. Each says how much energy the peak took and when it was.
-- **Your meter's own monthly peak.** On a plan that averages the peaks of several months, choose the sensor of your smart meter that gives it, on the Energy meters page. The bill then uses the quarter hours your network bills. The sensor of DSMR Smart Meter and of HomeWizard is filled in for you.
-- **Gas price per m³**, on a gas plan priced per kWh, once the energy in 1 m³ of gas is filled in on the Gas meter page.
 - **What used your water.** Water devices of the Energy dashboard, such as a shower or a garden tap with its own meter, show what they took and cost over the last 10 days, and how much each time. The rest of the home has its own line.
 - **Water that never stops at night.** When water runs in every hour of three nights in a row, the page says how much, and what it costs a month.
 - **Heating and hot water apart**, for gas, heating oil, LPG and heat counted in kWh. One meter counts them all, so its use is split by when your boiler was doing each. The boiler is found by itself when its entities say what they are, and an administrator can choose them under **Set up your boiler**.
@@ -24,7 +43,6 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 - **Ways to use less heat.** A boiler that sends its water out hotter than it needs to, a home that takes more than the weather explains, and whether the boiler or an electric heater is cheaper for a hot water tank. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#what-used-your-water-gas-or-oil).
 
 - **Your charger, cars, hot water and heating in the picture** at the top of the electricity dashboard, live and as you play back the day. The charger shows which car is charging and how full each one is. An immersion or other electric water heater, and heat pumps and electric heaters, light up while they run and say what they draw. They come from the devices you chose. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#devices-in-the-picture).
-- **Bills by the quarter hour.** On a plan whose price changes every quarter hour, as day-ahead prices in most of Europe do, your use is now kept and billed by the quarter hour. Until now each half hour took the average of its two prices. It starts by itself, and the use recorded before it stays as it was.
 - **A notice when a standing charge is counted twice.** Home Assistant 2027.1 has fixed costs in the energy settings. Our import cost already has your standing charge in it, so a repair asks you to check a fixed cost for the same energy.
 - **Solar to spare.** Choose a solar forecast for your panels on the Energy dashboard, and a card shows what they will have to spare today and tomorrow, after what you usually use and what the battery takes. It says whether to use it now, use it later or sell it, from your own prices. **Best time to run something** counts the sun too. There are sensors for automations, and the action `get_solar_surplus` gives the best time for a load of any size. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#solar-to-spare).
 - **When selling pays most.** On a plan with export prices by time of day, new sensors give the export band now, the next export price, and the best time to sell. They are off on a plan with one export price.
@@ -33,10 +51,8 @@ This beta says what your water, gas and heating oil went on, how long the oil ta
 
 **Fixes**
 
-- **The price on a plan that follows a price feed was too low** when the plan also charges its own rate, energy tax or network charge for each kWh, as Irish and Dutch dynamic plans do. The price sensor, the forecast, the tile and the costs of your devices now hold the whole price. Your bill already did.
 - **Ready for Home Assistant 2027.1.** It keeps the settings of the Energy dashboard in a new form. Without this update, on 2027.1 your meters are no longer suggested, your devices and water devices disappear from the costs, and a device you add or **Use my plan's costs** is not saved. Your Energy dashboard itself is not affected.
 - A battery that counts its energy for each direction, such as from solar and to the home, is no longer offered as a device.
-- The capacity charge in Flanders was worked out on the peak of the month alone. It is now the average of the last 12 months, each at least 2.5 kW, as the network bills it. The peak demand warning's `extra_cost` counts what a peak adds to later bills too, and `extra_cost_this_bill` is this bill's part.
 - A device whose plug or switch said off while it drew power showed "Off · 327 W". The power now decides whether it is on. A washing machine that waits with its plug on says "Standby".
 - An amount under **What your devices could save** no longer breaks over two lines on a phone.
 

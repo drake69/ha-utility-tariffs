@@ -87,6 +87,20 @@ def test_the_usual_use_is_the_house_meter_on_the_same_kind_of_day() -> None:
     assert use(datetime(2026, 6, 20, 10, tzinfo=timezone.utc)) == pytest.approx(0.7)
 
 
+def test_days_kept_by_the_quarter_hour_give_the_same_use_and_charge() -> None:
+    halves = [_day(n, **{"import": 0.1}) for n in (9, 10, 11)]
+    for day in halves:
+        day.soc_pct = [float(index) for index in range(48)]
+    quarters = [day.by_slots_of(900) for day in halves]
+    made = {day.day: [0.6] * 48 for day in halves}
+
+    for days in (halves, quarters):
+        use, charge = usual_use(days, made), usual_charge(days, 10.0)
+        assert use is not None
+        assert use(TEN) == pytest.approx(0.7)
+        assert charge(TEN) == pytest.approx(2.1)  # 11:00 in Dublin, after 22 half hours
+
+
 def test_a_home_with_no_house_meter_uses_what_it_bought_and_made_less_what_it_sold() -> None:
     flows = {"import": 0.1, "export": 0.3, "battery_charge": 0.2, "battery_discharge": 0.05}
     days = [_day(n, **flows) for n in (9, 10, 11)]
