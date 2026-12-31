@@ -5,7 +5,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.12.0b9
 
-This beta gives you a way back in settings and on the dashboard. Tell us if something does not look right.
+This beta gives you a way back in settings. Tell us if something does not look right.
 
 **Upgrading**
 
@@ -14,7 +14,6 @@ This beta gives you a way back in settings and on the dashboard. Tell us if some
 **Changed**
 
 - **Back where you came from.** In Configure, a page's button now reads **Save and go back**. Bills, cheap and dear windows and selling price return to the tariff page they were opened from, not the first page. The price changes menu of your own utility has a **Back** row.
-- **A Back button on the dashboard.** It shows once you have moved to another page, and returns to the one before.
 
 ## 1.12.0b8
 

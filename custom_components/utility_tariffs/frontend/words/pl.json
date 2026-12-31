@@ -530,7 +530,6 @@
   "dates_total": "Suma na rachunku, jeśli chcesz ją porównać",
   "dates_save": "Zapisz",
   "dates_back": "Wróć do szacunku",
-  "go_back": "Wstecz",
   "dates_preview": "{span}, dni: {n}. Według licznika to {amount}.",
   "dates_part": "{span}, dni: {n}. Licznik zapisał z tego tylko {share}, więc nie ma sumy do porównania.",
   "billed_more": "Rachunek jest o {amount} wyższy, niż wynika z licznika ({percent}).",
