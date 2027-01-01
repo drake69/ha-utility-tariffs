@@ -364,6 +364,8 @@
   "dev_runs": "Ultimi utilizzi",
   "dev_runs_note": "Un utilizzo finisce dopo mezz’ora di riposo. Gli utilizzi restano per circa 10 giorni.",
   "dev_free": "Gratis",
+  "dev_unknown": "Non noto",
+  "dev_unpriced": "{amount} dalla batteria non hanno un costo noto e contano come gratis. I suoi contatori non ne hanno registrato la carica.",
   "dev_more": "Mostra altri {n}",
   "dev_fewer": "Mostra meno",
   "dev_sums": "Come si arriva a {amount}",

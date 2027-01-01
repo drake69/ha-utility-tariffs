@@ -364,6 +364,8 @@
   "dev_runs": "Seneste gange, den kørte",
   "dev_runs_note": "En kørsel slutter efter en halv times pause. Kørsler gemmes i cirka 10 dage.",
   "dev_free": "Gratis",
+  "dev_unknown": "Ukendt",
+  "dev_unpriced": "{amount} fra batteriet har ingen kendt pris og regnes som gratis. Dine målere så det ikke blive ladet.",
   "dev_more": "Vis {n} mere",
   "dev_fewer": "Vis færre",
   "dev_sums": "Sådan bliver det til {amount}",

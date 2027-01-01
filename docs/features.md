@@ -584,6 +584,9 @@ as unavailable, and one you remove from the Energy dashboard loses its sensors.
 - Each hour, every device gets the same mix of solar, battery and grid as the whole home had.
 - Energy from the grid costs the plan's price at that time. Solar is free. Energy from the
   battery costs what filling it cost, on average, losses included.
+- Energy the battery gave that your meters never saw go in has no known cost, such as what was in it
+  before your history starts. It counts as free, and the card says how many kWh there were. With no
+  meter for the energy put in the battery, that can be most of it.
 - What no device counted is the **Rest of the home**.
 - The standing charge and other fixed charges are not shared out between devices. They have their own
   line under **How this adds up**.

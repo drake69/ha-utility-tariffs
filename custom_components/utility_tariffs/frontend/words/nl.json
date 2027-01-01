@@ -364,6 +364,8 @@
   "dev_runs": "Laatste keren dat het draaide",
   "dev_runs_note": "Een keer eindigt na een half uur rust. Ze blijven ongeveer 10 dagen bewaard.",
   "dev_free": "Gratis",
+  "dev_unknown": "Niet bekend",
+  "dev_unpriced": "Van {amount} uit de batterij zijn de kosten niet bekend. Dit telt als gratis. Uw meters zagen het niet laden.",
   "dev_more": "Nog {n} tonen",
   "dev_fewer": "Minder tonen",
   "dev_sums": "Zo komt u op {amount}",

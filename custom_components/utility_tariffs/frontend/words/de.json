@@ -364,6 +364,8 @@
   "dev_runs": "Die letzten Läufe",
   "dev_runs_note": "Ein Lauf endet nach einer halben Stunde Pause. Läufe bleiben etwa 10 Tage erhalten.",
   "dev_free": "Kostenlos",
+  "dev_unknown": "Nicht bekannt",
+  "dev_unpriced": "Für {amount} aus der Batterie sind keine Kosten bekannt, sie zählen als kostenlos. Ihre Zähler haben das Laden nicht erfasst.",
   "dev_more": "{n} weitere zeigen",
   "dev_fewer": "Weniger zeigen",
   "dev_sums": "So ergeben sich {amount}",

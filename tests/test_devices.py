@@ -168,6 +168,24 @@ async def test_solar_a_battery_and_selling_still_make_up_the_bill(
     assert [bar["name"] for bar in found["bars"]] == ["2026-10-31"]
 
 
+async def test_battery_energy_from_before_the_history_is_said_to_have_no_known_cost(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    coordinator = await _home(hass, freezer, FULL)
+    # The battery gave 4.8 kWh on the first day recorded, and was filled only from the next.
+    _use(coordinator, date(2026, 11, 1), date(2026, 11, 1), house=0.1, battery_discharge=0.1)
+    _use(coordinator, date(2026, 11, 2), date(2026, 11, 13), house=0.1, battery_charge=0.2,
+         battery_discharge=0.1, **{"import": 0.2})
+    await list_devices(hass, {"stat_consumption": OVEN})
+
+    found = await _costs(coordinator)
+
+    _adds_up(found)
+    assert found["unpriced"] == pytest.approx(4.8)
+    assert found["rest"]["unpriced"] == pytest.approx(4.8)
+    assert (await _costs(coordinator, "week"))["unpriced"] == 0
+
+
 async def test_a_price_in_steps_is_counted_as_the_bill_counts_it(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:

@@ -3,6 +3,12 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.13.0b1
+
+**Changed**
+
+- **Battery energy with no known cost is now said.** What was in the battery before your history starts, or went in while a meter was not recording, used to count as free without a word. It still counts as free, and **What each device cost** now says how many kWh there were.
+
 ## 1.12.0
 
 This release says what each device in your home cost, shows your home's power live and as a replay of today, adds district heating, and gives you a budget, a year forecast and simpler settings. Tell us if a price, a bill or a translation looks wrong.
