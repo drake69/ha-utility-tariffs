@@ -22,7 +22,7 @@ from .const import (
     CONF_BILL_START_DAY,
     CONF_BILL_START_MONTH,
     CONF_CONNECTED_LOAD,
-    LOAD_NAME,
+    LOAD_NAMES,
 )
 from .price_windows import windows_mark, windows_of
 
@@ -62,7 +62,7 @@ def period_rules(options: Mapping[str, Any], is_holiday: Callable[[date], bool])
         is_holiday=is_holiday,
         starts=starts,
         every_days=chosen(CONF_BILL_DAYS) if starts else None,
-        load_kw={LOAD_NAME: Decimal(str(load))} if load else {},
+        load_kw=dict.fromkeys(LOAD_NAMES, Decimal(str(load))) if load else {},
     )
 
 
