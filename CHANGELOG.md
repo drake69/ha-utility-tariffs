@@ -3,17 +3,15 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## Unreleased
+## 1.12.2b1
 
-**Changed**
-
-- **The tile's popup shows the moving picture of your home**, with the power of the grid, solar and the battery, now and as today is played back.
-- **The tile and the popup say when your battery is powering the home**, with the power it gives and its share of what you use.
+A test version with fixes to the tile and its popup.
 
 **Fixes**
 
-- On a phone, the popup's close button is no longer hidden under the status bar.
-- The popup no longer jumps or scrolls back to the top while today is played back.
+- **The popup's close button can be reached on a phone.** It no longer sits under the status bar.
+- **The popup stays still while today is played back.** It no longer jumps or scrolls back to the top.
+- **You can see when your battery is powering the home.** The tile and the popup say how much it gives and its share of what you use, and the popup shows the moving picture from the dashboard.
 
 ## 1.12.1
 
