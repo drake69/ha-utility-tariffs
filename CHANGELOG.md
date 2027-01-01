@@ -3,6 +3,69 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.0
+
+This release says what each device in your home cost, shows your home's power live and as a replay of today, adds district heating, and gives you a budget, a year forecast and simpler settings. Tell us if a price, a bill or a translation looks wrong.
+
+**Upgrading**
+
+- **You may need to restart twice.** This release needs the tariff library 0.26.0, which Home Assistant installs on the next restart. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more. Your settings and history are kept.
+- Reload the dashboard after updating.
+- On a network plan and a supply plan, the hourly import cost for the Energy dashboard was too low: it left out the energy price of the supply plan. The whole history is written again when Home Assistant starts, so past days on that dashboard go up to what they really cost.
+
+**Added**
+
+- **What each device cost.** The dashboard's **Your home** page starts with the cost of each smart plug or other device meter: today, over 7 days, over any bill, or over your last 12 bills. Each kWh is priced when it was used, with solar free and battery energy at what filling the battery cost. Tap a device for what powered it and the last five times it ran. The devices, the rest of the home and the fixed charges add up to your bill. Past costs are there at once. It needs an import meter. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#what-each-device-cost).
+- **Choose, name and hide devices on the dashboard.** **Choose devices** has one choice for each device: Add or Leave out. The list is shared with the Energy dashboard, so what you change here changes there too. Only an administrator can change it. A button on the same page uses your plan's costs in the Energy dashboard.
+- **Sensors for each device**, for its cost today, on this bill and on its last run. They are off, so turn on the ones you want. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#sensors-for-a-device).
+- **Your cars, inside their charger.** Add the battery level of each car to the charger, and it says which one is charging, what each took and cost, and the cost for each 100 km or 100 miles when the odometer is known. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#cars-and-their-charger).
+- **When to run a device.** A device that ran at a dearer time says when to start it and what that would have saved. **What your devices could save** lists them all, with other things to watch for, such as a fridge that uses more than it did.
+- **Your home's power in the picture.** The top of the dashboard shows what the grid, solar, the battery, the car, hot water and heating are giving or using right now. Press play and today runs in 5-minute steps, with the cost so far. It reads what Home Assistant has already recorded. See [the dashboard page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/examples/README.md#play-today-back).
+- **District heating.** Homes in Estonia and Latvia can follow their heat network's price, with a heat meter, bills and a tab of its own. Heating is offered only where the store has plans for your country. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#district-heating).
+- **A budget for each bill.** Give an amount on the Bills page and it says whether this bill is heading over or under it. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#a-budget-for-each-bill).
+- **Your year ahead.** The Bills page says what the next 12 months are likely to cost, with a low and a high. Give your fixed monthly payment and it says whether that covers it. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#the-year-ahead).
+- **Why a bill changed.** An earlier bill says what moved it from the one before, in amounts that add up to the difference.
+- **A reminder before your contract ends.** Type in the day under **Contract ends on**. See [the configuration page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/configuration.md#when-your-contract-ends).
+- **When solar and the battery pay for themselves.** Type what each cost and the day it was installed, and a sensor gives the day it is forecast to have paid for itself. It stays unknown until a year is recorded. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#when-solar-and-a-battery-pay-for-themselves).
+- **Solar to spare.** With a solar forecast on the Energy dashboard, a card shows what your panels will have to spare today and tomorrow, and whether to use it now, use it later or sell it. The action `get_solar_surplus` gives the same to an automation.
+- **When selling pays most.** On a plan with export prices by time of day, new sensors give the export band now, the next export price, and the best time to sell.
+- **Whole bills in Flanders.** Choose your region, your Fluvius area and your supplier's plan. The price and the bill are the two together, with the capacity charge. **Peak demand today** and **Peak demand this month** show the peaks it is charged on, and your smart meter's own monthly peak can be used.
+- **Free hours and other offers.** State hours that are free, cheaper or dearer with the action `set_price_window`, and the price, the cheapest hours, the costs and the bill follow. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#free-hours-and-other-offers).
+- **Bills by the quarter hour.** On a plan whose price changes every quarter hour, as day-ahead prices in most of Europe do, your use is now kept and billed by the quarter hour. Use recorded before the update stays as it was.
+- **Bills that end early or late, or are counted in days.** Tap a bill under **Your bill dates** to give its real last day, or say that your supplier bills every 28 days, or any number from 20 to 366. The actions `set_bill_end` and `remove_bill_end` do the same.
+- **A bill without a meter sensor.** Opower and similar integrations write your use as a history and make no sensor. The **Energy meters** page now takes that history, for electricity, gas and water.
+- **Gas as your bill prints it.** Own gas rates can be typed per MJ, and a gas meter that counts volume can be set with the heating value and the correction factor of your bill. **Gas price per m³** is a new sensor.
+- **What used your water, gas or oil.** Water devices show what they took and cost, and the page says when water runs all night. Heating and hot water are split by when your boiler did each. An oil tank says how long it lasts and when to order. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#what-used-your-water-gas-or-oil).
+- **A week of prices.** The `forecast` list of the price sensors runs 7 days ahead on a plan with fixed prices, not 48 hours. The **Import price** and **Export price** sensors also have a `currency` attribute, so HAEO should read them directly.
+- **Automation triggers for the cheapest and dearest time of the day.** Choose **Utility Tariffs** in the automation editor and set how long the stretch is.
+- **A forecast of the Tempo colours.** On EDF's Tempo plans, a **Day class forecast** sensor gives the likely colour of the days not announced yet. It is off until you turn it on, and it is an estimate from Open DPE (CC BY 4.0). Prices and bills use only the official colours.
+- **Each plan of a pair by itself.** A home on a network plan and a supply plan has the band and the price of each, beside the two added.
+- **A note where plans hold the whole bill.** **Tariff summary** has it as `whole_bill`.
+- **A notice when a standing charge is counted twice**, in Home Assistant 2027.1's fixed costs and in this integration's import cost.
+
+**Changed**
+
+- **Simpler settings.** Configure opens on a row for each tariff you follow, with a row to add each of the others. Every tariff opens the same three choices: **Plan**, **Bills** and **Meters**. A page's button reads **Save and go back**, and every menu has a **Back** row. Nothing was removed and no setting changes.
+- **Settings on the dashboard are for administrators.** Someone who is not an administrator still sees every figure.
+- **The projected bill counts days with nothing recorded yet**, up to today, at the recent pace. It used to count them as days with no use.
+- **Half-hourly prices have a second place to come from.** When the tariff store cannot be reached, they are read from a copy on the maintained service.
+- The picture at the top of an electricity tariff is taller, to make room for the power, and each page has an icon. The tariff tile and the classic look do not change.
+
+**Fixes**
+
+- **Ready for Home Assistant 2027.1**, which keeps the settings of the Energy dashboard in a new form. Without this update your meters are no longer suggested there.
+- **Your grid meters are suggested again** on Home Assistant 2026.5 and later.
+- **The price on a plan that follows a price feed was too low** when the plan also charges its own rate, energy tax or network charge for each kWh, as Irish and Dutch dynamic plans do. Your bill was right already.
+- **A network plan and a supply plan are added everywhere.** The hourly import cost, the cheap electricity sensors, the ways to pay less, **Tariff price changes** and the price of the next kWh followed the network plan alone.
+- **The capacity charge in Flanders** was worked out on the peak of the month alone. It is now the average of the last 12 months, each at least 2.5 kW.
+- **Export counts when plans are compared.** A plan that lists no export price was paid nothing, or your flat rate all day. It now gets your own export prices, by time of day too, which can change which plan is cheapest.
+- **The lines of other plans cover your bill.** With rates typed in and a bill that does not start on the 1st, they covered the wrong days.
+- **The comparison of plans no longer disappears after a restart.** The last one is kept until the new one is ready, and plans that cannot be read are tried again after 15 minutes.
+- **Cost rate is more accurate**, because the power comes from the moment a meter steps. A meter that counts in steps of 0.1 kWh could read far too high.
+- **Charts fit a tablet.** One chart could fill the screen.
+
+The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+
 ## 1.12.0b9
 
 This beta adds district heating, makes the settings simpler, gives you a way back in them and keeps the dashboard's settings for administrators. Tell us if something does not look right.
