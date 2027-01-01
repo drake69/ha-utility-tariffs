@@ -485,7 +485,8 @@ plugged in, and the charger, once opened, says what each car took and cost.
   alike, it is listed as **Not known which car**.
 - The cost for each 100 km (or 100 miles) needs the car's odometer in Home Assistant and at least 50
   driven. It is left out when more than a tenth of the energy went to no known car, and it never
-  counts charging away from home.
+  counts charging away from home. When the car has several distance sensors, the one that reads highest
+  is used.
 - One charger that serves several cars counts once in your bill, whatever the cars add up to.
 
 ### Devices in the picture
