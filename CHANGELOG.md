@@ -3,6 +3,12 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.2b2
+
+**Fixes**
+
+- **Italian: the pages of a utility of your own are translated.** They were still in English, with their sensors and a few fields of the other pages. The standing charge and the monthly charge now have one Italian name each on every page. Thank you to [@drake69](https://github.com/drake69) ([#432](https://github.com/macuistin/ha-utility-tariffs/pull/432)).
+
 ## 1.12.2b1
 
 A test version with fixes to the tile and its popup.
