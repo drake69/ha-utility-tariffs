@@ -3,6 +3,12 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.2b1
+
+**Fixes**
+
+- **The lines of a bill with typed-in rates are in your language.** Standing, Levy, VAT, Saving and Export were shown in English on the tile and the dashboard, whatever the language. The monthly charge is now called that, and no longer Levy.
+
 ## 1.12.1
 
 This release fixes bills that stayed empty on plans with contracted power, a Spanish bill that came out too high, a picture that went quiet after a restart, and device readings that picked the wrong sensor.
