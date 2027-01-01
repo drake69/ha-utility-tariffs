@@ -3,11 +3,23 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
-## 1.12.2b1
+## 1.12.2b2
 
 **Fixes**
 
 - **Devices no longer cost more than the energy you bought.** With no meter for the whole home, each device was priced as if all its energy came from the grid, so one that ran on your solar panels still had a cost. The devices now share the energy bought in each hour, and what they used beyond it is free. What no device counted shows as **Rest of the home**, and **How this adds up** goes on to the bill, as with a meter for the whole home.
+- **Italian: the pages of a utility of your own are translated.** They were still in English, with their sensors and a few fields of the other pages. The standing charge and the monthly charge now have one Italian name each on every page. Thank you to [@drake69](https://github.com/drake69) ([#432](https://github.com/macuistin/ha-utility-tariffs/pull/432)).
+- **The lines of a bill with typed-in rates are in your language.** Standing, Levy, VAT and Saving were shown in English on the tile and the dashboard, whatever the language. The monthly charge is now called that, and no longer Levy. Thank you to [@drake69](https://github.com/drake69) ([#433](https://github.com/macuistin/ha-utility-tariffs/pull/433)).
+
+## 1.12.2b1
+
+A test version with fixes to the tile and its popup.
+
+**Fixes**
+
+- **The popup's close button can be reached on a phone.** It no longer sits under the status bar.
+- **The popup stays still while today is played back.** It no longer jumps or scrolls back to the top.
+- **You can see when your battery is powering the home.** The tile and the popup say how much it gives and its share of what you use, and the popup shows the moving picture from the dashboard.
 
 ## 1.12.1
 
