@@ -35,8 +35,7 @@ async def live_power(
     if coordinator.service != SERVICE_ELECTRICITY or coordinator.accountant is None:
         return None
     sources = (await energy_prefs(hass)).sources()
-    grids = [source for source in sources if is_kind(source, GRID)]
-    if len(grids) != 1 or not _is_ours(hass, grids[0], coordinator):
+    if _our_grid(hass, sources, coordinator) is None:
         return None
     if CONF_BATTERY_DISCHARGE_ENERGY in coordinator.fuel.options and not any(
         is_kind(source, BATTERY) for source in sources
@@ -50,6 +49,20 @@ async def live_power(
             return None
         found[kind] = named
     return found
+
+
+async def grid_power(hass: HomeAssistant, coordinator: TariffCoordinator) -> str | None:
+    """The power sensor of the one grid connection, or None when it has none or is not this home's
+    meter."""
+    grid = _our_grid(hass, (await energy_prefs(hass)).sources(), coordinator)
+    return None if grid is None else grid.get("stat_rate")
+
+
+def _our_grid(
+    hass: HomeAssistant, sources: list[dict[str, Any]], coordinator: TariffCoordinator
+) -> dict[str, Any] | None:
+    grids = [source for source in sources if is_kind(source, GRID)]
+    return grids[0] if len(grids) == 1 and _is_ours(hass, grids[0], coordinator) else None
 
 
 def _is_ours(hass: HomeAssistant, grid: dict[str, Any], coordinator: TariffCoordinator) -> bool:

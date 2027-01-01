@@ -18,9 +18,11 @@ from .coordinator import TariffCoordinator
 from .entity import TariffEntity
 from .forecast import price_by_band
 from .insights import (
+    LEAST,
     MIN_DAYS,
     MONTH_DAYS,
     Rates,
+    Saving,
     Slot,
     always_on_by_hour,
     always_on_kw,
@@ -37,6 +39,7 @@ from .insights import (
 )
 from .pair_bands import bands_now, bands_of, revisions_met
 from .priced import bill_now
+from .spare_load import spare_load
 from .units import shown_unit
 
 WINDOW_DAYS = 28  # whole weeks, so every weekday counts the same
@@ -75,6 +78,31 @@ def recent(coordinator: TariffCoordinator) -> Recent | None:
     return Recent(days, rates, limits) if len(days) >= MIN_DAYS else None
 
 
+@dataclass(frozen=True)
+class Ways:
+    """The ways to pay less, the biggest first, and how many days they were found in."""
+
+    savings: list[Saving]
+    days: int
+
+
+def ways_to_save(coordinator: TariffCoordinator) -> Ways | None:
+    """Every way to pay less, or None when too little is recorded to say.
+
+    A plan on a price feed has no bands, so only what it pays for spare power can be told there."""
+    return coordinator.once("ways", lambda: _ways(coordinator))
+
+
+def _ways(coordinator: TariffCoordinator) -> Ways | None:
+    found = coordinator.once("recent", lambda: recent(coordinator))
+    savings = None if found is None else savings_of(found.days, found.rates)
+    spare = spare_load(coordinator, dt_util.now())
+    if spare is not None and spare.amount >= LEAST:
+        days = int(spare.detail["days"]) if found is None else len(found.days)
+        return Ways(sorted([*(savings or ()), spare], key=lambda saving: -saving.amount), days)
+    return None if found is None or savings is None else Ways(savings, len(found.days))
+
+
 class _InsightSensor(TariffEntity, SensorEntity):
     """A sensor worked out once for each refresh, because it reads four weeks of half hours."""
 
@@ -99,21 +127,19 @@ class PossibleSavingSensor(_InsightSensor):
 
     @property
     def native_value(self) -> float | None:
-        found = self._read()
-        savings = None if found is None else savings_of(found.days, found.rates)
-        return None if savings is None else round(sum(s.amount for s in savings), 2)
+        ways = ways_to_save(self.coordinator)
+        return None if ways is None else round(sum(s.amount for s in ways.savings), 2)
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
-        found = self._read()
-        savings = None if found is None else savings_of(found.days, found.rates)
-        if found is None or savings is None:
+        ways = ways_to_save(self.coordinator)
+        if ways is None:
             return None
         return {
-            "days": len(found.days),
+            "days": ways.days,
             "per_days": MONTH_DAYS,
             "ways": [
-                {"kind": s.kind, "amount": round(s.amount, 2), **s.detail} for s in savings
+                {"kind": s.kind, "amount": round(s.amount, 2), **s.detail} for s in ways.savings
             ],
         }
 

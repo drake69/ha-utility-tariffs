@@ -5,6 +5,10 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.13.0b1
 
+**Added**
+
+- **Paying for more power than you use.** On a plan that charges for each kW you are connected for, as in Spain and Italy, **Ways to pay less** says so when your home never comes near it, and what one kW less saves each month. It needs the connected load in your bill settings and 90 days of readings. See [the features page](https://github.com/macuistin/ha-utility-tariffs/blob/main/docs/features.md#ways-to-pay-less).
+
 **Changed**
 
 - **Battery energy with no known cost is now said.** What was in the battery before your history starts, or went in while a meter was not recording, used to count as free without a word. It still counts as free, and **What each device cost** now says how many kWh there were.

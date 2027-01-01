@@ -28,8 +28,7 @@ from homeassistant.util import dt as dt_util
 from .bill import waiting_attributes
 from .bill_days import day_bill
 from .const import DOMAIN, SERVICE_ELECTRICITY, SERVICE_GAS
-from .insight_sensor import recent
-from .insights import savings_of
+from .insight_sensor import ways_to_save
 from .plan_search import summary
 from .priced import last_bill_now, projection_now, revised_bill_now, saving_now
 from .projection import projected_total
@@ -260,22 +259,24 @@ class WaysToSaveTool(_TariffTool):
     title = "Get ways to pay less for electricity"
     description = (
         "What the last four weeks of the home's own use show it could save a month: a battery "
-        "that runs out early, always-on load, or use that could move to a cheaper time. Each way "
+        "that runs out early, always-on load, use that could move to a cheaper time, or paying "
+        "for more power (kW) than the home draws. Each way "
         "has its kind and its worth a month. Use it for 'how can I save money' and 'where am I "
         "wasting electricity'."
     )
     missing = "Fewer than a week of use is recorded, so no way to save can be shown yet."
 
     def answer(self, coordinator: TariffCoordinator, args: dict[str, Any]) -> dict[str, Any] | None:
-        found = recent(coordinator)
-        savings = None if found is None else savings_of(found.days, found.rates)
-        if found is None or savings is None:
+        ways = ways_to_save(coordinator)
+        if ways is None:
             return None
         return {
-            "per_month": _money(sum(s.amount for s in savings)),
+            "per_month": _money(sum(s.amount for s in ways.savings)),
             "currency": coordinator.data.definition.currency,
-            "days_looked_at": len(found.days),
-            "ways": [{"kind": s.kind, "per_month": _money(s.amount), **s.detail} for s in savings],
+            "days_looked_at": ways.days,
+            "ways": [
+                {"kind": s.kind, "per_month": _money(s.amount), **s.detail} for s in ways.savings
+            ],
         }
 
 

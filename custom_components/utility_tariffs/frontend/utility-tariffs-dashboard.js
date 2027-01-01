@@ -70,6 +70,8 @@ Object.assign(WORDS.en, {
   way_battery_empty: "Keep the battery for the dear hours", way_battery_empty_note: "It ran out around {time} on {days} of {of} days, about {kwh} kWh short each time.", way_filled: "It had been full on {n} of those days.",
   way_always_on: "Trim what is always on", way_always_on_note: "The home rarely drops below {watts} W. Every {per} W less saves this much.",
   way_move_load: "Move a tenth of dear use to the cheapest rate", way_move_load_note: "{dear} kWh a month is bought at the dearer rates. This is worth it for moving {moved} kWh.",
+  way_spare_load: "Pay for less power", way_spare_load_note: "You pay for {load} kW. The most your home drew in {n} days was {kw} kW. Each {per} kW less saves this much, but leave some room or the supply can cut out.",
+  way_spare_load_average: "You pay for {load} kW. The highest half hour in {n} days averaged {kw} kW, and short bursts go higher. Each {per} kW less saves this much, but leave some room or the supply can cut out.",
   estimate_title: "What a bill would be", estimate_note: "An estimate for a typical use of {amount}, not from a meter.",
   offers_title: "Hours at another price", offers_now: "Now, until {end}", offers_span: "{start} to {end}", offers_free: "Free", offers_off: "{percent} off", offers_energy: "{terms}, on the energy only", offers_note: "Stated with the action Set hours at another price. The prices, the costs and the bill count them.",
   unset_title: "More you can turn on", unset_intro: "Choose a sensor for each meter and more of this dashboard fills in.", unset_export: "Energy exported to the grid shows what selling paid you.", unset_house: "Energy used by the whole home shows what solar and a battery saved.",
@@ -953,8 +955,9 @@ function waysCard(view) {
   if (!ways.length) return !view.st.electricity ? "" : card(view.say("ways_title"), view.note("ways_none", { n: a.days }));
   const values = {
     battery_empty: (way) => ({ time: view.clockAt(way.stops_at ?? 0), days: way.days, of: way.of_days, kwh: voice.number(way.short_kwh ?? 0) }), always_on: (way) => ({ watts: way.watts, per: way.per_watts }), move_load: (way) => ({ dear: voice.number(way.dear_kwh), moved: voice.number(way.moved_kwh) }),
+    spare_load: (way) => ({ load: voice.number(way.load_kw), kw: voice.number(way.highest_kw), n: way.days, per: way.per_kw }),
   };
-  const rows = ways.filter((way) => values[way.kind]).map((way) => `<div class="way"><span><b>${view.text(`way_${way.kind}`)}</b><span class="soft">${view.text(`way_${way.kind}_note`, values[way.kind](way))}${way.filled_days === undefined ? "" : ` ${view.text("way_filled", { n: way.filled_days })}`}</span></span><span class="v good"><b>${esc(voice.money(way.amount))}</b><span class="soft">${view.text("a_month")}</span></span></div>`).join("");
+  const rows = ways.filter((way) => values[way.kind]).map((way) => `<div class="way"><span><b>${view.text(`way_${way.kind}`)}</b><span class="soft">${view.text(`way_${way.kind}_${way.averaged ? "average" : "note"}`, values[way.kind](way))}${way.filled_days === undefined ? "" : ` ${view.text("way_filled", { n: way.filled_days })}`}</span></span><span class="v good"><b>${esc(voice.money(way.amount))}</b><span class="soft">${view.text("a_month")}</span></span></div>`).join("");
   return card(view.say("ways_title"), `<div>${rows}</div>${view.note("ways_sum", { amount: voice.money(sum(ways.map((way) => way.amount))), n: a.days })}`);
 }
 

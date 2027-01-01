@@ -430,10 +430,17 @@ first, with its `kind`, its `amount` and the figures behind it:
 | `battery_empty` | Energy bought at a dear rate after the battery last gave any that day. The amount is that energy priced at the dear rate less the lowest rate. Needs the battery discharge meter | `days`, `of_days`, `kwh`, `stops_at` (when it usually last gave energy, in minutes after midnight), `short_kwh` (bought after that on such a day) and, when the battery's charge is recorded, `filled_days` (the days among them it had been full) |
 | `always_on` | What 50 W less of the load that never stops is worth, at the average price over the day. Needs the house meter | `watts`, `per_watts` |
 | `move_load` | What a tenth of the energy bought at dear rates would save at the lowest rate. Energy counted under `battery_empty` is left out | `dear_kwh`, `moved_kwh` |
+| `spare_load` | What one kW less of connected load would save, on a plan that charges for each kW you are connected for. Needs the connected load in the bill settings and 90 days of readings | `load_kw` (what you pay for), `highest_kw`, `days` (how many it was seen over), `per_kw`, `averaged` |
 
 A rate is dear when it costs more than the middle of the tariff's rates. Every half hour is priced
-at today's rates. These are sums over what the meters recorded, not a forecast, and a tariff with
-one price all day or on a price feed has none.
+at today's rates. These are sums over what the meters recorded, not a forecast, and a tariff
+with one price all day has no dear rate to avoid. One on a price feed has only `spare_load`.
+
+`spare_load` reads the highest power of up to a year from the power sensor of your grid connection on
+the Energy dashboard. Without one it takes your meter's highest half hour and sets `averaged` to true.
+An average hides short peaks, so it then shows only when there is more room to spare. Check what your
+supplier says before you ask for less: there can be a fee, and going above your limit can cut the
+supply. A plan with two limits, one for each part of the day, is checked as if it had one.
 
 ## How the home uses energy
 
