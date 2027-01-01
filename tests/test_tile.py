@@ -22,6 +22,7 @@ from custom_components.utility_tariffs.strategy import TILE_FILE, TILE_PATH
 from custom_components.utility_tariffs.tile import build_tiles, dashboard_url, price_rows
 from tests.support.fuel import GAS, NOON, coordinator_of, setup_fuel
 from tests.support.meters import (
+    HOUSE,
     METER,
     book_import,
     house_meter_setup,
@@ -133,6 +134,11 @@ async def test_a_house_meter_adds_its_power(
 ) -> None:
     await house_meter_setup(hass, freezer)
     await pass_minute(hass, freezer)
+    assert (await _tile(hass))["powers"] == {}  # a meter that has not moved yet is not at 0
+    for step in (1, 2):
+        set_meter(hass, METER, 100.0 + step / 10)
+        set_meter(hass, HOUSE, 50.0 + step / 10)
+        await pass_minute(hass, freezer)
 
     tile = await _tile(hass)
 

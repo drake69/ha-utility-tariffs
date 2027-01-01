@@ -511,6 +511,7 @@ on Home Assistant's Energy settings (**Settings > Dashboards > Energy**):
   of this moment. Add one under **Power** to the grid, to each solar source and to each battery.
 - **Without them**, power is worked out from the energy meters. A meter that counts in steps of
   0.1 kWh can be some minutes late, so a load that just started or stopped takes a while to show.
+  After a restart, a part whose meter has not moved twice yet shows its newest recorded five minutes.
 
 The bill never reads a power sensor.
 
