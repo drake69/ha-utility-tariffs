@@ -5,12 +5,11 @@ Each release has a section here. The release workflow publishes the section for 
 
 ## 1.12.0
 
-This release says what each device in your home cost, shows your home's power live and as a replay of today, adds district heating, and gives you a budget, a year forecast and simpler settings. Tell us if a price, a bill or a translation looks wrong.
+This release says what each device in your home cost, shows your home's power live and as a replay of today, adds district heating, and gives you a budget, a year forecast and simpler settings. Tell me if a price, a bill or a translation looks wrong.
 
 **Upgrading**
 
-- **You may need to restart twice.** This release needs the tariff library 0.26.0, which Home Assistant installs on the next restart. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more. Your settings and history are kept.
-- Reload the dashboard after updating.
+- Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
 - On a network plan and a supply plan, the hourly import cost for the Energy dashboard was too low: it left out the energy price of the supply plan. The whole history is written again when Home Assistant starts, so past days on that dashboard go up to what they really cost.
 
 **Added**
@@ -64,7 +63,7 @@ This release says what each device in your home cost, shows your home's power li
 - **Cost rate is more accurate**, because the power comes from the moment a meter steps. A meter that counts in steps of 0.1 kWh could read far too high.
 - **Charts fit a tablet.** One chart could fill the screen.
 
-The new words are in all ten languages. The translations were not written by native speakers, so tell us about a wrong one.
+The new words are in all ten languages. The translations were not written by native speakers, so tell me about a wrong one.
 
 ## 1.12.0b9
 
@@ -116,7 +115,6 @@ This beta says what your next year is likely to cost and whether your monthly pa
 **Upgrading**
 
 - Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
-- This version needs tariff library 0.26.0. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more.
 
 **Added**
 
@@ -137,7 +135,6 @@ This beta gives homes in Flanders a whole bill, with the capacity charge worked 
 **Upgrading**
 
 - Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
-- This version needs tariff library 0.25.0. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more.
 
 **Added**
 
@@ -199,7 +196,6 @@ This beta knows what each device is. It shows what matters for it, which car is 
 **Upgrading**
 
 - Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
-- This version needs tariff library 0.23.0. If another integration loaded an older one first, a repair asks you to restart Home Assistant once more.
 
 **Added**
 
@@ -229,7 +225,6 @@ This beta puts a cost on each run of a device, says when solar and a battery pay
 **Upgrading**
 
 - Restart Home Assistant after updating, then reload the dashboard. Your settings and history are kept.
-- This version needs a newer tariff library. If a repair asks you to restart Home Assistant once more after the update, do.
 - On a network plan and a supply plan, the hourly import cost for the Energy dashboard was too low: it left out the energy price of the supply plan. The whole history is written again when Home Assistant starts, so past days on that dashboard go up to what they really cost.
 
 **Added**
@@ -295,7 +290,7 @@ This release adds a tariff tile and a new look for the bundled dashboard, a bill
 
 **Upgrading**
 
-- **You may need to restart twice.** This release needs the tariff library 0.21.0, which Home Assistant installs on the next restart. If another integration uses the library too, such as GivEnergy Inverter Manager, the older version can still be in memory after that restart. A repair then says to restart Home Assistant once more, and the second restart loads it. Your settings and history are kept.
+- Restart Home Assistant after updating. Your settings and history are kept.
 - **The bundled dashboard changes its look.** Reload the page after updating. To keep the earlier one, open **Edit dashboard** and choose **Classic look**. A copy you pasted does not change.
 
 **Added**
