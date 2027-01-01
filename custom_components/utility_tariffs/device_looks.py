@@ -11,6 +11,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
+from itertools import takewhile
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.helpers import entity_registry
@@ -26,6 +27,7 @@ from .device_types import (
     PICTURED,
     POWER,
     ROLES,
+    STATUS,
     TARGET,
     WARM,
     guess,
@@ -89,10 +91,13 @@ class Looks:
         self._sensors = entity_registry.async_get(hass)
         self._states = {state.entity_id: state for state in hass.states.async_all()}
         self._beside: dict[str, list[State]] = defaultdict(list)
+        self._settings: set[str] = set()  # a child lock or a status light says nothing of its use
         for state in self._states.values():
             entry = self._sensors.async_get(state.entity_id)
             if entry is not None and entry.device_id is not None:
                 self._beside[entry.device_id].append(state)
+                if entry.entity_category is not None and state.domain != "sensor":
+                    self._settings.add(state.entity_id)
 
     def of(self, sensor: str, name: str) -> Look:
         """What is shown with the device that *sensor* counts for, called *name*."""
@@ -106,7 +111,9 @@ class Looks:
             )
         shows = {}
         for role in KINDS[kind].roles:
-            found = chosen.get(role) if role in chosen else _best(role, beside, home.name)
+            found = chosen.get(role) if role in chosen else _best(
+                role, self._nearest(role, beside, sensor), home.name
+            )
             if found:
                 shows[role] = found
         cars = chosen.get("cars", []) if kind == CHARGER else []
@@ -114,6 +121,14 @@ class Looks:
             kind, shows, tuple(self.car(level) for level in cars),
             tuple(chosen.get("awake", AWAKE)),
         )
+
+    def _nearest(self, role: str, beside: list[State], sensor: str) -> list[State]:
+        """What can be the power or the status of *sensor*, those named most like it first: each
+        socket of a power strip has its own, and all of them are on one device."""
+        if role not in (POWER, STATUS):
+            return beside
+        used = [state for state in beside if state.entity_id not in self._settings]
+        return sorted(used, key=lambda state: -_alike(sensor, state.entity_id))
 
     def car(self, level: str) -> CarParts:
         """The car whose battery level *level* is, with what else its device reports."""
@@ -123,7 +138,7 @@ class Looks:
             level, home.name,
             _first(beside, "binary_sensor", ("battery_charging",)),
             _first(beside, "binary_sensor", ("plug",)),
-            next((s.entity_id for s in beside if _is_odometer(s)), None),
+            _odometer(beside),
         )
 
     def cars_here(self) -> list[dict[str, Any]]:
@@ -194,6 +209,26 @@ def _is_odometer(state: State) -> bool:
         state.domain == "sensor" and state.attributes.get("unit_of_measurement") in ("km", "mi")
         and _named(state, _ODOMETER_WORDS)
     )
+
+
+def _odometer(beside: Iterable[State]) -> str | None:
+    """The highest of them: a trip, or a template that divides by 1,000, is below the real one.
+    One without a state class comes last, as it has no history to take a distance from."""
+    def rank(state: State) -> tuple[bool, float]:
+        try:
+            reads = float(state.state)
+        except ValueError:  # unavailable or unknown
+            reads = 0.0
+        return "state_class" in state.attributes, reads
+
+    found = max(filter(_is_odometer, beside), key=rank, default=None)
+    return found.entity_id if found else None
+
+
+def _alike(one: str, other: str) -> int:
+    """How many words two entity ids start with in common, after the domain."""
+    words = zip(*(name.partition(".")[2].split("_") for name in (one, other)), strict=False)
+    return sum(1 for _ in takewhile(lambda pair: pair[0] == pair[1], words))
 
 
 def _first(states: Iterable[State], domain: str, classes: Sequence[str]) -> str | None:

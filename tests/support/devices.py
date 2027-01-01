@@ -102,7 +102,8 @@ def plug_in(hass: HomeAssistant, name: str, *sensors: str, **more: Any) -> tuple
 
 
 def beside(
-    hass: HomeAssistant, device_id: str, entity_id: str, state: str, name: str, **attributes: Any
+    hass: HomeAssistant, device_id: str, entity_id: str, state: str, name: str,
+    category: entity_registry.EntityCategory | None = None, **attributes: Any,
 ) -> str:
     """Give a device another entity, with its state. The entity's id."""
     domain, _, own = entity_id.partition(".")
@@ -110,7 +111,7 @@ def beside(
     assert device is not None
     row = entity_registry.async_get(hass).async_get_or_create(
         domain, "plugs", own, device_id=device_id, original_name=name, has_entity_name=True,
-        suggested_object_id=own,
+        suggested_object_id=own, entity_category=category,
     )
     hass.states.async_set(
         row.entity_id, state, {"friendly_name": f"{device.name} {name}", **attributes}

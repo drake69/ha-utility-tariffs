@@ -10,12 +10,14 @@ from typing import Any
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.components.energy.data import async_get_manager
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.exceptions import HomeAssistantError
 from utility_tariffs_lib.tariff import SlotEnergy
 from utility_tariffs_lib.tariffstore import layout
 
 from custom_components.utility_tariffs.const import CONF_HOUSE_ENERGY, CONF_IMPORT_ENERGY
+from custom_components.utility_tariffs.device_looks import Looks
 from custom_components.utility_tariffs.device_prefs import DeviceList
 from tests.support.building import build_store
 from tests.support.devices import (
@@ -171,6 +173,53 @@ async def test_a_fridge_shows_both_its_temperatures(hass: HomeAssistant, ask: As
     await list_devices(hass, {"stat_consumption": energy})
 
     assert (await _look(ask, energy))["shows"] == {"temperature": cool, "freezer": cold}
+
+
+async def test_a_socket_of_a_strip_shows_its_own_power_and_switch(
+    hass: HomeAssistant, ask: Ask
+) -> None:
+    device, [router, server] = plug_in(hass, "Strip", "Router energy", "Server energy")
+    for socket, watts in (("lamp", "6"), ("router", "15"), ("server", "23")):
+        beside(hass, device, f"sensor.strip_{socket}_power", watts, f"{socket} power", **WATTS)
+        beside(hass, device, f"switch.strip_{socket}", "on", socket)
+    await list_devices(hass, {"stat_consumption": router}, {"stat_consumption": server})
+
+    await ask("devices_change", change="kind", device=server, kind="tv")
+
+    assert (await _look(ask, router))["shows"]["power"] == "sensor.strip_router_power"
+    assert (await _look(ask, server))["shows"] == {
+        "status": "switch.strip_server", "power": "sensor.strip_server_power",
+    }
+
+
+async def test_a_child_lock_is_not_the_status(hass: HomeAssistant, ask: Ask) -> None:
+    device, [energy] = plug_in(hass, "TV", "Energy")
+    lock = beside(hass, device, "switch.tv_child_lock", "off", "Child lock", EntityCategory.CONFIG)
+    await list_devices(hass, {"stat_consumption": energy})
+    assert (await _look(ask, energy))["shows"] == {}
+
+    socket = beside(hass, device, "switch.plug_socket", "on", "Socket")
+    assert (await _look(ask, energy))["shows"] == {"status": socket}
+    await ask("devices_change", change="reading", device=energy, role="status", entity=lock)
+    assert (await _look(ask, energy))["shows"] == {"status": lock}  # someone chose it
+
+
+@pytest.mark.parametrize(("others", "found"), [
+    ({"real_mileage": ("24821", "total_increasing")}, "real_mileage"),
+    ({"real_mileage": ("24821", None)}, "odometer_km"),  # no history to take a distance from
+    ({"real_mileage": ("unavailable", "total_increasing")}, "odometer_km"),
+])
+async def test_the_odometer_is_the_highest_with_a_history(
+    hass: HomeAssistant, others: dict[str, tuple[str, str | None]], found: str
+) -> None:
+    device, _ = plug_in(hass, "Car")
+    level = beside(hass, device, "sensor.car_level", "71", "Battery level", **BATTERY)
+    readings = {"odometer_km": ("24.821", "measurement"), **others}
+    for name, (state, counts) in readings.items():
+        kept = {"state_class": counts} if counts else {}
+        beside(hass, device, f"sensor.{name}", state, name, unit_of_measurement="km", **kept)
+
+    assert Looks(hass, {}).car(level).odometer == f"sensor.{found}"
 
 
 def _car(hass: HomeAssistant, name: str, own: str) -> str:
