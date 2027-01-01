@@ -3,6 +3,18 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## Unreleased
+
+**Changed**
+
+- **The tile's popup shows the moving picture of your home**, with the power of the grid, solar and the battery, now and as today is played back.
+- **The tile and the popup say when your battery is powering the home**, with the power it gives and its share of what you use.
+
+**Fixes**
+
+- On a phone, the popup's close button is no longer hidden under the status bar.
+- The popup no longer jumps or scrolls back to the top while today is played back.
+
 ## 1.12.1
 
 This release fixes bills that stayed empty on plans with contracted power, a Spanish bill that came out too high, a picture that went quiet after a restart, and device readings that picked the wrong sensor.
