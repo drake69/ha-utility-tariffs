@@ -31,6 +31,9 @@ POWER_WINDOW = timedelta(minutes=5)
 # minute reads as 6 kW. Its power is taken from when it stepped instead.
 COARSE_STEP = 0.02
 _POLL = timedelta(minutes=1)  # how late a step can be seen
+# How long a meter that has not stepped twice since a restart may still be counting its next step.
+# A home that uses 500 W moves a meter of 0.1 kWh every 12 minutes: until then it is not at 0.
+SETTLES = timedelta(minutes=30)
 # A meter that reports now and then steps by all it counted since its last report. Its rise is
 # judged over that time, up to this long, so a jump after a long idle spell is still caught.
 MAX_STEP_WINDOW = timedelta(hours=1)
@@ -101,6 +104,7 @@ class RiseTracker:
         self._window: deque[tuple[datetime, float]] = deque()
         self._steps: deque[tuple[datetime, float]] = deque()  # when it rose, and to what
         self._step_sizes: deque[float] = deque(maxlen=60)
+        self._since: datetime | None = None  # the first reading after a start, a gap or a reset
 
     def update(
         self, value_kwh: float | None, now: datetime, changed: datetime | None = None
@@ -122,8 +126,9 @@ class RiseTracker:
         step = self._smallest_step()
         if step >= COARSE_STEP and len(self._steps) >= 2:
             return self._stepped_power_kw(step)
-        if step >= COARSE_STEP and self._window[-1][0] - self._window[0][0] < POWER_WINDOW - _POLL:
-            return None  # one step in a minute or two says little of the power
+        fine = 0 < step < COARSE_STEP
+        if not fine and self._since and self._window[-1][0] - self._since < SETTLES:
+            return None  # no step, or only one, says little of the power
         (first_at, first), (last_at, last) = self._window[0], self._window[-1]
         hours = (last_at - first_at).total_seconds() / 3600
         return (last - first) / hours if hours > 0 else None
@@ -172,7 +177,9 @@ class RiseTracker:
         """Keep the readings that power is averaged over. A step left out starts them afresh."""
         if value_kwh is None or value_kwh < 0 or restart:
             self._window.clear()
+            self._since = None
         if value_kwh is not None and value_kwh >= 0:
+            self._since = self._since or now
             self._window.append((now, value_kwh))
         while self._window and now - self._window[0][0] > POWER_WINDOW:
             self._window.popleft()

@@ -189,8 +189,32 @@ def test_power_forgets_readings_older_than_the_window() -> None:
     tracker = RiseTracker()
     tracker.update(100.0, T0)
     tracker.update(101.0, T0 + timedelta(minutes=1))  # a burst, then nothing for ten minutes
-    for minute in range(2, 12):
+    for minute in range(2, 31):
         tracker.update(101.0, T0 + timedelta(minutes=minute))
+
+    assert tracker.power_kw() == 0.0
+
+
+@pytest.mark.parametrize("before", [[], [99.8, 99.9, 100.0, None]])
+def test_a_meter_that_has_not_moved_since_a_restart_is_not_at_zero(
+    before: list[float | None],
+) -> None:
+    """A meter of 0.1 kWh stands still for minutes under a load of hundreds of watts."""
+    tracker = RiseTracker()
+    for minute, value in enumerate(before, start=-len(before)):
+        tracker.update(value, T0 + timedelta(minutes=minute))
+    for minute in range(30):
+        tracker.update(100.0 if minute < 12 else 100.1, T0 + timedelta(minutes=minute))
+        assert tracker.power_kw() is None
+
+    tracker.update(100.2, T0 + timedelta(minutes=30))
+    assert tracker.power_kw() == pytest.approx(0.1 / 0.3)  # a tenth in 18 minutes
+
+
+def test_a_meter_that_stands_still_for_long_is_at_zero() -> None:
+    tracker = RiseTracker()
+    for minute in range(31):
+        tracker.update(100.0, T0 + timedelta(minutes=minute))
 
     assert tracker.power_kw() == 0.0
 
