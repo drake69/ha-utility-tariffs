@@ -26,7 +26,6 @@ from utility_tariffs_lib.tariffstore import layout
 from custom_components.utility_tariffs.const import (
     CONF_CONNECTED_LOAD,
     CONF_IMPORT_ENERGY,
-    LOAD_NAME,
 )
 from custom_components.utility_tariffs.insight_sensor import ways_to_save
 from custom_components.utility_tariffs.spare_load import Highest, grid_peak_of, has_room
@@ -41,7 +40,7 @@ POWER = "sensor.grid_power"
 LOAD = {**DATA, "tariff": "load"}
 TODAY = datetime(2026, 11, 14, tzinfo=timezone.utc)
 CHARGE = {
-    "kind": "connected_load", "load": LOAD_NAME, "per": "year", "bands": {"all": {"price": "73"}},
+    "kind": "connected_load", "load": "contracted_power", "per": "year", "bands": {"all": {"price": "73"}},
 }
 
 

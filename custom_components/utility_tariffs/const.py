@@ -185,7 +185,16 @@ MAX_REMINDER_DAYS = 180
 CONF_HISTORY_START = "history_start"  # the first day to fill from the meters' statistics
 DEFAULT_HISTORY_DAYS = 365  # how far back to fill when no start day is set
 CONF_CONNECTED_LOAD = "connected_load_kw"  # the kW the supplier bills a fixed charge for
-LOAD_NAME = "sanctioned"  # the name a tariff gives that load in the store
+# The names tariffs in the store give that load. A load in amps or kVA has a name of its own, left
+# out here because the setting is in kW: such a tariff shows no bill rather than a wrong one.
+LOAD_NAMES = (
+    "sanctioned",
+    "contracted_power",
+    "contracted",
+    "agreed_power",
+    "approved_power",
+    "committed_power",
+)
 
 # The energy meters the history is built from, and the flow or load each one fills.
 METER_TARGETS = {
