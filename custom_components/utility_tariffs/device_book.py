@@ -388,7 +388,7 @@ async def _add_cars(
     every = [car for cars in fleets.values() for car in cars]
     levels = await levels_of(coordinator, [car.id for car in every], span, "hour")
     went = await driven(coordinator, [car.odometer for car in every if car.odometer], span)
-    rates = hour_rates(cells, hours, kit)
+    rates = hour_rates(cells, hours)
     for row in result["devices"]:
         cars = fleets.get(row["id"], ())
         mine = {car.id: levels.get(car.id, []) for car in cars}
@@ -452,7 +452,7 @@ async def traces_of(
     shown, inside = _shown(devices)
     steps = apart(await _steps(coordinator, shown, (since, now), "5minute"), inside)
     cells = [cell for day in days for cell in day.cells if cell.hour >= since]
-    rates = hour_rates(cells, {name: _by_hour(found) for name, found in steps.items()}, book.kit)
+    rates = hour_rates(cells, {name: _by_hour(found) for name, found in steps.items()})
     return Traces(steps, rates, now)
 
 
@@ -470,7 +470,7 @@ async def past_hours(
         for device, found in apart(read, inside).items()
     }
     cells = [cell for day in days for cell in day.cells if cell.hour >= since]
-    return hours, hour_rates(cells, hours, book.kit)
+    return hours, hour_rates(cells, hours)
 
 
 async def levels_of(

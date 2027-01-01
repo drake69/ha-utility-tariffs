@@ -7,6 +7,9 @@ beyond what it was seen to take in has no known cost: it counts as free, and `Us
 much there was. Home Assistant keeps a
 device's energy by the hour, so the half hours of an hour are added first (`Cell`).
 
+With no meter for the whole home, the home is taken to have used what it bought and what the battery
+gave. What the devices counted beyond that came from neither, so it is free (`_share_bought`).
+
 The money is never made or lost: what the grid energy cost is the home's cost, what is still in the
 battery and what the battery sold. The standing charge and what selling paid belong to no device.
 
@@ -311,7 +314,7 @@ def split(
         if kit.house:
             _share(found, cell, used)
         else:
-            _price_alone(found, cell, used)
+            _share_bought(found, cell, used)
     return found
 
 
@@ -333,17 +336,30 @@ def _give(tally: Tally, cell: Cell, use: Use, share: float) -> None:
     tally.hours[cell.local_hour] += use.total_kwh * share
 
 
-def _price_alone(found: Split, cell: Cell, used: Mapping[str, float]) -> None:
-    """With no meter for the whole home, each kWh costs the grid's price."""
-    bar = found.bars[-1]
+def _share_bought(found: Split, cell: Cell, used: Mapping[str, float]) -> None:
+    """With no meter for the whole home, the devices share the energy the home bought.
+
+    What they counted beyond it was not bought, so it is free. There is no rest of the home: the
+    home's total is what the devices cost.
+    """
+    bar, mix = found.bars[-1], _with_unbought(cell, sum(used.values()))
     for device, kwh in used.items():
-        use, cost = Use(), kwh * cell.price
-        use.book(GRID_CHEAP, kwh, cost)
-        use.without = cost
+        share = kwh / mix.total_kwh
         for total in (found.home, bar.home):
-            total.add(use)
-        _give(found.devices[device], cell, use, 1.0)
-        bar.devices[device] = bar.devices.get(device, 0.0) + cost
+            total.add(mix, share)
+        _give(found.devices[device], cell, mix, share)
+        bar.devices[device] = bar.devices.get(device, 0.0) + mix.total_cost * share
+
+
+def _with_unbought(cell: Cell, known: float) -> Use:
+    """The hour's energy with what the devices used beyond it, which shows as solar."""
+    supplied = cell.home.total_kwh
+    beyond = max(known - supplied, 0.0)
+    mix = Use()
+    mix.add(cell.home)
+    mix.book(SOLAR, beyond)
+    mix.without += beyond * (cell.home.without / supplied if supplied > 0 else cell.price)
+    return mix
 
 
 def apart(
