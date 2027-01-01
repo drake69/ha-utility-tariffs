@@ -19,6 +19,7 @@ from .accountant import EnergyAccountant, MeterSetup
 from .backfill import async_fill_history
 from .const import (
     CONF_BATTERY_SOC,
+    CONF_CONNECTED_LOAD,
     CONF_HISTORY_START,
     CONF_IMPORT_ENERGY,
     CONF_MAX_METER_KW,
@@ -52,6 +53,7 @@ from .plan_saved import SavedComparison
 from .services import async_register_services
 from .slot_length import use_slot_seconds
 from .solar_forecast import solar_of
+from .spare_load import grid_peak_of
 from .strategy import async_register_strategy, async_remove_resource
 from .units import MAX_RISE_PER_HOUR
 from .use_setup import SetupStore
@@ -176,6 +178,8 @@ async def _async_start_accounting(
         entry.async_on_unload(coordinator.peak_meter.async_start())
     if fuel.service == SERVICE_ELECTRICITY:
         entry.async_on_unload(solar_of(coordinator).async_start())
+        if fuel.options.get(CONF_CONNECTED_LOAD):
+            entry.async_on_unload(grid_peak_of(coordinator).async_start())
     if fuel.service != SERVICE_CUSTOM:  # no store plans, and no Energy dashboard costs
         await _async_keep_comparisons(hass, entry, coordinator)
     entry.async_create_background_task(

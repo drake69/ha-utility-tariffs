@@ -207,6 +207,9 @@ say("week", costsOf("week", { house: false, rest: null, bill: null, cost: 10 }))
 const unseen = used("sensor.oven", "Oven", 1, 10, [part("battery", 5, 0), part("grid_dear", 5, 1)]);
 say("bill", costsOf("bill", { devices: [{ ...unseen, unpriced: 5 }], unpriced: 12.5 }), "2026-08-31");
 say("bill", costsOf("bill", { devices: [{ ...unseen, unpriced: 0.04 }], unpriced: 0.2 }), "2026-07-31");
+const spare = { kind: "spare_load", amount: 7.5, load_kw: 5.75, highest_kw: 3.2, days: 365, per_kw: 1, averaged: false };
+const spared = (language, more) => drawn(language, "plan", { over: { "sensor.possible_saving": state(7.5, { days: 28, ways: [{ ...spare, ...more }] }) } });
+const spares = Object.fromEntries(Object.keys(WORDS).map((language) => [language, { sensor: spared(language, {}), meter: spared(language, { averaged: true }) }]));
 const ranAt = (kwh, cost) => ({ start: "2026-11-11T19:05:00+00:00", end: "2026-11-11T20:15:00+00:00", kwh, cost });
 for (const id of ["sensor.oven", "sensor.car"]) devices.told[`e device_more ${id}`] = { asked: Date.now(), found: { runs: id === "sensor.oven" ? [ranAt(1.2, 0.31)] : [], warm: null, tips: [] } };
 devices.told["e device_ways"] = { asked: Date.now(), found: [{ id: "sensor.oven", name: "Oven <b>", kind: "left_on", saving: 1.5, count: 2, of: 10 }] };
@@ -391,7 +394,7 @@ const settings = Object.fromEntries([["admin", {}], ["visitor", visitor]].map(([
   plan: drawn("en", "plan", user).raw, home: drawn("en", "home", user).body, needs: needsOf({ is_admin: who === "admin" }),
 }]));
 const sizes = [390, 699, 700, 799, 800, 890, 943, 944, 1240].map((width) => sizeOf(width));
-console.log(JSON.stringify({ settings, sizes, budgets, year: yearRun, waits, dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes }));
+console.log(JSON.stringify({ settings, sizes, budgets, year: yearRun, waits, dates: datesRun, english, pages, stepped, offered, looks: chosenLooks, hits, lines, devices: shownDevices, changes, spares }));
 """
 
 
@@ -582,6 +585,20 @@ def test_devices_are_listed_by_cost_and_add_up_to_the_bill(card_run: dict[str, A
     assert "Last times it ran Nov 11, 19:05 – 20:15 1.2 kWh €0.31 A run ends" in body
     assert "Last times it ran" not in card_run["devices"]["en"]["today"]["body"]  # no run held
     assert "€15.00\nOven &lt;b&gt; €6.00" in raw  # the bar says what the open device cost
+
+
+def test_paying_for_more_power_than_is_used_is_a_way_to_pay_less(card_run: dict[str, Any]) -> None:
+    for language, states in card_run["spares"].items():
+        for drawn in states.values():
+            assert "undefined" not in drawn["raw"] and not GAP.search(drawn["body"]), language
+    said = card_run["spares"]["en"]
+
+    assert (
+        "Pay for less power You pay for 5.75 kW. The most your home drew in 365 days was 3.2 kW. "
+        "Each 1 kW less saves this much"
+    ) in said["sensor"]["body"]
+    assert "€7.50 a month" in said["sensor"]["body"]
+    assert "The highest half hour in 365 days averaged 3.2 kW" in said["meter"]["body"]
 
 
 def test_battery_energy_with_no_known_cost_is_said(card_run: dict[str, Any]) -> None:

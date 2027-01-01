@@ -218,7 +218,7 @@ views:
               <ha-alert alert-type="success" title="Nothing to fix">The last {{ state_attr(e, 'days') }} days show no saving to make.</ha-alert>
               {% else %}
               {% set total = states(e) | float(0) %}
-              {% set hues = {'battery_empty': '#ef5350', 'always_on': '#ffb300', 'move_load': '#42a5f5'} %}
+              {% set hues = {'battery_empty': '#ef5350', 'always_on': '#ffb300', 'move_load': '#42a5f5', 'spare_load': '#26a69a'} %}
               {% set svg %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 92' font-family='Roboto, Helvetica, Arial, sans-serif'>
               <text x='4' y='16' font-size='11' letter-spacing='1' fill='#8b8f98' fill-opacity='0.7'>YOU COULD SAVE UP TO</text>
               <text x='4' y='58' font-size='40' font-weight='700' fill='#4caf50'>{{ sym }}{{ '%.0f' | format(total) }}{{ tail }}</text>
@@ -259,6 +259,11 @@ views:
               <font color="#42a5f5"><ha-icon icon="mdi:washing-machine"></ha-icon></font> **Move a tenth of dear-rate use to the cheapest rate** &nbsp; <font color="#4caf50">**{{ sym }}{{ '%.2f' | format(way.amount) }}{{ tail }}** a month</font>
 
               <font color="grey">{{ way.dear_kwh }} kWh a month is bought at the dear rate. Moving {{ way.moved_kwh }} kWh of it saves this much.</font>
+
+              {% elif way.kind == 'spare_load' %}
+              <font color="#26a69a"><ha-icon icon="mdi:gauge-low"></ha-icon></font> **Pay for less power** &nbsp; <font color="#4caf50">**{{ sym }}{{ '%.2f' | format(way.amount) }}{{ tail }}** a month</font>
+
+              <font color="grey">You pay for {{ way.load_kw }} kW. {% if way.averaged %}The highest half hour in {{ way.days | int }} days averaged {{ way.highest_kw }} kW, and short bursts go higher.{% else %}The most your home drew in {{ way.days | int }} days was {{ way.highest_kw }} kW.{% endif %} Each kW less saves this much, but leave some room or the supply can cut out.</font>
 
               {% endif %}
               {% endfor %}

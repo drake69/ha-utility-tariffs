@@ -29,6 +29,7 @@ MOVED_SHARE = 0.1  # the share of dear-rate use the load-shifting saving moves
 EMPTY_KWH = 0.5  # a battery that left less than this to buy dear did not run out
 ACTIVE_KWH = 0.02  # a half hour with less discharge than this is the battery at rest
 FULL_PCT = 95.0  # a battery that reached this charge was filled
+LEAST = 0.005  # a saving that would show as nothing is left out
 _SLOT = timedelta(seconds=SLOT_SECONDS)
 _PER_HOUR = 3600 / SLOT_SECONDS
 
@@ -257,7 +258,7 @@ def _after_battery_stopped(day: Sequence[Slot]) -> Iterator[Slot]:
 class Saving:
     """One way to pay less, with what it is worth over a month."""
 
-    kind: str  # battery_empty, always_on or move_load
+    kind: str  # battery_empty, always_on, move_load or spare_load
     amount: float  # per month, in the tariff's currency
     detail: Mapping[str, float]
 
@@ -352,5 +353,5 @@ def savings_of(days: Sequence[Sequence[Slot]], rates: Rates) -> list[Saving] | N
         _always_on(every),
         _move_load(days, rates.lowest),
     ]
-    kept = [saving for saving in found if saving is not None and saving.amount >= 0.005]  # noqa: PLR2004
+    kept = [saving for saving in found if saving is not None and saving.amount >= LEAST]
     return sorted(kept, key=lambda saving: -saving.amount)
