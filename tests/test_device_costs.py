@@ -174,16 +174,17 @@ def test_devices_that_seem_to_use_more_than_the_home_share_what_it_paid() -> Non
     assert result.rest.use.total_cost == pytest.approx(0.0)
 
 
-def test_with_no_meter_for_the_home_a_kwh_bought_costs_the_grids_price() -> None:
+def test_with_no_meter_for_the_home_what_no_device_counted_is_the_rest_of_the_home() -> None:
+    # 4 kWh bought from 12:00 to 13:00 and 1 kWh at 20:00, when no device ran.
     kit = Kit(house=False)
-    day = _day(**{"import": {24: 2.0, 25: 2.0}})
+    day = _day(**{"import": {24: 2.0, 25: 2.0, 40: 1.0}})
     found = _priced(day, _flat(day), kit)
 
     result = split(_cells(found), {"tv": {_at(12): 2.0}}, kit)
 
     assert result.devices["tv"].use.total_cost == pytest.approx(0.6)
-    assert result.home.total_cost == pytest.approx(0.6)
-    assert result.rest.use.total_kwh == 0.0
+    assert (result.rest.use.total_kwh, result.rest.use.total_cost) == pytest.approx((3.0, 0.9))
+    assert result.home.total_cost == pytest.approx(1.5)
 
 
 def test_with_no_meter_for_the_home_what_was_not_bought_is_free() -> None:

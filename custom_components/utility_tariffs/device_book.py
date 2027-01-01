@@ -279,7 +279,7 @@ def answer(days: Sequence[HomeDay], span: Range, found: Split, kit: Kit) -> dict
     """The range as the card shows it. The money is rounded so that what is listed adds up."""
     costs = {name: round(tally.use.total_cost, 2) for name, tally in found.devices.items()}
     listed = round(sum(costs.values()), 2)
-    total = round(found.home.total_cost, 2) if kit.house else listed
+    total = round(found.home.total_cost, 2)
     count = max(len(days), 1)
     return {
         "first": span.first.isoformat(), "last": span.last.isoformat(), "slots": span.slots,
@@ -290,7 +290,7 @@ def answer(days: Sequence[HomeDay], span: Range, found: Split, kit: Kit) -> dict
             {"id": name, **_tally(tally, costs[name], count)}
             for name, tally in found.devices.items()
         ],
-        "rest": _tally(found.rest, round(total - listed, 2), count) if kit.house else None,
+        "rest": _tally(found.rest, round(total - listed, 2), count),
         "bars": [
             {
                 "name": bar.name, "at": bar.at, "cost": round(bar.home.total_cost, 4),
@@ -298,7 +298,7 @@ def answer(days: Sequence[HomeDay], span: Range, found: Split, kit: Kit) -> dict
             }
             for bar in found.bars
         ],
-        "bill": _bill(days, span, total) if kit.house else None,
+        "bill": _bill(days, span, total),
     }
 
 

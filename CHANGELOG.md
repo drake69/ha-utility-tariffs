@@ -7,7 +7,7 @@ Each release has a section here. The release workflow publishes the section for 
 
 **Fixes**
 
-- **Devices no longer cost more than the energy you bought.** With no meter for the whole home, each device was priced as if all its energy came from the grid, so one that ran on your solar panels still had a cost. The devices now share the energy bought in each hour, and what they used beyond it is free.
+- **Devices no longer cost more than the energy you bought.** With no meter for the whole home, each device was priced as if all its energy came from the grid, so one that ran on your solar panels still had a cost. The devices now share the energy bought in each hour, and what they used beyond it is free. What no device counted shows as **Rest of the home**, and **How this adds up** goes on to the bill, as with a meter for the whole home.
 
 ## 1.12.1
 

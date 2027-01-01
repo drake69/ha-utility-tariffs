@@ -258,8 +258,10 @@ async def test_with_no_meter_for_the_home_devices_cost_what_was_bought(
     found = await _costs(coordinator)
 
     assert found["house"] is False
-    # 0.2 kWh was bought in the hour the oven used 2 kWh.
-    assert (found["cost"], found["rest"], found["bill"]) == (0.06, None, None)
+    # 0.2 kWh was bought in the hour the oven used 2 kWh: the rest of it was not bought.
+    assert next(device["cost"] for device in found["devices"]) == pytest.approx(0.06)
+    assert found["rest"]["kwh"] > 0 and found["bill"] is not None
+    _adds_up(found)
 
 
 async def test_a_day_with_no_published_price_leaves_the_sums_out(
