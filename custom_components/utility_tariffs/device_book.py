@@ -285,7 +285,7 @@ def answer(days: Sequence[HomeDay], span: Range, found: Split, kit: Kit) -> dict
         "first": span.first.isoformat(), "last": span.last.isoformat(), "slots": span.slots,
         "days": len(days), "house": kit.house, "one_rate": all(day.one_rate for day in days),
         "cost": total, "kwh": round(found.home.total_kwh, 3),
-        "without": round(found.home.without, 2),
+        "without": round(found.home.without, 2), "unpriced": round(found.home.unpriced, 3),
         "devices": [
             {"id": name, **_tally(tally, costs[name], count)}
             for name, tally in found.devices.items()
@@ -321,6 +321,7 @@ def _tally(tally: Tally, cost: float, days: int) -> dict[str, Any]:
     costs = to_cents(paid, cost)
     return {
         "kwh": round(use.total_kwh, 3), "cost": cost, "without": round(use.without, 2),
+        "unpriced": round(use.unpriced, 3),
         "sources": [
             {"from": name, "kwh": round(use.kwh[name], 3), "cost": costs.get(name, 0.0)}
             for name in SOURCES if use.kwh[name] > 0

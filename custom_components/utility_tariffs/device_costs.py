@@ -2,7 +2,9 @@
 
 In each half hour the home runs on solar, the battery and the grid, in shares the meters give. Every
 device that ran then gets the same shares: solar is free, grid energy costs the price in force, and
-battery energy costs what the energy that filled the battery cost (`Pool`). Home Assistant keeps a
+battery energy costs what the energy that filled the battery cost (`Pool`). What the battery gave
+beyond what it was seen to take in has no known cost: it counts as free, and `Use.unpriced` says how
+much there was. Home Assistant keeps a
 device's energy by the hour, so the half hours of an hour are added first (`Cell`).
 
 The money is never made or lost: what the grid energy cost is the home's cost, what is still in the
@@ -61,6 +63,10 @@ class Pool:
         if self.capacity is not None:
             self.kwh = min(self.kwh, self.capacity)
 
+    def beyond(self, kwh: float) -> float:
+        """How much of *kwh* taken out the pool never saw go in."""
+        return max(kwh - self.kwh, 0.0)
+
     def take(self, kwh: float) -> float:
         """What *kwh* taken out cost. Energy the pool never saw go in is counted as free."""
         if kwh <= 0 or self.kwh <= 0:
@@ -78,6 +84,7 @@ class Use:
     kwh: dict[str, float] = field(default_factory=lambda: dict.fromkeys(SOURCES, 0.0))
     cost: dict[str, float] = field(default_factory=lambda: dict.fromkeys(SOURCES, 0.0))
     without: float = 0.0  # what the same energy costs bought from the grid
+    unpriced: float = 0.0  # kWh of the battery's whose cost is not known, counted as free
 
     @property
     def total_kwh(self) -> float:
@@ -92,6 +99,7 @@ class Use:
             self.kwh[source] += other.kwh[source] * share
             self.cost[source] += other.cost[source] * share
         self.without += other.without * share
+        self.unpriced += other.unpriced * share
 
     def book(self, source: str, kwh: float, cost: float = 0.0) -> None:
         self.kwh[source] += kwh
@@ -241,11 +249,13 @@ def _book(found: HomeDay, cell: Cell, slot: _Slot, pool: Pool) -> None:
     before = pool.cost
     into = slot.stored_grid * slot.price
     pool.put(slot.stored_grid + slot.stored_solar, into)
-    drawn = pool.take(slot.battery + slot.sold)
     out = slot.battery + slot.sold
+    beyond = pool.beyond(out)
+    drawn = pool.take(out)
     used = drawn * slot.battery / out if out > 0 else 0.0
     cell.home.book(SOLAR, slot.solar)
     cell.home.book(BATTERY, slot.battery, used)
+    cell.home.unpriced += beyond * slot.battery / out if out > 0 else 0.0
     cell.home.book(GRID_DEAR if slot.dear else GRID_CHEAP, grid, grid * slot.price)
     cell.home.without += (slot.solar + slot.battery + grid) * slot.without
     cell.seconds += slot.seconds

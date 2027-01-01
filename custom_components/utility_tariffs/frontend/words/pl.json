@@ -364,6 +364,8 @@
   "dev_runs": "Ostatnie użycia",
   "dev_runs_note": "Użycie kończy się po pół godziny przerwy. Są przechowywane przez około 10 dni.",
   "dev_free": "Za darmo",
+  "dev_unknown": "Nieznany",
+  "dev_unpriced": "Koszt {amount} z akumulatora nie jest znany, więc liczy się jako darmowy. Liczniki nie zarejestrowały ładowania.",
   "dev_more": "Pokaż więcej ({n})",
   "dev_fewer": "Pokaż mniej",
   "dev_sums": "Skąd się bierze {amount}",

@@ -364,6 +364,8 @@
   "dev_runs": "Na huaireanta deireanacha a rith sé",
   "dev_runs_note": "Críochnaíonn rith tar éis leathuair an chloig gan úsáid. Coinnítear na ritheanna ar feadh thart ar 10 lá.",
   "dev_free": "Saor in aisce",
+  "dev_unknown": "Ní fios",
+  "dev_unpriced": "Ní fios cad a chosain {amount} ón gceallra, agus áirítear saor in aisce é. Ní fhaca do mhéadair é ag dul isteach.",
   "dev_more": "Taispeáin {n} eile",
   "dev_fewer": "Taispeáin níos lú",
   "dev_sums": "Mar a thagann sé seo go {amount}",

@@ -111,6 +111,28 @@ def test_a_battery_holds_no_more_than_its_size() -> None:
     assert pool.take(1.0) == 0.0  # energy it never saw go in
 
 
+def test_battery_energy_no_meter_saw_go_in_has_no_known_cost() -> None:
+    # 2 kWh at 0.10 went in, and 6 kWh came out: 4 in the home and 2 sold. Nobody saw 4 of them.
+    day = _day(**{"import": {0: 2.0}, "battery_charge": {0: 2.0},
+                  "battery_discharge": {40: 6.0}}, house={40: 4.0})
+    found = _priced(day, _flat(day, 0.3, cheap_until=2))
+
+    result = split(_cells(found), {"oven": {_at(20): 1.0}}, FULL)
+
+    assert result.home.unpriced == pytest.approx(4.0 * 4 / 6)
+    assert result.devices["oven"].use.unpriced == pytest.approx(result.home.unpriced / 4)
+    assert result.home.cost[BATTERY] == pytest.approx(0.2 * 4 / 6)
+
+
+def test_battery_energy_that_was_seen_going_in_is_all_priced() -> None:
+    day = _day(**{"battery_charge": {24: 5.0}, "battery_discharge": {40: 5.0}}, house={40: 5.0})
+    found = _priced(day, _flat(day))
+
+    # Filled by solar, so it cost nothing, and that is known.
+    home = split(_cells(found), {}, FULL).home
+    assert (home.cost[BATTERY], home.unpriced) == (0.0, 0.0)
+
+
 def test_with_no_charge_meter_what_the_home_did_not_use_went_into_the_battery() -> None:
     kit = Kit(house=True, battery=True)
     day = _day(**{"import": {0: 5.0}, "battery_discharge": {40: 2.0}}, house={0: 1.0, 40: 2.0})
