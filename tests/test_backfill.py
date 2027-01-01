@@ -17,6 +17,7 @@ from homeassistant.components.recorder.models import (
 )
 from homeassistant.components.recorder.statistics import async_import_statistics
 from homeassistant.core import HomeAssistant
+from homeassistant.setup import async_setup_component
 from pytest_homeassistant_custom_component.components.recorder.common import (
     async_wait_recording_done,
 )
@@ -40,12 +41,14 @@ from custom_components.utility_tariffs.const import (
     DOMAIN,
     METER_TARGETS,
 )
+from tests.support.devices import list_devices, solar_source
 from tests.support.fuel import GAS, NOON, coordinator_of, options_of, setup_fuel
 from tests.support.manual import BASE
 
 DUBLIN = ZoneInfo("Europe/Dublin")
 METER = "sensor.meter_in"
 OUT = "sensor.meter_out"
+ROOF, SHED = "sensor.roof_solar", "sensor.shed_solar"
 DAY = date(2026, 11, 13)
 FIRST = datetime(2026, 11, 13, 6, tzinfo=timezone.utc)  # 06:00 in Dublin in November
 
@@ -238,6 +241,25 @@ async def test_setup_fills_the_history_from_the_statistics(
     assert day is not None
     assert day.flows["import"][12:16] == pytest.approx([1.0, 1.0, 0.5, 0.5])
     assert accountant.last_backfill.slots == 6  # the hour before the first rise counts too
+
+
+async def test_two_solar_meters_fill_one_series_added_together(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    freezer.move_to(NOON)
+    for entity_id, rises in ((METER, [1.0, 1.0]), (ROOF, [2.0, 4.0]), (SHED, [1.0, 0.0])):
+        _import_statistics(hass, entity_id, FIRST, rises)
+        hass.states.async_set(entity_id, "100", {"unit_of_measurement": "kWh"})
+    await async_wait_recording_done(hass)
+
+    assert await async_setup_component(hass, "energy", {})
+    await list_devices(hass, energy_sources=[solar_source(ROOF), solar_source(SHED)])
+
+    entry = await setup_fuel(hass, options={CONF_IMPORT_ENERGY: METER})
+
+    _, day = await _history_of(hass, entry.entry_id, DAY)
+    assert day is not None
+    assert day.flows["solar"][12:16] == pytest.approx([1.5, 1.5, 2.0, 2.0])
 
 
 async def test_the_start_of_history_in_the_options_limits_the_fill(

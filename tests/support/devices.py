@@ -80,6 +80,11 @@ def grid_source(meter: str, sold: str | None = None, **changes: Any) -> dict[str
     }
 
 
+def solar_source(meter: str) -> dict[str, Any]:
+    """A set of solar panels on the Energy dashboard, counted by *meter*."""
+    return {"type": "solar", "stat_energy_from": meter, "config_entry_solar_forecast": None}
+
+
 def plug_in(hass: HomeAssistant, name: str, *sensors: str, **more: Any) -> tuple[str, list[str]]:
     """A device with an energy sensor for each name given: its id and theirs."""
     entry = MockConfigEntry(domain="plugs")

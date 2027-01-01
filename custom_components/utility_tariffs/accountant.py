@@ -39,15 +39,17 @@ from .const import (
     DEFAULT_MAX_METER_KW,
     DOMAIN,
     METER_TARGETS,
+    SOLAR_METERS,
 )
 from .energy_store import EnergyStore
 from .history_meter import is_history
 from .meter import Exclusion, RiseTracker, quantity_of
 from .meter_check import LAG_DAYS, home_meter_lags
+from .meter_entities import option_of
 from .units import GAS_VOLUME_UNITS
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Mapping
 
     from homeassistant.core import HomeAssistant
 
@@ -93,7 +95,9 @@ class EnergyAccountant:
         self._hass = hass
         self.store = store
         entities = meters.entities
-        self._meters = {key: entity for key, entity in entities.items() if key in METER_TARGETS}
+        self._meters = {
+            key: entity for key, entity in entities.items() if option_of(key) in METER_TARGETS
+        }
         self._soc_entity = entities.get(CONF_BATTERY_SOC)
         self.live = not any(map(is_history, self._meters.values()))
         live = self._meters if self.live else {}
@@ -110,6 +114,11 @@ class EnergyAccountant:
         self._gas_settled = meters.gas is None
         self._lagging = False
         self.last_backfill = BackfillResult()
+
+    @property
+    def solar(self) -> list[str]:
+        """The solar meters read, in the order the Energy dashboard lists them."""
+        return [meter for key, meter in self._meters.items() if option_of(key) == SOLAR_METERS]
 
     async def async_start(self) -> Callable[[], None]:
         """Read the saved history, take the first readings and start the minute timer."""
@@ -163,7 +172,8 @@ class EnergyAccountant:
             meter = self._meters[CONF_IMPORT_ENERGY]
             self._settle_gas(await async_statistic_unit(self._hass, meter))
         read_as = (self._unit, self._gas_on if self._gas else None)
-        return await async_read_hours(self._hass, self._meters, (start, end), read_as)
+        found = await async_read_hours(self._hass, self._meters, (start, end), read_as)
+        return added_up(found)
 
     def read_to(self) -> datetime | None:
         """The end of the last half hour the history holds, looking back over the last weeks."""
@@ -185,7 +195,7 @@ class EnergyAccountant:
             changed = state.last_changed if state is not None else None
             rise = tracker.update(quantity_of(state, self._unit, per_m3), now, changed)
             if rise is not None:
-                group, name = METER_TARGETS[key]
+                group, name = METER_TARGETS[option_of(key)]
                 energy = SlotEnergy(**{group: {name: rise.kwh}})
                 self.store.record(energy, rise.start, rise.end)
                 booked = True
@@ -311,3 +321,22 @@ class EnergyAccountant:
         """Remove the repair issues, when the entry unloads."""
         ir.async_delete_issue(self._hass, DOMAIN, ISSUE_ID)
         ir.async_delete_issue(self._hass, DOMAIN, f"{HOME_LAG_ISSUE}_{self._fuel_id}")
+
+
+def added_up(found: Mapping[str, list[Hour]]) -> dict[str, list[Hour]]:
+    """The hours of each meter option, the sensors of one option added together hour by hour.
+
+    An hour counts once any of them has it, so a sensor that started later adds from then on.
+
+    Args:
+        found: the hours read, by reading key.
+    """
+    by_option: dict[str, dict[datetime, float]] = {}
+    for key, hours in found.items():
+        totals = by_option.setdefault(option_of(key), {})
+        for hour in hours:
+            totals[hour.start] = totals.get(hour.start, 0.0) + hour.kwh
+    return {
+        option: [Hour(start, kwh) for start, kwh in sorted(totals.items())]
+        for option, totals in by_option.items()
+    }

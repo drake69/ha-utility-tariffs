@@ -361,7 +361,7 @@
   "dev_note": "Elke kWh heeft de prijs van het moment waarop die is verbruikt.",
   "dev_note_solar": "Elke kWh heeft de prijs van het moment waarop die is verbruikt. Zon is gratis.",
   "dev_note_both": "Elke kWh heeft de prijs van het moment waarop die is verbruikt. Zon is gratis, en energie uit de batterij kost wat het laden kostte.",
-  "dev_add_meter": "Kies een meter voor het hele huis, of een voor je zonnepanelen, om ook zonne-energie te tellen.",
+  "dev_add_meter": "Kies een meter voor het hele huis, of voeg je zonnepanelen toe aan het Energie-dashboard, om ook zonne-energie te tellen.",
   "dev_zero": "Het kostte niets: het draaide op zonne-energie, of op batterij-energie die de zon had geladen.",
   "dev_waiting": "Sommige van deze dagen wachten nog op een prijs en tellen niet mee.",
   "dev_hours": "Uur voor uur",

@@ -361,7 +361,7 @@
   "dev_note": "Hver kWh har den pris, der gjaldt, da den blev brugt.",
   "dev_note_solar": "Hver kWh har den pris, der gjaldt, da den blev brugt. Sol er gratis.",
   "dev_note_both": "Hver kWh har den pris, der gjaldt, da den blev brugt. Sol er gratis, og energi fra batteriet koster det, det kostede at fylde batteriet.",
-  "dev_add_meter": "Vælg en måler for hele hjemmet, eller en for dine solceller, for også at tælle solen med.",
+  "dev_add_meter": "Vælg en måler for hele hjemmet, eller tilføj dine solceller til Energi-dashboardet, for også at tælle solen med.",
   "dev_zero": "Det kostede intet: det kørte på solenergi eller på batterienergi, som solen fyldte.",
   "dev_waiting": "Nogle af dagene venter stadig på en pris og er ikke med.",
   "dev_hours": "Time for time",

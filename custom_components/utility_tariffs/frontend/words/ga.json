@@ -361,7 +361,7 @@
   "dev_note": "Tá gach kWh ar an bpraghas a bhí ann nuair a úsáideadh é.",
   "dev_note_solar": "Tá gach kWh ar an bpraghas a bhí ann nuair a úsáideadh é. Tá an ghrian saor in aisce.",
   "dev_note_both": "Tá gach kWh ar an bpraghas a bhí ann nuair a úsáideadh é. Tá an ghrian saor in aisce, agus cosnaíonn fuinneamh ón gceallra an méid a chosain sé an ceallra a líonadh.",
-  "dev_add_meter": "Roghnaigh méadar don teach ar fad, nó ceann do do phainéil ghréine, chun an ghrian a áireamh freisin.",
+  "dev_add_meter": "Roghnaigh méadar don teach ar fad, nó cuir do phainéil ghréine leis an deais Fuinnimh, chun an ghrian a áireamh freisin.",
   "dev_zero": "Níor chosain sé faic: rith sé ar an ngrian, nó ar fhuinneamh ceallra a líon an ghrian.",
   "dev_waiting": "Tá cuid de na laethanta seo fós ag fanacht le praghas agus níl siad san áireamh.",
   "dev_hours": "Uair ar uair",

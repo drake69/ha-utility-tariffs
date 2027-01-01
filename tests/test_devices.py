@@ -24,7 +24,6 @@ from custom_components.utility_tariffs.const import (
     CONF_EXPORT_ENERGY,
     CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
-    CONF_SOLAR_ENERGY,
 )
 from custom_components.utility_tariffs.cost_statistics import statistic_id
 from custom_components.utility_tariffs.device_book import device_costs
@@ -47,7 +46,6 @@ from tests.support.history import DUBLIN
 from tests.support.meters import HOUSE, METER, set_meter
 
 SOLD, OUT, INTO = "sensor.meter_out", "sensor.battery_out", "sensor.battery_in"
-MADE = "sensor.solar_made"
 METERS = {CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE}
 FULL = {**METERS, CONF_EXPORT_ENERGY: SOLD, CONF_BATTERY_DISCHARGE_ENERGY: OUT,
         CONF_BATTERY_CHARGE_ENERGY: INTO}
@@ -249,10 +247,10 @@ async def test_today_is_read_from_the_five_minute_statistics(
     assert (bar["name"], bar["at"]) == ("9", 9)
 
 
-async def test_with_a_solar_meter_and_none_for_the_home_devices_cost_what_was_bought(
+async def test_with_solar_in_the_history_and_no_meter_for_the_home_devices_cost_what_was_bought(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
-    coordinator = await _home(hass, freezer, {CONF_IMPORT_ENERGY: METER, CONF_SOLAR_ENERGY: MADE})
+    coordinator = await _home(hass, freezer, {CONF_IMPORT_ENERGY: METER})
     _use(coordinator, date(2026, 11, 1), date(2026, 11, 13), **{"import": 0.1, "solar": 1.0})
     await list_devices(hass, {"stat_consumption": OVEN})
     await record_hours(hass, OVEN, datetime(2026, 11, 2, 12, tzinfo=timezone.utc), [2.0])

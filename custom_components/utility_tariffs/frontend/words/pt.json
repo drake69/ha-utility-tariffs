@@ -361,7 +361,7 @@
   "dev_note": "Cada kWh tem o preço do momento em que foi usado.",
   "dev_note_solar": "Cada kWh tem o preço do momento em que foi usado. O sol é grátis.",
   "dev_note_both": "Cada kWh tem o preço do momento em que foi usado. O sol é grátis, e a energia da bateria custa o que custou carregá-la.",
-  "dev_add_meter": "Escolha um contador para toda a casa, ou um para os seus painéis solares, para contar também a energia solar.",
+  "dev_add_meter": "Escolha um contador para toda a casa, ou adicione os seus painéis solares ao painel de Energia, para contar também a energia solar.",
   "dev_zero": "Não custou nada: funcionou com energia solar ou com energia da bateria carregada pelo sol.",
   "dev_waiting": "Alguns destes dias ainda esperam por um preço e não são contados.",
   "dev_hours": "Hora a hora",

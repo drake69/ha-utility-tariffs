@@ -361,7 +361,7 @@
   "dev_note": "Chaque kWh est compté au prix du moment où il a été consommé.",
   "dev_note_solar": "Chaque kWh est compté au prix du moment où il a été consommé. Le solaire est gratuit.",
   "dev_note_both": "Chaque kWh est compté au prix du moment où il a été consommé. Le solaire est gratuit, et l’énergie de la batterie coûte ce qu’a coûté sa charge.",
-  "dev_add_meter": "Choisissez un compteur pour toute la maison, ou un pour vos panneaux solaires, pour compter aussi le solaire.",
+  "dev_add_meter": "Choisissez un compteur pour toute la maison, ou ajoutez vos panneaux solaires au tableau de bord Énergie, pour compter aussi le solaire.",
   "dev_zero": "Cela n'a rien coûté : il a fonctionné au solaire, ou avec l'énergie de la batterie chargée par le solaire.",
   "dev_waiting": "Certains de ces jours attendent encore un prix et ne sont pas comptés.",
   "dev_hours": "Heure par heure",

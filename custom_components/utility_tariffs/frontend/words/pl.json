@@ -361,7 +361,7 @@
   "dev_note": "Każda kWh ma cenę z chwili, gdy ją zużyto.",
   "dev_note_solar": "Każda kWh ma cenę z chwili, gdy ją zużyto. Słońce jest za darmo.",
   "dev_note_both": "Każda kWh ma cenę z chwili, gdy ją zużyto. Słońce jest za darmo, a energia z akumulatora kosztuje tyle, ile kosztowało jego naładowanie.",
-  "dev_add_meter": "Wybierz licznik całego domu lub licznik paneli słonecznych, aby liczyć także energię słoneczną.",
+  "dev_add_meter": "Wybierz licznik całego domu lub dodaj panele słoneczne do panelu Energia, aby liczyć także energię słoneczną.",
   "dev_zero": "Nic nie kosztowało: działało na energii słonecznej lub na energii z baterii naładowanej przez słońce.",
   "dev_waiting": "Niektóre z tych dni wciąż czekają na cenę i nie są wliczone.",
   "dev_hours": "Godzina po godzinie",

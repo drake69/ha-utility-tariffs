@@ -631,7 +631,7 @@ def test_each_range_names_its_bars_and_its_total(card_run: dict[str, Any]) -> No
 def test_with_no_meter_for_the_home_or_the_solar_one_is_asked_for(card_run: dict[str, Any]) -> None:
     body = card_run["devices"]["en"]["bare"]["body"]
 
-    assert "Choose a meter for the whole home, or one for your solar panels, to count solar too." in body
+    assert "Choose a meter for the whole home, or add your solar panels to the Energy dashboard, to count solar too." in body
     assert "Rest of the home" in body and "What powered it" in body
     assert "Choose a meter" not in card_run["devices"]["en"]["rest"]["body"]
 

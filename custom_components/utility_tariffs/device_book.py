@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING, Any, Literal
 from homeassistant.components.recorder.statistics import statistics_during_period
 from homeassistant.helpers.recorder import get_instance
 from homeassistant.util import dt as dt_util
-from utility_tariffs_lib.tariff import MissingSeries, RevisedBill
+from utility_tariffs_lib.tariff import MissingSeries, RevisedBill, SlotDay
 from utility_tariffs_lib.tariff.slots import local_midnight
 
 from .bill_lines import line_amounts, pieces_of
@@ -28,7 +28,6 @@ from .const import (
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_HOUSE_ENERGY,
     CONF_MAX_METER_KW,
-    CONF_SOLAR_ENERGY,
 )
 from .device_cars import use_of
 from .device_costs import (
@@ -107,7 +106,7 @@ class DeviceBook:
         if home.data is not self._data or mark != self._mark:
             capacity = home.options.get(CONF_BATTERY_CAPACITY)
             self._pool = pool_of(before, float(capacity) if capacity else None)
-            self._kit, self._past = _kit(home.options), []
+            self._kit, self._past = _kit(home.options, before), []
             for day in before:
                 found = home_day(day, pricer.prices(day), self._kit, self._pool)
                 if found is not None:
@@ -150,13 +149,15 @@ class DeviceBook:
         }
 
 
-def _kit(options: Mapping[str, Any]) -> Kit:
+def _kit(options: Mapping[str, Any], days: Sequence[SlotDay]) -> Kit:
+    """What the meters can tell. Solar is known once the history holds some: the Energy
+    dashboard's solar meters are read into it, and no option names them."""
     charge = bool(options.get(CONF_BATTERY_CHARGE_ENERGY))
     return Kit(
         house=bool(options.get(CONF_HOUSE_ENERGY)),
         battery=charge or bool(options.get(CONF_BATTERY_DISCHARGE_ENERGY)),
         charge_meter=charge,
-        solar=bool(options.get(CONF_SOLAR_ENERGY)),
+        solar=any(day.total("solar") > 0 for day in days),
     )
 
 

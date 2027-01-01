@@ -11,17 +11,16 @@ from .const import (
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_EXPORT_ENERGY,
     CONF_IMPORT_ENERGY,
-    CONF_SOLAR_ENERGY,
     SERVICE_GAS,
     SERVICE_WATER,
 )
-from .energy_prefs import BATTERY, GRID, SOLAR, energy_prefs, is_kind
+from .energy_prefs import BATTERY, GRID, energy_prefs, is_kind
 from .history_meter import is_history, statistic_unit
 from .units import GAS_VOLUME_UNITS
 
 
 async def energy_dashboard_meters(hass: HomeAssistant) -> dict[str, str]:
-    """The grid import and export, solar, and battery meters the Energy dashboard uses.
+    """The grid import and export, and battery discharge, meters the Energy dashboard uses.
 
     Empty when the dashboard is not set up. The first meter of each kind is taken. The whole
     home's use is not stored there, so it is never suggested.
@@ -34,8 +33,6 @@ async def energy_dashboard_meters(hass: HomeAssistant) -> dict[str, str]:
         elif is_kind(source, BATTERY):
             found.setdefault(CONF_BATTERY_DISCHARGE_ENERGY, source.get("stat_energy_from", ""))
             found.setdefault(CONF_BATTERY_CHARGE_ENERGY, source.get("stat_energy_to", ""))
-        elif is_kind(source, SOLAR):
-            found.setdefault(CONF_SOLAR_ENERGY, source.get("stat_energy_from", ""))
     return {key: value for key, value in found.items() if value}
 
 
