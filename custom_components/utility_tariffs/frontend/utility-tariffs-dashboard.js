@@ -81,10 +81,10 @@ Object.assign(WORDS.en, {
   bill_wait: "The bill appears here after the first whole day.",
   dev_title: "What each device cost", dev_top: "Costing most today", dev_see: "See what each device cost", dev_reading: "Reading what each device used", dev_failed: "This could not be read. It is tried again in a minute.",
   dev_intro: "Choose your smart plugs and other device meters, and each one gets its own cost here, as far back as its readings go.", dev_choose_yours: "Choose your devices", dev_choose: "Choose devices",
-  dev_empty: "Nothing is recorded for this range yet.", dev_unused: "None of your devices used energy in this range.", dev_back: "How far back", dev_used: "{amount} used", dev_used_by: "{amount} used by your devices",
+  dev_empty: "Nothing is recorded for this range yet.", dev_unused: "None of your devices used energy in this range.", dev_back: "How far back", dev_used: "{amount} used",
   dev_without: "It would have been {amount} without solar and the battery.", dev_without_solar: "It would have been {amount} without solar.", dev_row_without: "Without solar and the battery", dev_row_without_solar: "Without solar",
   dev_note: "Each kWh is priced when it was used.", dev_note_solar: "Each kWh is priced when it was used. Solar is free.", dev_note_both: "Each kWh is priced when it was used. Solar is free, and battery energy costs what filling the battery cost.",
-  dev_note_plain: "Priced as if every kWh came from the grid. Choose a meter for the whole home to add the rest of the home, solar and the battery.", dev_waiting: "Some of these days still wait for a price and are left out.",
+  dev_add_meter: "Choose a meter for the whole home, or one for your solar panels, to count solar too.", dev_zero: "It cost nothing: it ran on solar, or on battery energy that solar filled.", dev_waiting: "Some of these days still wait for a price and are left out.",
   dev_hours: "Hour by hour", dev_days: "Day by day", dev_bills: "Bill by bill", dev_yours: "Your devices", dev_rest: "Rest of the home", dev_others: "Everything else",
   dev_powered: "What powered it", dev_ran: "When it ran", dev_ran_note: "An average day, hour by hour.", dev_runs: "Last times it ran", dev_runs_note: "A run ends after half an hour of rest. Runs are held for about 10 days.", dev_free: "Free", dev_unknown: "Not known", dev_unpriced: "{amount} from the battery has no known cost and counts as free. Your meters did not see it go in.", dev_more: "Show {n} more", dev_fewer: "Show fewer",
   dev_sums: "How this adds up to {amount}", dev_stored: "Put into the battery and still there", dev_taken: "Came out of the battery from before", dev_battery_sold: "Battery energy you sold", dev_other: "Standing charge and other charges",
@@ -581,7 +581,7 @@ function devChart(view, costs, picked) {
   const last = costs.range === "year" ? costs.bars.at(-1).name : dateMs(costs.first) + (costs.slots - 1) * DAY;
   const ends = costs.range === "today" ? hourTicks(154) : `<text x="40" y="154" class="soft">${esc(voice.day(costs.range === "year" ? costs.bars[0].name : costs.first))}</text><text x="392" y="154" text-anchor="end" class="soft">${esc(voice.day(last))}</text>`;
   const label = most.v > 0 ? `<text x="${Math.min(Math.max(most.x, 60), 372)}" y="${most.y}" text-anchor="middle" class="ink b">${esc(voice.money(most.v))}</text>` : "";
-  const keys = [["bar", picked ? picked.name : view.say("dev_yours")], picked ? ["pale", view.say(picked.id === REST ? "dev_yours" : "dev_others")] : costs.rest && ["pale", view.say("dev_rest")]].filter(Boolean);
+  const keys = [["bar", picked ? picked.name : view.say("dev_yours")], ["pale", view.say(!picked ? "dev_rest" : picked.id === REST ? "dev_yours" : "dev_others")]];
   const title = view.say({ today: "dev_hours", year: "dev_bills" }[costs.range] ?? "dev_days");
   return `<h3>${esc(title)}</h3>${chart("0 0 400 160", `${title}, ${keys[0][1]}`, `${scale(top, (v) => 136 - (v / top) * 112, moneyScale(voice))}${marks}${label}<path d="M40 136.5H392" class="axis"/>${ends}`)}<div class="keys">${keys.map(([tone, word]) => `<span><i style="background:var(--utt-${tone})"></i>${esc(word)}</span>`).join("")}</div>`;
 }
@@ -595,7 +595,8 @@ function devMore(view, costs, d) {
   const more = (d.id !== REST && devices.more(view.hass, view.tile.key, d.id)) || { runs: [], warm: null, tips: [] }, names = Object.fromEntries(costs.devices.map((one) => [one.id, one.name]));
   const { voice } = view, grid = (key) => (costs.one_rate && key.startsWith("grid") ? "grid_only" : key);
   const parts = d.sources.filter((part) => part.kwh >= d.kwh * 0.005 || !near(part.cost));
-  const mix = !costs.rest ? "" : `<h3>${view.text("dev_powered")}</h3><div class="src tall">${parts.map((part) => `<i style="flex:${part.kwh} 1 0;background:${SOURCES[part.from]}"></i>`).join("")}</div><div>${parts.map((part) => `<div class="row"><span><i class="dot" style="background:${SOURCES[part.from]}"></i>${view.text(grid(part.from))} <span class="soft">${esc(voice.amount(part.kwh, "kWh"))}</span></span><b class="v">${part.from === "solar" ? view.text("dev_free") : part.from === "battery" && isBlind(d) && near(part.cost) ? view.text("dev_unknown") : esc(voice.money(part.cost))}</b></div>`).join("")}</div>${blindNote(view, d)}`;
+  const zero = near(d.cost) && d.kwh >= 0.005 && !isBlind(d) ? view.note("dev_zero") : "";
+  const mix = `<h3>${view.text("dev_powered")}</h3><div class="src tall">${parts.map((part) => `<i style="flex:${part.kwh} 1 0;background:${SOURCES[part.from]}"></i>`).join("")}</div><div>${parts.map((part) => `<div class="row"><span><i class="dot" style="background:${SOURCES[part.from]}"></i>${view.text(grid(part.from))} <span class="soft">${esc(voice.amount(part.kwh, "kWh"))}</span></span><b class="v">${part.from === "solar" ? view.text("dev_free") : part.from === "battery" && isBlind(d) && near(part.cost) ? view.text("dev_unknown") : esc(voice.money(part.cost))}</b></div>`).join("")}</div>${blindNote(view, d)}${zero}`;
   const bars = columns(d.hours.map((v, h) => ({ v, tip: `${view.clockAt(h * 60)} – ${view.clockAt((h + 1) * 60)}: ${voice.amount(v, "kWh")}` })), { top: Math.max(0.001, ...d.hours), base: 64, tall: 52 });
   const when = `<h3>${view.text("dev_ran")}</h3>${chart("0 0 400 84", `${view.say("dev_ran")}, ${d.name}`, `${bars.map((b) => `<path d="${b.d}" class="barfill" data-tip="${esc(b.tip)}"/>`).join("")}<path d="M40 64.5H392" class="axis"/>${hourTicks(81)}`)}${costs.days > 1 ? view.note("dev_ran_note") : ""}`;
   const facts = [[view.say("each_cost", { unit: "kWh" }), "", voice.price(d.cost / d.kwh)]];
@@ -605,7 +606,7 @@ function devMore(view, costs, d) {
 }
 
 const share = (d, most) => `<span class="track thin"><i class="bar" style="width:${r1(Math.max((d.cost / most) * 100, 0.6))}%"></i></span>`;
-const costOf = (view, d) => `<span class="right"><b>${esc(view.voice.money(d.cost))}</b><span class="soft">${esc(view.voice.amount(d.kwh, "kWh"))}</span></span>`;
+const costOf = (view, d) => `<span class="right"><b>${near(d.cost) && d.kwh >= 0.005 && !isBlind(d) ? view.text("dev_free") : esc(view.voice.money(d.cost))}</b><span class="soft">${esc(view.voice.amount(d.kwh, "kWh"))}</span></span>`;
 
 function devRow(view, costs, d, most) {
   const open = devOf(view).open === d.id, { on, html } = front(view, d);
@@ -614,7 +615,7 @@ function devRow(view, costs, d, most) {
 
 /* How the devices and the rest of the home become the bill. */
 function devSums(view, costs) {
-  if (!costs.bill) return costs.rest ? view.note("dev_waiting") : "";
+  if (!costs.bill) return view.note("dev_waiting");
   const { voice } = view, { total, sold, stored, battery_sold: out, other } = costs.bill, n = costs.bars.length;
   const what = { today: ["spent_today"], week: ["dev_sum_week"], year: ["dev_sum_year", { n }] }[costs.range] ?? (devOf(view).end ? ["bill_to_head", { day: voice.day(devOf(view).end) }] : ["bill_lead_so"]);
   const rows = [["dev_yours", costs.cost - costs.rest.cost], ["dev_rest", costs.rest.cost], !near(stored) && [stored > 0 ? "dev_stored" : "dev_taken", stored], !near(out) && ["dev_battery_sold", out], !near(other) && ["dev_other", other], !near(sold) && ["selling_paid", -sold]].filter(Boolean);
@@ -637,12 +638,13 @@ function devicesCard(view) {
   if (found && !found.listed) return isAdmin(view) ? devCard(title, "", `${view.note("dev_intro")}${wide("devchoose", view.say("dev_choose_yours"))}`) : "";
   const { steps, buttons } = devRanges(view), costs = found?.costs;
   if (!costs?.bars.length) return devCard(title, steps, `${buttons}${view.note(found === undefined ? "dev_reading" : found === null ? "dev_failed" : "dev_empty")}${found ? choose : ""}`);
-  const { voice } = view, used = usedDevices(costs), most = Math.max(0.01, ...used.map((d) => d.cost)), rest = costs.rest && costs.rest.kwh > 0.004 ? { ...costs.rest, id: REST, name: view.say("dev_rest") } : null;
+  const { voice } = view, used = usedDevices(costs), most = Math.max(0.01, ...used.map((d) => d.cost)), rest = costs.rest.kwh > 0.004 ? { ...costs.rest, id: REST, name: view.say("dev_rest") } : null;
   const shown = dev.all || used.length <= FIRST_ROWS + 1 ? used : used.slice(0, FIRST_ROWS), left = used.length - shown.length;
-  const picked = [...shown, rest].find((d) => d && d.id === dev.open) ?? null, amount = voice.amount(costs.rest ? costs.kwh : sum(used.map((d) => d.kwh)), "kWh");
-  const solar = costs.rest && [...used, rest].some((d) => d?.sources.some((part) => part.from === "solar")), note = !costs.rest ? "dev_note_plain" : view.st.battery ? "dev_note_both" : solar ? "dev_note_solar" : "dev_note";
-  const without = costs.rest && costs.without - costs.cost >= 0.005 ? view.note(view.kit("dev_without", "dev_without_solar"), { amount: voice.money(costs.without) }) : "";
-  const side = `${buttons}<div><span class="devbig">${esc(voice.money(costs.cost))}</span><span class="soft">${view.text(costs.rest ? "dev_used" : "dev_used_by", { amount })}</span></div>${without}${devChart(view, costs, picked)}${devSums(view, costs)}${view.note(note)}${costs.house ? blindNote(view, costs) : ""}`;
+  const picked = [...shown, rest].find((d) => d && d.id === dev.open) ?? null, amount = voice.amount(costs.kwh, "kWh");
+  const solar = [...used, rest].some((d) => d?.sources.some((part) => part.from === "solar")), note = view.st.battery ? "dev_note_both" : solar ? "dev_note_solar" : "dev_note";
+  const meter = costs.house || costs.solar ? "" : view.note("dev_add_meter");
+  const without = costs.without - costs.cost >= 0.005 ? view.note(view.kit("dev_without", "dev_without_solar"), { amount: voice.money(costs.without) }) : "";
+  const side = `${buttons}<div><span class="devbig">${esc(voice.money(costs.cost))}</span><span class="soft">${view.text("dev_used", { amount })}</span></div>${without}${devChart(view, costs, picked)}${devSums(view, costs)}${view.note(note)}${meter}${blindNote(view, costs)}`;
   const more = used.length > FIRST_ROWS + 1 ? wide("devall", left ? view.say("dev_more", { n: left }) : view.say("dev_fewer")) : "";
   return devCard(title, steps, `<div class="devgrid"><div class="devside">${side}</div><div class="devlist">${used.length ? shown.map((d) => devRow(view, costs, d, most)).join("") : view.note("dev_unused")}${more}${rest ? devRow(view, costs, rest, most) : ""}${choose}</div></div>`);
 }

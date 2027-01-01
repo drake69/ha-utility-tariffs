@@ -24,6 +24,7 @@ from custom_components.utility_tariffs.const import (
     CONF_EXPORT_ENERGY,
     CONF_HOUSE_ENERGY,
     CONF_IMPORT_ENERGY,
+    CONF_SOLAR_ENERGY,
 )
 from custom_components.utility_tariffs.cost_statistics import statistic_id
 from custom_components.utility_tariffs.device_book import device_costs
@@ -46,6 +47,7 @@ from tests.support.history import DUBLIN
 from tests.support.meters import HOUSE, METER, set_meter
 
 SOLD, OUT, INTO = "sensor.meter_out", "sensor.battery_out", "sensor.battery_in"
+MADE = "sensor.solar_made"
 METERS = {CONF_IMPORT_ENERGY: METER, CONF_HOUSE_ENERGY: HOUSE}
 FULL = {**METERS, CONF_EXPORT_ENERGY: SOLD, CONF_BATTERY_DISCHARGE_ENERGY: OUT,
         CONF_BATTERY_CHARGE_ENERGY: INTO}
@@ -247,7 +249,24 @@ async def test_today_is_read_from_the_five_minute_statistics(
     assert (bar["name"], bar["at"]) == ("9", 9)
 
 
-async def test_with_no_meter_for_the_home_devices_cost_what_was_bought(
+async def test_with_a_solar_meter_and_none_for_the_home_devices_cost_what_was_bought(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
+) -> None:
+    coordinator = await _home(hass, freezer, {CONF_IMPORT_ENERGY: METER, CONF_SOLAR_ENERGY: MADE})
+    _use(coordinator, date(2026, 11, 1), date(2026, 11, 13), **{"import": 0.1, "solar": 1.0})
+    await list_devices(hass, {"stat_consumption": OVEN})
+    await record_hours(hass, OVEN, datetime(2026, 11, 2, 12, tzinfo=timezone.utc), [2.0])
+
+    found = await _costs(coordinator)
+
+    assert (found["house"], found["solar"]) == (False, True)
+    # The home used 0.2 kWh bought and 2 kWh made in the hour the oven used 2 kWh of them.
+    assert next(device["cost"] for device in found["devices"]) == pytest.approx(round(0.06 * 2.0 / 2.2, 2))
+    assert found["rest"]["kwh"] > 0 and found["bill"] is not None
+    _adds_up(found)
+
+
+async def test_with_no_meter_for_the_home_or_the_solar_what_was_not_bought_costs_the_grids_price(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     coordinator = await _home(hass, freezer, {CONF_IMPORT_ENERGY: METER})
@@ -257,9 +276,8 @@ async def test_with_no_meter_for_the_home_devices_cost_what_was_bought(
 
     found = await _costs(coordinator)
 
-    assert found["house"] is False
-    # 0.2 kWh was bought in the hour the oven used 2 kWh: the rest of it was not bought.
-    assert next(device["cost"] for device in found["devices"]) == pytest.approx(0.06)
+    assert (found["house"], found["solar"]) == (False, False)
+    assert next(device["cost"] for device in found["devices"]) == pytest.approx(0.6)
     assert found["rest"]["kwh"] > 0 and found["bill"] is not None
     _adds_up(found)
 

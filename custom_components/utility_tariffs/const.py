@@ -165,6 +165,7 @@ CONF_EXPORT_TARIFF = "export_tariff"  # "country/provider/tariff" picked to sell
 CONF_EXPORT_SINCE = "export_started_on"  # the day the sell contract began
 CONF_EXPORT_ENERGY = "export_energy_entity"  # the user's meter: kWh exported, only ever rising
 CONF_HOUSE_ENERGY = "house_energy_entity"  # the whole home's energy use, kWh only ever rising
+CONF_SOLAR_ENERGY = "solar_energy_entity"  # kWh the solar panels made, only ever rising
 CONF_BATTERY_DISCHARGE_ENERGY = "battery_discharge_energy_entity"  # kWh taken out of the battery
 CONF_BATTERY_CHARGE_ENERGY = "battery_charge_energy_entity"  # kWh put into the battery
 CONF_BATTERY_SOC = "battery_soc_entity"  # the battery's charge, in percent
@@ -203,4 +204,5 @@ METER_TARGETS = {
     CONF_BATTERY_DISCHARGE_ENERGY: ("flows", "battery_discharge"),
     CONF_BATTERY_CHARGE_ENERGY: ("flows", "battery_charge"),
     CONF_HOUSE_ENERGY: ("loads", "house"),
+    CONF_SOLAR_ENERGY: ("flows", "solar"),
 }

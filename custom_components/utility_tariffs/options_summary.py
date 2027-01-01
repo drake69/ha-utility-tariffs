@@ -23,6 +23,7 @@ from .const import (
     CONF_IMPORT_ENERGY,
     CONF_MANUAL,
     CONF_SOLAR_COST,
+    CONF_SOLAR_ENERGY,
     CONF_WINDOW_MINUTES,
     DEFAULT_WINDOW_MINUTES,
     ONE_METER_SERVICES,
@@ -49,6 +50,7 @@ def meters_line(options: Mapping[str, Any], service: str) -> str:
             ("import", CONF_IMPORT_ENERGY),
             ("export", CONF_EXPORT_ENERGY),
             ("whole home", CONF_HOUSE_ENERGY),
+            ("solar", CONF_SOLAR_ENERGY),
         )
     )
     chosen = [f"{label} {options[key]}" for label, key in keys if options.get(key)]

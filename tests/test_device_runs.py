@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from custom_components.utility_tariffs.device_costs import Cell, Use
+from custom_components.utility_tariffs.device_costs import Cell, Kit, Use
 from custom_components.utility_tariffs.device_runs import STEP, hour_rates, runs_of
 
 START = datetime(2026, 11, 13, tzinfo=timezone.utc)
@@ -96,14 +96,24 @@ def test_an_hour_costs_every_device_the_homes_own_mix() -> None:
     cells = [_cell(8, 2.0, 0.4), _cell(9, 1.0, 0.3)]
     devices = {"oven": {START + timedelta(hours=9): 1.5}}
 
-    rates = hour_rates(cells, devices)
+    rates = hour_rates(cells, devices, Kit(house=True))
 
     assert rates[START + timedelta(hours=8)] == pytest.approx(0.2)
     # The device counted more than the home did, so it is not charged more than was paid.
     assert rates[START + timedelta(hours=9)] == pytest.approx(0.2)
 
 
-def test_an_hour_with_nothing_bought_costs_a_device_nothing() -> None:
+def test_with_a_solar_meter_an_hour_with_nothing_bought_costs_a_device_nothing() -> None:
     devices = {"oven": {START + timedelta(hours=8): 1.5}}
 
-    assert hour_rates([_cell(8, 0.0, 0.0)], devices) == {START + timedelta(hours=8): 0.0}
+    rates = hour_rates([_cell(8, 0.0, 0.0)], devices, Kit(house=False, solar=True))
+
+    assert rates == {START + timedelta(hours=8): 0.0}
+
+
+def test_with_no_solar_meter_what_was_not_bought_costs_the_grids_price() -> None:
+    devices = {"oven": {START + timedelta(hours=8): 1.5}}
+
+    rates = hour_rates([_cell(8, 0.5, 0.15)], devices, Kit(house=False))
+
+    assert rates == {START + timedelta(hours=8): pytest.approx(0.3)}

@@ -31,9 +31,19 @@ DAY = date(2026, 11, 13)
 FULL = Kit(house=True, battery=True, charge_meter=True)
 
 
-def _day(day: date = DAY, tz: ZoneInfo = DUBLIN, **slots: dict[int, float]) -> SlotDay:
-    """A day with the given kWh in the given half hours. `house` is a load."""
+def _day(
+    day: date = DAY, tz: ZoneInfo = DUBLIN, unseen: tuple[int, ...] = (), **slots: dict[int, float]
+) -> SlotDay:
+    """A day with the given kWh in the given half hours. `house` is a load.
+
+    Args:
+        day: the local day.
+        tz: the home's time zone.
+        unseen: the half hours no meter reading came in for. Every other one was read in full.
+        slots: kWh by half hour, for each flow, and for the load `house`.
+    """
     made = SlotDay(day, tz)
+    made.seconds = [0.0 if index in unseen else made.slot_seconds for index in range(made.slot_count)]
     for name, values in slots.items():
         series = made.loads["house"] if name == "house" else made.flows[name]
         for index, kwh in values.items():
@@ -187,24 +197,38 @@ def test_with_no_meter_for_the_home_what_no_device_counted_is_the_rest_of_the_ho
     assert result.home.total_cost == pytest.approx(1.5)
 
 
-def test_with_no_meter_for_the_home_what_was_not_bought_is_free() -> None:
-    # 12:00 to 13:00: 0.5 kWh bought and 2 kWh used. At 20:00 nothing was bought.
+def test_with_no_solar_meter_what_a_device_counted_beyond_what_was_bought_costs_the_grids_price() -> None:
+    # A plug that reports an hour late, in a home with no solar: 0.2 kWh bought, 1.8 kWh counted.
     kit = Kit(house=False)
-    day = _day(**{"import": {24: 0.5}})
+    day = _day(**{"import": {24: 0.2}})
     found = _priced(day, _flat(day), kit)
 
-    result = split(_cells(found), {"tv": {_at(12): 2.0, _at(20): 1.0}}, kit)
+    result = split(_cells(found), {"plug": {_at(12): 1.8}, "tv": {_at(20): 1.0}}, kit)
 
-    use = result.devices["tv"].use
-    assert use.total_cost == pytest.approx(0.15)
-    assert (use.kwh[GRID_CHEAP], use.kwh[SOLAR]) == pytest.approx((0.5, 2.5))
-    assert use.without == pytest.approx(0.9)
-    assert result.home.total_cost == pytest.approx(0.15)
-    assert sum(bar.devices["tv"] for bar in result.bars) == pytest.approx(0.15)
+    for device, kwh in (("plug", 1.8), ("tv", 1.0)):
+        use = result.devices[device].use
+        assert (use.kwh[GRID_CHEAP], use.kwh[SOLAR]) == pytest.approx((kwh, 0.0))
+        assert use.total_cost == pytest.approx(kwh * 0.3)
+        assert use.without == pytest.approx(kwh * 0.3)
+    assert result.home.total_cost == pytest.approx(2.8 * 0.3)
 
 
-def test_with_no_meter_for_the_home_devices_share_what_was_bought() -> None:
-    kit = Kit(house=False)
+def test_with_a_solar_meter_the_home_used_what_it_bought_and_made_less_what_it_sold() -> None:
+    # 12:00 to 13:00: 1 kWh bought, 4 kWh made and 1 kWh sold, so the home used 4 kWh.
+    kit = Kit(house=False, solar=True)
+    day = _day(**{"import": {24: 1.0}, "solar": {24: 2.0, 25: 2.0}, "export": {25: 1.0}})
+    found = _priced(day, _flat(day), kit)
+
+    result = split(_cells(found), {"a": {_at(12): 2.0}, "b": {_at(12): 1.0}}, kit)
+
+    assert result.home.kwh[SOLAR] == pytest.approx(3.0)
+    assert result.home.total_cost == pytest.approx(0.3)
+    assert [tally.use.total_cost for tally in result.devices.values()] == pytest.approx([0.15, 0.075])
+    assert (result.rest.use.total_kwh, result.rest.use.total_cost) == pytest.approx((1.0, 0.075))
+
+
+def test_with_a_solar_meter_devices_that_seem_to_use_more_than_the_home_share_what_it_paid() -> None:
+    kit = Kit(house=False, solar=True)
     day = _day(**{"import": {24: 1.0}})
     found = _priced(day, _flat(day), kit)
 
@@ -213,6 +237,30 @@ def test_with_no_meter_for_the_home_devices_share_what_was_bought() -> None:
     costs = [tally.use.total_cost for tally in result.devices.values()]
     assert costs == pytest.approx([0.225, 0.075])
     assert result.bars[-1].devices == pytest.approx({"a": 0.225, "b": 0.075})
+
+
+@pytest.mark.parametrize("kit", [Kit(house=False, solar=True), FULL])
+def test_an_hour_the_meters_missed_keeps_the_grids_price(kit: Kit) -> None:
+    day = _day(unseen=(24, 25), **{"solar": {26: 1.0}, "house": {26: 1.0}})
+    found = _priced(day, _flat(day), kit)
+
+    result = split(_cells(found), {"kettle": {_at(12): 0.5}}, kit)
+
+    use = result.devices["kettle"].use
+    assert (use.kwh[GRID_CHEAP], use.total_cost) == pytest.approx((0.5, 0.15))
+
+
+def test_with_a_solar_meter_the_battery_is_charged_by_what_the_home_did_not_use() -> None:
+    # 12:00 to 12:30: 0.3 kWh bought for a kettle while the panels made 2 kWh for the battery.
+    kit = Kit(house=False, battery=True, charge_meter=True, solar=True)
+    day = _day(**{"import": {24: 0.3}, "solar": {24: 2.0}, "battery_charge": {24: 2.0}})
+    found = _priced(day, _flat(day), kit)
+
+    result = split(_cells(found), {"kettle": {_at(12): 0.3}}, kit)
+
+    use = result.devices["kettle"].use
+    assert (use.kwh[GRID_CHEAP], use.total_cost) == pytest.approx((0.3, 0.09))
+    assert found.stored == pytest.approx(0.0)
 
 
 def test_a_day_that_waits_for_a_price_is_left_out() -> None:
@@ -266,6 +314,7 @@ def test_rounded_parts_add_up_to_the_whole() -> None:
 
 def test_a_day_kept_by_the_quarter_hour_is_priced_by_its_quarters() -> None:
     day = SlotDay(DAY, DUBLIN, slot_seconds=900)
+    day.seconds = [900] * day.slot_count
     day.flows["import"][40:44] = day.loads["house"][40:44] = [1.0, 2.0, 0.0, 0.0]
     prices: list[float | None] = [0.1, 0.4] * 48
 

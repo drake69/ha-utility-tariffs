@@ -28,6 +28,7 @@ from .const import (
     CONF_BATTERY_DISCHARGE_ENERGY,
     CONF_HOUSE_ENERGY,
     CONF_MAX_METER_KW,
+    CONF_SOLAR_ENERGY,
 )
 from .device_cars import use_of
 from .device_costs import (
@@ -65,6 +66,7 @@ _HOUR = timedelta(hours=1)
 type Fleets = Mapping[str, Sequence[CarParts]]  # the cars that charge at each charger
 RUN_DAYS = 10  # Home Assistant keeps the five-minute statistics this long unless told otherwise
 _FRESH_DAYS = 2  # today and yesterday, whose last hour may not be in the statistics yet
+_BALANCE = ("solar", "export")  # with a solar meter, the rest of what the home's use comes from
 
 
 @dataclass(frozen=True)
@@ -99,7 +101,7 @@ class DeviceBook:
         before = [day for day in held if day.day < today]
         mark = (today, len(before), *(
             sum(day.total(name) for day in before)
-            for name in ("import", "house", "battery_charge", "battery_discharge")
+            for name in ("import", "house", "battery_charge", "battery_discharge", *_BALANCE)
         ))
         pricer = DayPricer(home.history, home.data, home.options, today)
         if home.data is not self._data or mark != self._mark:
@@ -154,6 +156,7 @@ def _kit(options: Mapping[str, Any]) -> Kit:
         house=bool(options.get(CONF_HOUSE_ENERGY)),
         battery=charge or bool(options.get(CONF_BATTERY_DISCHARGE_ENERGY)),
         charge_meter=charge,
+        solar=bool(options.get(CONF_SOLAR_ENERGY)),
     )
 
 
@@ -283,7 +286,8 @@ def answer(days: Sequence[HomeDay], span: Range, found: Split, kit: Kit) -> dict
     count = max(len(days), 1)
     return {
         "first": span.first.isoformat(), "last": span.last.isoformat(), "slots": span.slots,
-        "days": len(days), "house": kit.house, "one_rate": all(day.one_rate for day in days),
+        "days": len(days), "house": kit.house, "solar": kit.solar,
+        "one_rate": all(day.one_rate for day in days),
         "cost": total, "kwh": round(found.home.total_kwh, 3),
         "without": round(found.home.without, 2), "unpriced": round(found.home.unpriced, 3),
         "devices": [
@@ -388,7 +392,7 @@ async def _add_cars(
     every = [car for cars in fleets.values() for car in cars]
     levels = await levels_of(coordinator, [car.id for car in every], span, "hour")
     went = await driven(coordinator, [car.odometer for car in every if car.odometer], span)
-    rates = hour_rates(cells, hours)
+    rates = hour_rates(cells, hours, kit)
     for row in result["devices"]:
         cars = fleets.get(row["id"], ())
         mine = {car.id: levels.get(car.id, []) for car in cars}
@@ -452,7 +456,7 @@ async def traces_of(
     shown, inside = _shown(devices)
     steps = apart(await _steps(coordinator, shown, (since, now), "5minute"), inside)
     cells = [cell for day in days for cell in day.cells if cell.hour >= since]
-    rates = hour_rates(cells, {name: _by_hour(found) for name, found in steps.items()})
+    rates = hour_rates(cells, {name: _by_hour(found) for name, found in steps.items()}, book.kit)
     return Traces(steps, rates, now)
 
 
@@ -470,7 +474,7 @@ async def past_hours(
         for device, found in apart(read, inside).items()
     }
     cells = [cell for day in days for cell in day.cells if cell.hour >= since]
-    return hours, hour_rates(cells, hours)
+    return hours, hour_rates(cells, hours, book.kit)
 
 
 async def levels_of(

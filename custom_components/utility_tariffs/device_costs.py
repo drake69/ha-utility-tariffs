@@ -7,9 +7,11 @@ beyond what it was seen to take in has no known cost: it counts as free, and `Us
 much there was. Home Assistant keeps a
 device's energy by the hour, so the half hours of an hour are added first (`Cell`).
 
-With no meter for the whole home, the home is taken to have used what it bought and what the battery
-gave. What the devices counted beyond that came from neither, so it is free (`_with_unbought`), and
-what they did not count is the rest of the home, as with a meter.
+With no meter for the whole home, a solar meter gives the home's use: what it bought, made and took
+from the battery, less what it sold and put into the battery. With neither, the home is taken to
+have used what it bought and what the battery gave, as solar cannot be told. What the devices
+counted beyond the home's use, and what they counted in an hour the meters missed, then costs the
+grid's price (`home_use`). What they did not count is the rest of the home, as with a meter.
 
 The money is never made or lost: what the grid energy cost is the home's cost, what is still in the
 battery and what the battery sold. The standing charge and what selling paid belong to no device.
@@ -42,6 +44,12 @@ class Kit:
     house: bool = True  # a meter for the whole home is set
     battery: bool = False  # a battery meter is set
     charge_meter: bool = False  # what goes into the battery is measured
+    solar: bool = False  # a meter of what the solar panels made is set
+
+    @property
+    def known_use(self) -> bool:
+        """Whether the meters give the home's whole use, solar included."""
+        return self.house or self.solar
 
 
 @dataclass(frozen=True)
@@ -119,6 +127,7 @@ class Cell:
     home: Use = field(default_factory=Use)
     seconds: int = 0
     prices: list[float] = field(default_factory=list)
+    unseen: int = 0  # seconds of the cell's slots that no meter reading came in for
 
     @property
     def share(self) -> float:
@@ -159,6 +168,7 @@ class _Slot:
     stored_grid: float
     stored_solar: float
     sold: float  # taken out of the battery and not used in the home
+    unseen: int = 0  # the slot's seconds when no meter reading came in for any of it
 
 
 def pool_of(days: Sequence[SlotDay], capacity: float | None) -> Pool:
@@ -198,7 +208,7 @@ def _slots(day: SlotDay, prices: DayPrices, kit: Kit) -> Iterator[_Slot]:
     length = timedelta(seconds=day.slot_seconds)
     levels = _distinct(prices.paid)
     middle = sum(levels) / len(levels) if levels else 0.0
-    house = _house(day)
+    house = _house(day, kit)
     for index in range(day.slot_count):
         price = prices.paid[index] or 0.0
         without = prices.without[index]
@@ -212,20 +222,24 @@ def _slots(day: SlotDay, prices: DayPrices, kit: Kit) -> Iterator[_Slot]:
             begin + length * index, day.slot_seconds, price, price if without is None else without,
             price > middle + _EVEN, used - battery - grid, battery, grid, left - into,
             into, max(put - into, 0.0), out - battery,
+            0 if day.seconds[index] else day.slot_seconds,
         )
 
 
-def _house(day: SlotDay) -> Sequence[float]:
+def _house(day: SlotDay, kit: Kit) -> Sequence[float]:
     """The home's use in each half hour. A day its meter did not record has what the grid and the
-    battery gave, as solar cannot be told."""
+    battery gave, and with a solar meter what the panels made less what was sold."""
     house = day.loads.get("house", ())
     if any(house):
         return house
-    flows = day.flows
+    flows, none = day.flows, [0.0] * day.slot_count
+    made = flows.get("solar", none) if kit.solar else none
+    sold = flows.get("export", none) if kit.solar else none
     return [
-        max(bought + out - put, 0.0)
-        for bought, out, put in zip(
-            flows["import"], flows["battery_discharge"], flows["battery_charge"], strict=True
+        max(bought + solar + out - put - export, 0.0)
+        for bought, solar, out, put, export in zip(
+            flows["import"], made, flows["battery_discharge"], flows["battery_charge"], sold,
+            strict=True,
         )
     ]
 
@@ -263,6 +277,7 @@ def _book(found: HomeDay, cell: Cell, slot: _Slot, pool: Pool) -> None:
     cell.home.book(GRID_DEAR if slot.dear else GRID_CHEAP, grid, grid * slot.price)
     cell.home.without += (slot.solar + slot.battery + grid) * slot.without
     cell.seconds += slot.seconds
+    cell.unseen += slot.unseen
     cell.prices.append(slot.price)
     found.grid += grid * slot.price + into
     found.stored += pool.cost - before
@@ -312,8 +327,7 @@ def split(
             device: hours[cell.hour] * cell.share
             for device, hours in devices.items() if hours.get(cell.hour)
         }
-        home = cell.home if kit.house else _with_unbought(cell, sum(used.values()))
-        _share(found, cell, used, home)
+        _share(found, cell, used, home_use(cell, sum(used.values()), kit))
     return found
 
 
@@ -335,15 +349,20 @@ def _give(tally: Tally, cell: Cell, use: Use, share: float) -> None:
     tally.hours[cell.local_hour] += use.total_kwh * share
 
 
-def _with_unbought(cell: Cell, known: float) -> Use:
-    """With no meter for the whole home, the energy the home bought and what the devices used beyond
-    it, which was not bought and shows as solar."""
-    supplied = cell.home.total_kwh
-    beyond = max(known - supplied, 0.0)
+def home_use(cell: Cell, known: float, kit: Kit) -> Use:
+    """What the home used in the cell, for devices that counted *known* kWh in it.
+
+    When the meters give the home's whole use and saw all of the cell, devices that counted more
+    share it (`_share`). Otherwise what they counted beyond it costs the grid's price: it may be
+    solar only when a meter says there was some, and an hour the meters missed was not free.
+    """
+    if kit.known_use and not cell.unseen:
+        return cell.home
+    beyond = max(known - cell.home.total_kwh, 0.0)
     mix = Use()
     mix.add(cell.home)
-    mix.book(SOLAR, beyond)
-    mix.without += beyond * (cell.home.without / supplied if supplied > 0 else cell.price)
+    mix.book(GRID_CHEAP, beyond, beyond * cell.price)
+    mix.without += beyond * cell.price
     return mix
 
 

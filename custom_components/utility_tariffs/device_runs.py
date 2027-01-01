@@ -16,7 +16,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from .device_costs import Cell, Hours
+from .device_costs import Cell, Hours, Kit, home_use
 
 STEP = timedelta(minutes=5)
 REST = timedelta(minutes=30)  # a wash or a dish cycle pauses for less than this
@@ -39,16 +39,17 @@ class Run:
     cost: float
 
 
-def hour_rates(cells: Iterable[Cell], devices: Mapping[str, Hours]) -> dict[datetime, float]:
-    """What a kWh cost any device in each hour: the home's own mix, as `split` shares it.
-
-    It is the same with no meter for the whole home, where the home used what it bought."""
+def hour_rates(
+    cells: Iterable[Cell], devices: Mapping[str, Hours], kit: Kit
+) -> dict[datetime, float]:
+    """What a kWh cost any device in each hour: the home's own mix, as `split` shares it."""
     cost: dict[datetime, float] = {}
     kwh: dict[datetime, float] = {}
     for cell in cells:
         known = sum(hours.get(cell.hour, 0.0) for hours in devices.values()) * cell.share
-        cost[cell.hour] = cost.get(cell.hour, 0.0) + cell.home.total_cost
-        kwh[cell.hour] = kwh.get(cell.hour, 0.0) + max(cell.home.total_kwh, known)
+        home = home_use(cell, known, kit)
+        cost[cell.hour] = cost.get(cell.hour, 0.0) + home.total_cost
+        kwh[cell.hour] = kwh.get(cell.hour, 0.0) + max(home.total_kwh, known)
     return {hour: cost[hour] / kwh[hour] for hour in cost if kwh[hour] > 0}
 
 

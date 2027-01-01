@@ -203,7 +203,8 @@ say("bill", costsOf("bill"));
 say("bill", costsOf("bill", { one_rate: true, bill: null }), "2026-10-31");
 say("today", costsOf("today", { slots: 24, days: 1, bars: hourBars }));
 say("year", costsOf("year", { slots: 2, bars: billBars }));
-say("week", costsOf("week", { house: false, rest: null, bill: null, cost: 10 }));
+const lamp = used("sensor.lamp", "Lamp", 0, 4, [part("solar", 4, 0)]);
+say("week", costsOf("week", { house: false, solar: false, bill: null, devices: [...costsOf("week").devices, lamp] }));
 const unseen = used("sensor.oven", "Oven", 1, 10, [part("battery", 5, 0), part("grid_dear", 5, 1)]);
 say("bill", costsOf("bill", { devices: [{ ...unseen, unpriced: 5 }], unpriced: 12.5 }), "2026-08-31");
 say("bill", costsOf("bill", { devices: [{ ...unseen, unpriced: 0.04 }], unpriced: 0.2 }), "2026-07-31");
@@ -226,7 +227,7 @@ const showing = (language) => {
   devices.lists.e = listOf({ ours: false, replaces: ["My price"] });
   const found = {
     open: dev(language, { open: "sensor.oven" }), rest: dev(language, { open: "rest", range: "year" }), today: dev(language, { range: "today", open: "sensor.car" }),
-    old: dev(language, { end: "2026-10-31", open: "sensor.oven" }), bare: dev(language, { range: "week", open: "sensor.oven" }), unread: dev(language, { end: "2026-09-30" }), unseen: dev(language, { end: "2026-08-31", open: "sensor.oven" }), rounding: dev(language, { end: "2026-07-31", open: "sensor.oven" }),
+    old: dev(language, { end: "2026-10-31", open: "sensor.oven" }), bare: dev(language, { range: "week", open: "sensor.lamp" }), unread: dev(language, { end: "2026-09-30" }), unseen: dev(language, { end: "2026-08-31", open: "sensor.oven" }), rounding: dev(language, { end: "2026-07-31", open: "sensor.oven" }),
     list: dev(language, { choosing: true }), opened: dev(language, { choosing: true, open: "oven" }), several: dev(language, { choosing: true, open: "pump", out: true }),
     emptied: dev(language, { choosing: true, open: "sensor.grill", failed: true }), replacing: dev(language, { choosing: true, asking: { what: "costs" } }),
   };
@@ -627,13 +628,20 @@ def test_each_range_names_its_bars_and_its_total(card_run: dict[str, Any]) -> No
     assert "Reading what each device used" in states["unread"]["body"]
 
 
-def test_with_no_meter_for_the_home_only_the_devices_are_shown(card_run: dict[str, Any]) -> None:
+def test_with_no_meter_for_the_home_or_the_solar_one_is_asked_for(card_run: dict[str, Any]) -> None:
     body = card_run["devices"]["en"]["bare"]["body"]
 
-    assert "€10.00 50 kWh used by your devices" in body
-    assert "Priced as if every kWh came from the grid." in body
-    for absent in ("Rest of the home", "What powered it", "How this adds up", "would have been"):
-        assert absent not in body
+    assert "Choose a meter for the whole home, or one for your solar panels, to count solar too." in body
+    assert "Rest of the home" in body and "What powered it" in body
+    assert "Choose a meter" not in card_run["devices"]["en"]["rest"]["body"]
+
+
+def test_a_device_that_cost_nothing_says_why(card_run: dict[str, Any]) -> None:
+    body = card_run["devices"]["en"]["bare"]["body"]
+
+    assert "Lamp Free 4 kWh" in body
+    assert "It cost nothing: it ran on solar, or on battery energy that solar filled." in body
+    assert "It cost nothing" not in card_run["devices"]["en"]["rest"]["body"]
 
 
 def test_the_hours_a_supplier_offered_are_listed_with_their_terms(

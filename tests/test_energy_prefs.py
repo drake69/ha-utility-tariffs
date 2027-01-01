@@ -81,6 +81,7 @@ async def test_the_meters_are_suggested_from_the_new_settings(
         "export_energy_entity": "sensor.out",
         "battery_discharge_energy_entity": "sensor.battery_out",
         "battery_charge_energy_entity": "sensor.battery_in",
+        "solar_energy_entity": "sensor.solar",
     }
     assert await one_meter_dashboard_meter(hass, "gas") == {"import_energy_entity": "sensor.gas"}
     assert await one_meter_dashboard_meter(hass, "water") == {}
