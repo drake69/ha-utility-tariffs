@@ -3,6 +3,12 @@
 Each release has a section here. The release workflow publishes the section for the version in
 `manifest.json` as the release notes, so write it before you run the workflow.
 
+## 1.12.2b1
+
+**Fixes**
+
+- **Italian: the pages of a utility of your own are translated.** They were still in English, with their sensors and a few fields of the other pages. The standing charge and the monthly charge now have one Italian name each on every page.
+
 ## 1.12.1
 
 This release fixes bills that stayed empty on plans with contracted power, a Spanish bill that came out too high, a picture that went quiet after a restart, and device readings that picked the wrong sensor.
