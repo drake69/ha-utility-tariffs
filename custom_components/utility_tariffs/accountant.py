@@ -39,7 +39,6 @@ from .const import (
     DEFAULT_MAX_METER_KW,
     DOMAIN,
     METER_TARGETS,
-    SOLAR_METERS,
 )
 from .energy_store import EnergyStore
 from .history_meter import is_history
@@ -115,10 +114,13 @@ class EnergyAccountant:
         self._lagging = False
         self.last_backfill = BackfillResult()
 
-    @property
-    def solar(self) -> list[str]:
-        """The solar meters read, in the order the Energy dashboard lists them."""
-        return [meter for key, meter in self._meters.items() if option_of(key) == SOLAR_METERS]
+    def meters_of(self, option: str) -> list[str]:
+        """The meters read for *option*, in the order the options or the Energy dashboard list them.
+
+        Args:
+            option: a key of `METER_TARGETS`.
+        """
+        return [meter for key, meter in self._meters.items() if option_of(key) == option]
 
     async def async_start(self) -> Callable[[], None]:
         """Read the saved history, take the first readings and start the minute timer."""

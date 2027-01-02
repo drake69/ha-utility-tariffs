@@ -168,11 +168,13 @@ def _unset(hass: HomeAssistant, coordinator: TariffCoordinator) -> list[dict[str
     options = coordinator.fuel.options
     if coordinator.service != SERVICE_ELECTRICITY or not options.get(CONF_IMPORT_ENERGY):
         return []
+    accountant = coordinator.accountant
+    read = {option for option in METER_TARGETS if accountant and accountant.meters_of(option)}
     chosen = {options[option] for option in METER_TARGETS if options.get(option)}
     return [
         {"meter": name, "candidates": candidates(hass, option, chosen)}
         for name, option in METERS.items()
-        if option != CONF_IMPORT_ENERGY and not options.get(option)
+        if option != CONF_IMPORT_ENERGY and not options.get(option) and option not in read
     ]
 
 

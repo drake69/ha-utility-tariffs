@@ -601,11 +601,14 @@ as unavailable, and one you remove from the Energy dashboard loses its sensors.
   line under **How this adds up**.
 - With no meter for the whole home, the solar panels on the Energy dashboard give the home's use:
   what it bought and made and what the battery gave, less what it sold and put into the battery.
-  Every set of panels there is read and added up, with no option to set here, and the integration
-  reloads when the list changes. The devices share the home's use as they would with a meter for
-  the whole home, and the battery is filled by what the home did not use, so a kettle bought from
-  the grid is not free because solar filled the battery at the same time. Set the export meter too,
-  or what was sold counts as used.
+  Every set of panels there is read and added up, with no option to set here. The devices share the
+  home's use as they would with a meter for the whole home, and the battery is filled by what the
+  home did not use, so a kettle bought from the grid is not free because solar filled the battery at
+  the same time.
+- The export meter and the batteries come from the Energy dashboard too, when the options name none.
+  Every battery there is read, and their charge and discharge are added up. A meter chosen in the
+  options is kept instead. The integration reloads when the Energy dashboard changes, and fills the
+  past of a new meter from its statistics.
 - With no solar on the Energy dashboard either, the home is taken to have used what it bought and
   what the battery gave. What the devices counted beyond it costs the grid's price, as solar cannot
   be told.

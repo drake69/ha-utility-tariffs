@@ -421,7 +421,7 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         add([PlanRankSensor(coordinator), CheapestPlanSavingSensor(coordinator)])
         _add_cost_rate(coordinator, add)
         add(cost_window_sensors(coordinator))
-        if coordinator.fuel.options.get(CONF_EXPORT_ENERGY):
+        if _reads(coordinator, CONF_EXPORT_ENERGY):
             add([ExportCreditSensor(coordinator)])
         add(CheapShareSensor(coordinator, description) for description in CHEAP_SHARE_SENSORS)
         add([CheapRatingSensor(coordinator), PossibleSavingSensor(coordinator)])
@@ -431,6 +431,14 @@ def _add_fuel_sensors(coordinator: TariffCoordinator, add: AddEntities) -> None:
         _remove_entities(
             coordinator, ("solar_savings_this_period", "battery_savings_this_period")
         )
+
+
+def _reads(coordinator: TariffCoordinator, option: str) -> bool:
+    """Whether the history reads a meter for *option*, chosen here or on the Energy dashboard."""
+    if coordinator.fuel.options.get(option):
+        return True
+    accountant = coordinator.accountant
+    return accountant is not None and bool(accountant.meters_of(option))
 
 
 def _add_gas_volume_price(coordinator: TariffCoordinator, add: AddEntities) -> None:

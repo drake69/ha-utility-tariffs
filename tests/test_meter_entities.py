@@ -64,7 +64,7 @@ async def test_the_energy_dashboards_solar_meters_are_read_live_and_add_up(
     set_meter(hass, SHED, 5.2)
     await pass_minute(hass, freezer)
 
-    assert accountant.solar == [ROOF, SHED]
+    assert accountant.meters_of(SOLAR_METERS) == [ROOF, SHED]
     days = accountant.store.history.between(date(2026, 1, 1), date(2026, 12, 31))
     assert sum(sum(day.flows["solar"]) for day in days) == pytest.approx(0.5)
 
@@ -73,12 +73,12 @@ async def test_a_change_of_solar_on_the_energy_dashboard_reads_the_new_meters(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path]
 ) -> None:
     entry = await _solar_home(hass, freezer, ROOF)
-    assert coordinator_of(entry).accountant.solar == [ROOF]
+    assert coordinator_of(entry).accountant.meters_of(SOLAR_METERS) == [ROOF]
 
     await list_devices(hass, energy_sources=[grid_source(METER), solar_source(ROOF), solar_source(SHED)])
     await hass.async_block_till_done()
 
-    assert coordinator_of(entry).accountant.solar == [ROOF, SHED]
+    assert coordinator_of(entry).accountant.meters_of(SOLAR_METERS) == [ROOF, SHED]
 
 
 async def test_a_home_with_no_solar_on_the_energy_dashboard_reads_none(
@@ -86,4 +86,4 @@ async def test_a_home_with_no_solar_on_the_energy_dashboard_reads_none(
 ) -> None:
     entry = await _solar_home(hass, freezer)
 
-    assert coordinator_of(entry).accountant.solar == []
+    assert coordinator_of(entry).accountant.meters_of(SOLAR_METERS) == []

@@ -150,15 +150,21 @@ class DeviceBook:
 
 
 def _kit(options: Mapping[str, Any], days: Sequence[SlotDay]) -> Kit:
-    """What the meters can tell. Solar is known once the history holds some: the Energy
-    dashboard's solar meters are read into it, and no option names them."""
-    charge = bool(options.get(CONF_BATTERY_CHARGE_ENERGY))
+    """What the meters can tell. Solar and a battery are known once the history holds some: the
+    Energy dashboard's meters are read into it where no option names them."""
+    charge = bool(options.get(CONF_BATTERY_CHARGE_ENERGY)) or _held(days, "battery_charge")
     return Kit(
         house=bool(options.get(CONF_HOUSE_ENERGY)),
-        battery=charge or bool(options.get(CONF_BATTERY_DISCHARGE_ENERGY)),
+        battery=charge or bool(options.get(CONF_BATTERY_DISCHARGE_ENERGY))
+        or _held(days, "battery_discharge"),
         charge_meter=charge,
-        solar=any(day.total("solar") > 0 for day in days),
+        solar=_held(days, "solar"),
     )
+
+
+def _held(days: Sequence[SlotDay], flow: str) -> bool:
+    """Whether the history counted any of *flow*."""
+    return any(day.total(flow) > 0 for day in days)
 
 
 def _most(coordinator: TariffCoordinator) -> float:

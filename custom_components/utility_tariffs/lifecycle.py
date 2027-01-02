@@ -35,11 +35,11 @@ from .const import (
     SERVICE_HEATING,
     SERVICE_URL,
     SERVICE_WATER,
-    SOLAR_METERS,
     hub_identifier,
 )
 from .coordinator import Coordinators, TariffConfigEntry, TariffCoordinator
 from .cost_statistics import CostStatistics
+from .dashboard_meters import DASHBOARD_KEYS, async_watch_dashboard_meters, dashboard_meters, filled
 from .device_prefs import DeviceList
 from .energy_store import EnergyStore
 from .fixed_cost_check import async_check_fixed_costs, async_watch_fixed_costs
@@ -55,7 +55,6 @@ from .plan_saved import SavedComparison
 from .services import async_register_services
 from .slot_length import use_slot_seconds
 from .solar_forecast import solar_of
-from .solar_meters import async_watch_solar_meters, solar_meters
 from .spare_load import grid_peak_of
 from .strategy import async_register_strategy, async_remove_resource
 from .units import MAX_RISE_PER_HOUR
@@ -77,7 +76,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     await async_merge_entries(hass)
     await async_register_strategy(hass)
     await async_watch_fixed_costs(hass)
-    await async_watch_solar_meters(hass)
+    await async_watch_dashboard_meters(hass)
     return True
 
 
@@ -149,7 +148,8 @@ async def _async_start_accounting(
     if CONF_IMPORT_ENERGY not in meters:
         return
     if coordinator.service == SERVICE_ELECTRICITY:
-        meters |= reading_keys({SOLAR_METERS: await solar_meters(hass)}, (SOLAR_METERS,))
+        found = filled(fuel.options, await dashboard_meters(hass))
+        meters |= reading_keys(found, DASHBOARD_KEYS)
     unit = coordinator.data.definition.unit
     # Gas counted in m3 keeps its own history, so it is never mixed with kWh.
     key = f"{fuel.store_key}{_M3_HISTORY}" if _gas_by_volume(fuel, unit) else fuel.store_key

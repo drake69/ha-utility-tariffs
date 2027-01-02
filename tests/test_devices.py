@@ -280,6 +280,29 @@ async def test_with_no_meter_for_the_home_or_the_solar_what_was_not_bought_costs
     _adds_up(found)
 
 
+@pytest.mark.parametrize(
+    "options",
+    [{**METERS, CONF_BATTERY_DISCHARGE_ENERGY: OUT}, METERS],
+    ids=["chosen here", "read from the history"],
+)
+async def test_a_battery_in_the_history_costs_as_a_battery_chosen_here(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, use_store: Callable[..., Path],
+    options: dict[str, str],
+) -> None:
+    coordinator = await _home(hass, freezer, options)
+    _use(coordinator, date(2026, 11, 1), date(2026, 11, 13), **{"import": 1.0, "battery_discharge": 0.1}, house=0.6)
+    await list_devices(hass, {"stat_consumption": OVEN})
+    await record_hours(hass, OVEN, datetime(2026, 11, 2, 12, tzinfo=timezone.utc), [2.0])
+
+    found = await _costs(coordinator)
+
+    # What was bought and not used filled the battery, so the battery's energy cost something.
+    [oven] = found["devices"]
+    assert oven["cost"] == pytest.approx(0.35)
+    assert [(row["from"], row["kwh"]) for row in oven["sources"]] == [("battery", 0.2), ("grid_dear", 1.0)]
+    _adds_up(found)
+
+
 async def test_a_day_with_no_published_price_leaves_the_sums_out(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, feed: Feed
 ) -> None:
